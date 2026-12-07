@@ -1,0 +1,6 @@
+- v2.voucher.add_voucher | POST /api/v2/voucher/add_voucher | req=14 respTop=1 | spec 2974B
+- v2.voucher.delete_voucher | POST /api/v2/voucher/delete_voucher | req=1 respTop=1 | spec 804B
+- v2.voucher.end_voucher | POST /api/v2/voucher/end_voucher | req=1 respTop=1 | spec 799B
+- v2.voucher.get_voucher | GET /api/v2/voucher/get_voucher | req=1 respTop=21 | spec 3688B
+- v2.voucher.get_voucher_list | GET /api/v2/voucher/get_voucher_list | req=3 respTop=2 | spec 4267B
+- v2.voucher.update_voucher | POST /api/v2/voucher/update_voucher | req=12 respTop=1 | spec 2624B

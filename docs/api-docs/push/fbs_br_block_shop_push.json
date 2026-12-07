@@ -1,0 +1,29 @@
+{
+  "update_logs": [
+    {
+      "ctime": 1755073101,
+      "description": "New Push"
+    }
+  ],
+  "push_api": {
+    "push_category_id": 2085,
+    "push_content": "{\"content\":\"\",\"raw_content\":[]}",
+    "app_rules": [
+      2,
+      3
+    ],
+    "retry_strategy": [
+      60,
+      300,
+      1800
+    ],
+    "mtime": 1786680477,
+    "push_api_id": 39,
+    "push_timeout": 3,
+    "push_code": 34,
+    "push_params": "[{\"description\":\"<p>Shopee's unique identifier for a push notification.</p>\",\"name\":\"code\",\"sample\":\"\",\"type\":\"int32\",\"required\":null,\"key\":\"NRzsynN\"},{\"description\":\"<p>Timestamp that indicates the message was sent.</p>\",\"name\":\"timestamp\",\"sample\":\"\",\"type\":\"int64\",\"required\":null,\"key\":\"dXHyJwW\"},{\"description\":\"<p>Shopee's unique identifier for a shop.</p>\",\"name\":\"shop_id\",\"sample\":\"\",\"type\":\"int64\",\"required\":null,\"key\":\"DKYzjhR\"},{\"description\":\"<p>Main Push message data</p>\",\"name\":\"data\",\"sample\":\"\",\"type\":\"object\",\"required\":null,\"key\":\"NGQjFiG\",\"children\":[{\"description\":\"<p>Shopee's unique identifier for a shop.</p>\",\"name\":\"shop_id\",\"sample\":\"\",\"type\":\"int64\",\"required\":null,\"key\":\"bbjkApf\"}]}]",
+    "push_guarantee": 0,
+    "description": "Get notified on FBS shop would be blocked due to invoice error. It is not allowed to raise new Inbound Request and not allow warehouse stock being sellable. Only for the Brazil Fulfilled-by-Shopee (FBS) service.",
+    "push_api_name": "fbs_br_block_shop_push"
+  }
+}

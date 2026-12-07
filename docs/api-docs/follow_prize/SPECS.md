@@ -1,0 +1,6 @@
+- v2.follow_prize.add_follow_prize | POST /api/v2/follow_prize/add_follow_prize | req=9 respTop=1 | spec 2366B
+- v2.follow_prize.delete_follow_prize | POST /api/v2/follow_prize/delete_follow_prize | req=1 respTop=1 | spec 884B
+- v2.follow_prize.end_follow_prize | POST /api/v2/follow_prize/end_follow_prize | req=1 respTop=1 | spec 876B
+- v2.follow_prize.get_follow_prize_detail | GET /api/v2/follow_prize/get_follow_prize_detail | req=1 respTop=11 | spec 2515B
+- v2.follow_prize.get_follow_prize_list | GET /api/v2/follow_prize/get_follow_prize_list | req=3 respTop=2 | spec 2727B
+- v2.follow_prize.update_follow_prize | POST /api/v2/follow_prize/update_follow_prize | req=6 respTop=1 | spec 1688B

@@ -1,0 +1,4 @@
+- v2.fbs.query_br_shop_block_status | GET /api/v2/fbs/query_br_shop_block_status | req=0 respTop=2 | spec 575B
+- v2.fbs.query_br_shop_enrollment_status | GET /api/v2/fbs/query_br_shop_enrollment_status | req=0 respTop=3 | spec 731B
+- v2.fbs.query_br_shop_invoice_error | GET /api/v2/fbs/query_br_shop_invoice_error | req=2 respTop=2 | spec 1652B
+- v2.fbs.query_br_sku_block_status | GET /api/v2/fbs/query_br_sku_block_status | req=1 respTop=6 | spec 820B

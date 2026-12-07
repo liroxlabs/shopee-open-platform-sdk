@@ -1,0 +1,14 @@
+const fs = require('fs');
+const path = require('path');
+const file = path.resolve(__dirname, '..', '..', '..', 'src', 'test', 'java', 'com', 'lizhibao', 'toolbox', 'shopee', 'api', 'globalproduct', 'GlobalProductFixtures.java');
+const t = fs.readFileSync(file, 'utf8');
+const re = /public static final String (\w+) =\s*\n(\s*)"((?:[^"\\]|\\.)*)";/g;
+const out = {};
+let m;
+while ((m = re.exec(t)) !== null) out[m[1]] = JSON.parse(JSON.parse('"' + m[3] + '"'));
+console.log('publish_task_id:', out.CREATE_PUBLISH_TASK_OK.response.publish_task_id);
+console.log('info items:', out.GET_GLOBAL_ITEM_INFO_OK.response.global_item_list.length);
+console.log('variations:', out.GET_VARIATIONS_OK.data.standardise_variation_list.map(v => [v.variation_id, v.variation_name, v.variation_group_list.length]));
+const cat = out.GET_ATTRIBUTE_TREE_OK.response.list[0];
+console.log('attrtree list[0].attribute_tree len:', cat.attribute_tree.length);
+console.log('attr[0]:', JSON.stringify(cat.attribute_tree[0]).slice(0, 600));

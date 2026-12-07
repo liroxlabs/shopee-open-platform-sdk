@@ -1,0 +1,127 @@
+package io.github.liroxlabs.shopee.api.chat.model.request;
+
+import java.io.IOException;
+import java.io.InputStream;
+
+import io.github.liroxlabs.shopee.core.ShopeeApiException;
+import io.github.liroxlabs.shopee.core.request.MultipartForm;
+
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
+import lombok.Setter;
+import lombok.ToString;
+
+/**
+ * Request of {@code v2.sellerchat.upload_video}
+ * ({@code POST /api/v2/sellerchat/upload_video}, multipart).
+ *
+ * <p>The video must be between 1 s and 180 s long and not exceed 30 MB.
+ */
+@Getter
+@Setter
+@ToString(exclude = "fileBytes")
+@EqualsAndHashCode(exclude = "fileBytes")
+public class UploadVideoRequest {
+
+    private static final long MAX_SIZE = 30L * 1024L * 1024L;
+
+    /** Local path of the video file. */
+    private String filePath;
+
+    /** File name used in the multipart part. */
+    private String fileName;
+
+    /** Bytes of the video (filled by {@link #build()}). */
+    private byte[] fileBytes;
+
+    /** Mime type of the video (filled by {@link #build()}). */
+    private String fileContentType;
+
+    private UploadVideoRequest(Builder b) {
+        this.filePath = b.filePath;
+        this.fileName = b.fileName;
+    }
+
+    public static Builder builder() {
+        return new Builder();
+    }
+
+    /**
+     * Reads the file and validates it.
+     *
+     * @throws IllegalArgumentException when the path is missing
+     * @throws ShopeeApiException when the file cannot be read or exceeds
+     *         30 MB
+     */
+    public void build() {
+        if (filePath == null || filePath.isEmpty()) {
+            throw new IllegalArgumentException("filePath is required");
+        }
+        String name = fileName != null ? fileName : filePath.substring(
+                Math.max(filePath.lastIndexOf('/'), filePath.lastIndexOf('\\')) + 1);
+        String ext = "";
+        int dot = name.lastIndexOf('.');
+        if (dot >= 0) {
+            ext = name.substring(dot + 1).toLowerCase();
+        }
+        byte[] bytes;
+        try (InputStream in = new java.io.FileInputStream(filePath)) {
+            java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream();
+            byte[] buf = new byte[8192];
+            int n;
+            while ((n = in.read(buf)) > 0) {
+                out.write(buf, 0, n);
+            }
+            bytes = out.toByteArray();
+        } catch (IOException e) {
+            throw new ShopeeApiException("file_read_error",
+                    "Failed to read video file: " + filePath, null, e);
+        }
+        if (bytes.length > MAX_SIZE) {
+            throw new ShopeeApiException("file_too_large",
+                    "video file exceeds the 30MB limit: " + bytes.length + " bytes",
+                    (String) null);
+        }
+        this.fileBytes = bytes;
+        this.fileName = name;
+        this.fileContentType = ext.isEmpty()
+                ? "application/octet-stream" : "video/" + ext;
+    }
+
+    /**
+     * Builds the multipart body for the SDK.
+     *
+     * @throws IllegalStateException when {@link #build()} has not run yet
+     */
+    public MultipartForm toMultipart() {
+        if (fileBytes == null) {
+            throw new IllegalStateException("call build() first to read the file");
+        }
+        return MultipartForm.builder()
+                .file("file", fileName, fileBytes, fileContentType)
+                .build();
+    }
+
+    /** Fluent builder; {@link #build()} runs validation and reads the file. */
+    public static final class Builder {
+
+        private String filePath;
+        private String fileName;
+
+        public Builder filePath(String filePath) {
+            this.filePath = filePath;
+            return this;
+        }
+
+        public Builder fileName(String fileName) {
+            this.fileName = fileName;
+            return this;
+        }
+
+        public UploadVideoRequest build() {
+            UploadVideoRequest request = new UploadVideoRequest(this);
+            request.build();
+            return request;
+        }
+    }
+}

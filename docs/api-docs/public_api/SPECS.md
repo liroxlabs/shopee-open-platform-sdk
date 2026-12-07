@@ -1,0 +1,6 @@
+- v2.public.get_access_token | POST /api/v2/auth/token/get | req=4 respTop=0 | spec 2518B
+- v2.public.get_merchants_by_partner | GET /api/v2/public/get_merchants_by_partner | req=2 respTop=0 | spec 1726B
+- v2.public.get_shopee_ip_ranges | GET /api/v2/public/get_shopee_ip_ranges | req=0 respTop=0 | spec 845B
+- v2.public.get_shops_by_partner | GET /api/v2/public/get_shops_by_partner | req=2 respTop=0 | spec 1926B
+- v2.public.get_token_by_resend_code | POST /api/v2/public/get_token_by_resend_code | req=1 respTop=0 | spec 1554B
+- v2.public.refresh_access_token | POST /api/v2/auth/access_token/get | req=7 respTop=0 | spec 3427B

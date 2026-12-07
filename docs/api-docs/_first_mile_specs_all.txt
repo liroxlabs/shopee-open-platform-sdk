@@ -1,0 +1,1332 @@
+
+================ bind_courier_delivery_first_mile_tracking_number.md ================
+# v2.first_mile.bind_courier_delivery_first_mile_tracking_number
+
+method: POST  path: /api/v2/first_mile/bind_courier_delivery_first_mile_tracking_number
+
+## Request Parameters
+
+- shipment_method (string) REQUIRED
+  sample: courier_delivery
+  desc: <p>The shipment method for generate and bind orders. Available value:&nbsp;courier_delivery.<br /></p>
+- binding_id (string) REQUIRED
+  sample: DCN247547439397PU
+  desc: <p>If using courier_delivery as the shipment method, the "binding_id" field should pass the value generated from&nbsp;v2.first_mile.generate_and_bind_
+- order_list (object[]) REQUIRED
+  desc: <p>The list of order_sn. You can specify up to 50 order_sns in this call.&nbsp;One fm_tn maximum number of total bind orders is 10000.<br /></p>
+    - order_sn (string) REQUIRED
+      sample: 2410106R7DE3BX
+      desc: <p>Shopee's unique identifier for an order.<br /></p>
+    - package_number (string) REQUIRED
+      desc: <p>Shopee's unique identifier for the package under an order. You should't fill the field with empty string when there isn't a package number.<br /></
+
+## Response Parameters
+
+error (string): <p>Indicate error type if hit error. Empty if no error happened.<br /></p>
+message (string): <p>Indicate error details if hit error. Empty if no error happened.<br /></p>
+request_id (string): <p>The identifier for an API request for error tracking.<br /></p>
+response (object): 
+  binding_id (string): <p>Binding ID<br /></p>
+  success_list (object[]): 
+    order_sn (string): <p>Shopee's unique identifier for an order.<br /></p>
+    package_number (string): <p>Shopee's unique identifier for the package under an order.<br /></p>
+  fail_list (object[]): 
+    order_sn (string): <p>Shopee's unique identifier for an order.<br /></p>
+    package_number (string): <p>Shopee's unique identifier for the package under an order.<br /></p>
+    fail_error (string): <p>Indicate error type if one element hit error.<br /></p>
+    fail_message (string): <p>Indicate error details if one element hit error.<br /></p>
+
+## Response Sample
+
+```json
+{
+    "error": "",
+    "message": "",
+    "request_id": "317a860d24f7d1b81a941ef69e6f4300:040000adff1a0067:0300023c865b00dd",
+    "response": {
+        "binding_id": "DCN247547439397PU",
+        "success_list": [
+            {
+                "order_sn": "2410106R7DE3BX",
+                "package_number": "OFG182232177201507"
+            }
+        ],
+        "fail_list": [
+            {
+                "order_sn": "2004239MRBBFPJ",
+                "package_number": "",
+                "fail_error": "firstmile.invalid_order_status",
+                "fail_message": "The status of order(order_sn: 2004239MRBBFPJ) is invalid."
+            }
+        ]
+    }
+}
+```
+
+## Request Sample (Java)
+
+```java
+Unirest.setTimeouts(0, 0);
+HttpResponse<String> response = Unirest.post("https://partner.shopeemobile.com/api/v2/first_mile/bind_courier_delivery_first_mile_tracking_number?access_token=access_token&partner_id=partner_id&shop_id=shop_id&sign=sign&timestamp=timestamp")
+.header("Content-Type","application/json")
+.body("{
+   \"binding_id\": \"DCN249601021852HU\",
+   \"order_list\": [
+      {
+         \"order_sn\": \"2410106R7DE3BX\",
+         \"package_number\": \"-\"
+      },
+      {
+         \"order_sn\": \"2004239MRBBFPJ\",
+         \"package_number\": \"-\"
+      }
+   ],
+   \"shipment_method\": \"courier_delivery\"
+}")
+.asString();
+```
+
+================ bind_first_mile_tracking_number.md ================
+# v2.first_mile.bind_first_mile_tracking_number
+
+method: POST  path: /api/v2/first_mile/bind_first_mile_tracking_number
+
+## Request Parameters
+
+- first_mile_tracking_number (string) REQUIRED
+  sample: CNF731738838434210105
+  desc: <p>If using "pickup" or "self_deliver" as the shipment method the "first_mile_tracking_number" field should pass the value generated from v2.first_mil
+- shipment_method (string) REQUIRED
+  sample: pickup
+  desc: <p>The shipment method for bound orders, should be pickup, dropoff or self_deliver.</p>
+- region (string) REQUIRED
+  sample: cn
+  desc: <p>Use this field to specify the region you want to ship parcel.</p><p>Available value: cn,kr.&nbsp;</p><p>Please fill in the field according to the r
+- logistics_channel_id (int32) REQUIRED
+  sample: 813
+  desc: <p>The identity of first-mile logistic channel.</p><p>If you using "dropoff" or "pickup" as shipment method, please call&nbsp;v2.first_mile.get_channe
+- volume (float) REQUIRED
+  sample: 1.0
+  desc: The volume of the parcel.
+- weight (float) REQUIRED
+  sample: 2.0
+  desc: The weight of the parcel.
+- width (float) REQUIRED
+  sample: 3.0
+  desc: The width of the parcel.
+- length (float) REQUIRED
+  sample: 4.0
+  desc: The length of the parcel.
+- height (float) REQUIRED
+  sample: 5.0
+  desc: The height of the parcel.
+- order_list (object[]) REQUIRED
+  desc: The set of ordersn. You can specify up to 50 ordersns in this call.one fm_tn maximum number of total bind orders is 10000.
+    - order_sn (string) REQUIRED
+      sample: 201229TVRKVB8W
+      desc: Shopee's unique identifier for an order.
+    - package_number (string) REQUIRED
+      desc: Shopee's unique identifier for the package under an order. You should't fill the field with empty string when there is't a package number.
+- warehouse_id (string) REQUIRED
+  sample: ECP03
+  desc: <p>The identity of transit warehouse address. Retrieved from&nbsp;v2.first_mile.get_transit_warehouse_list.</p><p><br /></p><p>Note: <b>When the first
+- warehouse_type (int32) REQUIRED
+  sample: 0
+  desc: <p>Warehouse type.&nbsp;Retrieved from&nbsp;v2.first_mile.get_transit_warehouse_list.<br />0 = normal warehouse<br />1 = vendor warehouse</p><p><br />
+
+## Response Parameters
+
+request_id (string): The identifier for an API request for error tracking.
+error (string): Indicate error type if hit error. Empty if no error happened.
+message (string): Indicate error details if hit error. Empty if no error happened.
+warning (object[]): Indicate warning message you should take care.
+  order_sn (string): Shopee's unique identifier for an order.
+response (object): Detail informations you are querying.
+  first_mile_tracking_number (string): The first mile tracking number
+  order_list (object[]): The list of orders.
+    order_sn (string): Shopee's unique identifier for an order.
+    package_number (string): Shopee's unique identifier for the package under an order.
+    fail_error (string): Indicate error type if one element hit error.
+    fail_message (string): Indicate error details if one element hit error.
+
+## Response Sample
+
+```json
+{
+    "error":"",
+    "message":"",
+    "response":{
+        "first_mile_tracking_number":"CNF081531393648221122",
+        "order_list":[
+            {
+                "order_sn":"221120K01C37DU"
+            },
+            {
+                "order_sn":"221120H7XD3PMA"
+            },
+            {
+                "order_sn":"221120J5UN7JMX"
+            },
+            {
+                "order_sn":"221120JG2K19J2"
+            },
+            {
+                "order_sn":"221120JT3XGS1J"
+            },
+            {
+                "order_sn":"221119GAB7FW8H"
+            },
+            {
+                "order_sn":"221120HRKXVTEB"
+            },
+            {
+                "order_sn":"221121K68M6GV2"
+            },
+            {
+                "order_sn":"221119GF37711Y"
+            },
+            {
+                "order_sn":"221120J9QAVWFH"
+            },
+            {
+                "order_sn":"221120JPUNFCXP"
+            },
+            {
+                "order_sn":"221120JXSE2F4X"
+            },
+            {
+                "order_sn":"221120GWUAE4GF"
+            },
+            {
+                "order_sn":"221120JHJ7WC58"
+            }
+        ]
+    },
+    "request_id":"1267bbc898d7703d143a065472245920"
+}
+```
+
+================ cancel_courier_delivery_first_mile_tracking_number.md ================
+# v2.first_mile.cancel_courier_delivery_first_mile_tracking_number
+
+method: POST  path: /api/v2/first_mile/cancel_courier_delivery_first_mile_tracking_number
+
+## Request Parameters
+
+- binding_id (string) REQUIRED
+  sample: DCN247547439397PU
+
+## Response Parameters
+
+error (string): <p>Indicate error type if hit error. Empty if no error happened.</p>
+message (string): <p>Indicate error details if hit error. Empty if no error happened.</p>
+request_id (string): <p>The identifier for an API request for error tracking.</p>
+response (object): 
+  binding_id (string): <p>Binding ID</p>
+  unbinded_order_list (object[]): 
+    order_sn (string): <p>Shopee's unique identifier for an order.</p>
+    package_number (string): <p>Shopee's unique identifier for the package under an order.</p>
+
+## Response Sample
+
+```json
+{
+	"error": "-",
+	"message": "-",
+	"request_id": "-",
+	"response": {
+		"binding_id": "-",
+		"unbinded_order_list": [
+			{
+				"order_sn": "-",
+				"package_number": "-"
+			}
+		]
+	}
+}
+```
+
+## Request Sample (Java)
+
+```java
+Unirest.setTimeouts(0, 0);
+HttpResponse<String> response = Unirest.post("https://partner.shopeemobile.com/api/v2/first_mile/cancel_courier_delivery_first_mile_tracking_number?access_token=access_token&partner_id=partner_id&shop_id=shop_id&sign=sign&timestamp=timestamp")
+.header("Content-Type","application/json")
+.body("{
+   \"binding_id\": \"DCN247547439397PU\"
+}")
+.asString();
+```
+
+================ generate_and_bind_first_mile_tracking_number.md ================
+# v2.first_mile.generate_and_bind_first_mile_tracking_number
+
+method: POST  path: /api/v2/first_mile/generate_and_bind_first_mile_tracking_number
+
+## Request Parameters
+
+- shipment_method (string) REQUIRED
+  sample: courier_delivery
+  desc: <p>The shipment method for generate and bind orders. Available value:&nbsp;courier_delivery.</p>
+- region (string) REQUIRED
+  sample: CN
+  desc: <p>Use this field to specify the region you want to ship parcel. Available value:&nbsp;CN.</p>
+- order_list (object[]) REQUIRED
+  desc: <p>The list of order_sn. You can specify up to 50 order_sns in this call. One fm_tn maximum number of total bind orders is 10000.</p>
+    - order_sn (string) REQUIRED
+      sample: 2410106R7TSAJR
+      desc: <p>Shopee's unique identifier for an order.</p>
+    - package_number (string) REQUIRED
+      desc: <p>Shopee's unique identifier for the package under an order. You should fill the field with empty string when there isn't a package number.<br /></p>
+- courier_delivery_info (object) REQUIRED
+  desc: <p>The set of information you need to generate FM tracking number and bind orders.</p>
+    - address_id (int64) REQUIRED
+      sample: 11222
+      desc: <p>The identity of address. Retrieved from v2.logistics.get_address_list, address_type need to be FIRST_MILE_PICKUP_ADDRESS.</p>
+    - warehouse_id (string) REQUIRED
+      sample: ECP04
+      desc: <p>The identity of transit warehouse address. Retrieved from&nbsp;v2.first_mile.get_transit_warehouse_list.<br /></p>
+    - logistics_product_id (int64) REQUIRED
+      sample: 1010004
+      desc: <p>The definition of logistics product ID:&nbsp;</p><p>1010003 (kuaidi100 to C) - seller book courier pickup and pay offline</p><p>1010004 (kuaidi100 
+    - prepaid_account_id (int64) REQUIRED
+      sample: 21
+      desc: <p>ID of prepaid account. Retrieved from&nbsp;v2.merchant.get_merchant_prepaid_account_list.</p>
+    - courier_service_id (string) REQUIRED
+      sample: LCN70002
+      desc: <p>The identity of courier service. Retrieved from v2.first_mile.get_courier_delivery_channel_list.</p>
+
+## Response Parameters
+
+error (string): <p>Indicate error type if hit error. Empty if no error happened.</p>
+message (string): <p>Indicate error details if hit error. Empty if no error happened.<br /></p>
+request_id (string): <p>The identifier for an API request for error tracking.</p>
+response (object): 
+  binding_id (string): <p>Binding ID</p>
+  success_list (object[]): 
+    order_sn (string): <p>Shopee's unique identifier for an order.</p>
+    package_number (string): <p>Shopee's unique identifier for the package under an order.<br /></p>
+  fail_list (object[]): 
+    order_sn (string): <p>Shopee's unique identifier for an order.</p>
+    package_number (string): <p>Shopee's unique identifier for the package under an order.</p>
+    fail_error (string): <p>Indicate error type if one element hit error.</p>
+    fail_message (string): <p>Indicate error details if one element hit error.</p>
+
+## Response Sample
+
+```json
+{
+    "error": "",
+    "message": "",
+    "request_id": "317a860d24a78058b47d1a5ae67ff700:040000d06621af77:0300021f9befdc9c",
+    "response": {
+        "binding_id": "DCN241681623620GU",
+        "success_list": [
+            {
+                "order_sn": "2410106R7TSAJR",
+                "package_number": null
+            }
+        ]
+        "fail_list": [
+            {
+                "order_sn": "2004239MRBBFPJ",
+                "package_number": "",
+                "fail_error": "firstmile.package_has_bind",
+                "fail_message": "Package (order_sn: 2004239MRBBFPJ, package_number: ) has been bind to first mile code."
+            }
+        ]
+    }
+}
+```
+
+## Request Sample (Java)
+
+```java
+Unirest.setTimeouts(0, 0);
+HttpResponse<String> response = Unirest.post("https://partner.shopeemobile.com/api/v2/first_mile/generate_and_bind_first_mile_tracking_number?access_token=access_token&partner_id=partner_id&shop_id=shop_id&sign=sign&timestamp=timestamp")
+.header("Content-Type","application/json")
+.body("{
+   \"courier_delivery_info\": {
+      \"address_id\": 11222,
+      \"courier_service_id\": \"LCN70002\",
+      \"logistics_product_id\": 1010004,
+      \"prepaid_account_id\": 21,
+      \"warehouse_id\": \"ECP04\"
+   },
+   \"order_list\": [
+      {
+         \"order_sn\": \"2410106R7TSAJR\"
+      },
+      {
+         \"order_sn\": \"2004239MRBBFPJ\"
+      }
+   ],
+   \"region\": \"CN\",
+   \"shipment_method\": \"courier_delivery\"
+}")
+.asString();
+```
+
+================ generate_first_mile_tracking_number.md ================
+# v2.first_mile.generate_first_mile_tracking_number
+
+method: POST  path: /api/v2/first_mile/generate_first_mile_tracking_number
+
+## Request Parameters
+
+- declare_date (string) REQUIRED
+  sample: 2020-12-20
+  desc: This field is used for seller to specify the declare time.
+- quantity (int) REQUIRED
+  sample: 1
+  desc: The number of first-mile tracking numbers generated. Up to 20 first-mile tracking numbers can be generated for one declaration day.
+
+## Response Parameters
+
+request_id (string): The identifier for an API request for error tracking.
+error (string): Indicate error type if hit error. Empty if no error happened.
+message (string): Indicate error details if hit error. Empty if no error happened.
+response (object): Detail informations you are querying.
+  first_mile_tracking_number_list (string[]): The list of first mile tracking number that you generate
+
+## Response Sample
+
+```json
+{
+    "request_id": "tmQIaCubxLdmeCACVpdNfWDFuQdfQrMz",
+    "error": "",
+    "message": "",
+    "response": {
+        "first_mile_tracking_number_list": [
+            "CNF487059659800210120"
+        ]
+    }
+}
+```
+
+================ get_channel_list.md ================
+# v2.first_mile.get_channel_list
+
+method: GET  path: /api/v2/first_mile/get_channel_list
+
+## Request Parameters
+
+- region (string) REQUIRED
+  sample: CN
+  desc: <p>Use this field to specify the region you want to ship parcel. Available value: CN, KR</p>
+
+## Response Parameters
+
+request_id (string): The identifier for an API request for error tracking.
+error (string): Indicate error type if hit error. Empty if no error happened.
+message (string): Indicate error details if hit error. Empty if no error happened.
+response (object): Detail informations you are querying.
+  logistics_channel_list (object[]): 
+    logistics_channel_id (int): The identity of logistic channel.
+    logistics_channel_name (string): The name of logistic channel.
+    shipment_method (string): <p>The shipment method for bound orders.Available values: pickup, dropoff, self_deliver.</p>
+
+## Response Sample
+
+```json
+{
+    "request_id": "BzadQEPmuYhHPhkzhuKDeRhZuFYLFRBC",
+    "error": "",
+    "message": "",
+    "response": {
+        "logistics_channel_list": [
+            {
+                "shipment_method": "dropoff",
+                "logistics_channel_id": 1,
+                "logistics_channel_name": "金岸物流"
+            },
+            {
+                "shipment_method": "dropoff",
+                "logistics_channel_id": 2,
+                "logistics_channel_name": "海带宝"
+            },
+            {
+                "shipment_method": "dropoff",
+                "logistics_channel_id": 3,
+                "logistics_channel_name": "斑马物流"
+            },
+            {
+                "shipment_method": "dropoff",
+                "logistics_channel_id": 4,
+                "logistics_channel_name": "信丰物流"
+            },
+            {
+                "shipment_method": "dropoff",
+                "logistics_channel_id": 5,
+                "logistics_channel_name": "宜送物流"
+            }
+        ]
+    }
+}
+```
+
+================ get_courier_delivery_channel_list.md ================
+# v2.first_mile.get_courier_delivery_channel_list
+
+method: GET  path: /api/v2/first_mile/get_courier_delivery_channel_list
+
+## Request Parameters
+
+- region (string) REQUIRED
+  sample: CN
+  desc: <p>Use this field to specify the region you want to ship parcel. Available value: CN</p>
+
+## Response Parameters
+
+error (string): <p>Indicate error type if hit error. Empty if no error happened.</p>
+message (string): <p>Indicate error type if hit error. Empty if no error happened.<br /></p>
+request_id (string): <p>The identifier for an API request for error tracking.</p>
+response (object): 
+  logistics_channel_list (object[]): 
+    logistics_product_id (int64): <p>The identity of logistics product ID:&nbsp;</p><p>1010003: kuaidi100 to C</p><p>1010004:&nbsp;kuaidi100 prepaid(MP)</
+    logistics_product_name (string): <p>The name of logistics product ID:&nbsp;</p><p>- kuaidi100 to C</p><p>- kuaidi100 prepaid(MP)</p>
+    courier_list (object[]): 
+      courier_name (string): <p>The name of the courier.<br /></p>
+      courier_service_id (string): <p>The identity of the service provided by courier.<br /></p>
+      courier_service_name (string): <p>The name of the service provided by courier.<br /></p>
+      courier_code (string): <p>The code of the courier.</p>
+
+## Response Sample
+
+```json
+{
+	"error": "-",
+	"message": "-",
+	"request_id": "-",
+	"response": {
+		"logistics_channel_list": [
+			{
+				"logistics_product_id": 1010003,
+				"logistics_product_name": "kuaidi100 to C",
+				"courier_list": [
+					{
+						"courier_name": "德邦快递",
+						"courier_service_id": "LCN80001",
+						"courier_service_name": "德邦快递",
+						"courier_code": "JD"
+					}
+				]
+			}
+		]
+	}
+}
+```
+
+## Request Sample (Java)
+
+```java
+Unirest.setTimeouts(0, 0);
+HttpResponse<String> response = Unirest.get("https://partner.shopeemobile.com/api/v2/first_mile/get_courier_delivery_channel_list?access_token=access_token&partner_id=partner_id&region=CN&shop_id=shop_id&sign=sign&timestamp=timestamp")
+.asString();
+```
+
+================ get_courier_delivery_detail.md ================
+# v2.first_mile.get_courier_delivery_detail
+
+method: GET  path: /api/v2/first_mile/get_courier_delivery_detail
+
+## Request Parameters
+
+- binding_id (string) REQUIRED
+  sample: DCN249237197572VU
+  desc: <p>Binding ID</p>
+- cursor (string) REQUIRED
+  sample: ""
+  desc: <p>Specifies the starting entry of data to return in the current call. Default is "". If data is more than one page, the offset can be some entry to s
+- page_size (int64) REQUIRED
+  sample: 10
+  desc: <p>Each result set is returned as a page of entries. Use the "page_size" filters to control the maximum number of entries to retrieve per page (i.e., 
+
+## Response Parameters
+
+error (string): <p>Indicate error type if hit error. Empty if no error happened.</p>
+message (string): <p>Indicate error details if hit error. Empty if no error happened.<br /></p>
+request_id (string): <p>The identifier for an API request for error tracking.</p>
+response (object): 
+  binding_id (string): <p>Binding ID<br /></p>
+  first_mile_tracking_number (string): <p>The first mile tracking number.<br /></p>
+  status (string): <p>The logistics status for first-mile tracking number. Status could be:<br />CANCELED<br />CANCELING<br />DELIVERED<br 
+  declare_date (string): <p>The specified delivery date.</p>
+  more (boolean): <p>This is to indicate whether the item list is more than one page. If this value is true, you may want to continue to c
+  next_cursor (string): <p>If more is true, you should pass the next_cursor in the next request as cursor. The value of next_cursor will be empt
+  order_list (object[]): 
+    order_sn (string): <p>Shopee's unique identifier for an order.<br /></p>
+    package_number (string): <p>Shopee's unique identifier for the package under an order.<br /></p>
+    sls_tracking_number (string): <p>The tracking number of SLS for orders/forders.<br /></p>
+    pick_up_done (boolean): <p>Use this filed to indicate whether the order has been picked up by carrier.<br /></p>
+    arrived_transit_warehouse (boolean): <p>Use this filed to indicate whether the order has arrived at transit warehouse.<br /></p>
+
+## Response Sample
+
+```json
+{
+    "error": "",
+    "message": "",
+    "request_id": "317a860d2521de21d4bc5741129c0b00:04000077b1103060:030002321ac1f301",
+    "response": {
+        "binding_id": "DCN249237197572VU",
+        "declare_date": "2024-10-18",
+        "first_mile_tracking_number": "ZJS1729224232",
+        "more": false,
+        "next_cursor": "",
+        "order_list": [
+            {
+                "arrived_transit_warehouse": false,
+                "order_sn": "2410106R6X5Q85",
+                "package_number": "OFG182232162204802",
+                "pick_up_done": false,
+                "sls_tracking_number": "SG246207786489JU"
+            },
+            {
+                "arrived_transit_warehouse": false,
+                "order_sn": "2410106R64DKEU",
+                "package_number": "OFG182232134204369",
+                "pick_up_done": false,
+                "sls_tracking_number": "SG247643248250PU"
+            }
+        ],
+        "status": "ORDER_RECEIVED"
+    }
+}
+```
+
+## Request Sample (Java)
+
+```java
+Unirest.setTimeouts(0, 0);
+HttpResponse<String> response = Unirest.get("https://partner.shopeemobile.com/api/v2/first_mile/get_courier_delivery_detail?access_token=access_token&binding_id=DCN249237197572VU&cursor=%22%22&page_size=10&partner_id=partner_id&shop_id=shop_id&sign=sign&timestamp=timestamp")
+.asString();
+```
+
+================ get_courier_delivery_tracking_number_list.md ================
+# v2.first_mile.get_courier_delivery_tracking_number_list
+
+method: POST  path: /api/v2/first_mile/get_courier_delivery_tracking_number_list
+
+## Request Parameters
+
+- from_date (string) REQUIRED
+  sample: 2024-10-01
+  desc: <p>The start time of creation time. Format YYYY-MM-DD, in the shop region's local time. Required when from_timestamp and to_timestamp are not passed. 
+- to_date (string) REQUIRED
+  sample: 2024-10-28
+  desc: <p>The end time of creation time. Format YYYY-MM-DD, in the shop region's local time. The whole day is included (until 23:59:59). Required when from_t
+- time_range_type (string) REQUIRED
+  sample: update_time
+  desc: <p>The time field that the query range applies to and that results are sorted by. Available values: create_time, update_time. Defaults to create_time 
+- from_timestamp (int64) REQUIRED
+  sample: 1761696000
+  desc: <p>Start of the query range, Unix timestamp in seconds. Must be passed together with to_timestamp. When passed, from_date and to_date are ignored.</p>
+- to_timestamp (int64) REQUIRED
+  sample: 1761782399
+  desc: <p>End of the query range, Unix timestamp in seconds. Must be passed together with from_timestamp and must not be earlier than from_timestamp.</p>
+- page_size (int64) REQUIRED
+  sample: 10
+  desc: <p>Each result set is returned as a page of entries. Use the "page_size" filters to control the maximum number of entries to retrieve per page (i.e., 
+- cursor (string) REQUIRED
+  sample: ""
+  desc: <p>Specifies the starting entry of data to return in the current call. Default is "". If data is more than one page, the offset can be some entry to s
+
+## Response Parameters
+
+error (string): <p>Indicate error details if hit error. Empty if no error happened.<br /></p>
+message (string): <p>Indicate error type if hit error. Empty if no error happened.<br /></p>
+request_id (string): <p>The identifier for an API request for error tracking.<br /></p>
+response (object): 
+  tracking_number_list (object[]): 
+    binding_id (string): <p>The generated binding ID.</p>
+    first_mile_tracking_number (string): <p>The generate first-mile tracking number, value might be blank.</p>
+    status (string): <p>The logistics status for first-mile tracking number. Status could be:</p><p>CANCELED<br />CANCELING<br />DELIVERED<br
+    reason (string): <p>Indicate the reason when Shopee failed to place courier order to 3PL (Kuaidi 100 supporting) or courier company cance
+    declare_date (string): <p>The declare date of binding ID/first-mile tracking number.</p>
+  more (boolean): <p>This is to indicate whether the tracking number list is more than one page. If this value is true, you may want to co
+  next_cursor (string): <p>If more is true, you should pass the next_cursor in the next request as cursor. The value of next_cursor will be empt
+
+## Response Sample
+
+```json
+{
+    "error": "",
+    "message": "",
+    "request_id": "317a860d25221bd255d8aa2e718e7300:04000014ae0c0981:0300024ff59aa73f",
+    "response": {
+        "more": false,
+        "next_cursor": "",
+        "tracking_number_list": [
+            {
+                "binding_id": "DCN240065737910MU",
+                "declare_date": "2024-10-23",
+                "first_mile_tracking_number": "",
+                "status": "NOT_AVAILABLE"
+            },
+            {
+                "binding_id": "DCN243847671461EU",
+                "declare_date": "2024-10-23",
+                "first_mile_tracking_number": "",
+                "status": "NOT_AVAILABLE"
+            },
+            {
+                "binding_id": "DCN244153350355GU",
+                "declare_date": "2024-10-23",
+                "first_mile_tracking_number": "",
+                "status": "NOT_AVAILABLE"
+            },
+            {
+                "binding_id": "DCN247810351044KU",
+                "declare_date": "2024-10-23",
+                "first_mile_tracking_number": "",
+                "status": "NOT_AVAILABLE"
+            },
+            {
+                "binding_id": "DCN248683500538OU",
+                "declare_date": "2024-10-23",
+                "first_mile_tracking_number": "",
+                "status": "NOT_AVAILABLE"
+            },
+            {
+                "binding_id": "DCN240492263001HU",
+                "declare_date": "2024-10-21",
+                "first_mile_tracking_number": "",
+                "status": "NOT_AVAILABLE"
+            },
+            {
+                "binding_id": "DCN249117217487NU",
+                "declare_date": "2024-10-21",
+                "first_mile_tracking_number": "",
+                "status": "NOT_AVAILABLE"
+            },
+            {
+                "binding_id": "DCN243600274945JU",
+                "declare_date": "2024-10-18",
+                "first_mile_tracking_number": "",
+                "status": "NOT_AVAILABLE"
+            },
+            {
+                "binding_id": "DCN245484954087LU",
+                "declare_date": "2024-10-18",
+                "first_mile_tracking_number": "",
+                "status": "NOT_AVAILABLE"
+            },
+            {
+                "binding_id": "DCN248699144540RU",
+                "declare_date": "2024-10-18",
+                "first_mile_tracking_number": "ZJS1729224232",
+                "status": "ORDER_RECEIVED"
+            }
+        ]
+    }
+}
+```
+
+## Request Sample (Java)
+
+```java
+Unirest.setTimeouts(0, 0);
+HttpResponse<String> response = Unirest.post("https://partner.shopeemobile.com/api/v2/first_mile/get_courier_delivery_tracking_number_list?access_token=access_token&partner_id=partner_id&shop_id=shop_id&sign=sign&timestamp=timestamp")
+.header("Content-Type","application/json")
+.body("{
+   \"cursor\": \"\\"\\"\",
+   \"from_date\": \"2024-10-01\",
+   \"page_size\": 10,
+   \"to_date\": \"2024-10-28\"
+}")
+.asString();
+```
+
+================ get_courier_delivery_waybill.md ================
+# v2.first_mile.get_courier_delivery_waybill
+
+method: POST  path: /api/v2/first_mile/get_courier_delivery_waybill
+
+## Request Parameters
+
+- binding_id_list (string[]) REQUIRED
+  sample: ["DCN248699144540RU"]
+  desc: <p>Binding ID list of waybill. System limits maximum of Binding ID to 50.&nbsp;&nbsp;</p>
+
+## Response Parameters
+
+error (string): <p>Indicate error type if hit error. Empty if no error happened.</p>
+message (string): <p>Indicate error details if hit error. Empty if no error happened.<br /></p>
+request_id (string): <p>The identifier for an API request for error tracking.</p>
+response (object): 
+  waybill_list (object[]): 
+    binding_id (string): <p>Binding ID</p>
+    shipping_label_url (string): <p>URL for downloading waybill.</p>
+
+## Response Sample
+
+```json
+{
+    "error": "",
+    "message": "",
+    "request_id": "317a860d2521fa85e76cd76ba52bec00:040000c64b5983c6:0300026bdab1778e",
+    "response": {
+        "waybill_list": [
+            {
+                "binding_id": "DCN248699144540RU",
+                "shipping_label_url": "http://api.kuaidi100.com/label/getImage/20240620/AE6449DBB3FF4E7F80A36EA1A0DF17E2"
+            }
+        ]
+    }
+}
+```
+
+## Request Sample (Java)
+
+```java
+Unirest.setTimeouts(0, 0);
+HttpResponse<String> response = Unirest.post("https://partner.shopeemobile.com/api/v2/first_mile/get_courier_delivery_waybill?access_token=access_token&partner_id=partner_id&shop_id=shop_id&sign=sign&timestamp=timestamp")
+.header("Content-Type","application/json")
+.body("{
+   \"binding_id_list\": [
+      \"DCN248699144540RU\"
+   ]
+}")
+.asString();
+```
+
+================ get_detail.md ================
+# v2.first_mile.get_detail
+
+method: GET  path: /api/v2/first_mile/get_detail
+
+## Request Parameters
+
+- first_mile_tracking_number (string) REQUIRED
+  sample: CNF731738838434210105
+  desc: The first mile tracking number.
+- cursor (string) REQUIRED
+  sample: ""
+  desc: Specifies the starting entry of data to return in the current call. Default is "". If data is more than one page, the offset can be some entry to star
+
+## Response Parameters
+
+request_id (string): The identifier for an API request for error tracking.
+error (string): Indicate error type if hit error. Empty if no error happened.
+message (string): Indicate error details if hit error. Empty if no error happened.
+response (object): Detail informations you are querying.
+  logistics_channel_id (int): The identity of logistic channel.
+  first_mile_tracking_number (string): The first-mile tracking number.
+  shipment_method (string): The shipment method for bound orders, should be pickup or dropoff.
+  status (string): <p>The logistics status for first-mile tracking number. Status could be: NOT_AVAILABLE,ORDER_CREATED,PICKED_UP,DELIVERED
+  declare_date (string): The specified delivery date.
+  more (boolean): This is to indicate whether the item list is more than one page. If this value is true, you may want to continue to chec
+  order_list (object[]): The list of order.
+    order_sn (string): Shopee's unique identifier for an order.
+    package_number (string): Shopee's unique identifier for the package under an order.
+    sls_tracking_number (string): The tracking number of SLS for orders/forders.
+    pick_up_done (boolean): Use this filed to indicate whether the order has been picked up by carrier.
+    arrived_transit_warehouse (boolean): Use this filed to indicate whether the order has arrived at transit warehouse.
+  next_cursor (string): If more is true, you should pass the next_cursor in the next request as cursor. The value of next_cursor will be empty s
+
+## Response Sample
+
+```json
+{
+    "request_id": "KJRsHFgoobrFfXkoglPDnfKbjXxtRrRX",
+    "error": "",
+    "message": "",
+    "response": {
+        "first_mile_tracking_number": "CNF731738838434210105",
+        "shipment_method": "pickup",
+        "logistics_channel_id": 813,
+        "status": "PICKED_UP",
+        "declare_date": "2020-05-19",
+        "order_list": [
+            {
+                "order_sn": "20012328KKGVR0",
+                "package_number": "25333320394471234567",
+                "sls_tracking_number": "TW211342705212345",
+                "pick_up_done": false,
+                "arrived_transit_warehouse": false
+            }
+        ],
+        "more": false,
+        "next_cursor": ""
+    }
+}
+```
+
+## Request Sample (Java)
+
+```java
+Unirest.setTimeouts(0, 0);
+HttpResponse<String> response = Unirest.get("https://partner.shopeemobile.com/api/v2/first_mile/get_detail?access_token=access_token&cursor=%22%22&first_mile_tracking_number=CNF731738838434210105&partner_id=partner_id&shop_id=shop_id&sign=sign&timestamp=timestamp")
+.asString();
+```
+
+================ get_tracking_number_list.md ================
+# v2.first_mile.get_tracking_number_list
+
+method: GET  path: /api/v2/first_mile/get_tracking_number_list
+
+## Request Parameters
+
+- from_date (string) REQUIRED
+  sample: 2020-01-01
+  desc: The start time of declare_date.
+- to_date (string) REQUIRED
+  sample: 2020-12-29
+  desc: The end time of declare_date.
+- page_size (int) REQUIRED
+  sample: 10
+  desc: Each result set is returned as a page of entries. Use the "page_size" filters to control the maximum number of entries to retrieve per page (i.e., per
+- cursor (string) REQUIRED
+  sample: ""
+  desc: Specifies the starting entry of data to return in the current call. Default is "". If data is more than one page, the offset can be some entry to star
+
+## Response Parameters
+
+request_id (string): The identifier for an API request for error tracking.
+error (string): Indicate error type if hit error. Empty if no error happened.
+message (string): Indicate error details if hit error. Empty if no error happened.
+response (object): Detail informations you are querying.
+  more (boolean): This is to indicate whether the order list is more than one page. If this value is true, you may want to continue to che
+  first_mile_tracking_number_list (object[]): The first-mile tracking number.
+    first_mile_tracking_number (string): <p>The first-mile tracking number.</p>
+    status (string): <p>The logistics status for bound orders.</p><p><br /></p><p>NOT_AVAILABLE status means that First Mile Tracking Number 
+    declare_date (string): <p>The specified delivery date.</p>
+  next_cursor (string): If more is true, you should pass the next_cursor in the next request as cursor. The value of next_cursor will be empty s
+
+## Response Sample
+
+```json
+{
+    "request_id": "YsmmEesFTPEUfSVeqvVmwOrplMpgulHB",
+    "error": "",
+    "message": "",
+    "response": {
+        "first_mile_tracking_number_list": [
+            {
+                "first_mile_tracking_number": "CNF029419739732200105",
+                "status": "INIT",
+                "declare_date": "2020-01-05"
+            },
+            {
+                "first_mile_tracking_number": "CNF835267962406200105",
+                "status": "INIT",
+                "declare_date": "2020-01-05"
+            },
+            {
+                "first_mile_tracking_number": "CNF046253505291200105",
+                "status": "INIT",
+                "declare_date": "2020-01-05"
+            },
+            {
+                "first_mile_tracking_number": "CNF104288894761200105",
+                "status": "INIT",
+                "declare_date": "2020-01-05"
+            },
+            {
+                "first_mile_tracking_number": "CNF663221907985200109",
+                "status": "INIT",
+                "declare_date": "2020-01-09"
+            },
+            {
+                "first_mile_tracking_number": "CNF631273520886200109",
+                "status": "INIT",
+                "declare_date": "2020-01-09"
+            },
+            {
+                "first_mile_tracking_number": "CNF588436844110200109",
+                "status": "INIT",
+                "declare_date": "2020-01-09"
+            },
+            {
+                "first_mile_tracking_number": "CNF827322407071200109",
+                "status": "INIT",
+                "declare_date": "2020-01-09"
+            },
+            {
+                "first_mile_tracking_number": "CNF373799546176200109",
+                "status": "INIT",
+                "declare_date": "2020-01-09"
+            },
+            {
+                "first_mile_tracking_number": "CNF669145469854200109",
+                "status": "INIT",
+                "declare_date": "2020-01-09"
+            }
+        ],
+        "more": true,
+        "next_cursor": "10"
+    }
+}
+```
+
+## Request Sample (Java)
+
+```java
+Unirest.setTimeouts(0, 0);
+HttpResponse<String> response = Unirest.get("https://partner.shopeemobile.com/api/v2/first_mile/get_tracking_number_list?access_token=access_token&cursor=%22%22&from_date=2020-01-01&page_size=10&partner_id=partner_id&shop_id=shop_id&sign=sign&timestamp=timestamp&to_date=2020-12-29")
+.asString();
+```
+
+================ get_transit_warehouse_list.md ================
+# v2.first_mile.get_transit_warehouse_list
+
+method: GET  path: /api/v2/first_mile/get_transit_warehouse_list
+
+## Request Parameters
+
+- region (string) REQUIRED
+  sample: CN
+  desc: <p>Use this field to specify the region you want to ship parcel. Available value:&nbsp;CN.</p>
+- shipment_method (string) REQUIRED
+  sample: pickup
+  desc: <p>Use this field to specify the shipment method you want to ship parcel. Available value:&nbsp;pickup, dropoff, self_deliver, courier_delivery.</p><p
+
+## Response Parameters
+
+error (string): <p>Indicate error type if hit error. Empty if no error happened.</p>
+message (string): <p>Indicate error type if hit error. Empty if no error happened.<br /></p>
+request_id (string): <p>The identifier for an API request for error tracking.</p>
+response (object): 
+  transit_warehouse_list (object[]): 
+    warehouse_id (string): <p>The identity of transit warehouse.<br /></p>
+    warehouse_name_en (string): <p>The name of transit warehouse in English.<br /></p>
+    warehouse_name_cn (string): <p>The name of transit warehouse in Chinese.<br /></p>
+    warehouse_type (int32): <p>Warehouse type:&nbsp;</p><p>0 = normal warehouse</p><p>1 = vendor warehouse</p><p><br /></p><p>Note: Only when shipme
+
+## Response Sample
+
+```json
+{
+    "error": "",
+    "message": "",
+    "request_id": "317a860d2481e13608bce6ecdedcbf00:040000072c02e6ec:0300023fec684eac",
+    "response": {
+        "transit_warehouse_list": [
+            {
+                "warehouse_id": "ECP03",
+                "warehouse_name_en": "Shopee Quanzhou Transit Warehouse",
+                "warehouse_name_cn": "Shopee泉州仓",
+                "warehouse_type": 0
+            },
+            {
+                "warehouse_id": "ECP04",
+                "warehouse_name_en": "Shopee Yiwu Transit Warehouse",
+                "warehouse_name_cn": "Shopee义乌仓",
+                "warehouse_type": 0
+            },
+            {
+                "warehouse_id": "TWGZ",
+                "warehouse_name_en": "Shopee Guangzhou Transit Warehouse",
+                "warehouse_name_cn": "Shopee广州仓",
+                "warehouse_type": 0
+            },
+            {
+                "warehouse_id": "TWHZ",
+                "warehouse_name_en": "Shopee Huizhou Transit Warehouse",
+                "warehouse_name_cn": "Shopee惠州仓",
+                "warehouse_type": 0
+            },
+            {
+                "warehouse_id": "TWJN",
+                "warehouse_name_en": "Shopee North china Front TWS",
+                "warehouse_name_cn": "Shopee华北前置仓",
+                "warehouse_type": 0
+            },
+            {
+                "warehouse_id": "TWNN",
+                "warehouse_name_en": "Shopee Nanning Transit Warehouse",
+                "warehouse_name_cn": "Shopee南宁仓",
+                "warehouse_type": 0
+            },
+            {
+                "warehouse_id": "TWNS",
+                "warehouse_name_en": "Shopee Nanning Transit Warehouse",
+                "warehouse_name_cn": "Shopee南宁仓",
+                "warehouse_type": 0
+            },
+            {
+                "warehouse_id": "TWS01",
+                "warehouse_name_en": "Shopee Shenzhen Transit Warehouse",
+                "warehouse_name_cn": "Shopee深圳仓",
+                "warehouse_type": 0
+            },
+            {
+                "warehouse_id": "TWS02",
+                "warehouse_name_en": "Shopee HongKong Transit Warehouse",
+                "warehouse_name_cn": "Shopee香港仓",
+                "warehouse_type": 0
+            }
+        ]
+    }
+}
+```
+
+## Request Sample (Java)
+
+```java
+Unirest.setTimeouts(0, 0);
+HttpResponse<String> response = Unirest.get("https://partner.shopeemobile.com/api/v2/first_mile/get_transit_warehouse_list?access_token=access_token&partner_id=partner_id&region=CN&shipment_method=pickup&shop_id=shop_id&sign=sign&timestamp=timestamp")
+.asString();
+```
+
+================ get_unbind_order_list.md ================
+# v2.first_mile.get_unbind_order_list
+
+method: GET  path: /api/v2/first_mile/get_unbind_order_list
+
+## Request Parameters
+
+- cursor (string) REQUIRED
+  sample: ""
+  desc: Specifies the starting entry of data to return in the current call. Default is "". If data is more than one page, the offset can be some entry to star
+- page_size (int32) REQUIRED
+  sample: 10
+  desc: Each result set is returned as a page of entries. Use the "page_size" filters to control the maximum number of entries to retrieve per page (i.e., per
+- response_optional_fields (string) REQUIRED
+  sample: logistics_status,package_number
+  desc: <p>Indicate response fields you want to get. Please select from the below response parameters. If you input an object field, all the params under it w
+
+## Response Parameters
+
+request_id (string): The identifier for an API request for error tracking.
+error (string): Indicate error type if hit error. Empty if no error happened.
+message (string): Indicate error details if hit error. Empty if no error happened.
+response (object): Detail informations you are querying.
+  more (boolean): This is to indicate whether the item list is more than one page. If this value is true, you may want to continue to chec
+  order_list (object[]): The result list of order you querying.
+    order_sn (string): Shopee's unique identifier for an order.
+    package_number (string): Shopee's unique identifier for the package under an order.
+    logistics_status (string): The Shopee logistics status for the order. Applicable values: See Data Definition- LogisticsStatus.
+  next_cursor (string): If more is true, you should pass the next_cursor in the next request as cursor. The value of next_cursor will be empty s
+
+## Response Sample
+
+```json
+{
+    "request_id": "YsmmEesFTPEUfSVeqvVmwOrplMpgulHB",
+    "error": "",
+    "message": "",
+    "response": {
+        "order_list": [
+            {
+                "order_sn": "201224EM1FMFG1",
+                "package_number": "91238191238123",
+                "logistics_status": "LOGISTICS_PICKUP_DONE"
+            }
+        ],
+        "more": false,
+        "next_cursor": ""
+    }
+}
+```
+
+## Request Sample (Java)
+
+```java
+Unirest.setTimeouts(0, 0);
+HttpResponse<String> response = Unirest.get("https://partner.shopeemobile.com/api/v2/first_mile/get_unbind_order_list?access_token=access_token&cursor=%22%22&page_size=10&partner_id=partner_id&response_optional_fields=logistics_status%2Cpackage_number&shop_id=shop_id&sign=sign&timestamp=timestamp")
+.asString();
+```
+
+================ get_waybill.md ================
+# v2.first_mile.get_waybill
+
+method: POST  path: /api/v2/first_mile/get_waybill
+
+## Request Parameters
+
+- first_mile_tracking_number_list (string[]) REQUIRED
+  sample: ["CNF880344919515201212"]
+  desc: The first mile tracking number that you want to print waybill.limit [1, 50]
+
+## Response Parameters
+
+waybill (file): <p>The waybill file.</p>
+
+## Response Sample
+
+```json
+If Success, this api will return a waybill file.
+If Fail, this api will return the error message as the example below.
+{
+    "error":"xxxx",
+    "message":" .......",
+    "request_id":"814468c0f07157681b78f6f0b58030db"
+}
+```
+
+================ get_waybill_filelink.md ================
+# v2.first_mile.get_waybill_filelink
+
+method: POST  path: /api/v2/first_mile/get_waybill_filelink
+
+## Request Parameters
+
+- first_mile_tracking_number_list (string[]) REQUIRED
+  sample: ["CNF880344919515201212"]
+  desc: <p>The first mile tracking number that you want to print waybill.limit [1, 50]</p>
+
+## Response Parameters
+
+file_link (string): <p>The download link to the waybill file. The link will be valid for 30 minutes.</p>
+
+## Response Sample
+
+```json
+{
+	"file_link": "https://sfile-origin.sp-cdn.susercontent.com/sd-sg-1/global-0001_4325667--normal_pdf_shipping_label.pdf"
+}
+```
+
+================ unbind_first_mile_tracking_number.md ================
+# v2.first_mile.unbind_first_mile_tracking_number
+
+method: POST  path: /api/v2/first_mile/unbind_first_mile_tracking_number
+
+## Request Parameters
+
+- first_mile_tracking_number (string) REQUIRED
+  sample: CNF918114805245200519
+  desc: The identifier for an API request for error tracking.
+- order_list (object[]) REQUIRED
+  desc: <p>The list of order info you want to unbind from the given first mile tracking number.</p><p>You can specify up to 50 orders in this call.<br /></p>
+    - order_sn (string) REQUIRED
+      sample: 20042025DAD68U
+      desc: Shopee's unique identifier for an order.
+    - package_number (string) REQUIRED
+      sample: 2332058284081153446
+      desc: Shopee's unique identifier for the package under an order. You should't fill the field with empty string when there is't a package number.
+
+## Response Parameters
+
+request_id (string): The identifier for an API request for error tracking.
+error (string): Indicate error type if hit error. Empty if no error happened.
+message (string): Indicate error details if hit error. Empty if no error happened.
+warning (object[]): Indicate warning message you should take care.
+  order_sn (string): Shopee's unique identifier for an order.
+  package_number (string): Shopee's unique identifier for the package under an order.
+response (object): Detail informations you are querying.
+  first_mile_tracking_number (string): The first mile tracking number.
+  order_list (object[]): The binding result list of each order.
+    order_sn (string): Shopee's unique identifier for an order.
+    package_number (string): Shopee's unique identifier for the package under an order.
+    fail_error (string): Indicate error type if one element hit error.
+    fail_message (string): Indicate error details if one element hit error.
+
+## Response Sample
+
+```json
+{
+    "request_id": "XaGzWciZTDGoPrbfptSparmIwYkUycPb",
+    "error": "firstmile.batch_api_all_failed",
+    "message": "All failed, please check result_list for detail",
+    "response": {
+        "first_mile_tracking_number": "CNF918114805245200519",
+        "order_list": [
+            {
+                "order_sn": "2004239MRBBFPJ",
+                "fail_message": "The status of order(order_sn: 2004239MRBBFPJ) is invalid.",
+                "fail_error": "firstmile.invalid_order_status"
+            },
+            {
+                "order_sn": "20042025DAD68U",
+                "package_number": "2332058284081153446",
+                "fail_message": "Inner error, please try later. [4]",
+                "fail_error": "error_network"
+            }
+        ]
+    },
+    "warning": [
+        {
+            "order_sn": "2004239MRBBFPJ"
+        },
+        {
+            "order_sn": "20042025DAD68U",
+            "package_number": "2332058284081153446"
+        }
+    ]
+}
+```
+
+================ unbind_first_mile_tracking_number_all.md ================
+# v2.first_mile.unbind_first_mile_tracking_number_all
+
+method: POST  path: /api/v2/first_mile/unbind_first_mile_tracking_number_all
+
+## Request Parameters
+
+- order_list (object[]) REQUIRED
+  desc: <p>The list of order info you want to unbind from the first mile tracking number or binding ID.&nbsp;You can specify up to 50 order_sns in this call.<
+    - order_sn (string) REQUIRED
+      sample: 2410215AMTPJ2N
+      desc: <p>Shopee's unique identifier for an order.<br /></p>
+    - package_number (string) REQUIRED
+      sample: OFG183183235200317
+      desc: <p>Shopee's unique identifier for the package under an order. You should fill the field with empty string when there isn't a package number.<br /></p>
+
+## Response Parameters
+
+error (string): <p>Indicate error type if hit error. Empty if no error happened.</p>
+message (string): <p>Indicate error type if hit error. Empty if no error happened.<br /></p>
+request_id (string): <p>The identifier for an API request for error tracking.</p>
+response (object): 
+  success_list (object[]): 
+    order_sn (string): <p>Shopee's unique identifier for an order.<br /></p>
+    package_number (string): <p>Shopee's unique identifier for the package under an order.<br /></p>
+    binding_id (string): <p>Binding ID</p>
+    first_mile_tracking_number (string): <p>The generated first-mile tracking number, value might be blank.</p>
+  fail_list (object[]): 
+    order_sn (string): <p>Shopee's unique identifier for an order.</p>
+    package_number (string): <p>Shopee's unique identifier for the package under an order.</p>
+    fail_error (string): <p>Indicate error type if one element hit error.</p>
+    fail_message (string): <p>Indicate error details if one element hit error.</p>
+
+## Response Sample
+
+```json
+{
+    "error": "",
+    "message": "",
+    "request_id": "317a860d25217b426a2a2a47620f8100:0400002d79713fe6:0300025bf1aabf2a",
+    "response": {
+        "success_list": [
+            {
+                "order_sn": "2410215AMTPJ2N",
+                "package_number": "OFG183183235200317",
+                "binding_id": "DCN240065737910MU",
+                "first_mile_tracking_number": ""
+            }
+        ],
+        "fail_list": [
+            {
+                "order_sn": "241023AX7W8DMY",
+                "package_number": "OFG173184901200180",
+                "fail_error": "firstmile.order_not_exist",
+                "fail_message": "Order is not exist."
+            }
+        ]
+    }
+}
+```
+
+## Request Sample (Java)
+
+```java
+Unirest.setTimeouts(0, 0);
+HttpResponse<String> response = Unirest.post("https://partner.shopeemobile.com/api/v2/first_mile/unbind_first_mile_tracking_number_all?access_token=access_token&partner_id=partner_id&shop_id=shop_id&sign=sign&timestamp=timestamp")
+.header("Content-Type","application/json")
+.body("{
+   \"order_list\": [
+      {
+         \"order_sn\": \"2410215AMTPJ2N\",
+         \"package_number\": \"OFG183183235200317\"
+      },
+      {
+         \"order_sn\": \"241023AX7W8DMY\",
+         \"package_number\": \"OFG173184901200180\"
+      }
+   ]
+}")
+.asString();
+```

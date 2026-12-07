@@ -1,0 +1,1 @@
+add_follow_prize,delete_follow_prize,end_follow_prize,update_follow_prize,get_follow_prize_detail,get_follow_prize_list

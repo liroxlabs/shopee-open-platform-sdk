@@ -1,0 +1,32 @@
+{
+  "update_logs": [
+    {
+      "ctime": 1719911867,
+      "description": "New Push"
+    }
+  ],
+  "push_api": {
+    "push_category_id": 1001,
+    "push_content": "{\"content\":\"\",\"raw_content\":[]}",
+    "app_rules": [
+      1,
+      2,
+      3,
+      5,
+      18
+    ],
+    "retry_strategy": [
+      300,
+      1800,
+      10800
+    ],
+    "mtime": 1719911887,
+    "push_api_id": 28,
+    "push_timeout": 3,
+    "push_code": 25,
+    "push_params": "[{\"description\":\"<p>Main Push message data.<br /></p>\",\"name\":\"data\",\"sample\":\"\",\"type\":\"object\",\"required\":null,\"key\":\"RhDZxhc\",\"children\":[{\"description\":\"<p>Shopee's unique identifier for a booking.<br /></p>\",\"name\":\"booking_sn\",\"sample\":\"201118BCKPJQQ8\",\"type\":\"string\",\"required\":null,\"key\":\"AriyDfS\"},{\"description\":\"<p>The status of the shipping document generation.</p><p>-READY</p><p>-FAILED</p>\",\"name\":\"status\",\"sample\":\"READY\",\"type\":\"string\",\"required\":null,\"key\":\"baJRhxx\"}]},{\"description\":\"<p>Shopee's unique identifier for a shop.&nbsp;Required param for most APIs.<br /></p>\",\"name\":\"shop_id\",\"sample\":\"296363855\",\"type\":\"int64\",\"required\":null,\"key\":\"izftSTf\"},{\"description\":\"<p>Shopee's unique identifier for a push notification.<br /></p>\",\"name\":\"code\",\"sample\":\"15\",\"type\":\"int32\",\"required\":null,\"key\":\"epzfcfB\"},{\"description\":\"<p>This is to indicate the timestamp of the request.<br /></p>\",\"name\":\"timestamp\",\"sample\":\"1660123089\",\"type\":\"timestamp\",\"required\":null,\"key\":\"KdPybBn\"}]",
+    "push_guarantee": 0,
+    "description": "Get notified immediately when booking shipping document status is updated.",
+    "push_api_name": "booking_shipping_document_status_push"
+  }
+}

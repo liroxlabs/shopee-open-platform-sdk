@@ -1,0 +1,1 @@
+get_return_list,get_return_detail,confirm,dispute,get_available_solutions,offer,accept_offer,convert_image,upload_proof,query_proof,get_return_dispute_reason,cancel_dispute,get_shipping_carrier,upload_shipping_proof,get_reverse_tracking_info

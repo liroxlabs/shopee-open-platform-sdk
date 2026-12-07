@@ -1,0 +1,15 @@
+- v2.returns.accept_offer | POST /api/v2/returns/accept_offer | req=1 respTop=1 | spec 992B
+- v2.returns.cancel_dispute | POST /api/v2/returns/cancel_dispute | req=2 respTop=2 | spec 1677B
+- v2.returns.confirm | POST /api/v2/returns/confirm | req=1 respTop=1 | spec 982B
+- v2.returns.convert_image | POST /api/v2/returns/convert_image | req=2 respTop=2 | spec 1645B
+- v2.returns.dispute | POST /api/v2/returns/dispute | req=5 respTop=2 | spec 3098B
+- v2.returns.get_available_solutions | GET /api/v2/returns/get_available_solutions | req=1 respTop=3 | spec 2408B
+- v2.returns.get_return_detail | GET /api/v2/returns/get_return_detail | req=1 respTop=47 | spec 13596B
+- v2.returns.get_return_dispute_reason | GET /api/v2/returns/get_return_dispute_reason | req=1 respTop=1 | spec 13174B
+- v2.returns.get_return_list | GET /api/v2/returns/get_return_list | req=10 respTop=2 | spec 10287B
+- v2.returns.get_reverse_tracking_info | GET /api/v2/returns/get_reverse_tracking_info | req=1 respTop=14 | spec 5156B
+- v2.returns.get_shipping_carrier | GET /api/v2/returns/get_shipping_carrier | req=1 respTop=4 | spec 2457B
+- v2.returns.offer | POST /api/v2/returns/offer | req=3 respTop=1 | spec 1309B
+- v2.returns.query_proof | GET /api/v2/returns/query_proof | req=1 respTop=3 | spec 1395B
+- v2.returns.upload_proof | POST /api/v2/returns/upload_proof | req=3 respTop=0 | spec 2074B
+- v2.returns.upload_shipping_proof | POST /api/v2/returns/upload_shipping_proof | req=6 respTop=0 | spec 2036B

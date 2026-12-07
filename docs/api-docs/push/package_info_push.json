@@ -1,0 +1,39 @@
+{
+  "update_logs": [
+    {
+      "ctime": 1793349528,
+      "description": "Support pickup_time field generation push notification"
+    },
+    {
+      "ctime": 1777021621,
+      "description": "Support return_code field generation push notification"
+    },
+    {
+      "ctime": 1766024851,
+      "description": "New Push"
+    }
+  ],
+  "push_api": {
+    "push_category_id": 1001,
+    "push_content": "{\"content\":\"<pre><code class=\\\"java hljs\\\">{\\n    \\\"data\\\": {\\n        \\\"changed_fields\\\": [\\n            \\\"ship_by_date\\\"\\n        ],\\n        \\\"old\\\": {\\n            \\\"logistics_channel_id\\\": 70124,\\n            \\\"ship_by_date\\\": 1764573365\\n            \\\"return_code\\\": \\\"\\\",\\n            \\\"pickup_time\\\": 1793346847\\n        },\\n        \\\"new\\\": {\\n            \\\"logistics_channel_id\\\": 70124,\\n            \\\"ship_by_date\\\": 1764746165\\n            \\\"return_code\\\": \\\"\\\",\\n            \\\"pickup_time\\\": 1793356847\\n        },\\n        \\\"order_sn\\\": \\\"2512017TFPB0HF\\\",\\n        \\\"package_number\\\": \\\"OFG218268963204539\\\",\\n        \\\"update_time\\\": 1764569831\\n    },\\n    \\\"shop_id\\\": 220688102,\\n    \\\"code\\\": 47,\\n    \\\"timestamp\\\": 1764569832\\n}</code></pre>\",\"raw_content\":[{\"attributes\":{\"language\":\"java\"},\"name\":\"codeBlock\",\"children\":[{\"data\":\"{\"},{\"name\":\"softBreak\"},{\"data\":\"    \\\"data\\\": {\"},{\"name\":\"softBreak\"},{\"data\":\"        \\\"changed_fields\\\": [\"},{\"name\":\"softBreak\"},{\"data\":\"            \\\"ship_by_date\\\"\"},{\"name\":\"softBreak\"},{\"data\":\"        ],\"},{\"name\":\"softBreak\"},{\"data\":\"        \\\"old\\\": {\"},{\"name\":\"softBreak\"},{\"data\":\"            \\\"logistics_channel_id\\\": 70124,\"},{\"name\":\"softBreak\"},{\"data\":\"            \\\"ship_by_date\\\": 1764573365\"},{\"name\":\"softBreak\"},{\"data\":\"            \\\"return_code\\\": \\\"\\\",\"},{\"name\":\"softBreak\"},{\"data\":\"            \\\"pickup_time\\\": 1793346847\"},{\"name\":\"softBreak\"},{\"data\":\"        },\"},{\"name\":\"softBreak\"},{\"data\":\"        \\\"new\\\": {\"},{\"name\":\"softBreak\"},{\"data\":\"            \\\"logistics_channel_id\\\": 70124,\"},{\"name\":\"softBreak\"},{\"data\":\"            \\\"ship_by_date\\\": 1764746165\"},{\"name\":\"softBreak\"},{\"data\":\"            \\\"return_code\\\": \\\"\\\",\"},{\"name\":\"softBreak\"},{\"data\":\"            \\\"pickup_time\\\": 1793356847\"},{\"name\":\"softBreak\"},{\"data\":\"        },\"},{\"name\":\"softBreak\"},{\"data\":\"        \\\"order_sn\\\": \\\"2512017TFPB0HF\\\",\"},{\"name\":\"softBreak\"},{\"data\":\"        \\\"package_number\\\": \\\"OFG218268963204539\\\",\"},{\"name\":\"softBreak\"},{\"data\":\"        \\\"update_time\\\": 1764569831\"},{\"name\":\"softBreak\"},{\"data\":\"    },\"},{\"name\":\"softBreak\"},{\"data\":\"    \\\"shop_id\\\": 220688102,\"},{\"name\":\"softBreak\"},{\"data\":\"    \\\"code\\\": 47,\"},{\"name\":\"softBreak\"},{\"data\":\"    \\\"timestamp\\\": 1764569832\"},{\"name\":\"softBreak\"},{\"data\":\"}\"}]}]}",
+    "app_rules": [
+      2,
+      3,
+      5,
+      18
+    ],
+    "retry_strategy": [
+      300,
+      1800,
+      10800
+    ],
+    "mtime": 1793349528,
+    "push_api_id": 44,
+    "push_timeout": 3,
+    "push_code": 47,
+    "push_params": "[{\"description\":\"<p>Shopee's unique identifier for a shop.</p>\",\"name\":\"shop_id\",\"sample\":\"220688102\",\"type\":\"int64\",\"required\":null,\"key\":\"fQkcQR\"},{\"description\":\"<p>Shopee's unique identifier for a push notification.</p>\",\"name\":\"code\",\"sample\":\"47\",\"type\":\"int32\",\"required\":null,\"key\":\"rpwWJNb\"},{\"description\":\"<p>Timestamp that indicates the message was sent.</p>\",\"name\":\"timestamp\",\"sample\":\"1764569832\",\"type\":\"timestamp\",\"required\":null,\"key\":\"zRckhdZ\"},{\"description\":\"\",\"name\":\"data\",\"sample\":\"\",\"type\":\"object\",\"required\":null,\"key\":\"QbxMytn\",\"children\":[{\"description\":\"<p>Shopee's unique identifier for an order.</p>\",\"name\":\"order_sn\",\"sample\":\"2512017TFPB0HF\",\"type\":\"string\",\"required\":null,\"key\":\"hepYKa\"},{\"description\":\"<p>Shopee's unique identifier for the package under an order.</p>\",\"name\":\"package_number\",\"sample\":\"OFG218268963204539\",\"type\":\"string\",\"required\":null,\"key\":\"pjKGTjR\"},{\"description\":\"<p>Returns value: ship_by_date, logistics_channel_id, or return_code, depending on which field has been updated. Both values will be returned if both fields have been updated.</p>\",\"name\":\"changed_fields\",\"sample\":\"[\\\"ship_by_date\\\"]\",\"type\":\"string[]\",\"required\":null,\"key\":\"Byzmyp\"},{\"description\":\"<p>Previous Ship By Date and logistics channel assigned to order.</p>\",\"name\":\"old\",\"sample\":\"\",\"type\":\"object\",\"required\":null,\"key\":\"HHEFzth\",\"children\":[{\"description\":\"<p>Shopee's unique identifier for the previous logistics channel assigned to the order.</p>\",\"name\":\"logistics_channel_id\",\"sample\":\"70124\",\"type\":\"int64\",\"required\":null,\"key\":\"cdPTBEF\"},{\"description\":\"<p>Previous Ship By Date assigned to the order.</p>\",\"name\":\"ship_by_date\",\"sample\":\"1764746165\",\"type\":\"timestamp\",\"required\":null,\"key\":\"iwWBKSr\"},{\"description\":\"<p>The previous Return Code of the package.</p><p><br /></p><p>Note: Since return_code is generated only once and will not change, this field will always be empty when return_code is pushed.</p>\",\"name\":\"return_code\",\"sample\":\"\\\"\\\"\",\"type\":\"string\",\"required\":null,\"key\":\"bpAXWmn\"},{\"description\":\"<p>The old pickup start time assigned to the package.</p>\",\"name\":\"pickup_time\",\"sample\":\"1660123127\",\"type\":\"int64\",\"required\":null,\"key\":\"rMiFaGP\"}]},{\"description\":\"<p>New Ship By Date and logistics channel assigned to order.</p>\",\"name\":\"new\",\"sample\":\"\",\"type\":\"object\",\"required\":null,\"key\":\"dteHAai\",\"children\":[{\"description\":\"<p>Shopee's unique identifier for the new logistics channel assigned to the order.</p>\",\"name\":\"logistics_channel_id\",\"sample\":\"70124\",\"type\":\"int64\",\"required\":null,\"key\":\"ZtYGNXs\"},{\"description\":\"<p>New Ship By Date assigned to the order.</p>\",\"name\":\"ship_by_date\",\"sample\":\"1764573365\",\"type\":\"timestamp\",\"required\":null,\"key\":\"ciwkEQH\"},{\"description\":\"<p>The OTP generated after the package enters the RTS (Return to Seller) process. Sellers need to provide this OTP to the driver to complete the return confirmation.</p><p><br /></p><p><b>Note:</b> This field only applies to packages under the SPX Instant&amp; Sameday channel in ID region.</p>\",\"name\":\"return_code\",\"sample\":\"1234\",\"type\":\"string\",\"required\":null,\"key\":\"zdBYCZH\"},{\"description\":\"<p>The new pickup start time assigned to the package.</p>\",\"name\":\"pickup_time\",\"sample\":\"1660123127\",\"type\":\"int64\",\"required\":null,\"key\":\"rsQDahf\"}]},{\"description\":\"<p>Timestamp that indicates the last time that there was a change in value of ship_by_date or logistics_channel_id or pickup_timestamp</p>\",\"name\":\"update_time\",\"sample\":\"1764569831\",\"type\":\"timestamp\",\"required\":null,\"key\":\"bhcQHYM\"}]}]",
+    "push_guarantee": 0,
+    "description": "Get notified immediately on package information updates, including Ship By Date and Logistics Channel changes, and Return Code generation for Return To Seller scenarios (Return Code only applies to packages under the SPX Instant & Sameday channel in ID region), so you can take the necessary steps in time.",
+    "push_api_name": "package_info_push"
+  }
+}

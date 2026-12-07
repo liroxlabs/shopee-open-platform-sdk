@@ -1,0 +1,31 @@
+{
+  "update_logs": [
+    {
+      "ctime": 1750997219,
+      "description": "New Push"
+    }
+  ],
+  "push_api": {
+    "push_category_id": 1001,
+    "push_content": "{\"content\":\"<pre><code class=\\\"json hljs\\\">{\\n    \\\"data\\\":{\\n        \\\"binding_id\\\": \\\"DCN249237197572VU\\\",\\n        \\\"first_mile_tracking_number\\\": \\\"DCN249237197572VU\\\",\\n        \\\"status\\\": \\\"ORDER_RECEIVED\\\",\\n        \\\"update_time\\\": 1660123089\\n    },\\n    \\\"shop_id\\\":296363855,\\n    \\\"code\\\":37,\\n    \\\"timestamp\\\":1660123089\\n}</code></pre>\",\"raw_content\":[{\"attributes\":{\"language\":\"json\"},\"name\":\"codeBlock\",\"children\":[{\"data\":\"{\"},{\"name\":\"softBreak\"},{\"data\":\"    \\\"data\\\":{\"},{\"name\":\"softBreak\"},{\"data\":\"        \\\"binding_id\\\": \\\"DCN249237197572VU\\\",\"},{\"name\":\"softBreak\"},{\"data\":\"        \\\"first_mile_tracking_number\\\": \\\"DCN249237197572VU\\\",\"},{\"name\":\"softBreak\"},{\"data\":\"        \\\"status\\\": \\\"ORDER_RECEIVED\\\",\"},{\"name\":\"softBreak\"},{\"data\":\"        \\\"update_time\\\": 1660123089\"},{\"name\":\"softBreak\"},{\"data\":\"    },\"},{\"name\":\"softBreak\"},{\"data\":\"    \\\"shop_id\\\":296363855,\"},{\"name\":\"softBreak\"},{\"data\":\"    \\\"code\\\":37,\"},{\"name\":\"softBreak\"},{\"data\":\"    \\\"timestamp\\\":1660123089\"},{\"name\":\"softBreak\"},{\"data\":\"}\"}]}]}",
+    "app_rules": [
+      2,
+      3,
+      5,
+      18
+    ],
+    "retry_strategy": [
+      300,
+      1800,
+      10800
+    ],
+    "mtime": 1753158591,
+    "push_api_id": 34,
+    "push_timeout": 3,
+    "push_code": 37,
+    "push_params": "[{\"description\":\"<p>Main Push message data.</p>\",\"name\":\"data\",\"sample\":\"\",\"type\":\"object\",\"required\":null,\"key\":\"CNcPrEw\",\"children\":[{\"description\":\"<p>Binding ID.</p>\",\"name\":\"binding_id\",\"sample\":\"DCN249237197572VU\",\"type\":\"string\",\"required\":null,\"key\":\"TbrPYci\"},{\"description\":\"<p>The first mile tracking number.</p>\",\"name\":\"first_mile_tracking_number\",\"sample\":\"DCN249237197572VU\",\"type\":\"string\",\"required\":null,\"key\":\"EsmixSh\"},{\"description\":\"<p>The logistics status for first-mile tracking number. Status could be:<br />CANCELED<br />CANCELING<br />DELIVERED<br />NOT_AVAILABLE<br />ORDER_CREATED<br />ORDER_RECEIVED<br />PICKED_UP</p>\",\"name\":\"status\",\"sample\":\"ORDER_RECEIVED\",\"type\":\"string\",\"required\":null,\"key\":\"EiBrbTi\"},{\"description\":\"<p>Timestamp that indicates the last time that there was a change in value of first mile tracking number status, such as status changed from 'PICKED_UP' to 'ORDER_RECEIVED'.</p>\",\"name\":\"update_time\",\"sample\":\"1660123089\",\"type\":\"timestamp\",\"required\":null,\"key\":\"RhHQnZC\"}]},{\"description\":\"<p>Shopee's unique identifier for a shop.</p>\",\"name\":\"shop_id\",\"sample\":\"296363855\",\"type\":\"int64\",\"required\":null,\"key\":\"HmmNPsF\"},{\"description\":\"<p>Shopee's unique identifier for a push notification.</p>\",\"name\":\"code\",\"sample\":\"37\",\"type\":\"int32\",\"required\":null,\"key\":\"zkMfrjG\"},{\"description\":\"<p>Timestamp that indicates the message was sent.</p>\",\"name\":\"timestamp\",\"sample\":\"1660123089\",\"type\":\"timestamp\",\"required\":null,\"key\":\"CrSNKnG\"}]",
+    "push_guarantee": 0,
+    "description": "Get notified immediately on all first mile tracking number status updates for courier delivery.",
+    "push_api_name": "courier_delivery_binding_status_push"
+  }
+}

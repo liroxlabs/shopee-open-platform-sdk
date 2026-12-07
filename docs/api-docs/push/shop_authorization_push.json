@@ -1,0 +1,50 @@
+{
+  "update_logs": [
+    {
+      "ctime": 1660830149,
+      "description": "New Push Mechanism"
+    }
+  ],
+  "push_api": {
+    "push_category_id": 1003,
+    "push_content": "{\"content\":\"<p>Seller shop authorization</p><pre><code class=\\\"json hljs\\\">{\\\"data\\\":{\\\"authorize_type\\\":\\\"shop authorization by user\\\",\\\"extra\\\":\\\"shop id 600000 (SG) has been authorized successfully\\\",\\\"shop_id\\\":60011111,\\\"success\\\":1},\\\"partner_id\\\":2000002,\\\"code\\\":1,\\\"timestamp\\\":1660616278}</code></pre><p>&nbsp;</p><p>Seller uses main account to authorize shops</p><pre><code class=\\\"json hljs\\\">{\\\"data\\\":{\\\"authorize_type\\\":\\\"shop authorization by user\\\",\\\"extra\\\":\\\"Shop has been authorized successfully\\\",\\\"main_account_id\\\":68272,\\\"shop_id_list\\\":[62000001,62000002,62000003,62000004],\\\"success\\\":1},\\\"partner_id\\\":2000002,\\\"code\\\":1,\\\"timestamp\\\":1660616631}</code></pre><p>&nbsp;</p><p>Seller uses main account to authorize a merchant</p><pre><code class=\\\"json hljs\\\">{\\\"data\\\":{\\\"authorize_type\\\":\\\"merchant authorization by user\\\",\\\"extra\\\":\\\"merchant id 600000 has been authorized successfully\\\",\\\"merchant_id\\\":600222872,\\\"success\\\":1},\\\"partner_id\\\":2000007,\\\"code\\\":1,\\\"timestamp\\\":1660616278}</code></pre>\",\"raw_content\":[{\"name\":\"paragraph\",\"children\":[{\"data\":\"Seller shop authorization\"}]},{\"attributes\":{\"language\":\"json\"},\"name\":\"codeBlock\",\"children\":[{\"data\":\"{\\\"data\\\":{\\\"authorize_type\\\":\\\"shop authorization by user\\\",\\\"extra\\\":\\\"shop id 600000 (SG) has been authorized successfully\\\",\\\"shop_id\\\":60011111,\\\"success\\\":1},\\\"partner_id\\\":2000002,\\\"code\\\":1,\\\"timestamp\\\":1660616278}\"}]},{\"name\":\"paragraph\"},{\"name\":\"paragraph\",\"children\":[{\"data\":\"Seller uses main account to authorize shops\"}]},{\"attributes\":{\"language\":\"json\"},\"name\":\"codeBlock\",\"children\":[{\"data\":\"{\\\"data\\\":{\\\"authorize_type\\\":\\\"shop authorization by user\\\",\\\"extra\\\":\\\"Shop has been authorized successfully\\\",\\\"main_account_id\\\":68272,\\\"shop_id_list\\\":[62000001,62000002,62000003,62000004],\\\"success\\\":1},\\\"partner_id\\\":2000002,\\\"code\\\":1,\\\"timestamp\\\":1660616631}\"}]},{\"name\":\"paragraph\"},{\"name\":\"paragraph\",\"children\":[{\"data\":\"Seller uses main account to authorize a merchant\"}]},{\"attributes\":{\"language\":\"json\"},\"name\":\"codeBlock\",\"children\":[{\"data\":\"{\\\"data\\\":{\\\"authorize_type\\\":\\\"merchant authorization by user\\\",\\\"extra\\\":\\\"merchant id 600000 has been authorized successfully\\\",\\\"merchant_id\\\":600222872,\\\"success\\\":1},\\\"partner_id\\\":2000007,\\\"code\\\":1,\\\"timestamp\\\":1660616278}\"}]}]}",
+    "app_rules": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      11,
+      12,
+      13,
+      14,
+      15,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27
+    ],
+    "retry_strategy": [
+      300,
+      1800,
+      10800
+    ],
+    "mtime": 1662111071,
+    "push_api_id": 15,
+    "push_timeout": 3,
+    "push_code": 1,
+    "push_params": "[{\"description\":\"<p>Shopee's unique identifier for your App. Partner ID is assigned upon registration is successful.<br /></p>\",\"name\":\"partner_id\",\"sample\":\"200000\",\"type\":\"int\",\"required\":null,\"key\":\"TxYJJin\"},{\"description\":\"<p>Shopee's unique identifier for a push notification<br /></p>\",\"name\":\"code\",\"sample\":\"1\",\"type\":\"int\",\"required\":null,\"key\":\"bEJppbz\"},{\"description\":\"<p>Timestamp that indicates the message was sent.<br /></p>\",\"name\":\"timestamp\",\"sample\":\"1610000000\",\"type\":\"timestamp\",\"required\":null,\"key\":\"JpYbsEh\"},{\"description\":\"\",\"name\":\"data\",\"sample\":\"\",\"type\":\"object[]\",\"required\":null,\"key\":\"wTHMSxF\",\"children\":[{\"description\":\"<p><span style=\\\"font-size:14px;\\\">[<b>Optional</b>]</span></p><p>Shopee's unique identifier for a shop. It indicates which shop has been authorized.<br /></p>\",\"name\":\"shop_id\",\"sample\":\"600000\",\"type\":\"int\",\"required\":null,\"key\":\"fHkJG\"},{\"description\":\"<p>[<b>Optional</b>]<br />If the seller uses a main account to authorize multiple shops at the same time, there will be this parameter to indicate all authorized shops<br /></p>\",\"name\":\"shop_id_list\",\"sample\":\"[6000000,60000001]\",\"type\":\"int[]\",\"required\":null,\"key\":\"YQGrDTd\"},{\"description\":\"<p>[<b>Optional</b>]</p><p>Shopee's unique identifier for a merchant. It indicates which merchant has been authorized.<br /></p>\",\"name\":\"merchant_id\",\"sample\":\"600000\",\"type\":\"int\",\"required\":null,\"key\":\"TPwaJsC\"},{\"description\":\"<p>[<b>Optional</b>]</p><p>If the seller uses a main account to authorize multiple merchants at the same time, there will be this parameter to indicate all authorized merchants<br /></p>\",\"name\":\"merchant_id_list\",\"sample\":\"[6000000,60000001]\",\"type\":\"int[]\",\"required\":null,\"key\":\"pimjJhb\"},{\"description\":\"<p>In which way shops are authorized to App</p>\",\"name\":\"authorize_type\",\"sample\":\"shop authorization by user\",\"type\":\"string\",\"required\":null,\"key\":\"JnakRzR\"},{\"description\":\"<p>Details of the authorization<br /></p>\",\"name\":\"extra\",\"sample\":\"shop id 600000 (SG) has been authorized\",\"type\":\"string\",\"required\":null,\"key\":\"MnhYbt\"},{\"description\":\"<p><span style=\\\"font-size:14px;\\\">[<b>Optional</b>]</span></p><p>Shopee's unique identifier for a main account.<br />If a seller uses a main account to authorize, it would have this parameter to indicate which main account seller use to authorize<br /></p>\",\"name\":\"main_account_id\",\"sample\":\"60000\",\"type\":\"int\",\"required\":null,\"key\":\"fzeAnhE\"},{\"description\":\"<p>Indicates if the push is success</p>\",\"name\":\"success\",\"sample\":\"1\",\"type\":\"int\",\"required\":null,\"key\":\"GpiejTX\"}]}]",
+    "push_guarantee": 0,
+    "description": "This push allows you to be notified once shops or merchants are authorized to your app",
+    "push_api_name": "shop_authorization_push"
+  }
+}

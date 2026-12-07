@@ -1,0 +1,12 @@
+- v2.discount.add_discount | POST /api/v2/discount/add_discount | req=3 respTop=1 | spec 1008B
+- v2.discount.add_discount_item | POST /api/v2/discount/add_discount_item | req=2 respTop=3 | spec 2644B
+- v2.discount.delete_discount | POST /api/v2/discount/delete_discount | req=1 respTop=2 | spec 852B
+- v2.discount.delete_discount_item | POST /api/v2/discount/delete_discount_item | req=3 respTop=2 | spec 1465B
+- v2.discount.delete_sip_discount | POST /api/v2/discount/delete_sip_discount | req=1 respTop=1 | spec 1187B
+- v2.discount.end_discount | POST /api/v2/discount/end_discount | req=1 respTop=2 | spec 901B
+- v2.discount.get_discount | GET /api/v2/discount/get_discount | req=3 respTop=7 | spec 5627B
+- v2.discount.get_discount_list | GET /api/v2/discount/get_discount_list | req=5 respTop=2 | spec 3138B
+- v2.discount.get_sip_discounts | GET /api/v2/discount/get_sip_discounts | req=1 respTop=1 | spec 3287B
+- v2.discount.set_sip_discount | POST /api/v2/discount/set_sip_discount | req=2 respTop=7 | spec 2352B
+- v2.discount.update_discount | POST /api/v2/discount/update_discount | req=4 respTop=2 | spec 1287B
+- v2.discount.update_discount_item | POST /api/v2/discount/update_discount_item | req=2 respTop=3 | spec 2368B

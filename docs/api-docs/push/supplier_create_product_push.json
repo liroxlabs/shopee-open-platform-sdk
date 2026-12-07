@@ -1,0 +1,28 @@
+{
+  "update_logs": [
+    {
+      "ctime": 1711522448,
+      "description": "New Push"
+    }
+  ],
+  "push_api": {
+    "push_category_id": 2063,
+    "push_content": "{\"content\":\"\",\"raw_content\":[]}",
+    "app_rules": [
+      13
+    ],
+    "retry_strategy": [
+      1,
+      3,
+      5
+    ],
+    "mtime": 1745750311,
+    "push_api_id": 22,
+    "push_timeout": 3,
+    "push_code": 18,
+    "push_params": "[{\"description\":\"\",\"name\":\"code\",\"sample\":\"\",\"type\":\"int32\",\"required\":null,\"key\":\"XwkmWdW\"},{\"description\":\"\",\"name\":\"timestamp\",\"sample\":\"\",\"type\":\"timestamp\",\"required\":null,\"key\":\"rXwdSxQ\"},{\"description\":\"\",\"name\":\"supplier_id\",\"sample\":\"\",\"type\":\"int32\",\"required\":null,\"key\":\"zsMZPME\"},{\"description\":\"\",\"name\":\"data\",\"sample\":\"\",\"type\":\"object[]\",\"required\":null,\"key\":\"rREHpNB\",\"children\":[{\"description\":\"<p>supplier_product_id</p>\",\"name\":\"supplier_product_id\",\"sample\":\"\",\"type\":\"string\",\"required\":null,\"key\":\"MNSMMSj\"},{\"description\":\"<p>supplier product model id list</p>\",\"name\":\"supplier_product_model_id_list\",\"sample\":\"\",\"type\":\"string[]\",\"required\":null,\"key\":\"GpRYRsX\"},{\"description\":\"\",\"name\":\"create_time\",\"sample\":\"\",\"type\":\"int32\",\"required\":null,\"key\":\"FBRAYsD\"}]}]",
+    "push_guarantee": 0,
+    "description": "get message when product create success",
+    "push_api_name": "supplier_create_product_push"
+  }
+}

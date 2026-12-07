@@ -1,0 +1,32 @@
+{
+  "update_logs": [
+    {
+      "ctime": 1719911854,
+      "description": "New Push"
+    }
+  ],
+  "push_api": {
+    "push_category_id": 1001,
+    "push_content": "{\"content\":\"\",\"raw_content\":[]}",
+    "app_rules": [
+      1,
+      2,
+      3,
+      5,
+      18
+    ],
+    "retry_strategy": [
+      300,
+      1800,
+      10800
+    ],
+    "mtime": 1719911881,
+    "push_api_id": 27,
+    "push_timeout": 3,
+    "push_code": 24,
+    "push_params": "[{\"description\":\"<p>Main Push message data<br /></p>\",\"name\":\"data\",\"sample\":\"\",\"type\":\"object\",\"required\":null,\"key\":\"YkwDzSQ\",\"children\":[{\"description\":\"<p>Shopee's unique identifier for a booking.<br /></p>\",\"name\":\"booking_sn\",\"sample\":\"220809MDBFYFT2\",\"type\":\"string\",\"required\":null,\"key\":\"yMRPHie\"},{\"description\":\"<p>The tracking number of this booking.<br /></p>\",\"name\":\"tracking_number\",\"sample\":\"BR222263688572VSPXLM71894\",\"type\":\"string\",\"required\":null,\"key\":\"WsryTHN\"}]},{\"description\":\"<p>Shopee's unique identifier for a shop. Required param for most APIs.<br /></p>\",\"name\":\"shop_id\",\"sample\":\"296363855\",\"type\":\"int64\",\"required\":null,\"key\":\"WGMXbrN\"},{\"description\":\"<p>Shopee's unique identifier for a push notification.<br /></p>\",\"name\":\"code\",\"sample\":\"4\",\"type\":\"int32\",\"required\":null,\"key\":\"WYGpdx\"},{\"description\":\"<p>This is to indicate the timestamp of the request.<br /></p>\",\"name\":\"timestamp\",\"sample\":\"1660123089\",\"type\":\"timestamp\",\"required\":null,\"key\":\"MrXnaAf\"}]",
+    "push_guarantee": 0,
+    "description": "Get notified immediately when booking tracking numbers are updated so that you can ship promptly, and avoid having to query the v2.logistics.get_booking_tracking_number API repeatedly. This can be useful when logistics partners take some time to update tracking numbers which may be required on shipping documents.",
+    "push_api_name": "booking_trackingno_push"
+  }
+}

@@ -1,0 +1,1661 @@
+
+================ check_create_gms_product_campaign_eligibility.md ================
+# v2.ads.check_create_gms_product_campaign_eligibility
+
+method: GET  path: /api/v2/ads/check_create_gms_product_campaign_eligibility
+
+## Request Parameters
+
+
+## Response Parameters
+
+error (string): <p>Indicate error type if hit error. Empty if no error happened.</p>
+message (string): <p>Indicate error details if hit error. Empty if no error happened.</p>
+warning (string): <p>Indicate warning details if hit warning. Empty if no warning happened.<br /></p>
+request_id (string): <p>The identifier for an API request for error tracking.<br /></p>
+response (object): <p><br /></p>
+  is_eligible (boolean): <p>Indicates if the seller is eligible to create a GMS Campaign</p>
+  reason (string): <p>The following are the list of reasons for not being able to create a GMS Campaign:&nbsp;</p><p>active_campaign</p><p>
+
+## Response Sample
+
+```json
+{
+	"error": "-",
+	"message": "-",
+	"warning": "-",
+	"request_id": "6f235f4a343e4feb8a9ed74c439f6663",
+	"response": {
+		"is_eligible": false,
+		"reason": "exclusive_with_other_campaign"
+	}
+}
+```
+
+## Request Sample (Java)
+
+```java
+Unirest.setTimeouts(0, 0);
+HttpResponse<String> response = Unirest.get("https://partner.shopeemobile.com/api/v2/ads/check_create_gms_product_campaign_eligibility?access_token=access_token&partner_id=partner_id&shop_id=shop_id&sign=sign&timestamp=timestamp")
+.asString();
+```
+
+================ create_gms_product_campaign.md ================
+# v2.ads.create_gms_product_campaign
+
+method: POST  path: /api/v2/ads/create_gms_product_campaign
+
+## Request Parameters
+
+- start_date (string) REQUIRED
+  sample: 30-11-2025
+  desc: <p>Start date of Campaign e.g. "30-11-2025". Cannot be earlier than today.<br /></p>
+- end_date (string) REQUIRED
+  sample: 30-11-2025
+  desc: <p>End date of Campaign e.g. "30-11-2025". Do not fill if no end date.&nbsp;<br /></p>
+- daily_budget (float) REQUIRED
+  sample: 100.12
+  desc: <p>Daily budget for Campaign.<br /></p>
+- reference_id (string) REQUIRED
+  sample: 086a16bf-49e9-4103-b7fe-c0125beb9278
+  desc: <p>Input a string</p>
+- roas_target (float) REQUIRED
+  sample: 10.1
+  desc: <p>No input will be GMV Max Auto Bidding (Shop).</p><p>Input 0 for GMV Max Auto Bidding (Shop).</p><p>Input greater than 0 for GMV Max Custom ROAS (Sh
+
+## Response Parameters
+
+error (string): <p>Indicate error type if hit error. Empty if no error happened.</p>
+message (string): <p>Indicate error details if hit error. Empty if no error happened.</p>
+warning (string): <p>Indicate warning details if hit warning. Empty if no warning happened.<br /></p>
+request_id (string): <p>The identifier for an API request for error tracking.<br /></p>
+response (object): 
+  campaign_id (int64): <p>GMS Campaign ID.<br /></p>
+
+## Response Sample
+
+```json
+{
+	"error": "-",
+	"message": "-",
+	"warning": "-",
+	"request_id": "-",
+	"response": {
+		"campaign_id": 12343253
+	}
+}
+```
+
+## Request Sample (Java)
+
+```java
+Unirest.setTimeouts(0, 0);
+HttpResponse<String> response = Unirest.post("https://partner.shopeemobile.com/api/v2/ads/create_gms_product_campaign?access_token=access_token&partner_id=partner_id&shop_id=shop_id&sign=sign&timestamp=timestamp")
+.header("Content-Type","application/json")
+.body("{
+   \"daily_budget\": 100.12,
+   \"end_date\": \"30-11-2025\",
+   \"start_date\": \"30-11-2025\"
+}")
+.asString();
+```
+
+================ create_manual_product_ads.md ================
+# v2.ads.create_manual_product_ads
+
+method: POST  path: /api/v2/ads/create_manual_product_ads
+
+## Request Parameters
+
+- reference_id (string) REQUIRED
+  sample: asdf-1234-qwerty
+  desc: <p>A random string used to prevent duplicate ads. If an ads is created successfully, subsequent request using the same reference id will fail<br /></p
+- budget (float) REQUIRED
+  sample: 10.50
+  desc: <p>The budget set for the Auto Product Ads<br /></p>
+- start_date (string) REQUIRED
+  sample: 11-11-2023
+  desc: <p>the start date per campaign. please kindly note that if you want to set unlimited date, you can just pass today's date as the start date</p>
+- end_date (string) REQUIRED
+  desc: <p>the end date of each campaign. please kindly note that if you want to set an unlimited campaign, you can keep empty for the end date field</p>
+- bidding_method (string) REQUIRED
+  sample: auto
+  desc: <p>auto, manual<br /></p>
+- item_id (int64) REQUIRED
+  sample: 111222
+  desc: <p>Product ID</p>
+- roas_target (float) REQUIRED
+  sample: 1.20
+  desc: <p>the ROAS target for each campaign with auto bidding. If 0, GMV Max / ROI feature is not enabled</p>
+- selected_keywords (object[]) REQUIRED
+  desc: <p>selected keywords, required for manual bidding mode</p>
+    - keyword (string) REQUIRED
+      sample: apple
+      desc: <p>bid keyword for each campaign</p>
+    - match_type (string) REQUIRED
+      sample: exact
+      desc: <p>exact, broad<br /></p>
+    - bid_price_per_click (float) REQUIRED
+      sample: 11.20
+      desc: <p>the bid price of keyword</p>
+- discovery_ads_locations (object[]) REQUIRED
+  desc: <p>the location settings for manual bidding method</p>
+    - location (string) REQUIRED
+      sample: daily_discover
+      desc: <p>daily_discover, you_may_also_like<br /></p>
+    - bid_price (float) REQUIRED
+      sample: 10.50
+      desc: <p>bid price of the location</p>
+- enhanced_cpc (boolean) REQUIRED
+  sample: true
+  desc: <p>Enhanced CPC functionality toggle</p>
+- smart_creative_setting (string) REQUIRED
+  sample: default
+  desc: <p>Whether to use default or set on/off Smart Creative for this ad. Supported Values: "", "default", "on", "off". Empty string treated as default.</p>
+
+## Response Parameters
+
+error (string): <p>Error code, empty when no error returned<br /></p>
+message (string): <p>error description<br /></p>
+warning (string): <p>If some data cannot respond normally, set the warning<br /></p>
+request_id (string): <p>request id is unique for each request<br /></p>
+response (object[]): <p>response body<br /></p>
+  campaign_id (int64): <p>The unique identifier for a campaign<br /></p>
+
+## Response Sample
+
+```json
+{
+	"error": "",
+	"message": "",
+	"warning": "",
+	"request_id": "6f235f4a343e4feb8a9ed74c439f6663",
+	"response": [
+		{
+			"campaign_id": 123
+		}
+	]
+}
+```
+
+## Request Sample (Java)
+
+```java
+Unirest.setTimeouts(0, 0);
+HttpResponse<String> response = Unirest.post("https://partner.test.shopeemobile.com/api/v2/ads/create_manual_product_ads?access_token=access_token&partner_id=partner_id&shop_id=shop_id&sign=sign&timestamp=timestamp")
+.header("Content-Type","application/json")
+.body("{
+   \"bidding_method\": \"auto\",
+   \"budget\": 10.5,
+   \"discovery_ads_locations\": [
+      {
+         \"bid_price\": 10.5,
+         \"location\": \"daily_discover\"
+      }
+   ],
+   \"end_date\": \"-\",
+   \"enhanced_cpc\": true,
+   \"item_id\": 111222,
+   \"reference_id\": \"asdf-1234-qwerty\",
+   \"roas_target\": 1.2,
+   \"selected_keywords\": [
+      {
+         \"bid_price_per_click\": 11.2,
+         \"keyword\": \"apple\",
+         \"match_type\": \"exact\"
+      }
+   ],
+   \"smart_creative_setting\": false,
+   \"start_date\": \"11-11-2023\"
+}")
+.asString();
+```
+
+================ edit_gms_item_product_campaign.md ================
+# v2.ads.edit_gms_item_product_campaign
+
+method: POST  path: /api/v2/ads/edit_gms_item_product_campaign
+
+## Request Parameters
+
+- campaign_id (int64) REQUIRED
+  sample: 325325235
+  desc: <p>The GMS Campaign ID. Provide if available.<br /></p>
+- edit_action (string) REQUIRED
+  sample: add
+  desc: <p>The following is the list of possible actions:</p><p>&nbsp;&nbsp;&nbsp;&nbsp;add</p><p>&nbsp;&nbsp;&nbsp;&nbsp;remove</p>
+- item_id_list (int64[]) REQUIRED
+  sample: [124312,123412,124124]
+  desc: <p>Item IDs to add / remove. Minimum 1 Item ID. Maximum 30 Item IDs.<br /></p>
+
+## Response Parameters
+
+error (string): <p>Indicate error type if hit error. Empty if no error happened.</p>
+message (string): <p>Indicate error details if hit error. Empty if no error happened.</p>
+warning (string): <p>Indicate warning details if hit warning. Empty if no warning happened.<br /></p>
+request_id (string): <p>The identifier for an API request for error tracking.<br /></p>
+response (object): 
+  campaign_id (int64): <p>GMS Campaign ID<br /></p>
+
+## Response Sample
+
+```json
+{
+	"error": "-",
+	"message": "-",
+	"warning": "-",
+	"request_id": "-",
+	"response": {
+		"campaign_id": 0
+	}
+}
+```
+
+## Request Sample (Java)
+
+```java
+Unirest.setTimeouts(0, 0);
+HttpResponse<String> response = Unirest.post("https://partner.shopeemobile.com/api/v2/ads/edit_gms_item_product_campaign?access_token=access_token&partner_id=partner_id&shop_id=shop_id&sign=sign&timestamp=timestamp")
+.header("Content-Type","application/json")
+.body("{
+   \"campaign_id\": 325325235,
+   \"edit_action\": \"add\",
+   \"item_id_list\": [
+      124312,
+      123412,
+      124124
+   ]
+}")
+.asString();
+```
+
+================ edit_gms_product_campaign.md ================
+# v2.ads.edit_gms_product_campaign
+
+method: POST  path: /api/v2/ads/edit_gms_product_campaign
+
+## Request Parameters
+
+- campaign_id (int64) REQUIRED
+  sample: 12412421
+  desc: <p>The GMS Campaign ID. Provide if available.<br /></p>
+- edit_action (string) REQUIRED
+  sample: change_budget
+  desc: <p>The following is the list of possible actions and their required fields:</p><p>1.change_budgetdaily_budget</p><p>2.change_durationstart_date</p><p>
+- daily_budget (float) REQUIRED
+  sample: 100.12
+  desc: <p>Daily budget for Campaign.<br /></p>
+- start_date (string) REQUIRED
+  sample: 11-11-2025
+  desc: <p>Start date of Campaign e.g. "11-11-2025". Cannot be earlier than today.<br /></p>
+- end_date (string) REQUIRED
+  sample: 11-11-2025
+  desc: <p>End date of Campaign e.g. "11-11-2025". Do not fill if no end date.&nbsp;<br /></p>
+- roas_target (float) REQUIRED
+  desc: <p>No input will be GMV Max Auto Bidding (Shop).</p><p>Input 0 for GMV Max Auto Bidding (Shop).</p><p>Input greater than 0 for GMV Max Custom ROAS (Sh
+- reference_id (string) REQUIRED
+  sample: 086a16bf-49e9-4103-b7fe-c0125beb9278
+  desc: <p>Generated by developers, used to prevent duplicate requests</p><p>Submitting the same reference_id more than once will fail; a new reference_id mus
+
+## Response Parameters
+
+error (string): <p>Indicate error type if hit error. Empty if no error happened.</p>
+message (string): <p>Indicate error details if hit error. Empty if no error happened.</p>
+warning (string): <p>Indicate warning details if hit warning. Empty if no warning happened.<br /></p>
+request_id (string): <p>The identifier for an API request for error tracking.<br /></p>
+response (object): 
+  campaign_id (int64): <p>GMS Campaign ID<br /></p>
+
+## Response Sample
+
+```json
+{
+	"error": "-",
+	"message": "-",
+	"warning": "-",
+	"request_id": "-",
+	"response": {
+		"campaign_id": 12412412
+	}
+}
+```
+
+## Request Sample (Java)
+
+```java
+Unirest.setTimeouts(0, 0);
+HttpResponse<String> response = Unirest.post("https://partner.shopeemobile.com/api/v2/ads/edit_gms_product_campaign?access_token=access_token&partner_id=partner_id&shop_id=shop_id&sign=sign&timestamp=timestamp")
+.header("Content-Type","application/json")
+.body("{
+   \"campaign_id\": 12412421,
+   \"daily_budget\": 100.12,
+   \"edit_action\": \"change_budget\",
+   \"end_date\": \"11-11-2025\",
+   \"start_date\": \"11-11-2025\"
+}")
+.asString();
+```
+
+================ edit_manual_product_ad_keywords.md ================
+# v2.ads.edit_manual_product_ad_keywords
+
+method: POST  path: /api/v2/ads/edit_manual_product_ad_keywords
+
+## Request Parameters
+
+- reference_id (string) REQUIRED
+  sample: asdf-1234-qwerty
+  desc: <p>A random string used to prevent duplicate ads. If an ads is created successfully, subsequent request using the same reference id will fail<br /></p
+- campaign_id (int64) REQUIRED
+  sample: 112233
+  desc: <p>The unique identifier for a campaign<br /></p>
+- selected_keywords (object[]) REQUIRED
+  desc: <p>selected keywords, required for manual bidding mode.</p>
+    - edit_action (string) REQUIRED
+      sample: add
+      desc: <p>The update behaviours such as "add", "delete", "restore", "change_bid_price", "change_match_type"<br /></p>
+    - keyword (string) REQUIRED
+      sample: apple
+      desc: <p>bid keyword for each campaign</p>
+    - match_type (string) REQUIRED
+      sample: exact
+      desc: <p>exact, broad; required if changing match type<br /></p>
+    - bid_price_per_click (float) REQUIRED
+      sample: 11.20
+      desc: <p>the bid price of keyword; required if changing bid price</p>
+
+## Response Parameters
+
+error (string): <p>Error code, empty when no error returned<br /></p>
+message (string): <p>error description<br /></p>
+warning (string): <p>If some data cannot respond normally, set the warning<br /></p>
+request_id (string): <p>request id is unique for each request<br /></p>
+response (object[]): <p>response body<br /></p>
+  campaign_id (int64): <p>The unique identifier for a campaign<br /></p>
+  failed_edits (object[]): <p>failed edits are mentioned here</p>
+    keyword (string): <p>keyword that failed to update</p>
+    error (string): <p>Error code</p>
+    message (string): <p>error description</p>
+
+## Response Sample
+
+```json
+{
+	"error": "",
+	"message": "",
+	"warning": "",
+	"request_id": "6f235f4a343e4feb8a9ed74c439f6663",
+	"response": [
+		{
+			"campaign_id": 123,
+			"failed_edits": [
+				{
+					"keyword": "keyword",
+					"error": "",
+					"message": ""
+				}
+			]
+		}
+	]
+}
+```
+
+## Request Sample (Java)
+
+```java
+Unirest.setTimeouts(0, 0);
+HttpResponse<String> response = Unirest.post("https://partner.test.shopeemobile.com/api/v2/ads/edit_manual_product_ad_keywords?access_token=access_token&partner_id=partner_id&shop_id=shop_id&sign=sign&timestamp=timestamp")
+.header("Content-Type","application/json")
+.body("{
+   \"campaign_id\": 112233,
+   \"reference_id\": \"asdf-1234-qwerty\",
+   \"selected_keywords\": [
+      {
+         \"bid_price_per_click\": 11.2,
+         \"edit_action\": \"add\",
+         \"keyword\": \"apple\",
+         \"match_type\": \"exact\"
+      }
+   ]
+}")
+.asString();
+```
+
+================ edit_manual_product_ads.md ================
+# v2.ads.edit_manual_product_ads
+
+method: POST  path: /api/v2/ads/edit_manual_product_ads
+
+## Request Parameters
+
+- reference_id (string) REQUIRED
+  sample: asdf-1234-qwerty
+  desc: <p>A random string used to prevent duplicate ads. If an ads is created successfully, subsequent request using the same reference id will fail<br /></p
+- campaign_id (int64) REQUIRED
+  sample: 112234
+  desc: <p>The unique identifier for a campaign<br /></p>
+- edit_action (string) REQUIRED
+  sample: start
+  desc: <p>Actions supported:&nbsp;<br />"start", "pause", "resume", "stop", "delete", "change_budget", "change_duration", "change_smart_creative", "change_lo
+- budget (float) REQUIRED
+  sample: 10.50
+  desc: <p>The budget set for the Auto Product Ads<br /></p>
+- start_date (string) REQUIRED
+  sample: 11-11-2023
+  desc: <p>the start date per campaign. please kindly note that if you want to set unlimited date, you can just pass today's date as the start date</p>
+- end_date (string) REQUIRED
+  desc: <p>the end date of each campaign. please kindly note that if you want to set an unlimited campaign, you can keep empty for the end date field</p>
+- roas_target (float) REQUIRED
+  sample: 1.20
+  desc: <p>the ROAS target for each campaign with auto bidding</p>
+- discovery_ads_locations (object[]) REQUIRED
+  desc: <p>the location settings for manual bidding method</p>
+    - location (string) REQUIRED
+      sample: daily_discover
+      desc: <p>daily_discover, you_may_also_like<br /></p>
+    - status (string) REQUIRED
+      sample: active
+      desc: <p>active / inactive</p>
+    - bid_price (float) REQUIRED
+      sample: 10.50
+      desc: <p>bid price of the location</p>
+- enhanced_cpc (boolean) REQUIRED
+  sample: true
+  desc: <p>Enhanced CPC functionality toggle</p>
+- smart_creative_setting (string) REQUIRED
+  sample: default
+  desc: <p>Whether to use default or set on/off Smart Creative for this ad. Supported Values: "", "default", "on", "off". Empty string treated as default.<br 
+
+## Response Parameters
+
+error (string): <p>Error code, empty when no error returned<br /></p>
+message (string): <p>error description<br /></p>
+warning (string): <p>If some data cannot respond normally, set the warning<br /></p>
+request_id (string): <p>request id is unique for each request<br /></p>
+response (object[]): <p>response body<br /></p>
+  campaign_id (int64): <p>The unique identifier for a campaign<br /></p>
+
+## Response Sample
+
+```json
+{
+	"error": "",
+	"message": "",
+	"warning": "",
+	"request_id": "6f235f4a343e4feb8a9ed74c439f6663",
+	"response": [
+		{
+			"campaign_id": 123
+		}
+	]
+}
+```
+
+## Request Sample (Java)
+
+```java
+Unirest.setTimeouts(0, 0);
+HttpResponse<String> response = Unirest.post("https://partner.test.shopeemobile.com/api/v2/ads/edit_manual_product_ads?access_token=access_token&partner_id=partner_id&shop_id=shop_id&sign=sign&timestamp=timestamp")
+.header("Content-Type","application/json")
+.body("{
+   \"budget\": 10.5,
+   \"campaign_id\": 112234,
+   \"discovery_ads_locations\": [
+      {
+         \"bid_price\": 10.5,
+         \"location\": \"daily_discover\",
+         \"status\": \"active\"
+      }
+   ],
+   \"edit_action\": \"start\",
+   \"end_date\": \"-\",
+   \"enhanced_cpc\": true,
+   \"reference_id\": \"asdf-1234-qwerty\",
+   \"roas_target\": 1.2,
+   \"smart_creative_setting\": \"default\",
+   \"start_date\": \"11-11-2023\"
+}")
+.asString();
+```
+
+================ get_ads_fácil_shop_rate.md ================
+# v2.ads.get_ads_fácil_shop_rate
+
+method: GET  path: /api/v2/ads/get_ads_facil_shop_rate
+
+## Request Parameters
+
+
+## Response Parameters
+
+rate (float): <p>The rate of the shop who choose to participate in this program</p>
+update_at (int64): <p>The update time in timestamp format</p>
+
+## Response Sample
+
+```json
+(none)
+```
+
+================ get_all_cpc_ads_daily_performance.md ================
+# v2.ads.get_all_cpc_ads_daily_performance
+
+method: GET  path: /api/v2/ads/get_all_cpc_ads_daily_performance
+
+## Request Parameters
+
+- start_date (string) REQUIRED
+  sample: 17-03-2021
+  desc: <p>This is the parameter to indicate the start date of the time length of performance.<br /></p>
+- end_date (string) REQUIRED
+  sample: 18-03-2021
+  desc: <p>This is the parameter to indicate the end date of the time length of performance<br /></p>
+
+## Response Parameters
+
+error (string): <p>Error code, empty when no error returned<br /></p>
+message (string): <p>error description<br /></p>
+warning (string): <p>If some data cannot respond normally, set the warning<br /></p>
+request_id (string): <p>request id is unique for each request<br /></p>
+response (object[]): <p>response body<br /></p>
+  date (string): <p>This is the parameter to indicate which date the performance record belongs to.<br /></p>
+  impression (int32): <p>Number of times buyers see ads<br /></p>
+  clicks (int32): <p>Total number of clicks on the Ad<br /></p>
+  ctr (float): <p>Ctr, click-through rate measures how often shoppers who see an ad end up clicking it. CTR = Clicks / Impressions<br /
+  direct_order (int32): <p>Buyer place an order within 7 days after clicking on the ads (item gets purchased from the clicked ads)<br /></p><p><
+  broad_order (int32): <p>Buyer place an order within 7 days after clicking on the ads; (the item gets purchased as long as there are other ite
+  direct_conversions (float): <p>Ad orders / total number of clicks on the Ad. (item gets purchased from the clicked ads.)<br /></p><p><u>Please kindl
+  broad_conversions (float): <p>Ad orders / total number of clicks on the Ad. (the item gets purchased as long as there are other items from the same
+  direct_item_sold (int32): <p>item sold within 7 days after clicking on the ads. (item gets purchased from the clicked ads.)<br /></p>
+  broad_item_sold (int32): <p>item sold within 7 days after clicking on the ads.(the item gets purchased as long as there are other items from the 
+  direct_gmv (float): <p>Total sales generated from Ad over a certain time frame Typically 7 days. (item gets purchased from the clicked ads.)
+  broad_gmv (float): <p>Total sales generated from Ad over a certain time frame (the item gets purchased as long as there are other items fro
+  expense (float): <p>Ad Expenditure<br /></p>
+  cost_per_conversion (float): <p>(Cost Per Conversion) Ad's average cost per sales conversion<br /></p>
+  direct_roas (float): <p>Ad GMV/Ad Expenditure. (item gets purchased from the clicked ads.)<br /></p>
+  broad_roas (float): <p>Ad GMV/Ad Expenditure. (the item gets purchased as long as there are other items from the same shops got click.)<br /
+
+## Response Sample
+
+```json
+{
+	"request_id": "6f235f4a343e4feb8a9ed74c439f6663",
+	"response": [
+		{
+			"date": "17-03-2021",
+			"impression": 123456,
+			"clicks": 123456,
+			"ctr": 1.23,
+			"direct_order": 123456,
+			"broad_order": 123456,
+			"direct_conversions": 1.23,
+			"broad_conversions": 1.23,
+			"direct_item_sold": 123,
+			"broad_item_sold": 123,
+			"direct_gmv": 1.23,
+			"broad_gmv": 1.23,
+			"expense": 1.23,
+			"cost_per_conversion": 1.23,
+			"direct_roas": 1.23,
+			"broad_roas": 1.23
+		}
+	]
+}
+```
+
+## Request Sample (Java)
+
+```java
+Unirest.setTimeouts(0, 0);
+HttpResponse<String> response = Unirest.get("https://open.admin.uat.shopee.io/api/v2/ads/get_all_cpc_ads_daily_performance?access_token=access_token&end_date=18-03-2021&partner_id=partner_id&shop_id=12312&sign=sign&start_date=17-03-2021&timestamp=timestamp")
+.asString();
+```
+
+================ get_all_cpc_ads_hourly_performance.md ================
+# v2.ads.get_all_cpc_ads_hourly_performance
+
+method: GET  path: /api/v2/ads/get_all_cpc_ads_hourly_performance
+
+## Request Parameters
+
+- performance_date (string) REQUIRED
+  sample: 17-03-2021
+  desc: <p>This is the parameter of the single date on which requester wants to check the hourly performance. Date in DD-MM-YYYY format.<br /></p>
+
+## Response Parameters
+
+error (string): <p>Error code, empty when no error returned<br /></p>
+message (string): <p>error description<br /></p>
+warning (string): <p>If some data cannot respond normally, set the warning<br /></p>
+request_id (string): <p>request id is unique for each request<br /></p>
+response (object[]): <p>response body<br /></p>
+  hour (int32): <p>This is the parameter to indicate each hour the performance record belongs to.<br /></p>
+  date (string): <p>This is the parameter to indicate which date the performance record belongs to.<br /></p>
+  impression (int32): <p>Number of times buyers see ads<br /></p>
+  clicks (int32): <p>Total number of clicks on the Ad<br /></p>
+  ctr (float): <p>Ctr, click-through rate measures how often shoppers who see an ad end up clicking it. CTR = Clicks / Impressions<br /
+  direct_order (int32): <p>Buyer place an order within 7 days after clicking on the ads (item gets purchased from the clicked ads).<br /></p><p>
+  broad_order (int32): <p>Buyer place an order within 7 days after clicking on the ads; (the item gets purchased as long as there are other ite
+  direct_conversions (float): <p>Ad orders / total number of clicks on the Ad. (item gets purchased from the clicked ads.)<br /></p><p><u>Please kindl
+  broad_conversions (float): <p>Ad orders / total number of clicks on the Ad. (the item gets purchased as long as there are other items from the same
+  direct_item_sold (int32): <p>item sold within 7 days after clicking on the ads. (item gets purchased from the clicked ads.)<br /></p>
+  broad_item_sold (int32): <p>item sold within 7 days after clicking on the ads.(the item gets purchased as long as there are other items from the 
+  direct_gmv (float): <p>Total sales generated from Ad over a certain time frame Typically 7 days. (item gets purchased from the clicked ads.)
+  broad_gmv (float): <p>Total sales generated from Ad over a certain time frame (the item gets purchased as long as there are other items fro
+  expense (float): <p>Ad Expenditure<br /></p>
+  cost_per_conversion (float): <p>(Cost Per Conversion) Ad's average cost per sales conversion<br /></p>
+  direct_roas (float): <p>Ad GMV/Ad Expenditure. (item gets purchased from the clicked ads.)<br /></p>
+  broad_roas (float): <p>Ad GMV/Ad Expenditure. (the item gets purchased as long as there are other items from the same shops got click.)<br /
+
+## Response Sample
+
+```json
+{
+	"request_id": "6f235f4a343e4feb8a9ed74c439f6663",
+	"response": [
+		{
+			"hour": 13,
+			"date": "17-03-2021",
+			"impression": 123456,
+			"clicks": 123456,
+			"ctr": 1.23,
+			"direct_order": 123456,
+			"broad_order": 123456,
+			"direct_conversions": 1.23,
+			"broad_conversions": 1.23,
+			"direct_item_sold": 123,
+			"broad_item_sold": 123,
+			"direct_gmv": 1.23,
+			"broad_gmv": 1.23,
+			"expense": 1.23,
+			"cost_per_conversion": 1.23,
+			"direct_roas": 1.23,
+			"broad_roas": 1.23
+		}
+	]
+}
+```
+
+## Request Sample (Java)
+
+```java
+Unirest.setTimeouts(0, 0);
+HttpResponse<String> response = Unirest.get("https://open.admin.uat.shopee.io/api/v2/ads/get_all_cpc_ads_hourly_performance?access_token=access_token&partner_id=partner_id&performance_date=17-03-2021&shop_id=12312&sign=sign&timestamp=timestamp")
+.asString();
+```
+
+================ get_create_product_ad_budget_suggestion.md ================
+# v2.ads.get_create_product_ad_budget_suggestion
+
+method: GET  path: /api/v2/ads/get_create_product_ad_budget_suggestion
+
+## Request Parameters
+
+- reference_id (string) REQUIRED
+  sample: asdf-1234-qwerty
+  desc: <p>A random string used to prevent duplicate ads. If an ads is created successfully, subsequent request using the same reference id will fail<br /></p
+- product_selection (string) REQUIRED
+  sample: auto
+  desc: <p>auto,manual - for Auto product ads or Manual Product Ads</p>
+- campaign_placement (string) REQUIRED
+  sample: all
+  desc: <p>search, discovery, all<br /></p>
+- bidding_method (string) REQUIRED
+  sample: manual
+  desc: <p>Bidding Method of product ad: auto, manual</p>
+- enhanced_cpc (string) REQUIRED
+  sample: true
+  desc: <p>Enhanced CPC functionality toggle. Values supported "true"/"false". Mandatory for product_selection=manual, bidding_method=manual</p>
+- discovery_ads_location_names (string) REQUIRED
+  sample: daily_discover,you_may_also_like
+  desc: <p>List of comma separated location values from: daily_discover, you_may_also_like.<br /></p><p>Mandatory for product_selection=manual, product_placem
+- roas_target (float) REQUIRED
+  sample: 1.2
+  desc: <p>the ROAS target for each campaign with auto bidding. If 0, GMV Max / ROI feature is not enabled</p>
+- item_id (int64) REQUIRED
+  sample: 112233
+  desc: <p>Product ID. Mandatory for product_selection=manual</p>
+
+## Response Parameters
+
+error (string): <p>Error code, empty when no error returned<br /></p>
+message (string): <p>error description<br /></p>
+warning (string): <p>If some data cannot respond normally, set the warning<br /></p>
+request_id (string): <p>request id is unique for each request<br /></p>
+response (object): <p>response body<br /></p>
+  budget (object): <p>Budget data</p>
+    recommended_budget (float): <p>Recommended Suggested Budget</p>
+    min_budget (float): <p>Minimun&nbsp;Suggested Budget</p>
+    max_budget (float): <p>Maximum&nbsp;Suggested Budget</p>
+
+## Response Sample
+
+```json
+{
+	"error": "",
+	"message": "",
+	"warning": "",
+	"request_id": "6f235f4a343e4feb8a9ed74c439f6663",
+	"response": {
+		"budget": {
+			"recommended_budget": 20.5,
+			"min_budget": 15.2,
+			"max_budget": 30.1
+		}
+	}
+}
+```
+
+## Request Sample (Java)
+
+```java
+Unirest.setTimeouts(0, 0);
+HttpResponse<String> response = Unirest.get("https://partner.test.shopeemobile.com/api/v2/ads/get_create_product_ad_budget_suggestion?access_token=access_token&bidding_method=manual&campaign_placement=all&discovery_ads_location_names=daily_discover%2Cyou_may_also_like&enhanced_cpc=true&item_id=112233&partner_id=partner_id&product_selection=auto&reference_id=asdf-1234-qwerty&roas_target=1.2&shop_id=shop_id&sign=sign&timestamp=timestamp")
+.asString();
+```
+
+================ get_gms_campaign_performance.md ================
+# v2.ads.get_gms_campaign_performance
+
+method: POST  path: /api/v2/ads/get_gms_campaign_performance
+
+## Request Parameters
+
+- campaign_id (int64) REQUIRED
+  sample: 13251251
+  desc: <p>The GMS Campaign ID. Provide if available.<br /></p>
+- start_date (string) REQUIRED
+  sample: 11-11-2025
+  desc: <p>Start date of Campaign e.g. "11-11-2025". Maximum duration of 3 months between start_date &amp; end_date. Earliest start_date is 6 months before to
+- end_date (string) REQUIRED
+  sample: 11-11-2025
+  desc: <p>End date of Campaign e.g. "11-11-2025". Maximum duration of 3 months between start_date &amp; end_date.<br /></p>
+
+## Response Parameters
+
+error (string): <p>Indicate error type if hit error. Empty if no error happened.</p>
+message (string): <p>Indicate error details if hit error. Empty if no error happened.</p>
+warning (string): <p>Indicate warning details if hit warning. Empty if no warning happened.<br /></p>
+request_id (string): <p>The identifier for an API request for error tracking.<br /></p>
+response (object): 
+  campaign_id (int64): <p>GMS Campaign ID<br /></p>
+  report (object): 
+    broad_cir (float): <p>The direct advertising cost of sales, or direct ACOS, measures how much your ad costs relative to the revenue generat
+    broad_gmv (float): <p>The amount of sales revenue generated from shoppers purchasing products within 7 days of them clicking on your ad.<br
+    broad_order (int64): <p>The number of times shoppers purchased any product from your shop within 7 days of them clicking on your ad.</p>
+    broad_order_amount (int64): <p>The total quantity of products purchased by shoppers within 7 days of them clicking on your ad.</p>
+    broad_roi (float): <p>Return on ad spend (ROAS) measures how much revenue is generated by your ad relative to the cost of the ad. It is the
+    clicks (int64): <p>The number of times shoppers click on your ad. (Note: Shopee filters out repeated clicks from the same shopper that o
+    expense (float): <p>The amount spent on your ad.</p>
+    cpc (float): <p>The cost per conversion is how much each conversion costs, on average. It is the amount spent on your ad divided by t
+    cpdc (float): <p>The cost per direct conversion is how much each direct conversion costs, on average. It is the amount spent on your a
+    cr (float): <p>The conversion rate measures how often shoppers end up purchasing something from your shop after clicking on your ad.
+    direct_cr (float): <p>The direct conversion rate measures how often shoppers end up purchasing the advertised product after clicking on the
+    direct_cir (float): <p>The direct advertising cost of sales, or direct ACOS, measures how much your ad costs relative to the revenue generat
+    direct_order (int64): <p>The number of times shoppers purchased the advertised product within 7 days of them clicking on the ad.<br /></p>
+    direct_order_amount (int64): <p>The total quantity of the advertised product purchased by shoppers within 7 days of them clicking on the ad.<br /></p
+    direct_roi (float): <p>The direct return on ad spend, or direct ROAS, measures how much revenue is generated from sales of the advertised pr
+    impression (float): <p>The number of times shoppers see your ad.<br /></p>
+
+## Response Sample
+
+```json
+{
+	"error": "-",
+	"message": "-",
+	"warning": "-",
+	"request_id": "-",
+	"response": {
+		"campaign_id": 12412421,
+		"report": {
+			"broad_cir": 100.12,
+			"broad_gmv": 100.12,
+			"broad_order": 123,
+			"broad_order_amount": 123,
+			"broad_roi": 123.12,
+			"clicks": 123,
+			"expense": 123.12,
+			"cpc": 123.12,
+			"cpdc": 123.12,
+			"cr": 123.12,
+			"direct_cr": 123.12,
+			"direct_cir": 123.12,
+			"direct_order": 123,
+			"direct_order_amount": 123,
+			"direct_roi": 123.12,
+			"impression": 123.12
+		}
+	}
+}
+```
+
+## Request Sample (Java)
+
+```java
+Unirest.setTimeouts(0, 0);
+HttpResponse<String> response = Unirest.post("https://partner.shopeemobile.com/api/v2/ads/get_gms_campaign_performance?access_token=access_token&partner_id=partner_id&shop_id=shop_id&sign=sign&timestamp=timestamp")
+.header("Content-Type","application/json")
+.body("{
+   \"campaign_id\": 13251251,
+   \"end_date\": \"11-11-2025\",
+   \"start_date\": \"11-11-2025\"
+}")
+.asString();
+```
+
+================ get_gms_item_performance.md ================
+# v2.ads.get_gms_item_performance
+
+method: POST  path: /api/v2/ads/get_gms_item_performance
+
+## Request Parameters
+
+- campaign_id (int64) REQUIRED
+  sample: 123531513
+  desc: <p>The GMS Campaign ID. Provide if available.<br /></p>
+- start_date (string) REQUIRED
+  sample: 11-11-2025
+  desc: <p>Start date of Campaign e.g. "11-11-2025". Maximum duration of 3 months between start_date &amp; end_date. Earliest start_date is 6 months before to
+- end_date (string) REQUIRED
+  sample: 11-11-2025
+  desc: <p>End date of Campaign e.g. "11-11-2025". Maximum duration of 3 months between start_date &amp; end_date.<br /></p>
+- offset (int32) REQUIRED
+  sample: 50
+  desc: <p>Specifies the starting point, or the number of records to skip. Default is 0.</p>
+- limit (int32) REQUIRED
+  sample: 50
+  desc: <p>Specifies the maximum number of records to show. Default is 50. Maximum is 100.<br /></p>
+
+## Response Parameters
+
+error (string): <p>Indicate error type if hit error. Empty if no error happened.</p>
+message (string): <p>Indicate error details if hit error. Empty if no error happened.</p>
+warning (string): <p>Indicate warning details if hit warning. Empty if no warning happened.<br /></p>
+request_id (string): <p>The identifier for an API request for error tracking.<br /></p>
+response (object): 
+  campaign_id (int64): <p>GMS Campaign ID<br /></p>
+  result_list (object[]): 
+    item_id (int64): <p>Item ID. Results are sorted by this.<br /></p>
+    report (object): 
+      broad_cir (float): <p>The direct advertising cost of sales, or direct ACOS, measures how much your ad costs relative to the revenue generat
+      broad_gmv (float): <p>The amount of sales revenue generated from shoppers purchasing products within 7 days of them clicking on your ad.<br
+      broad_order (int64): <p>The number of times shoppers purchased any product from your shop within 7 days of them clicking on your ad.</p>
+      broad_order_amount (int64): <p>The total quantity of products purchased by shoppers within 7 days of them clicking on your ad.</p>
+      broad_roi (float): <p>Return on ad spend (ROAS) measures how much revenue is generated by your ad relative to the cost of the ad. It is the
+      clicks (int64): <p>The number of times shoppers click on your ad. (Note: Shopee filters out repeated clicks from the same shopper that o
+      expense (float): <p>The amount spent on your ad.</p>
+      cpc (float): <p>The cost per conversion is how much each conversion costs, on average. It is the amount spent on your ad divided by t
+      cpdc (float): <p>The cost per direct conversion is how much each direct conversion costs, on average. It is the amount spent on your a
+      cr (float): <p>The conversion rate measures how often shoppers end up purchasing something from your shop after clicking on your ad.
+      direct_cr (float): <p>The direct conversion rate measures how often shoppers end up purchasing the advertised product after clicking on the
+      direct_cir (float): <p>The direct advertising cost of sales, or direct ACOS, measures how much your ad costs relative to the revenue generat
+      direct_order (int64): <p>The number of times shoppers purchased the advertised product within 7 days of them clicking on the ad.<br /></p>
+      direct_order_amount (int64): <p>The total quantity of the advertised product purchased by shoppers within 7 days of them clicking on the ad.<br /></p
+      direct_roi (float): <p>The direct return on ad spend, or direct ROAS, measures how much revenue is generated from sales of the advertised pr
+      impression (int64): <p>The number of times shoppers see your ad.<br /></p>
+  total (int64): <p>Total number of Item ID reports.<br /></p>
+  has_next_page (boolean): <p>Indicate that there are more item ID reports.<br /></p>
+
+## Response Sample
+
+```json
+{
+	"error": "-",
+	"message": "-",
+	"warning": "-",
+	"request_id": "-",
+	"response": {
+		"campaign_id": 0,
+		"result_list": [
+			{
+				"item_id": 12421412,
+				"report": {
+					"broad_cir": 123.12,
+					"broad_gmv": 123.12,
+					"broad_order": 123,
+					"broad_order_amount": 123,
+					"broad_roi": 123.12,
+					"clicks": 123,
+					"expense": 123.12,
+					"cpc": 123.12,
+					"cpdc": 123.12,
+					"cr": 123.12,
+					"direct_cr": 123.12,
+					"direct_cir": 123.12,
+					"direct_order": 123,
+					"direct_order_amount": 123,
+					"direct_roi": 123.12,
+					"impression": 123
+				}
+			}
+		],
+		"total": 123,
+		"has_next_page": false
+	}
+}
+```
+
+## Request Sample (Java)
+
+```java
+Unirest.setTimeouts(0, 0);
+HttpResponse<String> response = Unirest.post("https://partner.shopeemobile.com/api/v2/ads/get_gms_item_performance?access_token=access_token&partner_id=partner_id&shop_id=shop_id&sign=sign&timestamp=timestamp")
+.header("Content-Type","application/json")
+.body("{
+   \"campaign_id\": 123531513,
+   \"end_date\": \"11-11-2025\",
+   \"limit\": 50,
+   \"offset\": 50,
+   \"start_date\": \"11-11-2025\"
+}")
+.asString();
+```
+
+================ get_product_campaign_daily_performance.md ================
+# v2.ads.get_product_campaign_daily_performance
+
+method: GET  path: /api/v2/ads/get_product_campaign_daily_performance
+
+## Request Parameters
+
+- start_date (string) REQUIRED
+  sample: 17-03-2021
+  desc: <p>This is the parameter to indicate the start date of the time length of performance.<br /></p>
+- end_date (string) REQUIRED
+  sample: 19-03-2021
+  desc: <p>This is the parameter to indicate the end date of the time length of performance<br /></p>
+- campaign_id_list (string) REQUIRED
+  sample: 11111,22222
+  desc: <p>The campaign ids (comma separated) you want to fetch the performance. (max 100)<br /></p>
+
+## Response Parameters
+
+error (string): <p>Error code, empty when no error returned<br /></p>
+message (string): <p>error description<br /></p>
+warning (string): <p>If some data cannot respond normally, set the warning<br /></p>
+request_id (string): <p>request id is unique for each request<br /></p>
+response (object[]): <p>response body<br /></p>
+  shop_id (int64): <p>the unique id per shop&nbsp;</p>
+  region (string): <p>the region where each shop is under</p>
+  campaign_list (object[]): <p>the list of campaign</p>
+    campaign_id (int64): <p>the unique id per campaign</p>
+    ad_type (string): <p>auto, manual<br /></p>
+    campaign_placement (string): <p>search, discovery, all<br /></p>
+    ad_name (string): <p>the name of each ad</p>
+    metrics_list (object[]): <p>the performance metric list</p>
+      date (string): <p>the given date for the performance&nbsp;</p>
+      impression (int64): <p>The number of times shoppers see your ad.</p>
+      clicks (int64): <p>The number of times shoppers click on your ad. (Note: Shopee filters out repeated clicks from the same shopper that o
+      ctr (float): <p>The click-through rate (CTR) measures how often shoppers end up clicking on your ad after seeing it. It is the number
+      expense (float): <p>The amount spent on your ad.<br /></p>
+      broad_gmv (float): <p>The amount of sales revenue generated from shoppers purchasing products within 7 days of them clicking on your ad.<br
+      broad_order (int64): <p>The number of times shoppers purchased any product from your shop within 7 days of them clicking on your ad.<br /></p
+      broad_order_amount (int64): <p>The total quantity of products purchased by shoppers within 7 days of them clicking on your ad.<br /></p>
+      broad_roi (float): <p>Return on ad spend (ROAS) measures how much revenue is generated by your ad relative to the cost of the ad. It is the
+      broad_cir (float): <p>The advertising cost of sales (ACOS) measures how much your ad costs relative to the revenue the ad generates. It is 
+      cr (float): <p>The conversion rate measures how often shoppers end up purchasing something from your shop after clicking on your ad.
+      cpc (float): <p>The cost per conversion is how much each conversion costs, on average. It is the amount spent on your ad divided by t
+      direct_order (int64): <p>The number of times shoppers purchased the advertised product within 7 days of them clicking on the ad.<br /></p>
+      direct_order_amount (int64): <p>The total quantity of the advertised product purchased by shoppers within 7 days of them clicking on the ad.<br /></p
+      direct_gmv (float): <p>The amount of sales revenue generated from shoppers purchasing the advertised product within 7 days of them clicking 
+      direct_roi (float): <p>The direct return on ad spend, or direct ROAS, measures how much revenue is generated from sales of the advertised pr
+      direct_cir (float): <p>The direct advertising cost of sales, or direct ACOS, measures how much your ad costs relative to the revenue generat
+      direct_cr (float): <p>The direct conversion rate measures how often shoppers end up purchasing the advertised product after clicking on the
+      cpdc (float): <p>The cost per direct conversion is how much each direct conversion costs, on average. It is the amount spent on your a
+
+## Response Sample
+
+```json
+{
+	"error": "",
+	"message": "",
+	"warning": "",
+	"request_id": "6f235f4a343e4feb8a9ed74c439f6663",
+	"response": [
+		{
+			"shop_id": 123,
+			"region": "SG",
+			"campaign_list": [
+				{
+					"campaign_id": 12121,
+					"ad_type": "auto",
+					"campaign_placement": "search",
+					"ad_name": "name",
+					"metrics_list": [
+						{
+							"date": "12-12-2023",
+							"impression": 111,
+							"clicks": 222,
+							"ctr": 12.23,
+							"expense": 11.22,
+							"broad_gmv": 1.2,
+							"broad_order": 100,
+							"broad_order_amount": 200,
+							"broad_roi": 2.3,
+							"broad_cir": 3.4,
+							"cr": 4.5,
+							"cpc": 5.6,
+							"direct_order": 999,
+							"direct_order_amount": 1111,
+							"direct_gmv": 12.23,
+							"direct_roi": 23.34,
+							"direct_cir": 34.45,
+							"direct_cr": 45.56,
+							"cpdc": 56.67
+						}
+					]
+				}
+			]
+		}
+	]
+}
+```
+
+## Request Sample (Java)
+
+```java
+Unirest.setTimeouts(0, 0);
+HttpResponse<String> response = Unirest.get("https://partner.uat.shopeemobile.com/api/v2/ads/get_product_campaign_daily_performance?access_token=access_token&campaign_id_list=11111%2C22222&end_date=19-03-2021&partner_id=partner_id&shop_id=shop_id&sign=sign&start_date=17-03-2021&timestamp=timestamp")
+.asString();
+```
+
+================ get_product_campaign_hourly_performance.md ================
+# v2.ads.get_product_campaign_hourly_performance
+
+method: GET  path: /api/v2/ads/get_product_campaign_hourly_performance
+
+## Request Parameters
+
+- performance_date (string) REQUIRED
+  sample: 17-07-2024
+  desc: <p>This is the parameter to indicate the start date of the time length of performance.<br /></p>
+- campaign_id_list (string) REQUIRED
+  sample: 11111,22222
+  desc: <p>The campaign ids (comma separated) you want to fetch the performance. (max 100)<br /></p>
+
+## Response Parameters
+
+error (string): <p>Error code, empty when no error returned<br /></p>
+message (string): <p>error description<br /></p>
+warning (string): <p>If some data cannot respond normally, set the warning<br /></p>
+request_id (string): <p>request id is unique for each request<br /></p>
+response (object[]): <p>response body<br /></p>
+  shop_id (int64): <p>Shopee's unique identifier for a shop<br /></p>
+  region (string): <p>The region where this Shop is under<br /></p>
+  campaign_list (object[]): <p>the list of campaign</p>
+    campaign_id (int64): <p>The unique identifier for a campaign<br /></p>
+    ad_type (string): <p>auto, manual<br /></p>
+    campaign_placement (string): <p>search, discovery, all<br /></p>
+    ad_name (string): <p>the name of each campaign</p>
+    metrics_list (object[]): <p>performance metric list</p>
+      hour (int32): <p>This is the parameter to indicate each hour the performance record belongs to.<br /></p>
+      date (string): <p>This is the parameter of the single date on which requestor wants to check the hourly performance<br /></p>
+      impression (int64): <p>The number of times shoppers see your ad.</p>
+      clicks (int64): <p>The number of times shoppers click on your ad. (Note: Shopee filters out repeated clicks from the same shopper that o
+      ctr (float): <p>The click-through rate (CTR) measures how often shoppers end up clicking on your ad after seeing it. It is the number
+      expense (float): <p>The amount spent on your ad.<br /></p>
+      broad_gmv (float): <p>The amount of sales revenue generated from shoppers purchasing products within 7 days of them clicking on your ad.<br
+      broad_order (int64): <p>The number of times shoppers purchased any product from your shop within 7 days of them clicking on your ad.<br /></p
+      broad_order_amount (int64): <p>The total quantity of products purchased by shoppers within 7 days of them clicking on your ad.<br /></p>
+      broad_roi (float): <p>Return on ad spend (ROAS) measures how much revenue is generated by your ad relative to the cost of the ad. It is the
+      broad_cir (float): <p>The advertising cost of sales (ACOS) measures how much your ad costs relative to the revenue the ad generates. It is 
+      cr (float): <p>The conversion rate measures how often shoppers end up purchasing something from your shop after clicking on your ad.
+      cpc (float): <p>The cost per conversion is how much each conversion costs, on average. It is the amount spent on your ad divided by t
+      direct_order (int64): <p>The number of times shoppers purchased the advertised product within 7 days of them clicking on the ad.<br /></p>
+      direct_order_amount (int64): <p>The total quantity of the advertised product purchased by shoppers within 7 days of them clicking on the ad.<br /></p
+      direct_gmv (float): <p>The amount of sales revenue generated from shoppers purchasing the advertised product within 7 days of them clicking 
+      direct_roi (float): <p>The direct return on ad spend, or direct ROAS, measures how much revenue is generated from sales of the advertised pr
+      direct_cir (float): <p>The direct advertising cost of sales, or direct ACOS, measures how much your ad costs relative to the revenue generat
+      direct_cr (float): <p>The direct conversion rate measures how often shoppers end up purchasing the advertised product after clicking on the
+      cpdc (float): <p>The cost per direct conversion is how much each direct conversion costs, on average. It is the amount spent on your a
+
+## Response Sample
+
+```json
+{
+	"error": "",
+	"message": "",
+	"warning": "",
+	"request_id": "6f235f4a343e4feb8a9ed74c439f6663",
+	"response": [
+		{
+			"shop_id": 123,
+			"region": "SG",
+			"campaign_list": [
+				{
+					"campaign_id": 12121,
+					"ad_type": "auto",
+					"campaign_placement": "search",
+					"ad_name": "name",
+					"metrics_list": [
+						{
+							"hour": 14,
+							"date": "12-12-2023",
+							"impression": 111,
+							"clicks": 222,
+							"ctr": 12.23,
+							"expense": 11.22,
+							"broad_gmv": 1.2,
+							"broad_order": 100,
+							"broad_order_amount": 200,
+							"broad_roi": 2.3,
+							"broad_cir": 3.4,
+							"cr": 4.5,
+							"cpc": 5.6,
+							"direct_order": 999,
+							"direct_order_amount": 1111,
+							"direct_gmv": 12.23,
+							"direct_roi": 23.34,
+							"direct_cir": 34.45,
+							"direct_cr": 45.56,
+							"cpdc": 56.67
+						}
+					]
+				}
+			]
+		}
+	]
+}
+```
+
+## Request Sample (Java)
+
+```java
+Unirest.setTimeouts(0, 0);
+HttpResponse<String> response = Unirest.get("https://partner.uat.shopeemobile.com/api/v2/ads/get_product_campaign_hourly_performance?access_token=access_token&campaign_id_list=11111%2C22222&partner_id=partner_id&performance_date=17-07-2024&shop_id=shop_id&sign=sign&timestamp=timestamp")
+.asString();
+```
+
+================ get_product_level_campaign_id_list.md ================
+# v2.ads.get_product_level_campaign_id_list
+
+method: GET  path: /api/v2/ads/get_product_level_campaign_id_list
+
+## Request Parameters
+
+- ad_type (string) REQUIRED
+  sample: all
+  desc: <p>Any of ["","all","auto","manual"]</p>
+- offset (int64) REQUIRED
+  sample: 0
+  desc: <p>offset</p>
+- limit (int64) REQUIRED
+  sample: 5000
+  desc: <p>limit</p>
+
+## Response Parameters
+
+error (string): <p>Error code, empty when no error returned<br /></p>
+message (string): <p>error description<br /></p>
+warning (string): <p>If some data cannot respond normally, set the warning<br /></p>
+request_id (string): <p>request id is unique for each request<br /></p>
+response (object): <p>response body<br /></p>
+  shop_id (int64): <p>Shopee's unique identifier for a shop.<br /></p>
+  region (string): <p>Region the shop belongs to</p>
+  has_next_page (boolean): <p>there are more campaigns on next page</p>
+  campaign_list (object[]): <p>the list of campaigns</p>
+    ad_type (string): <p>auto/manual</p>
+    campaign_id (int64): <p>the unique id per campaign</p>
+
+## Response Sample
+
+```json
+{
+	"error": "-",
+	"message": "-",
+	"warning": "-",
+	"request_id": "6f235f4a343e4feb8a9ed74c439f6663",
+	"response": {
+                "shop_id": 1234,
+		"region": "SG",
+		"has_next_page": true,
+		"campaign_list": [
+			{
+				"ad_type": "auto",
+                                "campaign_id": 1234
+			}
+		]
+	}
+}
+```
+
+## Request Sample (Java)
+
+```java
+Unirest.setTimeouts(0, 0);
+HttpResponse<String> response = Unirest.get("https://partner.uat.shopeemobile.com/api/v2/ads/get_product_level_campaign_id_list?access_token=access_token&ad_type=all&partner_id=partner_id&shop_id=shop_id&sign=sign&timestamp=timestamp")
+.asString();
+```
+
+================ get_product_level_campaign_setting_info.md ================
+# v2.ads.get_product_level_campaign_setting_info
+
+method: GET  path: /api/v2/ads/get_product_level_campaign_setting_info
+
+## Request Parameters
+
+- info_type_list (string) REQUIRED
+  sample: 1,2,3,4
+  desc: <p>Info type values: 1.Common Info 2.Manual Bidding Info 3.Auto Bidding Info 4.Auto Product Ads Info</p>
+- campaign_id_list (string) REQUIRED
+  sample: 11111,22222,33333
+  desc: <p>list of campaign ids comma separated (max 100 campaign ids)</p>
+
+## Response Parameters
+
+error (string): <p>Error code, empty when no error returned<br /></p>
+message (string): <p>error description<br /></p>
+warning (string): <p>If some data cannot respond normally, set the warning<br /></p>
+request_id (string): <p>request id is unique for each request<br /></p>
+response (object): <p>response body<br /></p>
+  shop_id (int64): <p>Shopee's unique identifier for a shop.<br /></p>
+  region (string): <p>Region the shop belongs to</p>
+  campaign_list (object[]): <p>-</p>
+    campaign_id (int64): <p>The unique ID per campaign</p>
+    common_info (object): <p>common_info body</p>
+      ad_type (string): <p>auto, manual<br /></p>
+      ad_name (string): <p>the name of each ad</p>
+      campaign_status (string): <p>ongoing, scheduled, ended, paused, deleted, closed<br /></p>
+      bidding_method (string): <p>auto, manual<br /></p>
+      campaign_placement (string): <p>search, discovery, all<br /></p>
+      campaign_budget (float): <p>The budget per campaign. Please kindly note that if the campaign budget = 0, it means the budget set for this campaig
+      campaign_duration (object): <p>the duration per campaign</p>
+        start_time (int64): <p>The start date for each campaign. please kindly note that if this campaign is no end date, please pass today's date a
+        end_time (int64): <p>the end date per campaign. please kindly note that if it's no limit, so you don't need pass anything and if it's unli
+      item_id_list (int64[]): <p>List of unique identifiers for all products under this campaign. If the campaign is using auto product selection it c
+    manual_bidding_info (object): <p>manual bidding info</p>
+      enhanced_cpc (boolean): <p>Enhanced CPC functionality&nbsp;</p>
+      selected_keywords (object[]): <p>selected keywords</p>
+        keyword (string): <p>bid keywords for each campaign with search placement</p>
+        status (string): <p>deleted, normal, reserved, blacklist&nbsp;<br /></p>
+        match_type (string): <p>exact, broad<br /></p>
+        bid_price_per_click (float): <p>the bid price&nbsp;</p>
+      discovery_ads_locations (object[]): <p>the location settings&nbsp;</p>
+        location (string): <p>daily_discover, you_may_also_like<br /></p>
+        status (string): <p>toggle on or toggle off</p>
+        bid_price (float): <p>bid price&nbsp;</p>
+    auto_bidding_info (object): <p>bidding info</p>
+      roas_target (float): <p>the ROAS target for each campaign with auto bidding</p>
+    auto_product_ads_info (object[]): <p>selected products info</p>
+      product_name (string): <p>the name of product</p>
+      status (string): <p>learning, ongoing, paused, ended, unavailable<br /></p>
+      item_id (int64): <p>Unique identifier for the product.</p>
+
+## Response Sample
+
+```json
+{
+	"error": "-",
+	"message": "-",
+	"warning": "-",
+	"request_id": "6f235f4a343e4feb8a9ed74c439f6663",
+	"response": {
+		"shop_id": 121212,
+		"region": "SG",
+		"campaign_list": [
+			{
+				"campaign_id": 11111,
+				"common_info": {
+					"ad_type": "auto",
+					"ad_name": "name",
+					"campaign_status": "ongoing",
+					"bidding_method": "auto",
+					"campaign_placement": "all",
+					"campaign_budget": 12.5,
+					"campaign_duration": {
+						"start_time": 1234567890,
+						"end_time": 0
+					},
+                                       "item_id_list": [1]
+				},
+				"manual_bidding_info": {
+					"enhanced_cpc": true,
+					"selected_keywords": [
+						{
+							"keyword": "keyword",
+							"status": "deleted",
+							"match_type": "exact",
+							"bid_price_per_click": 10.5
+						}
+					],
+					"discovery_ads_locations": [
+						{
+							"location": "daily_discover",
+							"status": "active",
+							"bid_price": 11.5
+						}
+					]
+				},
+				"auto_bidding_info": {
+					"roas_target": 6.5
+				},
+				"auto_product_ads_info": [
+					{
+						"product_name": "name1",
+						"status": "learning",
+						"item_id": 1
+					}
+				]
+			}
+		]
+	}
+}
+```
+
+## Request Sample (Java)
+
+```java
+Unirest.setTimeouts(0, 0);
+HttpResponse<String> response = Unirest.get("https://partner.uat.shopeemobile.com/api/v2/ads/get_product_level_campaign_setting_info?access_token=access_token&campaign_id_list=11111%2C22222%2C33333&info_type_list=1%2C2%2C3%2C4&partner_id=partner_id&shop_id=shop_id&sign=sign&timestamp=timestamp")
+.asString();
+```
+
+================ get_product_recommended_roi_target.md ================
+# v2.ads.get_product_recommended_roi_target
+
+method: GET  path: /api/v2/ads/get_product_recommended_roi_target
+
+## Request Parameters
+
+- reference_id (string) REQUIRED
+  sample: asdf-1234-qwerty
+  desc: <p>A random string used to prevent duplicate ads. If an ads is created successfully, subsequent requests using the same reference id will fail - in th
+- item_id (int32) REQUIRED
+  sample: 112233
+  desc: <p>Unique identifier for a product.</p>
+
+## Response Parameters
+
+error (string): <p>Error code, empty when no error returned</p>
+message (string): <p>Error description.</p>
+warning (string): <p>This field is set if some data cannot respond normally.</p>
+request_id (string): <p>Unique identifier for each request.&nbsp;</p>
+response (object): <p>Response body.</p>
+  lower_bound (object): <pre><span style="font-family:Roboto, &quot;Helvetica Neue&quot;, Helvetica, &quot;Droid Sans&quot;, Arial, sans-serif;"
+    value (float): <p>The ROI target value.</p>
+    percentile (int32): <p>Competitiveness over similar ads.<br /></p>
+  exact (object): <p><span style="font-size:14px;">Mid-level recommendation&nbsp;</span></p><p><span style="font-size:14px;">e.g., value=5
+    value (float): <p>The ROI target value.</p>
+    percentile (int32): <p>Competitiveness over similar ads.</p>
+  upper_bound (object): <p>Higher bound recommendation.</p><p>e.g., value=10.8 and percentile=20 mean that setting an ROI target of 10.8 makes t
+    value (float): <p>The ROI target value.</p>
+    percentile (int32): <p>Competitiveness over similar ads.</p>
+
+## Response Sample
+
+```json
+{
+    "error": "",
+    "message": "",
+    "request_id": "e3e3e7f327774e57cc0b80c5b9288d01",
+    "response": {
+        "exact": {
+            "percentile": 50,
+            "value": 8.7
+        },
+        "lower_bound": {
+            "percentile": 80,
+            "value": 5.9
+        },
+        "upper_bound": {
+            "percentile": 20,
+            "value": 10.6
+        }
+    },
+    "warning": ""
+}
+```
+
+## Request Sample (Java)
+
+```java
+Unirest.setTimeouts(0, 0);
+HttpResponse<String> response = Unirest.get("https://partner.test.shopeemobile.com/api/v2/ads/get_product_recommended_roi_target?access_token=access_token&item_id=112233&partner_id=partner_id&reference_id=asdf-1234-qwerty&shop_id=shop_id&sign=sign&timestamp=timestamp")
+.asString();
+```
+
+================ get_recommended_item_list.md ================
+# v2.ads.get_recommended_item_list
+
+method: GET  path: /api/v2/ads/get_recommended_item_list
+
+## Request Parameters
+
+
+## Response Parameters
+
+error (string): <p>Error code, empty when no error returned<br /></p>
+message (string): <p>error description<br /></p>
+warning (string): <p>If some data cannot respond normally, set the warning<br /></p>
+request_id (string): <p>request id is unique for each request<br /></p>
+response (object[]): <p>response body<br /></p>
+  item_id (int32): <p>Recommended SKU's item id<br /></p>
+  item_status_list (string[]): <p>This is param to indicate the status of items, so sellers can know whether an item is eligible for ads or not.<br /><
+  sku_tag_list (string[]): <p>The&nbsp;corresponding tag (or tags) that belong to item_id, sequences follow as best selling&gt;best ROI&gt;top sear
+  ongoing_ad_type_list (string[]): <p>Current status of the ad on this item. For example- no ongoing promotion, search ads, discovery ads, boost ads<br /><
+
+## Response Sample
+
+```json
+{
+	"request_id": "6f235f4a343e4feb8a9ed74c439f6663",
+	"response": [
+		{
+			"item_id": 1234,
+			"item_status_list": [
+				"blocked"
+			],
+			"sku_tag_list": [
+				"best selling"
+			],
+			"ongoing_ad_type_list": [
+				"search ads",
+				"discovery ads"
+			]
+		}
+	]
+}
+```
+
+## Request Sample (Java)
+
+```java
+Unirest.setTimeouts(0, 0);
+HttpResponse<String> response = Unirest.get("https://open.admin.uat.shopee.io/api/v2/ads/get_rcmd_item_list?access_token=access_token&partner_id=partner_id&shop_id=12312&sign=sign&timestamp=timestamp")
+.asString();
+```
+
+================ get_recommended_keyword_list.md ================
+# v2.ads.get_recommended_keyword_list
+
+method: GET  path: /api/v2/ads/get_recommended_keyword_list
+
+## Request Parameters
+
+- item_id (int32) REQUIRED
+  sample: 1111
+  desc: <p>Shopee's unique identifier for an item.<br /></p>
+- input_keyword (string) REQUIRED
+  sample: keyword
+  desc: <p>The keyword seller typed in the manually add keyword window.<br /></p>
+
+## Response Parameters
+
+error (string): <p>Error code, empty when no error returned<br /></p>
+message (string): <p>error description<br /></p>
+warning (string): <p>If some data cannot respond normally, set the warning<br /></p>
+request_id (string): <p>request id is unique for each request<br /></p>
+response (object): <p>response body<br /></p>
+  item_id (int32): <p>Shopee's unique identifier for an item.<br /></p>
+  input_keyword (string): <p>The keyword seller typed in the manually add keyword window.<br /></p>
+  suggested_keywords (object[]): <p>Suggested keywords recommended from product.<br /></p>
+    keyword (string): <p>Keyword value</p><p>(Only return the highly recommended keywords, will be sightly different from Seller Center)</p>
+    quality_score (int32): <p>This is a measure of how attractive your ad is and its relevance to the keyword. The higher the quality score, the hi
+    search_volume (int32): <p>The number of times the keyword has been searched on Shopee in the last 30 days. The larger the search volume, the mo
+    suggested_bid (float): <p>This is bid price suggested by Shopee algorithm for the keyword in local currency.<br /></p>
+
+## Response Sample
+
+```json
+{
+	"request_id": "6f235f4a343e4feb8a9ed74c439f6663",
+	"response": {
+		"item_id": 1111,
+		"input_keyword": "keyword",
+		"suggested_keywords": [
+			{
+				"keyword": "keyword",
+				"quality_score": 8,
+				"search_volume": 1234,
+				"suggested_bid": 12.34
+			}
+		]
+	}
+}
+```
+
+## Request Sample (Java)
+
+```java
+Unirest.setTimeouts(0, 0);
+HttpResponse<String> response = Unirest.get("https://open.admin.uat.shopee.io/api/v2/ads/get_keyword_rcmd_keyword?access_token=access_token&input_keyword=keyword&item_id=1111&partner_id=partner_id&shop_id=12312&sign=sign&timestamp=timestamp")
+.asString();
+```
+
+================ get_shop_toggle_info.md ================
+# v2.ads.get_shop_toggle_info
+
+method: GET  path: /api/v2/ads/get_shop_toggle_info
+
+## Request Parameters
+
+
+## Response Parameters
+
+error (string): <p>Error code, empty when no error returned<br /></p>
+message (string): <p>error description<br /></p>
+warning (string): <p>If some data cannot respond normally, set the warning<br /></p>
+request_id (string): <p>request id is unique for each request<br /></p>
+response (object): <p>response body<br /></p>
+  data_timestamp (timestamp): <p>Timestamp of data in response<br /></p>
+  auto_top_up (boolean): <p>auto_top_up toggle on/off<br /></p>
+  campaign_surge (boolean): <p>campaign_surge toggle on/off<br /></p>
+
+## Response Sample
+
+```json
+{
+	"request_id": "6f235f4a343e4feb8a9ed74c439f6663",
+	"response": {
+		"data_timestamp": 1689052069,
+		"auto_top_up": true,
+		"campaign_surge": false
+	}
+}
+```
+
+## Request Sample (Java)
+
+```java
+Unirest.setTimeouts(0, 0);
+HttpResponse<String> response = Unirest.get("https://open.admin.uat.shopee.io/api/v2/ads/get_shop_toggle_info?access_token=access_token&partner_id=partner_id&shop_id=12312&sign=sign&timestamp=timestamp")
+.asString();
+```
+
+================ get_total_balance.md ================
+# v2.ads.get_total_balance
+
+method: GET  path: /api/v2/ads/get_total_balance
+
+## Request Parameters
+
+
+## Response Parameters
+
+error (string): <p>Error code, empty when no error returned<br /></p>
+message (string): <p>error description<br /></p>
+warning (string): <p>If some data cannot respond normally, set the warning<br /></p>
+request_id (string): <p>request id is unique for each request<br /></p>
+response (object): <p>response body<br /></p>
+  data_timestamp (timestamp): <p>This is param to indicate the time of the snapshot of total balance<br /></p>
+  total_balance (float): <p>This is seller's ads credit balance, including paid credits and free credits.<br /></p>
+
+## Response Sample
+
+```json
+{
+	"request_id": "6f235f4a343e4feb8a9ed74c439f6663",
+	"error": "",
+	"response": {
+		"data_timestamp": 1689052069,
+		"total_balance": 123.55
+	}
+}
+```
+
+## Request Sample (Java)
+
+```java
+Unirest.setTimeouts(0, 0);
+HttpResponse<String> response = Unirest.get("https://open.admin.uat.shopee.io/api/v2/ads/get_total_balance?access_token=access_token&partner_id=partner_id&shop_id=12312&sign=sign&timestamp=timestamp")
+.asString();
+```
+
+================ list_gms_user_deleted_item.md ================
+# v2.ads.list_gms_user_deleted_item
+
+method: POST  path: /api/v2/ads/list_gms_user_deleted_item
+
+## Request Parameters
+
+- offset (int32) REQUIRED
+  sample: 100
+  desc: <p>Specifies the starting point, or the number of records to skip. Default is 0.</p>
+- limit (int32) REQUIRED
+  sample: 100
+  desc: <p>Specifies the maximum number of records to show. Default is 50. Maximum is 100.<br /></p>
+
+## Response Parameters
+
+error (string): 
+message (string): 
+warning (string): 
+request_id (string): 
+response (object): 
+  campaign_id (int64): <p>GMS Campaign ID</p>
+  item_id_list (int64[]): <p>List of Item IDs</p>
+  total (int64): <p>Total number of Item IDs</p>
+  has_next_page (boolean): <p>Indicate that there are more item IDs.</p>
+
+## Response Sample
+
+```json
+{
+	"error": "Indicate error type if hit error. Empty if no error happened.",
+	"message": "Indicate error details if hit error. Empty if no error happened.",
+	"warning": "Indicate warning details if hit warning. Empty if no warning happened.",
+	"request_id": "The identifier for an API request for error tracking.",
+	"response": {
+		"campaign_id": 12412412,
+		"item_id_list": [
+			112321324,
+			122323241,
+			2232142
+		],
+		"total": 200
+	}
+}
+```
+
+## Request Sample (Java)
+
+```java
+Unirest.setTimeouts(0, 0);
+HttpResponse<String> response = Unirest.post("https://partner.shopeemobile.com/api/v2/ads/list_gms_user_deleted_item?access_token=access_token&partner_id=partner_id&shop_id=shop_id&sign=sign&timestamp=timestamp")
+.header("Content-Type","application/json")
+.body("{
+   \"limit\": 100,
+   \"offset\": 100
+}")
+.asString();
+```

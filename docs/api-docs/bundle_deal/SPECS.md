@@ -1,0 +1,10 @@
+- v2.bundle_deal.add_bundle_deal | POST /api/v2/bundle_deal/add_bundle_deal | req=10 respTop=1 | spec 3650B
+- v2.bundle_deal.add_bundle_deal_item | POST /api/v2/bundle_deal/add_bundle_deal_item | req=2 respTop=2 | spec 1653B
+- v2.bundle_deal.delete_bundle_deal | POST /api/v2/bundle_deal/delete_bundle_deal | req=1 respTop=1 | spec 803B
+- v2.bundle_deal.delete_bundle_deal_item | POST /api/v2/bundle_deal/delete_bundle_deal_item | req=2 respTop=2 | spec 1540B
+- v2.bundle_deal.end_bundle_deal | POST /api/v2/bundle_deal/end_bundle_deal | req=1 respTop=1 | spec 807B
+- v2.bundle_deal.get_bundle_deal | GET /api/v2/bundle_deal/get_bundle_deal | req=1 respTop=6 | spec 3102B
+- v2.bundle_deal.get_bundle_deal_item | GET /api/v2/bundle_deal/get_bundle_deal_item | req=1 respTop=2 | spec 1134B
+- v2.bundle_deal.get_bundle_deal_list | GET /api/v2/bundle_deal/get_bundle_deal_list | req=3 respTop=2 | spec 3594B
+- v2.bundle_deal.update_bundle_deal | POST /api/v2/bundle_deal/update_bundle_deal | req=11 respTop=6 | spec 4905B
+- v2.bundle_deal.update_bundle_deal_item | POST /api/v2/bundle_deal/update_bundle_deal_item | req=2 respTop=2 | spec 1675B

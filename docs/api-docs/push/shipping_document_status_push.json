@@ -1,0 +1,32 @@
+{
+  "update_logs": [
+    {
+      "ctime": 1673513547,
+      "description": "New Push"
+    }
+  ],
+  "push_api": {
+    "push_category_id": 1001,
+    "push_content": "{\"content\":\"<pre><code class=\\\"java hljs\\\">{\\\"data\\\": {\\\"ordersn\\\":\\\"201118BCKPJQQ8\\\",\\\"package_number\\\":\\\"2485710696837122445\\\",\\\"status\\\":\\\"READY\\\"},\\\"shop_id\\\":296363855,\\\"code\\\":15,\\\"timestamp\\\":1660123089}</code></pre><p>&nbsp;</p><p>&nbsp;</p>\",\"raw_content\":[{\"attributes\":{\"language\":\"java\"},\"name\":\"codeBlock\",\"children\":[{\"data\":\"{\\\"data\\\": {\\\"ordersn\\\":\\\"201118BCKPJQQ8\\\",\\\"package_number\\\":\\\"2485710696837122445\\\",\\\"status\\\":\\\"READY\\\"},\\\"shop_id\\\":296363855,\\\"code\\\":15,\\\"timestamp\\\":1660123089}\"}]},{\"name\":\"paragraph\"},{\"name\":\"paragraph\"}]}",
+    "app_rules": [
+      1,
+      2,
+      3,
+      5,
+      18
+    ],
+    "retry_strategy": [
+      300,
+      1800,
+      10800
+    ],
+    "mtime": 1680588125,
+    "push_api_id": 17,
+    "push_timeout": 3,
+    "push_code": 15,
+    "push_params": "[{\"description\":\"<p>Main Push message data.<br /></p>\",\"name\":\"data\",\"sample\":\"\",\"type\":\"object\",\"required\":null,\"key\":\"GHGeZnK\",\"children\":[{\"description\":\"<p>Shopee's unique identifier for an order.<br /></p>\",\"name\":\"order_sn\",\"sample\":\"201118BCKPJQQ8\",\"type\":\"string\",\"required\":null,\"key\":\"ZcwywwY\"},{\"description\":\"<p>Shopee's unique identifier for the package under an order.<br /></p>\",\"name\":\"package_number\",\"sample\":\"2485710696837122445\",\"type\":\"string\",\"required\":null,\"key\":\"BmYzKH\"},{\"description\":\"<p>The status of the shipping document generation.<br /></p><p>-READY</p><p>-FAILED</p>\",\"name\":\"status\",\"sample\":\"READY\",\"type\":\"string\",\"required\":null,\"key\":\"SQHMSFQ\"}]},{\"description\":\"<p>Shopee's unique identifier for a shop.&nbsp;Required param for most APIs.<br /></p>\",\"name\":\"shop_id\",\"sample\":\"296363855\",\"type\":\"int\",\"required\":null,\"key\":\"bHthhRW\"},{\"description\":\"<p>Shopee's unique identifier for a push notification.<br /></p>\",\"name\":\"code\",\"sample\":\"15\",\"type\":\"int\",\"required\":null,\"key\":\"hTQMePw\"},{\"description\":\"<p>This is to indicate the timestamp of the request.<br /></p>\",\"name\":\"timestamp\",\"sample\":\"1660123089\",\"type\":\"timestamp\",\"required\":null,\"key\":\"rfzeBE\"}]",
+    "push_guarantee": 0,
+    "description": "shipping_document_status_push",
+    "push_api_name": "shipping_document_status_push"
+  }
+}

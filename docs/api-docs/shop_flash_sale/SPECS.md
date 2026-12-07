@@ -1,0 +1,11 @@
+- v2.shop_flash_sale.add_shop_flash_sale_items | POST /api/v2/shop_flash_sale/add_shop_flash_sale_items | req=2 respTop=1 | spec 2603B
+- v2.shop_flash_sale.create_shop_flash_sale | POST /api/v2/shop_flash_sale/create_shop_flash_sale | req=1 respTop=3 | spec 1054B
+- v2.shop_flash_sale.delete_shop_flash_sale | POST /api/v2/shop_flash_sale/delete_shop_flash_sale | req=1 respTop=3 | spec 983B
+- v2.shop_flash_sale.delete_shop_flash_sale_items | POST /api/v2/shop_flash_sale/delete_shop_flash_sale_items | req=2 respTop=1 | spec 1161B
+- v2.shop_flash_sale.get_item_criteria | GET /api/v2/shop_flash_sale/get_item_criteria | req=0 respTop=3 | spec 2397B
+- v2.shop_flash_sale.get_shop_flash_sale | GET /api/v2/shop_flash_sale/get_shop_flash_sale | req=1 respTop=8 | spec 1427B
+- v2.shop_flash_sale.get_shop_flash_sale_items | GET /api/v2/shop_flash_sale/get_shop_flash_sale_items | req=3 respTop=3 | spec 6056B
+- v2.shop_flash_sale.get_shop_flash_sale_list | GET /api/v2/shop_flash_sale/get_shop_flash_sale_list | req=5 respTop=1 | spec 6252B
+- v2.shop_flash_sale.get_time_slot_id | GET /api/v2/shop_flash_sale/get_time_slot_id | req=2 respTop=3 | spec 1852B
+- v2.shop_flash_sale.update_shop_flash_sale | POST /api/v2/shop_flash_sale/update_shop_flash_sale | req=2 respTop=3 | spec 1128B
+- v2.shop_flash_sale.update_shop_flash_sale_items | POST /api/v2/shop_flash_sale/update_shop_flash_sale_items | req=2 respTop=1 | spec 3307B

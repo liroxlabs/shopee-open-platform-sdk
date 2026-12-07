@@ -1,0 +1,1 @@
+get_shops_by_partner,get_merchants_by_partner,get_access_token,refresh_access_token,get_token_by_resend_code,get_shopee_ip_ranges

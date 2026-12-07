@@ -1,0 +1,37 @@
+{
+  "update_logs": [
+    {
+      "ctime": 1692019537,
+      "description": "Shopee now support buyer to raise return& refund after order completed, for order_status_push add new field \"completed_scenario\" to indicate which COMPLETED status order is in.\n\n"
+    },
+    {
+      "ctime": 1660830511,
+      "description": "New Push Mechanism"
+    }
+  ],
+  "push_api": {
+    "push_category_id": 1001,
+    "push_content": "{\"content\":\"<pre><code class=\\\"json hljs\\\">{\\\"data\\\":{\\\"items\\\":[],\\\"ordersn\\\":\\\"220810QSK8S7BX\\\",\\\"status\\\":\\\"PROCESSED\\\",\\\"completed_scenario\\\":\\\"\\\",\\\"update_time\\\":1660123127},\\\"shop_id\\\":727720655,\\\"code\\\":3,\\\"timestamp\\\":1660123127}</code></pre>\",\"raw_content\":[{\"attributes\":{\"language\":\"json\"},\"name\":\"codeBlock\",\"children\":[{\"data\":\"{\\\"data\\\":{\\\"items\\\":[],\\\"ordersn\\\":\\\"220810QSK8S7BX\\\",\\\"status\\\":\\\"PROCESSED\\\",\\\"completed_scenario\\\":\\\"\\\",\\\"update_time\\\":1660123127},\\\"shop_id\\\":727720655,\\\"code\\\":3,\\\"timestamp\\\":1660123127}\"}]}]}",
+    "app_rules": [
+      1,
+      2,
+      3,
+      5,
+      8,
+      18
+    ],
+    "retry_strategy": [
+      300,
+      1800,
+      10800
+    ],
+    "mtime": 1692019538,
+    "push_api_id": 1,
+    "push_timeout": 3,
+    "push_code": 3,
+    "push_params": "[{\"description\":\"<p>Main Push message data<br /></p>\",\"name\":\"data\",\"sample\":\"\",\"type\":\"object\",\"required\":null,\"key\":\"EWMYFWx\",\"children\":[{\"description\":\"<p>Return by default. Shopee's unique identifier for an order.<br /></p>\",\"name\":\"ordersn\",\"sample\":\"220810QSK8S7BX\",\"type\":\"string\",\"required\":null,\"key\":\"kdbKTTk\"},{\"description\":\"<p>Return by default. Enumerated type that defines the current status of the order.<br /></p>\",\"name\":\"status\",\"sample\":\"PROCESSED\",\"type\":\"string\",\"required\":null,\"key\":\"THsTbKC\"},{\"description\":\"<p>To indicate which COMPLETED status order is in.<br /></p><p><br /></p><p>NORMAL:&nbsp;The order has been completed.<br /></p><p><br /></p><p>RRAOC:&nbsp;The whole RRAOC (raise return&amp;refund after order completed) progress has been completed.<br /></p>\",\"name\":\"completed_scenario\",\"sample\":\"NORMAL\",\"type\":\"string\",\"required\":null,\"key\":\"dtPwjyC\"},{\"description\":\"<p>Return by default. Timestamp that indicates the last time that there was a change in value of order, such as order status changed from 'Paid' to 'Completed'.<br /></p>\",\"name\":\"update_time\",\"sample\":\"1660123127\",\"type\":\"timestamp\",\"required\":null,\"key\":\"CTRJGTt\"}]},{\"description\":\"<p>Shopee's unique identifier for a shop. Required param for most APIs.<br /></p>\",\"name\":\"shop_id\",\"sample\":\"727720655\",\"type\":\"int\",\"required\":null,\"key\":\"MiYERNs\"},{\"description\":\"<p>Shopee's unique identifier for a push notification.<br /></p>\",\"name\":\"code\",\"sample\":\"3\",\"type\":\"int\",\"required\":null,\"key\":\"tsSKKQD\"},{\"description\":\"<p>Timestamp that indicates the message was sent.<br /></p>\",\"name\":\"timestamp\",\"sample\":\"1660123127\",\"type\":\"timestamp\",\"required\":null,\"key\":\"TPcPwhF\"}]",
+    "push_guarantee": 0,
+    "description": "Get notified immediately on all order status updates. This includes order cancellations that occur before shipping, so that you can take the necessary steps in time.",
+    "push_api_name": "order_status_push"
+  }
+}

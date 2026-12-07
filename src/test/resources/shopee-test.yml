@@ -1,0 +1,12 @@
+shopee:
+  partner-id: 80001
+  partner-key: classpath-key
+  host: international
+  auto-refresh-tokens: true
+  # no token-store configured: tokens come from this file only
+  shops:
+    - name: cs-shop
+      shop-id: 555
+      site: international
+      access-token: t-cs
+      refresh-token: r-cs

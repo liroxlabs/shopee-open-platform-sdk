@@ -1,0 +1,1 @@
+receive_installation_order,validate_installation_otp_code

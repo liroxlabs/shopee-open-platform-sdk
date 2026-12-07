@@ -1,0 +1,9 @@
+- v2.shop.get_authorised_reseller_brand | GET /api/v2/shop/get_authorised_reseller_brand | req=2 respTop=4 | spec 2169B
+- v2.shop.get_br_shop_onboarding_info | GET /api/v2/shop/get_br_shop_onboarding_info | req=0 respTop=17 | spec 4849B
+- v2.shop.get_profile | GET /api/v2/shop/get_profile | req=0 respTop=4 | spec 1354B
+- v2.shop.get_shop_holiday_mode | GET /api/v2/shop/get_shop_holiday_mode | req=0 respTop=7 | spec 1755B
+- v2.shop.get_shop_info | GET /api/v2/shop/get_shop_info | req=0 respTop=0 | spec 3712B
+- v2.shop.get_shop_notification | GET /api/v2/shop/get_shop_notification | req=2 respTop=0 | spec 1199B
+- v2.shop.get_warehouse_detail | GET /api/v2/shop/get_warehouse_detail | req=1 respTop=14 | spec 2807B
+- v2.shop.set_shop_holiday_mode | POST /api/v2/shop/set_shop_holiday_mode | req=5 respTop=1 | spec 2099B
+- v2.shop.update_profile | POST /api/v2/shop/update_profile | req=3 respTop=3 | spec 1202B

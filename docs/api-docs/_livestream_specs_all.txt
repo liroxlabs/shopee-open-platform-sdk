@@ -1,0 +1,1450 @@
+
+================ add_item_list.md ================
+# v2.livestream.add_item_list
+
+method: POST  path: /api/v2/livestream/add_item_list
+
+## Request Parameters
+
+- session_id (int64) REQUIRED
+  sample: 6236215
+  desc: <p>The identifier of livestream session.</p>
+- item_list (object[]) REQUIRED
+  desc: <p>The list of item to add.</p>
+    - item_id (int64) REQUIRED
+      sample: 2312
+      desc: <p>Shopee's unique identifier for an item.</p>
+    - shop_id (int64) REQUIRED
+      sample: 321
+      desc: <p>The shop id of this item.</p>
+
+## Response Parameters
+
+error (string): <p>Indicate error type if hit error. Empty if no error happened.</p>
+message (string): <p>Indicate error details if hit error. Empty if no error happened.</p>
+request_id (string): <p>The identifier for an API request for error tracking.</p>
+response (object): <p>Detail informations you are querying.</p>
+
+## Response Sample
+
+```json
+{
+	"error": "-",
+	"message": "-",
+	"request_id": "ae9e59cf358b59d7f940552176cb9d01",
+	"response": {}
+}
+```
+
+## Request Sample (Java)
+
+```java
+Unirest.setTimeouts(0, 0);
+HttpResponse<String> response = Unirest.post("https://partner.shopeemobile.com/api/v2/livestream/add_item_list?access_token=access_token&partner_id=partner_id&sign=sign&timestamp=timestamp&user_id=user_id")
+.header("Content-Type","application/json")
+.body("{
+   \"item_list\": [
+      {
+         \"item_id\": 2312,
+         \"shop_id\": 321
+      }
+   ],
+   \"session_id\": 6236215
+}")
+.asString();
+```
+
+================ apply_item_set.md ================
+# v2.livestream.apply_item_set
+
+method: POST  path: /api/v2/livestream/apply_item_set
+
+## Request Parameters
+
+- session_id (int64) REQUIRED
+  sample: 6236215
+  desc: <p>The identifier of livestream session.</p>
+- item_set_ids (int64[]) REQUIRED
+  sample: [1,2,3]
+  desc: <p>List of item set id to apply.</p>
+
+## Response Parameters
+
+error (string): <p>Indicate error type if hit error. Empty if no error happened.</p>
+message (string): <p>Indicate error details if hit error. Empty if no error happened.</p>
+request_id (string): <p>The identifier for an API request for error tracking.</p>
+response (object): <p>Detail informations you are querying.</p>
+
+## Response Sample
+
+```json
+{
+	"error": "",
+	"message": "",
+	"request_id": "ae9e59cf358b59d7f940552176cb9d01",
+	"response": {}
+}
+```
+
+## Request Sample (Java)
+
+```java
+Unirest.setTimeouts(0, 0);
+HttpResponse<String> response = Unirest.post("https://partner.shopeemobile.com/api/v2/livestream/apply_item_set?access_token=access_token&partner_id=partner_id&sign=sign&timestamp=timestamp&user_id=user_id")
+.header("Content-Type","application/json")
+.body("{
+   \"item_set_ids\": [
+      1,
+      2,
+      3
+   ],
+   \"session_id\": 6236215
+}")
+.asString();
+```
+
+================ ban_user_comment.md ================
+# v2.livestream.ban_user_comment
+
+method: POST  path: /api/v2/livestream/ban_user_comment
+
+## Request Parameters
+
+- session_id (int64) REQUIRED
+  sample: 6236215
+  desc: <p>The identifier of livestream session.</p>
+- ban_user_id (int64) REQUIRED
+  sample: 2
+  desc: <p>The user id that will be banned from posting comments.</p>
+
+## Response Parameters
+
+error (string): <p>Indicate error type if hit error. Empty if no error happened.</p>
+message (string): <p>Indicate error details if hit error. Empty if no error happened.</p>
+request_id (string): <p>The identifier for an API request for error tracking.</p>
+response (object): <p>Detail informations you are querying.</p>
+
+## Response Sample
+
+```json
+{
+	"error": "",
+	"message": "",
+	"request_id": "ae9e59cf358b59d7f940552176cb9d01",
+	"response": {}
+}
+```
+
+## Request Sample (Java)
+
+```java
+Unirest.setTimeouts(0, 0);
+HttpResponse<String> response = Unirest.post("https://partner.shopeemobile.com/api/v2/livestream/ban_user_comment?access_token=access_token&partner_id=partner_id&sign=sign&timestamp=timestamp&user_id=user_id")
+.header("Content-Type","application/json")
+.body("{
+   \"ban_user_id\": 2,
+   \"session_id\": 6236215
+}")
+.asString();
+```
+
+================ create_session.md ================
+# v2.livestream.create_session
+
+method: POST  path: /api/v2/livestream/create_session
+
+## Request Parameters
+
+- title (string) REQUIRED
+  sample: test livestream
+  desc: <p>The title of livestream session, cannot exceed 200 characters.</p>
+- description (string) REQUIRED
+  sample: test
+  desc: <p>The description of livestream session, cannot exceed 200 characters.</p>
+- cover_image_url (string) REQUIRED
+  sample: https://cf.shopee.sg/file/id-11134104-7r98o-m9pq7jw2cdhx5e
+  desc: <p>The cover image URL of livestream session.</p><p>Please call the v2.livestream.upload_image to upload the cover image file and get the cover_image_
+- is_test (boolean) REQUIRED
+  sample: false
+  desc: <p>Indicate whether the livestream session is for testing purpose only.</p>
+
+## Response Parameters
+
+error (string): <p>Indicate error type if hit error. Empty if no error happened.<br /></p>
+message (string): <p>Indicate error details if hit error. Empty if no error happened.<br /></p>
+request_id (string): <p>The identifier for an API request for error tracking.<br /></p>
+response (object): <p>Detail informations you are querying.</p>
+  session_id (int64): <p>The identifier of livestream session.</p>
+
+## Response Sample
+
+```json
+{
+	"error": "",
+	"message": "",
+	"request_id": "e3e3e7f3360690a5b55f0689f8a4e801",
+	"response": {
+		"session_id": 636732
+	}
+}
+```
+
+## Request Sample (Java)
+
+```java
+Unirest.setTimeouts(0, 0);
+HttpResponse<String> response = Unirest.post("https://partner.shopeemobile.com/api/v2/livestream/create_session?access_token=access_token&partner_id=partner_id&sign=sign&timestamp=timestamp&user_id=user_id")
+.header("Content-Type","application/json")
+.body("{
+   \"cover_image_url\": \"https://cf.shopee.sg/file/id-11134104-7r98o-m9pq7jw2cdhx5e\",
+   \"description\": \"test\",
+   \"is_test\": false,
+   \"title\": \"test livestream\"
+}")
+.asString();
+```
+
+================ delete_item_list.md ================
+# v2.livestream.delete_item_list
+
+method: POST  path: /api/v2/livestream/delete_item_list
+
+## Request Parameters
+
+- session_id (int64) REQUIRED
+  sample: 6236215
+  desc: <p>The identifier of livestream session.</p>
+- item_list (object[]) REQUIRED
+  desc: <p>The list of item to delete.</p>
+    - item_id (int64) REQUIRED
+      sample: 2
+      desc: <p>Shopee's unique identifier for an item.</p>
+    - shop_id (int64) REQUIRED
+      sample: 3
+      desc: <p>The shop id of this item.</p>
+
+## Response Parameters
+
+error (string): <p>Indicate error type if hit error. Empty if no error happened.</p>
+message (string): <p>Indicate error details if hit error. Empty if no error happened.</p>
+request_id (string): <p>The identifier for an API request for error tracking.</p>
+response (object): <p>Detail informations you are querying.</p>
+
+## Response Sample
+
+```json
+{
+	"error": "-",
+	"message": "-",
+	"request_id": "ae9e59cf358b59d7f940552176cb9d01",
+	"response": {}
+}
+```
+
+## Request Sample (Java)
+
+```java
+Unirest.setTimeouts(0, 0);
+HttpResponse<String> response = Unirest.post("https://partner.shopeemobile.com/api/v2/livestream/delete_item_list?access_token=access_token&partner_id=partner_id&sign=sign&timestamp=timestamp&user_id=user_id")
+.header("Content-Type","application/json")
+.body("{
+   \"item_list\": [
+      {
+         \"item_id\": 2,
+         \"shop_id\": 3
+      }
+   ],
+   \"session_id\": 6236215
+}")
+.asString();
+```
+
+================ delete_show_item.md ================
+# v2.livestream.delete_show_item
+
+method: POST  path: /api/v2/livestream/delete_show_item
+
+## Request Parameters
+
+- session_id (int64) REQUIRED
+  sample: 6236215
+  desc: <p>The identifier of livestream session.</p>
+
+## Response Parameters
+
+error (string): <p>Indicate error type if hit error. Empty if no error happened.</p>
+message (string): <p>Indicate error details if hit error. Empty if no error happened.</p>
+request_id (string): <p>The identifier for an API request for error tracking.</p>
+response (object): <p>Detail informations you are querying.</p>
+
+## Response Sample
+
+```json
+{
+	"error": "",
+	"message": "",
+	"request_id": "ae9e59cf358b59d7f940552176cb9d01",
+	"response": {}
+}
+```
+
+## Request Sample (Java)
+
+```java
+Unirest.setTimeouts(0, 0);
+HttpResponse<String> response = Unirest.post("https://partner.shopeemobile.com/api/v2/livestream/delete_show_item?access_token=access_token&partner_id=partner_id&sign=sign&timestamp=timestamp&user_id=user_id")
+.header("Content-Type","application/json")
+.body("{
+   \"session_id\": 6236215
+}")
+.asString();
+```
+
+================ end_session.md ================
+# v2.livestream.end_session
+
+method: POST  path: /api/v2/livestream/end_session
+
+## Request Parameters
+
+- session_id (int64) REQUIRED
+  sample: 6236215
+  desc: <p>The identifier of livestream session.</p>
+
+## Response Parameters
+
+error (string): <p>Indicate error type if hit error. Empty if no error happened.<br /></p>
+message (string): <p>Indicate error details if hit error. Empty if no error happened.<br /></p>
+request_id (string): <p>The identifier for an API request for error tracking.</p>
+response (object): <p>Detail informations you are querying.</p>
+
+## Response Sample
+
+```json
+{
+	"error": "",
+	"message": "",
+	"request_id": "2b02779a357abd74e15f4273b61a0f01",
+	"response": {}
+}
+```
+
+## Request Sample (Java)
+
+```java
+Unirest.setTimeouts(0, 0);
+HttpResponse<String> response = Unirest.post("https://partner.shopeemobile.com/api/v2/livestream/end_session?access_token=access_token&partner_id=partner_id&sign=sign&timestamp=timestamp&user_id=user_id")
+.header("Content-Type","application/json")
+.body("{
+   \"session_id\": 6236215
+}")
+.asString();
+```
+
+================ get_item_count.md ================
+# v2.livestream.get_item_count
+
+method: GET  path: /api/v2/livestream/get_item_count
+
+## Request Parameters
+
+- session_id (int64) REQUIRED
+  sample: 6236215
+  desc: <p>The identifier of livestream session.</p>
+
+## Response Parameters
+
+error (string): <p>Indicate error type if hit error. Empty if no error happened.<br /></p>
+message (string): <p>Indicate error details if hit error. Empty if no error happened.<br /></p>
+request_id (string): <p>The identifier for an API request for error tracking.</p>
+response (object): <p>Detail informations you are querying.</p>
+  item_count (int64): <p>The number of items in the shopping bag of this session.</p>
+  max_item_count (int64): <p>The maximum number of items allowed in the shopping bag of this session.</p>
+
+## Response Sample
+
+```json
+{
+	"error": "",
+	"message": "",
+	"request_id": "fd94a60a358bad15e2af65d7c26f1b01",
+	"response": {
+		"item_count": 10,
+		"max_item_count": 100
+	}
+}
+```
+
+## Request Sample (Java)
+
+```java
+Unirest.setTimeouts(0, 0);
+HttpResponse<String> response = Unirest.get("https://partner.shopeemobile.com/api/v2/livestream/get_item_count?access_token=access_token&partner_id=partner_id&session_id=6236215&sign=sign&timestamp=timestamp&user_id=user_id")
+.asString();
+```
+
+================ get_item_list.md ================
+# v2.livestream.get_item_list
+
+method: GET  path: /api/v2/livestream/get_item_list
+
+## Request Parameters
+
+- session_id (int64) REQUIRED
+  sample: 6236215
+  desc: <p>The identifier of livestream session.</p>
+- offset (int32) REQUIRED
+  sample: 0
+  desc: <p>Specifies the starting entry of data to return in the current call. Default is 0, if data is more than one page, the offset can be some entry to st
+- page_size (int32) REQUIRED
+  sample: 10
+  desc: <p>Each result set is returned as a page of entries. Use the "page_size" filters to control the maximum number of entries to retrieve per page (i.e., 
+
+## Response Parameters
+
+error (string): <p>Indicate error type if hit error. Empty if no error happened.</p>
+message (string): <p>Indicate error details if hit error. Empty if no error happened.</p>
+request_id (string): <p>The identifier for an API request for error tracking.</p>
+response (object): <p>Detail informations you are querying.</p>
+  more (boolean): <p>This is to indicate whether the list is more than one page. If this value is true, you may want to continue to check 
+  next_offset (int64): <p>If more is true, this value need set to next request offset.</p>
+  list (object[]): 
+    item_no (int64): <p>The order of this item in the shopping bag of current session, start from 1.</p>
+    item_id (int64): <p>Shopee's unique identifier for an item.</p>
+    shop_id (int64): <p>The shop id of this item.</p>
+    name (string): <p>Name of the item in local language.<br /></p>
+    image_url (string): <p>The image url of this item.</p>
+    price_info (object): 
+      currency (string): <p>The three-digit code representing the currency unit used for the item.</p>
+      current_price (float): <p>The current price of the item in the listing currency. If product under an ongoing promotion, current_price will be t
+      original_price (float): <p>The original price of the item in the listing currency.</p>
+    affiliate_info (object): 
+      commission_rate (float): <p>The commission rate that the streamer can get, for example, 0.1 means 10%.</p>
+      is_campaign (boolean): <p>Whether participate in a campaign project (generally, the commission will be higher)</p>
+      campaign_mcn_name (string): <p>MCN agency that initiated this campaign</p>
+      campaign_start_time (int64): <p>Campaign start time, it's unix timestamp in seconds.</p>
+      campaign_end_time (int64): <p>Campaign end time, it's unix timestamp in seconds.</p>
+
+## Response Sample
+
+```json
+{
+	"error": "",
+	"message": "",
+	"request_id": "ae9e59cf358b59d7f940552176cb9d01",
+	"response": {
+		"more": true,
+		"next_offset": 0,
+		"list": [
+			{
+				"item_no": 1,
+				"item_id": 123,
+				"shop_id": 123,
+				"name": "test",
+				"image_url": "https://cf.shopee.sg/file/id-11134104-7r98o-m9pjrv63z8lxe7",
+				"price_info": {
+					"currency": "SGD",
+					"current_price": 100,
+					"original_price": 120
+				},
+				"affiliate_info": {
+					"commission_rate": 0.1,
+					"is_campaign": true,
+					"campaign_mcn_name": "test",
+					"campaign_start_time": 1735870969,
+					"campaign_end_time": 1735870969
+				}
+			}
+		]
+	}
+}
+```
+
+## Request Sample (Java)
+
+```java
+Unirest.setTimeouts(0, 0);
+HttpResponse<String> response = Unirest.get("https://partner.shopeemobile.com/api/v2/livestream/get_item_list?access_token=access_token&offset=0&page_size=10&partner_id=partner_id&session_id=6236215&sign=sign&timestamp=timestamp&user_id=user_id")
+.asString();
+```
+
+================ get_item_set_item_list.md ================
+# v2.livestream.get_item_set_item_list
+
+method: GET  path: /api/v2/livestream/get_item_set_item_list
+
+## Request Parameters
+
+- item_set_id (int64) REQUIRED
+  sample: 1
+  desc: <p>The identifier of the item set.</p>
+- offset (int32) REQUIRED
+  sample: 0
+  desc: <p>Specifies the starting entry of data to return in the current call. Default is 0, if data is more than one page, the offset can be some entry to st
+- page_size (int32) REQUIRED
+  sample: 10
+  desc: <p>Each result set is returned as a page of entries. Use the "page_size" filters to control the maximum number of entries to retrieve per page (i.e., 
+
+## Response Parameters
+
+error (string): <p>Indicate error type if hit error. Empty if no error happened.</p>
+message (string): <p>Indicate error details if hit error. Empty if no error happened.</p>
+request_id (string): <p>The identifier for an API request for error tracking.</p>
+response (object): <p>Detail informations you are querying.</p>
+  more (boolean): <p>This is to indicate whether the list is more than one page. If this value is true, you may want to continue to check 
+  next_offset (int64): <p>If more is true, this value need set to next request offset.</p>
+  list (object[]): 
+    item_id (int64): <p>Shopee's unique identifier for an item.</p>
+    shop_id (int64): <p>The shop id of this item.</p>
+    name (string): <p>Name of the item in local language.<br /></p>
+    image_url (string): <p>The image url of this item.</p>
+    price_info (object): 
+      currency (string): <p>The three-digit code representing the currency unit used for the item.</p>
+      current_price (float): <p>The current price of the item in the listing currency. If product under an ongoing promotion, current_price will be t
+      original_price (float): <p>The original price of the item in the listing currency.</p>
+    affiliate_info (object): 
+      commission_rate (float): <p>The commission rate that the streamer can get, for example, 0.1 means 10%.</p>
+      is_campaign (boolean): <p>Whether participate in a campaign project (generally, the commission will be higher)</p>
+      campaign_mcn_name (string): <p>MCN agency that initiated this campaign</p>
+      campaign_start_time (int64): <p>Campaign start time, it's unix timestamp in seconds.</p>
+      campaign_end_time (int64): <p>Campaign end time, it's unix timestamp in seconds.</p>
+
+## Response Sample
+
+```json
+{
+	"error": "",
+	"message": "",
+	"request_id": "ae9e59cf358b59d7f940552176cb9d01",
+	"response": {
+		"more": true,
+		"next_offset": 10,
+		"list": [
+			{
+				"item_id": 1,
+				"shop_id": 1,
+				"name": "test",
+				"image_url": "https://cf.shopee.sg/file/id-11134104-7r98o-m9pjrv63z8lxe7",
+				"price_info": {
+					"currency": "SGD",
+					"current_price": 100,
+					"original_price": 120
+				},
+				"affiliate_info": {
+					"commission_rate": 0.1,
+					"is_campaign": true,
+					"campaign_mcn_name": "test",
+					"campaign_start_time": 1735870969,
+					"campaign_end_time": 1735870969
+				}
+			}
+		]
+	}
+}
+```
+
+## Request Sample (Java)
+
+```java
+Unirest.setTimeouts(0, 0);
+HttpResponse<String> response = Unirest.get("https://partner.shopeemobile.com/api/v2/livestream/get_item_set_item_list?access_token=access_token&item_set_id=1&offset=0&page_size=10&partner_id=partner_id&sign=sign&timestamp=timestamp&user_id=user_id")
+.asString();
+```
+
+================ get_item_set_list.md ================
+# v2.livestream.get_item_set_list
+
+method: GET  path: /api/v2/livestream/get_item_set_list
+
+## Request Parameters
+
+- offset (int32) REQUIRED
+  sample: 0
+  desc: <p>Specifies the starting entry of data to return in the current call. Default is 0, if data is more than one page, the offset can be some entry to st
+- page_size (int32) REQUIRED
+  sample: 10
+  desc: <p>Each result set is returned as a page of entries. Use the "page_size" filters to control the maximum number of entries to retrieve per page (i.e., 
+- keyword (string) REQUIRED
+  sample: set
+  desc: <p>Search the item set with it's name matching the keyword.</p>
+
+## Response Parameters
+
+error (string): <p>Indicate error type if hit error. Empty if no error happened.</p>
+message (string): <p>Indicate error details if hit error. Empty if no error happened.</p>
+request_id (string): <p>The identifier for an API request for error tracking.</p>
+response (object): <p>Detail informations you are querying.</p>
+  more (boolean): <p>This is to indicate whether the list is more than one page. If this value is true, you may want to continue to check 
+  next_offset (int64): <p>If more is true, this value need set to next request offset.</p>
+  list (object[]): 
+    item_set_id (int64): <p>The identifier of the item set.</p>
+    item_set_name (string): <p>The name of the item set.</p>
+    item_count (int64): <p>The number of items in this item set.</p>
+
+## Response Sample
+
+```json
+{
+	"error": "",
+	"message": "",
+	"request_id": "ae9e59cf358b59d7f940552176cb9d01",
+	"response": {
+		"more": true,
+		"next_offset": 10,
+		"list": [
+			{
+				"item_set_id": 1,
+				"item_set_name": "set",
+				"item_count": 10
+			}
+		]
+	}
+}
+```
+
+## Request Sample (Java)
+
+```java
+Unirest.setTimeouts(0, 0);
+HttpResponse<String> response = Unirest.get("https://partner.shopeemobile.com/api/v2/livestream/get_item_set_list?access_token=access_token&keyword=set&offset=0&page_size=10&partner_id=partner_id&sign=sign&timestamp=timestamp&user_id=user_id")
+.asString();
+```
+
+================ get_latest_comment_list.md ================
+# v2.livestream.get_latest_comment_list
+
+method: GET  path: /api/v2/livestream/get_latest_comment_list
+
+## Request Parameters
+
+- session_id (int64) REQUIRED
+  sample: 6236215
+  desc: <p>The identifier of livestream session.</p>
+- offset (int32) REQUIRED
+  sample: 0
+  desc: <p>Specifies the starting entry of data to return in the current call. Default is 0, if data is more than one page, the offset can be some entry to st
+
+## Response Parameters
+
+error (string): <p>Indicate error type if hit error. Empty if no error happened.</p>
+message (string): <p>Indicate error details if hit error. Empty if no error happened.</p>
+request_id (string): <p>The identifier for an API request for error tracking.</p>
+response (object): <p>Detail informations you are querying.</p>
+  next_offset (int32): <p>The offset for next page request.</p>
+  list (object[]): 
+    comment_id (int64): <p>The identifier of comment.</p>
+    content (string): <p>The content of comment.</p>
+    timestamp (timestamp): <p>Timestamp for posting comment.&nbsp;It's unix timestamp in seconds.</p>
+    user_id (int64): <p>The user id of the one who posted the comment.</p>
+    username (string): <p>The username of the one who posted comment.</p>
+
+## Response Sample
+
+```json
+{
+	"error": "",
+	"message": "",
+	"request_id": "ae9e59cf358b59d7f940552176cb9d01",
+	"response": {
+		"next_offset": 321231,
+		"list": [
+			{
+				"comment_id": 273887178,
+				"content": "hello",
+				"timestamp": 1747744785,
+				"user_id": 123,
+				"username": "user1"
+			}
+		]
+	}
+}
+```
+
+## Request Sample (Java)
+
+```java
+Unirest.setTimeouts(0, 0);
+HttpResponse<String> response = Unirest.get("https://partner.shopeemobile.com/api/v2/livestream/get_latest_comment_list?access_token=access_token&offset=0&partner_id=partner_id&session_id=6236215&sign=sign&timestamp=timestamp&user_id=user_id")
+.asString();
+```
+
+================ get_like_item_list.md ================
+# v2.livestream.get_like_item_list
+
+method: GET  path: /api/v2/livestream/get_like_item_list
+
+## Request Parameters
+
+- offset (int32) REQUIRED
+  sample: 0
+  desc: <p>Specifies the starting entry of data to return in the current call. Default is 0, if data is more than one page, the offset can be some entry to st
+- page_size (int32) REQUIRED
+  sample: 10
+  desc: <p>Each result set is returned as a page of entries. Use the "page_size" filters to control the maximum number of entries to retrieve per page (i.e., 
+- keyword (string) REQUIRED
+  desc: <p>Search items with name matching this keyword.</p>
+
+## Response Parameters
+
+error (string): <p>Indicate error type if hit error. Empty if no error happened.</p>
+message (string): <p>Indicate error details if hit error. Empty if no error happened.</p>
+request_id (string): <p>The identifier for an API request for error tracking.</p>
+response (object): <p>Detail informations you are querying.</p>
+  more (boolean): <p>This is to indicate whether the list is more than one page. If this value is true, you may want to continue to check 
+  next_offset (int32): <p>If more is true, this value need set to next request offset.</p>
+  list (object[]): 
+    item_id (int64): <p>Shopee's unique identifier for an item.</p>
+    shop_id (int64): <p>The shop id of this item.</p>
+    name (string): <p>Name of the item in local language.<br /></p>
+    image_url (string): <p>The image url of this item.</p>
+    price_info (object): 
+      currency (string): <p>The three-digit code representing the currency unit used for the item.</p>
+      current_price (float): <p>The current price of the item in the listing currency. If product under an ongoing promotion, current_price will be t
+      original_price (float): <p>The original price of the item in the listing currency.</p>
+    affiliate_info (object): 
+      commission_rate (float): <p>The commission rate that the streamer can get, for example, 0.1 means 10%.</p>
+      is_campaign (boolean): <p>Whether participate in a campaign project (generally, the commission will be higher).</p>
+      campaign_mcn_name (string): <p>MCN agency that initiated this campaign.</p>
+      campaign_start_time (int64): <p>Campaign start time, it's unix timestamp in seconds.</p>
+      campaign_end_time (int64): <p>Campaign end time, it's unix timestamp in seconds.</p>
+
+## Response Sample
+
+```json
+{
+	"error": "",
+	"message": "",
+	"request_id": "ae9e59cf358b59d7f940552176cb9d01",
+	"response": {
+		"more": true,
+		"next_offset": 0,
+		"list": [
+			{
+				"item_id": 0,
+				"shop_id": 0,
+				"name": "-",
+				"image_url": "-",
+				"price_info": {
+					"currency": "-",
+					"current_price": 0.1,
+					"original_price": 0.1
+				},
+				"affiliate_info": {
+					"commission_rate": 0.1,
+					"is_campaign": true,
+					"campaign_mcn_name": "-",
+					"campaign_start_time": 0,
+					"campaign_end_time": 0
+				}
+			}
+		]
+	}
+}
+```
+
+## Request Sample (Java)
+
+```java
+Unirest.setTimeouts(0, 0);
+HttpResponse<String> response = Unirest.get("https://partner.shopeemobile.com/api/v2/livestream/get_like_item_list?access_token=access_token&keyword=-&offset=0&page_size=10&partner_id=partner_id&sign=sign&timestamp=timestamp&user_id=user_id")
+.asString();
+```
+
+================ get_recent_item_list.md ================
+# v2.livestream.get_recent_item_list
+
+method: GET  path: /api/v2/livestream/get_recent_item_list
+
+## Request Parameters
+
+- offset (int32) REQUIRED
+  sample: 0
+  desc: <p>Specifies the starting entry of data to return in the current call. Default is 0, if data is more than one page, the offset can be some entry to st
+- page_size (int32) REQUIRED
+  sample: 10
+  desc: <p>Each result set is returned as a page of entries. Use the "page_size" filters to control the maximum number of entries to retrieve per page (i.e., 
+
+## Response Parameters
+
+error (string): <p>Indicate error type if hit error. Empty if no error happened.</p>
+message (string): <p>Indicate error details if hit error. Empty if no error happened.</p>
+request_id (string): <p>The identifier for an API request for error tracking.</p>
+response (object): <p>Detail informations you are querying.</p>
+  more (boolean): <p>This is to indicate whether the list is more than one page. If this value is true, you may want to continue to check 
+  next_offset (int64): <p>If more is true, this value need set to next request offset.</p>
+  list (object[]): 
+    item_id (int64): <p>Shopee's unique identifier for an item.</p>
+    shop_id (int64): <p>The shop id of this item.</p>
+    name (string): <p>Name of the item in local language.<br /></p>
+    image_url (string): <p>The image url of this item.</p>
+    price_info (object): 
+      currency (string): <p>The three-digit code representing the currency unit used for the item.</p>
+      current_price (float): <p>The current price of the item in the listing currency. If product under an ongoing promotion, current_price will be t
+      original_price (float): <p>The original price of the item in the listing currency.</p>
+    affiliate_info (object): 
+      commission_rate (float): <p>The commission rate that the streamer can get, for example, 0.1 means 10%.</p>
+      is_campaign (boolean): <p>Whether participate in a campaign project (generally, the commission will be higher)</p>
+      campaign_mcn_name (string): <p>MCN agency that initiated this campaign</p>
+      campaign_start_time (int64): <p>Campaign start time, it's unix timestamp in seconds.</p>
+      campaign_end_time (int64): <p>Campaign end time, it's unix timestamp in seconds.</p>
+
+## Response Sample
+
+```json
+{
+	"error": "",
+	"message": "",
+	"request_id": "ae9e59cf358b59d7f940552176cb9d01",
+	"response": {
+		"more": true,
+		"next_offset": 10,
+		"list": [
+			{
+				"item_id": 1,
+				"shop_id": 1,
+				"name": "test",
+				"image_url": "https://cf.shopee.sg/file/id-11134104-7r98o-m9pjrv63z8lxe7",
+				"price_info": {
+					"currency": "SGD",
+					"current_price": 100,
+					"original_price": 110
+				},
+				"affiliate_info": {
+					"commission_rate": 0.1,
+					"is_campaign": true,
+					"campaign_mcn_name": "mcn",
+					"campaign_start_time": 1735870969,
+					"campaign_end_time": 1735870969
+				}
+			}
+		]
+	}
+}
+```
+
+## Request Sample (Java)
+
+```java
+Unirest.setTimeouts(0, 0);
+HttpResponse<String> response = Unirest.get("https://partner.shopeemobile.com/api/v2/livestream/get_recent_item_list?access_token=access_token&offset=0&page_size=10&partner_id=partner_id&sign=sign&timestamp=timestamp&user_id=user_id")
+.asString();
+```
+
+================ get_session_detail.md ================
+# v2.livestream.get_session_detail
+
+method: GET  path: /api/v2/livestream/get_session_detail
+
+## Request Parameters
+
+- session_id (int64) REQUIRED
+  sample: 6236215
+  desc: <p>The identifier of livestream session.</p>
+
+## Response Parameters
+
+error (string): <p>Indicate error type if hit error. Empty if no error happened.<br /></p>
+message (string): <p>Indicate error details if hit error. Empty if no error happened.<br /></p>
+request_id (string): <p>The identifier for an API request for error tracking.<br /></p>
+response (object): <p>Detail informations you are querying.</p>
+  session_id (int64): <p>The identifier of livestream session.</p>
+  title (string): <p>The title of the livestream session.</p>
+  description (string): <p>The description of the livestream session.</p>
+  cover_image_url (string): <p>The cover image URL of the livestream session.</p>
+  status (int32): <p>The status of the livestream session, the enumeration values are as follows:</p><p>0 - Initial</p><p>1 - Ongoing</p><
+  share_url (string): <p>The share link of the livestream session.</p>
+  is_test (boolean): <p>Indicate whether this livestream session if for testing purpose only.</p>
+  create_time (int64): <p>The creation time of the livestream session. It's unix timestamp in seconds.</p>
+  update_time (int64): <p>The update time of the livestream session. It's unix timestamp in seconds.</p>
+  start_time (int64): <p>The start time of the livestream session, 0 if session is not started yet.&nbsp;It's unix timestamp in seconds.</p>
+  end_time (int64): <p>The end time of livestream session, 0 if session is not ended yet.&nbsp;It's unix timestamp in seconds.</p>
+  stream_url_list (object): 
+    push_url (string): <p>The push stream url for the livestream session.</p>
+    push_key (string): <p>The push stream key for the livestream session.</p>
+    play_url (string): <p>The pull stream url of the livestream session.</p>
+    domain_id (int64): <p>The identifier of the stream domain, need to be passed in request for v2.livestream.start_session.</p>
+
+## Response Sample
+
+```json
+{
+	"error": "",
+	"message": "",
+	"request_id": "e3e3e7f3360690a5b55f0689f8a4e801",
+	"response": {
+		"session_id": 6236215,
+		"title": "test title",
+		"description": "test description",
+		"cover_image_url": "https://cf.shopee.sg/file/id-11134104-7r98o-m9y7ly25ngg927",
+		"status": 1,
+		"share_url": "https://live.test.shopee.co.id/share?from=live&session=6905656",
+		"is_test": false,
+		"create_time": 1747651742003,
+		"update_time": 1747651742003,
+		"start_time": 1747651742003,
+		"end_time": 1747651742003,
+		"stream_url_list": {
+			"push_url": "rtmp://push-zl.lvb.test.shopee.co.id/live",
+			"push_key": "id-test-1987885338002432-6905656?zlSecret=61ef843a6d8e48357ac3d94db52447bf&zlTime=682FF4B1&pushDomain=push-zl.lvb.test.shopee.co.id&cdnID=ZENLAYER&session_id=6905656",
+			"play_url": "http://play-zl.livestream.test.shopee.co.id/live/id-test-1987885338002432-6905656.flv?auditkey=1.0~9EzaSlc1o3iNfkh_yixD-7yKuXaLPvJNR3CXbUw_8mN08xmA2QEcpACaVOBSP61kDO4cbhwVwM5B10kAms4mgKsTQJS-ji50MBDkH-m81cE~e298bae2599bf1447f21131e2d73a6baf97bd9edcbe460a17e09cdce2c80c40d&cdnID=ZENLAYER&expire_ts=1747714157",
+			"domain_id": 57
+		}
+	}
+}
+```
+
+## Request Sample (Java)
+
+```java
+Unirest.setTimeouts(0, 0);
+HttpResponse<String> response = Unirest.get("https://partner.shopeemobile.com/api/v2/livestream/get_session_detail?access_token=access_token&partner_id=partner_id&session_id=6236215&sign=sign&timestamp=timestamp&user_id=user_id")
+.asString();
+```
+
+================ get_session_item_metric.md ================
+# v2.livestream.get_session_item_metric
+
+method: GET  path: /api/v2/livestream/get_session_item_metric
+
+## Request Parameters
+
+- session_id (int64) REQUIRED
+  sample: 6236215
+  desc: <p>The identifier of livestream session.</p>
+- offset (int32) REQUIRED
+  sample: 0
+  desc: <p>Specifies the starting entry of data to return in the current call. Default is 0, if data is more than one page, the offset can be some entry to st
+- page_size (int32) REQUIRED
+  sample: 10
+  desc: <p>Each result set is returned as a page of entries. Use the "page_size" filters to control the maximum number of entries to retrieve per page (i.e., 
+
+## Response Parameters
+
+error (string): <p>Indicate error type if hit error. Empty if no error happened.<br /></p>
+message (string): <p>Indicate error details if hit error. Empty if no error happened.<br /></p>
+request_id (string): <p>The identifier for an API request for error tracking.</p>
+response (object): <p>Detail informations you are querying.</p>
+  more (boolean): <p>This is to indicate whether the list is more than one page. If this value is true, you may want to continue to check 
+  next_offset (int32): <p>If more is true, this value need set to next request offset.</p>
+  list (object[]): 
+    item (object): 
+      item_id (int64): <p>Shopee's unique identifier for an item.<br /></p>
+      shop_id (int64): <p>The shop id of the item.</p>
+      name (string): <p>Name of the item in local language.<br /></p>
+      image_url (string): <p>The image url of the item.</p>
+      price_info (object): 
+        currency (string): <p>The three-digit code representing the currency unit used for the item.<br /></p>
+        current_price (float): <p>The current price of the item in the listing currency. If product under an ongoing promotion, current_price will be t
+        original_price (float): <p>The original price of the item in the listing currency.<br /></p>
+    metric (object): 
+      item_clicks (int64): <p>Number of product clicks.</p>
+      atc (int64): <p>Number of "Add To Cart" button clicked for all products in the orange bag during livestream.<br /></p>
+      sold_items (int64): <p>Number of product sold.</p>
+
+## Response Sample
+
+```json
+{
+	"error": "",
+	"message": "",
+	"request_id": "e3e3e7f3360690a5b55f0689f8a4e801",
+	"response": {
+		"more": true,
+		"next_offset": 10,
+		"list": [
+			{
+				"item": {
+					"item_id": 1,
+					"shop_id": 1,
+					"name": "test item",
+					"image_url": "-",
+					"price_info": {
+						"currency": "SGD",
+						"current_price": 100,
+						"original_price": 120
+					}
+				},
+				"metric": {
+					"item_clicks": 1,
+					"atc": 1,
+					"sold_items": 1
+				}
+			}
+		]
+	}
+}
+```
+
+## Request Sample (Java)
+
+```java
+Unirest.setTimeouts(0, 0);
+HttpResponse<String> response = Unirest.get("https://partner.shopeemobile.com/api/v2/livestream/get_session_item_metric?access_token=access_token&offset=0&page_size=10&partner_id=partner_id&session_id=6236215&sign=sign&timestamp=timestamp&user_id=user_id")
+.asString();
+```
+
+================ get_session_metric.md ================
+# v2.livestream.get_session_metric
+
+method: GET  path: /api/v2/livestream/get_session_metric
+
+## Request Parameters
+
+- session_id (int64) REQUIRED
+  sample: 6236215
+  desc: <p>The identifier of livestream session.</p>
+
+## Response Parameters
+
+error (string): <p>Indicate error type if hit error. Empty if no error happened.<br /></p>
+message (string): <p>Indicate error details if hit error. Empty if no error happened.<br /></p>
+request_id (string): <p>The identifier for an API request for error tracking.</p>
+response (object): <p>Detail informations you are querying.</p>
+  gmv (float): <p>Value of placed orders (paid and unpaid) during Livestream, including sales from cancelled orders.<br /></p>
+  atc (int64): <p>Number of "Add To Cart" button clicked for all products in the orange bag during livestream.<br /></p>
+  ctr (float): <p>Number of products clicks divided by Number of Livestream views.<br /></p>
+  co (float): <p>Amount of product orders from the stream divided by Amount of product clicks from the stream.<br /></p>
+  orders (int64): <p>Number of placed orders (paid and unpaid) during Livestream, including cancelled orders.<br /></p>
+  ccu (int64): <p>Number of viewers during stream.</p>
+  engage_ccu_1m (int64): <p>Number of Concurrent viewers in the stream that have watched for more than 1 minute.<br /></p>
+  peak_ccu (int64): <p>Highest number of viewers during stream.<br /></p>
+  likes (int64): <p>Number of "Like" clicked during livestream.<br /></p>
+  comments (int64): <p>Number of comments acquired during the stream.<br /></p>
+  shares (int64): <p>Number of shares created during the stream.<br /></p>
+  views (int64): <p>Number of views from the stream.<br /></p>
+  avg_viewing_duration (int64): <p>Average of Viewer duration watching in the stream.<br /></p>
+
+## Response Sample
+
+```json
+{
+	"error": "",
+	"message": "",
+	"request_id": "e3e3e7f3360690a5b55f0689f8a4e801",
+	"response": {
+		"gmv": 1,
+		"atc": 1,
+		"ctr": 0.1,
+		"co": 0.1,
+		"orders": 1,
+		"ccu": 1,
+		"engage_ccu_1m": 1,
+		"peak_ccu": 1,
+		"likes": 1,
+		"comments": 1,
+		"shares": 1,
+		"views": 1,
+		"avg_viewing_duration": 1
+	}
+}
+```
+
+## Request Sample (Java)
+
+```java
+Unirest.setTimeouts(0, 0);
+HttpResponse<String> response = Unirest.get("https://partner.shopeemobile.com/api/v2/livestream/get_session_metric?access_token=access_token&partner_id=partner_id&session_id=6236215&sign=sign&timestamp=timestamp&user_id=user_id")
+.asString();
+```
+
+================ get_show_item.md ================
+# v2.livestream.get_show_item
+
+method: GET  path: /api/v2/livestream/get_show_item
+
+## Request Parameters
+
+- session_id (int64) REQUIRED
+  sample: 6236215
+  desc: <p>The identifier of livestream session.</p>
+
+## Response Parameters
+
+error (string): <p>Indicate error type if hit error. Empty if no error happened.</p>
+message (string): <p>Indicate error details if hit error. Empty if no error happened.</p>
+request_id (string): <p>The identifier for an API request for error tracking.</p>
+response (object): <p>Detail informations you are querying.</p>
+  has_show_item (boolean): <p>Whether has the showing item.</p>
+  item (object): 
+    item_no (int64): <p>The order of this item in the shopping bag of current session, start from 1. Only return item_no when showing item is
+    item_id (int64): <p>Shopee's unique identifier for an item.</p>
+    shop_id (int64): <p>The shop id of this item.</p>
+    name (string): <p>Name of the item in local language.<br /></p>
+    image_url (string): <p>The image url of this item.</p>
+    price_info (object): 
+      currency (string): <p>The three-digit code representing the currency unit used for the item.</p>
+      current_price (float): <p>The current price of the item in the listing currency. If product under an ongoing promotion, current_price will be t
+      original_price (float): <p>The original price of the item in the listing currency.</p>
+
+## Response Sample
+
+```json
+{
+	"error": "",
+	"message": "",
+	"request_id": "ae9e59cf358b59d7f940552176cb9d01",
+	"response": {
+		"has_show_item": true,
+		"item": {
+			"item_no": 1,
+			"item_id": 123,
+			"shop_id": 123,
+			"name": "test",
+			"image_url": "https://cf.shopee.sg/file/id-11134104-7r98o-m9pjrv63z8lxe7",
+			"price_info": {
+				"currency": "SGD",
+				"current_price": 100,
+				"original_price": 120
+			}
+		}
+	}
+}
+```
+
+## Request Sample (Java)
+
+```java
+Unirest.setTimeouts(0, 0);
+HttpResponse<String> response = Unirest.get("https://partner.shopeemobile.com/api/v2/livestream/get_show_item?access_token=access_token&partner_id=partner_id&session_id=6236215&sign=sign&timestamp=timestamp&user_id=user_id")
+.asString();
+```
+
+================ post_comment.md ================
+# v2.livestream.post_comment
+
+method: POST  path: /api/v2/livestream/post_comment
+
+## Request Parameters
+
+- session_id (int64) REQUIRED
+  sample: 6236215
+  desc: <p>The identifier of livestream session.</p>
+- content (string) REQUIRED
+  sample: hello
+  desc: <p>The comment content, cannot exceed 150 characters.</p>
+
+## Response Parameters
+
+error (string): <p>Indicate error type if hit error. Empty if no error happened.</p>
+message (string): <p>Indicate error details if hit error. Empty if no error happened.</p>
+request_id (string): <p>The identifier for an API request for error tracking.</p>
+response (object): <p>Detail informations you are querying.</p>
+  comment_id (int64): <p>The identifier of the comment.</p>
+
+## Response Sample
+
+```json
+{
+	"error": "",
+	"message": "",
+	"request_id": "ae9e59cf358b59d7f940552176cb9d01",
+	"response": {}
+}
+```
+
+## Request Sample (Java)
+
+```java
+Unirest.setTimeouts(0, 0);
+HttpResponse<String> response = Unirest.post("https://partner.shopeemobile.com/api/v2/livestream/post_comment?access_token=access_token&partner_id=partner_id&sign=sign&timestamp=timestamp&user_id=user_id")
+.header("Content-Type","application/json")
+.body("{
+   \"content\": \"hello\",
+   \"session_id\": 6236215
+}")
+.asString();
+```
+
+================ start_session.md ================
+# v2.livestream.start_session
+
+method: POST  path: /api/v2/livestream/start_session
+
+## Request Parameters
+
+- session_id (int64) REQUIRED
+  sample: 6236215
+  desc: <p>The identifier of livestream session.</p>
+- domain_id (int64) REQUIRED
+  sample: 1
+  desc: <p>The identifier of the stream domain.</p>
+- ai_stream (boolean) REQUIRED
+  sample: true
+  desc: <p>Only available in PH region.<br />To support transparent experiences on Shopee Live,<br />please select this option if AI-generated streamer<br />i
+
+## Response Parameters
+
+error (string): <p>Indicate error type if hit error. Empty if no error happened.<br /></p>
+message (string): <p>Indicate error details if hit error. Empty if no error happened.<br /></p>
+request_id (string): <p>The identifier for an API request for error tracking.<br /></p><p>&lt;path&gt;&lt;/path&gt;&lt;path&gt;&lt;/path&gt;<
+response (object): <p>Detail informations you are querying.</p>
+
+## Response Sample
+
+```json
+{
+	"error": "",
+	"message": "",
+	"request_id": "fd94a60a358bad15e2af65d7c26f1b01",
+	"response": {}
+}
+```
+
+## Request Sample (Java)
+
+```java
+Unirest.setTimeouts(0, 0);
+HttpResponse<String> response = Unirest.post("https://partner.shopeemobile.com/api/v2/livestream/start_session?access_token=access_token&partner_id=partner_id&sign=sign&timestamp=timestamp&user_id=user_id")
+.header("Content-Type","application/json")
+.body("{
+   \"domain_id\": 1,
+   \"session_id\": 6236215
+}")
+.asString();
+```
+
+================ unban_user_comment.md ================
+# v2.livestream.unban_user_comment
+
+method: POST  path: /api/v2/livestream/unban_user_comment
+
+## Request Parameters
+
+- session_id (int64) REQUIRED
+  sample: 6236215
+  desc: <p>The identifier of livestream session.</p>
+- unban_user_id (int64) REQUIRED
+  sample: 2
+  desc: <p>The user ID that will be unbanned from posting comments.</p>
+
+## Response Parameters
+
+error (string): <p>Indicate error type if hit error. Empty if no error happened.</p>
+message (string): <p>Indicate error details if hit error. Empty if no error happened.</p>
+request_id (string): <p>The identifier for an API request for error tracking.</p>
+response (object): <p>Detail informations you are querying.</p>
+
+## Response Sample
+
+```json
+{
+	"error": "",
+	"message": "",
+	"request_id": "ae9e59cf358b59d7f940552176cb9d01",
+	"response": {}
+}
+```
+
+## Request Sample (Java)
+
+```java
+Unirest.setTimeouts(0, 0);
+HttpResponse<String> response = Unirest.post("https://partner.shopeemobile.com/api/v2/livestream/unban_user_comment?access_token=access_token&partner_id=partner_id&sign=sign&timestamp=timestamp&user_id=user_id")
+.header("Content-Type","application/json")
+.body("{
+   \"session_id\": 6236215,
+   \"unban_user_id\": 2
+}")
+.asString();
+```
+
+================ update_item_list.md ================
+# v2.livestream.update_item_list
+
+method: POST  path: /api/v2/livestream/update_item_list
+
+## Request Parameters
+
+- session_id (int64) REQUIRED
+  sample: 6236215
+  desc: <p>The identifier of livestream session.</p>
+- item_list (object[]) REQUIRED
+  desc: <p>The list of item with updated order.</p>
+    - item_id (int64) REQUIRED
+      sample: 123
+      desc: <p>Shopee's unique identifier for an item.</p>
+    - shop_id (int64) REQUIRED
+      sample: 3
+      desc: <p>The shop id of this item.</p>
+
+## Response Parameters
+
+error (string): <p>Indicate error type if hit error. Empty if no error happened.</p>
+message (string): <p>Indicate error details if hit error. Empty if no error happened.</p>
+request_id (string): <p>The identifier for an API request for error tracking.</p>
+response (object): <p>Detail informations you are querying.</p>
+
+## Response Sample
+
+```json
+{
+	"error": "",
+	"message": "",
+	"request_id": "ae9e59cf358b59d7f940552176cb9d01",
+	"response": {}
+}
+```
+
+## Request Sample (Java)
+
+```java
+Unirest.setTimeouts(0, 0);
+HttpResponse<String> response = Unirest.post("https://partner.shopeemobile.com/api/v2/livestream/update_item_list?access_token=access_token&partner_id=partner_id&sign=sign&timestamp=timestamp&user_id=user_id")
+.header("Content-Type","application/json")
+.body("{
+   \"item_list\": [
+      {
+         \"item_id\": 123,
+         \"shop_id\": 3
+      }
+   ],
+   \"session_id\": 6236215
+}")
+.asString();
+```
+
+================ update_session.md ================
+# v2.livestream.update_session
+
+method: POST  path: /api/v2/livestream/update_session
+
+## Request Parameters
+
+- session_id (int64) REQUIRED
+  sample: 6236215
+  desc: <p>The identifier of livestream session.</p>
+- title (string) REQUIRED
+  sample: test title
+  desc: <p>The title of the livestream session, cannot exceed 200 characters.</p>
+- description (string) REQUIRED
+  sample: test desc
+  desc: <p>The description of the livestream session, cannot exceed 200 characters.</p>
+- cover_image_url (string) REQUIRED
+  sample: https://cf.shopee.sg/file/id-11134104-7r98o-m9pqmldbyce282
+  desc: <p>The cover image url of the livestream session.</p><p>Please call the v2.livestream.upload_image to upload the cover image file and get the cover_im
+- is_test (boolean) REQUIRED
+  sample: false
+  desc: <p>Indicate whether this livestream session if for testing purpose only.</p>
+
+## Response Parameters
+
+error (string): <p>Indicate error type if hit error. Empty if no error happened.<br /></p>
+message (string): <p>Indicate error details if hit error. Empty if no error happened.<br /></p>
+request_id (string): <p>The identifier for an API request for error tracking.</p>
+response (object): <p>Detail informations you are querying.</p>
+
+## Response Sample
+
+```json
+{
+	"error": "",
+	"message": "",
+	"request_id": "Detail informations you are querying.",
+	"response": {}
+}
+```
+
+## Request Sample (Java)
+
+```java
+Unirest.setTimeouts(0, 0);
+HttpResponse<String> response = Unirest.post("https://partner.shopeemobile.com/api/v2/livestream/update_session?access_token=access_token&partner_id=partner_id&sign=sign&timestamp=timestamp&user_id=user_id")
+.header("Content-Type","application/json")
+.body("{
+   \"cover_image_url\": \"https://cf.shopee.sg/file/id-11134104-7r98o-m9pqmldbyce282\",
+   \"description\": \"test desc\",
+   \"is_test\": false,
+   \"session_id\": 6236215,
+   \"title\": \"test title\"
+}")
+.asString();
+```
+
+================ update_show_item.md ================
+# v2.livestream.update_show_item
+
+method: POST  path: /api/v2/livestream/update_show_item
+
+## Request Parameters
+
+- session_id (int64) REQUIRED
+  sample: 6236215
+  desc: <p>The identifier of livestream session.</p>
+- item_id (int64) REQUIRED
+  sample: 123
+  desc: <p>Shopee's unique identifier for an item.</p>
+- shop_id (int64) REQUIRED
+  sample: 123
+  desc: <p>The shop id of this item.</p>
+
+## Response Parameters
+
+error (string): <p>Indicate error type if hit error. Empty if no error happened.</p>
+message (string): <p>Indicate error details if hit error. Empty if no error happened.</p>
+request_id (string): <p>The identifier for an API request for error tracking.</p>
+response (object): <p>Detail informations you are querying.</p>
+
+## Response Sample
+
+```json
+{
+	"error": "",
+	"message": "",
+	"request_id": "ae9e59cf358b59d7f940552176cb9d01",
+	"response": {}
+}
+```
+
+## Request Sample (Java)
+
+```java
+Unirest.setTimeouts(0, 0);
+HttpResponse<String> response = Unirest.post("https://partner.shopeemobile.com/api/v2/livestream/update_show_item?access_token=access_token&partner_id=partner_id&sign=sign&timestamp=timestamp&user_id=user_id")
+.header("Content-Type","application/json")
+.body("{
+   \"item_id\": 123,
+   \"session_id\": 6236215,
+   \"shop_id\": 123
+}")
+.asString();
+```
+
+================ upload_image.md ================
+# v2.livestream.upload_image
+
+method: POST  path: /api/v2/livestream/upload_image
+
+## Request Parameters
+
+- image (file) REQUIRED
+  desc: <p>The image file to upload.</p>
+
+## Response Parameters
+
+error (string): <p>Indicate error type if hit error. Empty if no error happened.<br /></p>
+message (string): <p>Indicate error details if hit error. Empty if no error happened.<br /></p>
+request_id (string): <p>The identifier for an API request for error tracking.<br /></p>
+response (object): <p>Detail informations you are querying.</p>
+  image_url (string): <p>The image URL</p>
+
+## Response Sample
+
+```json
+{
+	"error": "",
+	"message": "",
+	"request_id": "6aae40843578b4c9c6f0b96ac3d27401",
+	"response": {
+		"image_url": "https://cf.shopee.sg/file/id-11134104-7r98o-m9y7ly25ngg927"
+	}
+}
+```
+
+## Request Sample (Java)
+
+```java
+Unirest.setTimeouts(0, 0);
+HttpResponse<String> response = Unirest.post("https://partner.shopeemobile.com/api/v2/livestream/upload_image?access_token=access_token&partner_id=partner_id&sign=sign&timestamp=timestamp&user_id=user_id")
+.field("file", new File("/path/to/file"))  //replace the sample path with your file path
+.asString();
+```

@@ -1,0 +1,18 @@
+# Build output
+target/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+bin/
+
+# Local secret configuration (never commit real keys/tokens)
+config/shopee.properties
+config/*.properties.local
+
+# Logs
+*.log

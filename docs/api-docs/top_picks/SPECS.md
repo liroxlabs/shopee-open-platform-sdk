@@ -1,0 +1,4 @@
+- v2.top_picks.add_top_picks | POST /api/v2/top_picks/add_top_picks | req=3 respTop=1 | spec 1694B
+- v2.top_picks.delete_top_picks | POST /api/v2/top_picks/delete_top_picks | req=1 respTop=1 | spec 715B
+- v2.top_picks.get_top_picks_list | GET /api/v2/top_picks/get_top_picks_list | req=0 respTop=1 | spec 1517B
+- v2.top_picks.update_top_picks | POST /api/v2/top_picks/update_top_picks | req=4 respTop=1 | spec 1879B

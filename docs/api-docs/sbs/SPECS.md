@@ -1,0 +1,6 @@
+- v2.sbs.get_bound_whs_info | GET /api/v2/sbs/get_bound_whs_info | req=0 respTop=1 | spec 911B
+- v2.sbs.get_current_inventory | GET /api/v2/sbs/get_current_inventory | req=11 respTop=1 | spec 5983B
+- v2.sbs.get_expiry_report | GET /api/v2/sbs/get_expiry_report | req=10 respTop=1 | spec 3920B
+- v2.sbs.get_fulfillment_mapping_inventory_list | GET /api/v2/sbs/get_fulfillment_mapping_inventory_list | req=3 respTop=3 | spec 3986B
+- v2.sbs.get_stock_aging | GET /api/v2/sbs/get_stock_aging | req=9 respTop=1 | spec 4226B
+- v2.sbs.get_stock_movement | GET /api/v2/sbs/get_stock_movement | req=11 respTop=5 | spec 13028B

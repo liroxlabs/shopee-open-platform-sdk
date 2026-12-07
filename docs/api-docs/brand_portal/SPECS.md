@@ -1,0 +1,11 @@
+- v2.principal.get_clip_video_performance | POST /api/v2/principal/get_clip_video_performance | req=7 respTop=3 | spec 7940B
+- v2.principal.get_content_affiliate_performance | POST /api/v2/principal/get_content_affiliate_performance | req=7 respTop=3 | spec 7626B
+- v2.principal.get_principal_affiliate_performance | POST /api/v2/principal/get_principal_affiliate_performance | req=5 respTop=2 | spec 9919B
+- v2.principal.get_principal_livestream_performance | POST /api/v2/principal/get_principal_livestream_performance | req=5 respTop=2 | spec 9578B
+- v2.principal.get_principal_sales_performance_detail | POST /api/v2/principal/get_principal_sales_performance_detail | req=5 respTop=2 | spec 6918B
+- v2.principal.get_principal_video_performance | POST /api/v2/principal/get_principal_video_performance | req=5 respTop=2 | spec 6930B
+- v2.principal.get_session_livestream_performance | POST /api/v2/principal/get_session_livestream_performance | req=7 respTop=3 | spec 8566B
+- v2.principal.get_shop_affiliate_performance | POST /api/v2/principal/get_shop_affiliate_performance | req=5 respTop=2 | spec 10069B
+- v2.principal.get_shop_livestream_performance | POST /api/v2/principal/get_shop_livestream_performance | req=5 respTop=2 | spec 9827B
+- v2.principal.get_shop_sales_performance_detail | POST /api/v2/principal/get_shop_sales_performance_detail | req=5 respTop=2 | spec 10680B
+- v2.principal.get_shop_video_performance | POST /api/v2/principal/get_shop_video_performance | req=5 respTop=2 | spec 7066B

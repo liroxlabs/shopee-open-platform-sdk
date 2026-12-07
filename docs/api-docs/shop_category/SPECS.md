@@ -1,0 +1,7 @@
+- v2.shop_category.add_item_list | POST /api/v2/shop_category/add_item_list | req=2 respTop=3 | spec 1114B
+- v2.shop_category.add_shop_category | POST /api/v2/shop_category/add_shop_category | req=2 respTop=1 | spec 881B
+- v2.shop_category.delete_item_list | POST /api/v2/shop_category/delete_item_list | req=2 respTop=3 | spec 1513B
+- v2.shop_category.delete_shop_category | POST /api/v2/shop_category/delete_shop_category | req=1 respTop=2 | spec 851B
+- v2.shop_category.get_item_list | GET /api/v2/shop_category/get_item_list | req=3 respTop=3 | spec 1386B
+- v2.shop_category.get_shop_category_list | GET /api/v2/shop_category/get_shop_category_list | req=2 respTop=3 | spec 3966B
+- v2.shop_category.update_shop_category | POST /api/v2/shop_category/update_shop_category | req=4 respTop=4 | spec 1393B

@@ -1,0 +1,4 @@
+- v2.push.confirm_consumed_lost_push_message | POST /api/v2/push/confirm_consumed_lost_push_message | req=1 respTop=0 | spec 1149B
+- v2.push.get_app_push_config | GET /api/v2/push/get_app_push_config | req=0 respTop=6 | spec 1989B
+- v2.push.get_lost_push_message | GET /api/v2/push/get_lost_push_message | req=0 respTop=3 | spec 2064B
+- v2.push.set_app_push_config | POST /api/v2/push/set_app_push_config | req=4 respTop=1 | spec 2219B

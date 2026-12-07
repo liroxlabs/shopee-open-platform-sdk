@@ -1,0 +1,14 @@
+- v2.add_on_deal.add_add_on_deal | POST /api/v2/add_on_deal/add_add_on_deal | req=7 respTop=1 | spec 1363B
+- v2.add_on_deal.add_add_on_deal_main_item | POST /api/v2/add_on_deal/add_add_on_deal_main_item | req=2 respTop=2 | spec 1369B
+- v2.add_on_deal.add_add_on_deal_sub_item | POST /api/v2/add_on_deal/add_add_on_deal_sub_item | req=2 respTop=2 | spec 2154B
+- v2.add_on_deal.delete_add_on_deal | POST /api/v2/add_on_deal/delete_add_on_deal | req=1 respTop=1 | spec 706B
+- v2.add_on_deal.delete_add_on_deal_main_item | POST /api/v2/add_on_deal/delete_add_on_deal_main_item | req=2 respTop=2 | spec 1001B
+- v2.add_on_deal.delete_add_on_deal_sub_item | POST /api/v2/add_on_deal/delete_add_on_deal_sub_item | req=2 respTop=2 | spec 1775B
+- v2.add_on_deal.end_add_on_deal | POST /api/v2/add_on_deal/end_add_on_deal | req=1 respTop=1 | spec 688B
+- v2.add_on_deal.get_add_on_deal | GET /api/v2/add_on_deal/get_add_on_deal | req=1 respTop=10 | spec 1659B
+- v2.add_on_deal.get_add_on_deal_list | GET /api/v2/add_on_deal/get_add_on_deal_list | req=3 respTop=2 | spec 2398B
+- v2.add_on_deal.get_add_on_deal_main_item | GET /api/v2/add_on_deal/get_add_on_deal_main_item | req=1 respTop=2 | spec 1111B
+- v2.add_on_deal.get_add_on_deal_sub_item | GET /api/v2/add_on_deal/get_add_on_deal_sub_item | req=1 respTop=2 | spec 1915B
+- v2.add_on_deal.update_add_on_deal | POST /api/v2/add_on_deal/update_add_on_deal | req=8 respTop=8 | spec 2412B
+- v2.add_on_deal.update_add_on_deal_main_item | POST /api/v2/add_on_deal/update_add_on_deal_main_item | req=2 respTop=1 | spec 1369B
+- v2.add_on_deal.update_add_on_deal_sub_item | POST /api/v2/add_on_deal/update_add_on_deal_sub_item | req=2 respTop=1 | spec 2200B

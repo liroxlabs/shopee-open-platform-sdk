@@ -1,0 +1,35 @@
+{
+  "update_logs": [
+    {
+      "ctime": 1757313358,
+      "description": "The field update_field now supports a new enum value \"local_price\""
+    },
+    {
+      "ctime": 1719481217,
+      "description": "New Push"
+    }
+  ],
+  "push_api": {
+    "push_category_id": 1000,
+    "push_content": "{\"content\":\"<p>Action: Seller updates the original_price of the item or model.</p><pre><code class=\\\"json hljs\\\">{\\n    \\\"data\\\": {\\n        \\\"item_id\\\": 1861418518,\\n        \\\"model_id\\\": 8791278571,\\n        \\\"update_field\\\": \\\"original_price\\\",\\n        \\\"old_value\\\": 119.99,\\n        \\\"new_value\\\": 99.99,\\n        \\\"update_time\\\": 1660124246\\n    },\\n    \\\"shop_id\\\": 127449165,\\n    \\\"code\\\": 22,\\n    \\\"timestamp\\\": 1660124246\\n}</code></pre>\",\"raw_content\":[{\"name\":\"paragraph\",\"children\":[{\"data\":\"Action: Seller updates the original_price of the item or model.\"}]},{\"attributes\":{\"language\":\"json\"},\"name\":\"codeBlock\",\"children\":[{\"data\":\"{\"},{\"name\":\"softBreak\"},{\"data\":\"    \\\"data\\\": {\"},{\"name\":\"softBreak\"},{\"data\":\"        \\\"item_id\\\": 1861418518,\"},{\"name\":\"softBreak\"},{\"data\":\"        \\\"model_id\\\": 8791278571,\"},{\"name\":\"softBreak\"},{\"data\":\"        \\\"update_field\\\": \\\"original_price\\\",\"},{\"name\":\"softBreak\"},{\"data\":\"        \\\"old_value\\\": 119.99,\"},{\"name\":\"softBreak\"},{\"data\":\"        \\\"new_value\\\": 99.99,\"},{\"name\":\"softBreak\"},{\"data\":\"        \\\"update_time\\\": 1660124246\"},{\"name\":\"softBreak\"},{\"data\":\"    },\"},{\"name\":\"softBreak\"},{\"data\":\"    \\\"shop_id\\\": 127449165,\"},{\"name\":\"softBreak\"},{\"data\":\"    \\\"code\\\": 22,\"},{\"name\":\"softBreak\"},{\"data\":\"    \\\"timestamp\\\": 1660124246\"},{\"name\":\"softBreak\"},{\"data\":\"}\"}]}]}",
+    "app_rules": [
+      2,
+      3,
+      4,
+      18
+    ],
+    "retry_strategy": [
+      300,
+      1800,
+      10800
+    ],
+    "mtime": 1757313358,
+    "push_api_id": 25,
+    "push_timeout": 3,
+    "push_code": 22,
+    "push_params": "[{\"description\":\"<p>Main Push message info.<br /></p>\",\"name\":\"data\",\"sample\":\"\",\"type\":\"object\",\"required\":null,\"key\":\"cppbWJK\",\"children\":[{\"description\":\"<p>Shopee's unique identifier for an item.<br /></p>\",\"name\":\"item_id\",\"sample\":\"1861418518\",\"type\":\"int64\",\"required\":null,\"key\":\"CTijMxM\"},{\"description\":\"<p>Shopee's unique identifier for a model of an item.<br /></p>\",\"name\":\"model_id\",\"sample\":\"8791278571\",\"type\":\"int64\",\"required\":null,\"key\":\"bHxzYwG\"},{\"description\":\"<p>The field value we changed. It will be \\\"original_price\\\" and \\\"local_price\\\"<br /></p>\",\"name\":\"update_field\",\"sample\":\"\\\"original_price\\\"\",\"type\":\"string\",\"required\":null,\"key\":\"WMfCGzS\"},{\"description\":\"<p>The original_price value before the updates.<br /></p>\",\"name\":\"old_value\",\"sample\":\"119.99\",\"type\":\"float\",\"required\":null,\"key\":\"YfeeMtf\"},{\"description\":\"<p>The original_price value after the updates.</p>\",\"name\":\"new_value\",\"sample\":\"99.99\",\"type\":\"float\",\"required\":null,\"key\":\"RerMJkz\"},{\"description\":\"<p>The time of original_price updates.<br /></p>\",\"name\":\"update_time\",\"sample\":\"1660124246\",\"type\":\"timestamp\",\"required\":null,\"key\":\"RJyBHFb\"}]},{\"description\":\"<p>Shopee's unique identifier for a shop.</p>\",\"name\":\"shop_id\",\"sample\":\"127449165\",\"type\":\"int64\",\"required\":null,\"key\":\"RtyRWtj\"},{\"description\":\"<p>Shopee's unique identifier for a push notification.<br /></p>\",\"name\":\"code\",\"sample\":\"22\",\"type\":\"int32\",\"required\":null,\"key\":\"pmJKkFE\"},{\"description\":\"<p>Timestamp that indicates the message was sent.<br /></p>\",\"name\":\"timestamp\",\"sample\":\"1660124246\",\"type\":\"timestamp\",\"required\":null,\"key\":\"BmtCPEQ\"}]",
+    "push_guarantee": 0,
+    "description": "Send the push when the seller updates the original_price of the item or model.",
+    "push_api_name": "item_price_update_push"
+  }
+}

@@ -1,0 +1,1735 @@
+# v2.principal.get_clip_video_performance
+
+method: POST  path: /api/v2/principal/get_clip_video_performance
+
+## Request Parameters
+
+- start_date (string) REQUIRED
+  sample: 2026-01-01
+  desc: <p>Start date of the requested period in YYYY-MM-DD format.<br /><br />Limitations:</p><p>- Must use the YYYY-MM-DD format.</p><p>- Must be a valid ca
+- end_date (string) REQUIRED
+  sample: 2026-01-31
+  desc: <p>End date of the requested period in YYYY-MM-DD format.<br /><br />Limitations:<br /><br />- Must use the YYYY-MM-DD format.<br /><br />- Must be a 
+- timezone (string) REQUIRED
+  sample: GMT+8
+  desc: <p>Timezone used for date boundary calculation, selectable date validation, and timestamp conversion.<br /><br />Limitations:</p><p>- Enum values: [\"
+- granularity (string) REQUIRED
+  sample: month
+  desc: <p>Aggregation granularity that determines the validation rules for the requested date range and the reporting period.</p><p><br /></p><p>Limitations:
+- video_list (object[]) REQUIRED
+  desc: <p>List of video clip query targets.</p><p><br /></p><p>Limitations:</p><p>- Must contain at least one object.</p><p>- Must contain at most 100 object
+    - shop_id (int64) REQUIRED
+      sample: 181050132
+      desc: <p>Shop identifier that owns the specified videos.<br /><br />Limitations:</p><p>- Required for every object in video_list.</p><p>- Must belong to the
+    - video_ids (int64[]) REQUIRED
+      sample: [1453493,1453494]
+      desc: <p>List of video identifiers to be queried under the specified shop.<br /><br />Limitations:</p><p>- Required for every object in video_list.</p><p>- 
+    - currency (string) REQUIRED
+      sample: LOCAL
+      desc: <p>Currency used for amount-based metrics for the specified videos.<br /><br />Limitations:</p><p>- Optional for every object in video_list.</p><p>- S
+- page_size (int64) REQUIRED
+  sample: 100
+  desc: <p>Number of detail records to return in the current response page.</p><p><br /></p><p>Limitations:</p><p>- Only supported when video_list is omitted 
+- cursor (int64) REQUIRED
+  sample: 100
+  desc: <p>Zero-based offset of the first detail record to return.</p><p><br /></p><p>Limitations:</p><p>- Only supported when video_list is omitted or an emp
+
+## Response Parameters
+
+request_id (string): <p>The identifier for an API request, used for troubleshooting and log tracing.</p>
+error (string): <p>Indicate error type if any error happened. Empty string if no error.</p>
+message (string): <p>Indicate error details if any error happened. Empty string if no error.</p>
+response (object): <p>Business response payload. See Business Response Parameters below.</p>
+  summary (object[]): <p>Aggregated summary metrics for the requested date range, representing the overall performance of the selected videos.
+    currency (string): <p>Currency code used for all amount-based metrics in the summary.</p>
+    total_views (int64): <p>Total views from the selected videos.</p>
+    unique_viewers (int64): <p>Number of video viewers in the selected period. Note: This data is unavailable when you select by month, by quarter, 
+    video_duration (float): <p>Video duration in minutes.</p>
+    average_views_duration (float): <p>Average viewing duration per video in minutes.</p>
+    likes (int64): <p>Number of Like clicks from the selected videos.</p>
+    comments (int64): <p>Number of comments generated from the selected videos.</p>
+    share (int64): <p>Number of shares created from the selected videos.</p>
+    total_unique_buyers (int64): <p>Number of unique buyers who placed order from the selected videos. Note: This data is unavailable when you select by 
+    atc_units (int64): <p>Number of Add To Cart button clicks for all products in the orange bag during the selected videos.</p>
+    units_sold (int64): <p>Number of items sold from placed orders during the selected videos.</p>
+    orders (int64): <p>Number of placed orders (paid and unpaid) during the selected videos, including cancelled orders.</p>
+    sales (float): <p>Value of placed orders (paid and unpaid) from the selected videos in the period, reflecting the sales amount received
+    conversion_rate (float): <p>Video orders / total video views.</p>
+  details (object[]): <p>List of video-level detail records that returns performance metrics for each selected video within the requested date
+    region (string): <p>Region code of the shop that owns this video.</p>
+    currency (string): <p>Currency code used for all amount-based metrics of this video item.</p>
+    shop_id (int64): <p>Shop identifier that owns this video.</p>
+    shop_name (string): <p>Shop name that owns this video.</p>
+    video_id (int64): <p>Video identifier.</p>
+    video_name (string): <p>Video name.</p>
+    total_views (int64): <p>Total views from this video.</p>
+    unique_viewers (int64): <p>Number of video viewers in the selected period. Note: This data is unavailable when you select by month, by quarter, 
+    video_duration (float): <p>Video duration in minutes.</p>
+    average_views_duration (float): <p>Average viewing duration per video in minutes.</p>
+    likes (int64): <p>Number of Like clicks from this video.</p>
+    comments (int64): <p>Number of comments generated from this video.</p>
+    share (int64): <p>Number of shares created from this video.</p>
+    total_unique_buyers (int64): <p>Number of unique buyers who placed order from this video. Note: This data is unavailable when you select by month, by
+    atc_units (int64): <p>Number of Add To Cart button clicks for all products in the orange bag during this video.</p>
+    units_sold (int64): <p>Number of items sold from placed orders during this video.</p>
+    orders (int64): <p>Number of placed orders (paid and unpaid) during this video, including cancelled orders.</p>
+    sales (float): <p>Value of placed orders (paid and unpaid) from this video in the period, reflecting the sales amount received by selle
+    conversion_rate (float): <p>Video orders / total video views.</p>
+  next_cursor (int64): <p>Offset to be used in the next request for fetching the next page of detail records.</p><p><br /></p><p>Notes:</p><p>-
+
+## Response Sample
+
+```json
+{
+	"request_id": "0b9847f8-9091-44ea-9eb1-59f3ce3bdf83",
+	"error": "",
+	"message": "",
+	"response": {
+		"summary": [
+			{
+				"currency": "USD",
+				"total_views": 575,
+				"unique_viewers": 441,
+				"video_duration": 2.5,
+				"average_views_duration": 44.3968253968254,
+				"likes": 89,
+				"comments": 3,
+				"share": 2,
+				"total_unique_buyers": 2,
+				"atc_units": 14,
+				"units_sold": 2,
+				"orders": 2,
+				"sales": 420,
+				"conversion_rate": 0.0034782608695652175
+			}
+		],
+		"details": [
+			{
+				"region": "SG",
+				"currency": "LOCAL",
+				"shop_id": 181050132,
+				"shop_name": "Huawei Official Store",
+				"video_id": 1453493,
+				"video_name": "HUAWEI Mid-Month Madness",
+				"total_views": 575,
+				"unique_viewers": 441,
+				"video_duration": 2.5,
+				"average_views_duration": 44.3968253968254,
+				"likes": 89,
+				"comments": 3,
+				"share": 2,
+				"total_unique_buyers": 2,
+				"atc_units": 14,
+				"units_sold": 2,
+				"orders": 2,
+				"sales": 420,
+				"conversion_rate": 0.0034782608695652175
+			}
+		],
+		"next_cursor": 100
+	}
+}
+```
+
+## Request Sample (Java)
+
+```java
+Unirest.setTimeouts(0, 0);
+HttpResponse<String> response = Unirest.post("https://partner.shopeemobile.com/api/v2/principal/get_clip_video_performance?access_token=access_token&partner_id=partner_id&principal_id=principal_id&sign=sign&timestamp=timestamp")
+.header("Content-Type","application/json")
+.body("{
+   \"cursor\": 100,
+   \"end_date\": \"2026-01-31\",
+   \"granularity\": \"month\",
+   \"page_size\": 100,
+   \"start_date\": \"2026-01-01\",
+   \"timezone\": \"GMT+8\",
+   \"video_list\": [
+      {
+         \"currency\": \"LOCAL\",
+         \"shop_id\": 181050132,
+         \"video_ids\": [
+            1453493,
+            1453494
+         ]
+      }
+   ]
+}")
+.asString();
+```
+
+
+# v2.principal.get_content_affiliate_performance
+
+method: POST  path: /api/v2/principal/get_content_affiliate_performance
+
+## Request Parameters
+
+- start_date (string) REQUIRED
+  sample: 2026-01-01
+  desc: <p>Start date of the requested period in YYYY-MM-DD format.<br /><br />Limitations:</p><p>- Must use the YYYY-MM-DD format.</p><p>- Must be a valid ca
+- end_date (string) REQUIRED
+  sample: 2026-01-01
+  desc: <p>End date of the requested period in YYYY-MM-DD format.<br /><br />Limitations:<br /><br />- Must use the YYYY-MM-DD format.<br /><br />- Must be a 
+- timezone (string) REQUIRED
+  sample: GMT+8
+  desc: <p>Timezone used for date boundary calculation, selectable date validation, and timestamp conversion.<br /><br />Limitations:</p><p>- Enum values: [\"
+- granularity (string) REQUIRED
+  sample: day
+  desc: <p>Aggregation granularity that determines the validation rules for the requested date range and the reporting period.</p><p><br /></p><p>Limitations:
+- content_list (object[]) REQUIRED
+  desc: <p>List of shops and content IDs to be queried.</p><p><br /></p><p>Limitations:</p><p>- If omitted or set to [], the API returns all eligible content 
+    - shop_id (int64) REQUIRED
+      sample: 181050132
+      desc: <p>Shop identifier of the target shop to be queried.</p><p>Limitations:</p><p>- Required for every shop object in content_list.</p><p>- Must belong to
+    - content_ids (int64[]) REQUIRED
+      sample: [1388859,1388860]
+      desc: <p>List of content IDs under the specified shop_id to be queried.</p><p><br /></p><p>Limitations:</p><p>- Required for every shop object in content_li
+    - currency (string) REQUIRED
+      sample: LOCAL
+      desc: <p>Currency used for amount-based metrics for the specified content items.<br /><br />Limitations:</p><p>- Optional for every object in content_list.<
+- page_size (int64) REQUIRED
+  sample: 100
+  desc: <p>Number of detail records to return in the current response page.</p><p><br /></p><p>Limitations:</p><p>- Only supported when content_list is omitte
+- cursor (int64) REQUIRED
+  sample: 0
+  desc: <p>Zero-based offset of the first detail record to return.</p><p><br /></p><p>Limitations:</p><p>- Only supported when content_list is omitted or an e
+
+## Response Parameters
+
+request_id (string): <p>The identifier for an API request, used for troubleshooting and log tracing.</p>
+error (string): <p>Indicate error type if any error happened. Empty string if no error.</p>
+message (string): <p>Indicate error details if any error happened. Empty string if no error.</p>
+response (object): <p>Business response payload. See Business Response Parameters below.</p>
+  summary (object[]): <p>Aggregated summary metrics for the requested date range, representing the overall affiliate performance of the select
+    currency (string): <p>Currency code used for all amount-based metrics in the summary.</p>
+    views (int64): <p>Total content views generated during the selected period.</p>
+    likes (int64): <p>Total content likes generated during the selected period.</p>
+    comments (int64): <p>Total content comments generated during the selected period.</p>
+    sales_placed (float): <p>Total value of placed orders generated through affiliate marketing during the selected period. Placed orders are orde
+    sales_confirmed (float): <p>Total value of confirmed orders generated through affiliate marketing during the selected period. Confirmed orders ar
+    units_sold_placed (int64): <p>Total number of items sold in placed orders generated through affiliate marketing during the selected period.</p>
+    units_sold_confirmed (int64): <p>Total number of items sold in confirmed orders generated through affiliate marketing during the selected period.</p>
+    orders_placed (int64): <p>Total number of placed orders generated through affiliate marketing during the selected period. Placed orders are ord
+    orders_confirmed (int64): <p>Total number of confirmed orders generated through affiliate marketing during the selected period. Confirmed orders a
+  details (object[]): <p>List of content-level detail records that returns affiliate performance metrics for each selected content item within
+    region (string): <p>Region code of the shop that owns this content item.</p>
+    currency (string): <p>Currency code used for all amount-based metrics of this content item.</p>
+    shop_id (int64): <p>Shop identifier that owns this content item.</p>
+    shop_name (string): <p>Shop name that owns this content item.</p>
+    content_id (int64): <p>Affiliate content identifier.</p>
+    content_name (string): <p>Affiliate content name.</p>
+    views (int64): <p>Total content views generated during the selected period for this content item.</p>
+    likes (int64): <p>Total content likes generated during the selected period for this content item.</p>
+    comments (int64): <p>Total content comments generated during the selected period for this content item.</p>
+    sales_placed (float): <p>Total value of placed orders generated through affiliate marketing during the selected period for this content item. 
+    sales_confirmed (float): <p>Total value of confirmed orders generated through affiliate marketing during the selected period for this content ite
+    units_sold_placed (int64): <p>Total number of items sold in placed orders generated through affiliate marketing during the selected period for this
+    units_sold_confirmed (int64): <p>Total number of items sold in confirmed orders generated through affiliate marketing during the selected period for t
+    orders_placed (int64): <p>Total number of placed orders generated through affiliate marketing during the selected period for this content item.
+    orders_confirmed (int64): <p>Total number of confirmed orders generated through affiliate marketing during the selected period for this content it
+  next_cursor (int64): <p>Offset to be used in the next request for fetching the next page of detail records.</p><p>Notes:</p><p>- Returned onl
+
+## Response Sample
+
+```json
+{
+	"request_id": "f40a50aa-a1fe-466a-b1b4-0a145590db52",
+	"error": "",
+	"message": "",
+	"response": {
+		"summary": [
+			{
+				"currency": "LOCAL",
+				"views": 57843,
+				"likes": 10278,
+				"comments": 459,
+				"sales_placed": 6792.25,
+				"sales_confirmed": 6792.25,
+				"units_sold_placed": 24,
+				"units_sold_confirmed": 24,
+				"orders_placed": 26,
+				"orders_confirmed": 24
+			}
+		],
+		"details": [
+			{
+				"region": "SG",
+				"currency": "LOCAL",
+				"shop_id": 181050132,
+				"shop_name": "Huawei Official Store",
+				"content_id": 1388859,
+				"content_name": "Huawei Brand Day sale!",
+				"views": 57843,
+				"likes": 10278,
+				"comments": 459,
+				"sales_placed": 6792.25,
+				"sales_confirmed": 6792.25,
+				"units_sold_placed": 24,
+				"units_sold_confirmed": 24,
+				"orders_placed": 26,
+				"orders_confirmed": 24
+			}
+		],
+		"next_cursor": 100
+	}
+}
+```
+
+## Request Sample (Java)
+
+```java
+Unirest.setTimeouts(0, 0);
+HttpResponse<String> response = Unirest.post("https://partner.shopeemobile.com/api/v2/principal/get_content_affiliate_performance?access_token=access_token&partner_id=partner_id&principal_id=principal_id&sign=sign&timestamp=timestamp")
+.header("Content-Type","application/json")
+.body("{
+   \"content_list\": [
+      {
+         \"content_ids\": [
+            1388859,
+            1388860
+         ],
+         \"currency\": \"LOCAL\",
+         \"shop_id\": 181050132
+      }
+   ],
+   \"cursor\": 0,
+   \"end_date\": \"2026-01-01\",
+   \"granularity\": \"day\",
+   \"page_size\": 100,
+   \"start_date\": \"2026-01-01\",
+   \"timezone\": \"GMT+8\"
+}")
+.asString();
+```
+
+
+# v2.principal.get_principal_affiliate_performance
+
+method: POST  path: /api/v2/principal/get_principal_affiliate_performance
+
+## Request Parameters
+
+- start_date (string) REQUIRED
+  sample: 2026-01-01
+  desc: <p>Start date of the requested period in YYYY-MM-DD format.<br /><br />Limitations:</p><p>- Must use the YYYY-MM-DD format.</p><p>- Must be a valid ca
+- end_date (string) REQUIRED
+  sample: 2026-01-01
+  desc: <p>End date of the requested period in YYYY-MM-DD format.<br /><br />Limitations:<br /><br />- Must use the YYYY-MM-DD format.<br /><br />- Must be a 
+- timezone (string) REQUIRED
+  sample: GMT+8
+  desc: <p>Timezone used for date boundary calculation, selectable date validation, and timestamp conversion.<br /><br />Limitations:</p><p>- Enum values: [\"
+- granularity (string) REQUIRED
+  sample: day
+  desc: <p>Aggregation granularity that determines the validation rules for the requested date range and the reporting period.</p><p><br /></p><p>Limitations:
+- region_list (object[]) REQUIRED
+  desc: <p>Optional list of principal regions to be queried.</p><p><br /></p><p>Limitations:</p><p>- When omitted or empty, the API queries all regions belong
+    - region (string) REQUIRED
+      sample: MY
+      desc: <p>Region code to be queried.<br /><br />Limitations:</p><p>- Required for every region object in region_list.</p><p>- Must be a valid region code sup
+    - currency (string) REQUIRED
+      sample: USD
+      desc: <p>Currency used for amount-based metrics for the region.<br /><br />Limitations:</p><p>- Optional for every region object in region_list.</p><p>- Sup
+
+## Response Parameters
+
+request_id (string): <p>The identifier for an API request, used for troubleshooting and log tracing.</p>
+error (string): <p>Indicate error type if any error happened. Empty string if no error.</p>
+message (string): <p>Indicate error details if any error happened. Empty string if no error.</p>
+response (object): <p>Business response payload. See Business Response Parameters below.</p>
+  summary (object[]): <p>Aggregated summary metrics for the requested date range, representing the overall affiliate performance of the reques
+    currency (string): <p>Currency code used for all amount-based metrics in the summary. Summary values are returned in USD.</p>
+    sales_placed (float): <p>Total value of placed orders generated through affiliate marketing during the selected period. Placed orders are orde
+    sales_confirmed (float): <p>Total value of confirmed orders generated through affiliate marketing during the selected period. Confirmed orders ar
+    units_sold_placed (int64): <p>Total number of items sold in placed orders generated through affiliate marketing during the selected period.</p>
+    units_sold_confirmed (int64): <p>Total number of items sold in confirmed orders generated through affiliate marketing during the selected period.</p>
+    orders_placed (int64): <p>Total number of placed orders generated through affiliate marketing during the selected period. Placed orders are ord
+    orders_confirmed (int64): <p>Total number of confirmed orders generated through affiliate marketing during the selected period. Confirmed orders a
+    estimated_commission_placed (float): <p>Estimated total payout from placed affiliate marketing orders during the selected period.</p>
+    estimated_commission_confirmed (float): <p>Estimated total payout from confirmed affiliate marketing orders during the selected period.</p>
+    roi_placed (float): <p>Return on Investment = Sales Placed / Estimated Commission Placed. It can be used to evaluate the efficiency of your 
+    roi_confirmed (float): <p>Return on Investment = Sales Confirmed / Estimated Commission Confirmed. It can be used to evaluate the efficiency of
+    buyers_placed (int64): <p>Total number of unique buyers who placed affiliate marketing orders from the selected principal during the selected p
+    buyers_confirmed (int64): <p>Total number of unique buyers with confirmed affiliate marketing orders from the selected principal during the select
+    new_buyers_placed (int64): <p>Total number of unique new buyers who placed affiliate marketing orders from the selected principal during the select
+    new_buyers_confirmed (int64): <p>Total number of unique new buyers with confirmed affiliate marketing orders from the selected principal during the se
+  details (object[]): <p>List of region-level detail records that returns affiliate performance metrics for each selected region within the re
+    region (string): <p>Region code of this detail item.</p>
+    currency (string): <p>Currency code used for all amount-based metrics of this region item.</p>
+    sales_placed (float): <p>Total value of placed orders generated through affiliate marketing during the selected period for this region. Placed
+    sales_confirmed (float): <p>Total value of confirmed orders generated through affiliate marketing during the selected period for this region. Con
+    units_sold_placed (int64): <p>Total number of items sold in placed orders generated through affiliate marketing during the selected period for this
+    units_sold_confirmed (int64): <p>Total number of items sold in confirmed orders generated through affiliate marketing during the selected period for t
+    orders_placed (int64): <p>Total number of placed orders generated through affiliate marketing during the selected period for this region. Place
+    orders_confirmed (int64): <p>Total number of confirmed orders generated through affiliate marketing during the selected period for this region. Co
+    estimated_commission_placed (float): <p>Estimated total payout from placed affiliate marketing orders during the selected period for this region.</p>
+    estimated_commission_confirmed (float): <p>Estimated total payout from confirmed affiliate marketing orders during the selected period for this region.</p>
+    roi_placed (float): <p>Return on Investment = Sales Placed / Estimated Commission Placed. It can be used to evaluate the efficiency of your 
+    roi_confirmed (float): <p>Return on Investment = Sales Confirmed / Estimated Commission Confirmed. It can be used to evaluate the efficiency of
+    buyers_placed (int64): <p>Total number of unique buyers who placed affiliate marketing orders from this region during the selected period.</p>
+    buyers_confirmed (int64): <p>Total number of unique buyers with confirmed affiliate marketing orders from this region during the selected period.<
+    new_buyers_placed (int64): <p>Total number of unique new buyers who placed affiliate marketing orders from this region during the selected period.<
+    new_buyers_confirmed (int64): <p>Total number of unique new buyers with confirmed affiliate marketing orders from this region during the selected peri
+
+## Response Sample
+
+```json
+{
+    "error": "",
+    "message": "",
+    "response": {
+        "summary": [
+            {
+                "currency": "USD",
+                "sales_placed": 2638975.3032753896,
+                "sales_confirmed": 2614407.688750359,
+                "units_sold_placed": 20118,
+                "units_sold_confirmed": 19926,
+                "orders_placed": 22174,
+                "orders_confirmed": 19456,
+                "estimated_commission_placed": 76814.87132010002,
+                "estimated_commission_confirmed": 76075.89821397001,
+                "roi_placed": 34.355005195261626,
+                "roi_confirmed": 34.36578141209865,
+                "buyers_placed": 20676,
+                "buyers_confirmed": 18836,
+                "new_buyers_placed": 15175,
+                "new_buyers_confirmed": 13618
+            }
+        ],
+        "details": [
+            {
+                "region": "MY",
+                "currency": "USD",
+                "sales_placed": 2196698.681816249,
+                "sales_confirmed": 2176115.5220428193,
+                "units_sold_placed": 17366,
+                "units_sold_confirmed": 17202,
+                "orders_placed": 19287,
+                "orders_confirmed": 16802,
+                "estimated_commission_placed": 57418.763793350015,
+                "estimated_commission_confirmed": 56850.331386400016,
+                "roi_placed": 38.257505677450006,
+                "roi_confirmed": 38.27797426988084,
+                "buyers_placed": 18003,
+                "buyers_confirmed": 16301,
+                "new_buyers_placed": 13300,
+                "new_buyers_confirmed": 11889
+            },
+            {
+                "region": "SG",
+                "currency": "LOCAL",
+                "sales_placed": 567144.2500000002,
+                "sales_confirmed": 562035.1700000002,
+                "units_sold_placed": 2752,
+                "units_sold_confirmed": 2724,
+                "orders_placed": 2887,
+                "orders_confirmed": 2654,
+                "estimated_commission_placed": 24868.776899999997,
+                "estimated_commission_confirmed": 24649.923740000006,
+                "roi_placed": 22.80547420086431,
+                "roi_confirmed": 22.800685954576508,
+                "buyers_placed": 2673,
+                "buyers_confirmed": 2535,
+                "new_buyers_placed": 1875,
+                "new_buyers_confirmed": 1729
+            }
+        ]
+    },
+    "request_id": "d518f85d-e0af-41b8-aa72-2e43598031a1"
+}
+```
+
+## Request Sample (Java)
+
+```java
+Unirest.setTimeouts(0, 0);
+HttpResponse<String> response = Unirest.post("https://partner.shopeemobile.com/api/v2/principal/get_principal_affiliate_performance?access_token=access_token&partner_id=partner_id&principal_id=principal_id&sign=sign&timestamp=timestamp")
+.header("Content-Type","application/json")
+.body("{
+   \"end_date\": \"2026-01-01\",
+   \"granularity\": \"day\",
+   \"region_list\": [
+      {
+         \"currency\": \"USD\",
+         \"region\": \"MY\"
+      }
+   ],
+   \"start_date\": \"2026-01-01\",
+   \"timezone\": \"GMT+8\"
+}")
+.asString();
+```
+
+
+# v2.principal.get_principal_livestream_performance
+
+method: POST  path: /api/v2/principal/get_principal_livestream_performance
+
+## Request Parameters
+
+- start_date (string) REQUIRED
+  sample: 2026-01-01
+  desc: <p>Start date of the requested period in YYYY-MM-DD format.<br /><br />Limitations:</p><p>- Must use the YYYY-MM-DD format.</p><p>- Must be a valid ca
+- end_date (string) REQUIRED
+  sample: 2026-01-31
+  desc: <p>End date of the requested period in YYYY-MM-DD format.<br /><br />Limitations:<br /><br />- Must use the YYYY-MM-DD format.<br /><br />- Must be a 
+- timezone (string) REQUIRED
+  sample: GMT+8
+  desc: <p>Timezone used for date boundary calculation, selectable date validation, and timestamp conversion.<br /><br />Limitations:</p><p>- Enum values: [\"
+- granularity (string) REQUIRED
+  sample: month
+  desc: <p>Aggregation granularity that determines the validation rules for the requested date range and the reporting period.</p><p><br /></p><p>Limitations:
+- region_list (object[]) REQUIRED
+  desc: <p>Optional list of principal regions to be queried.</p><p><br /></p><p>Limitations:</p><p>- When omitted or empty, the API queries all regions belong
+    - region (string) REQUIRED
+      sample: MY
+      desc: <p>Region code to be queried.<br /><br />Limitations:</p><p>- Required for every region object in region_list.</p><p>- Must be a valid region code sup
+    - currency (string) REQUIRED
+      sample: USD
+      desc: <p>Currency used for amount-based metrics for the region.<br /><br />Limitations:</p><p>- Optional for every region object in region_list.</p><p>- Sup
+
+## Response Parameters
+
+request_id (string): <p>The identifier for an API request, used for troubleshooting and log tracing.</p>
+error (string): <p>Indicate error type if any error happened. Empty string if no error.</p>
+message (string): <p>Indicate error details if any error happened. Empty string if no error.</p>
+response (object): <p>Business response payload. See Business Response Parameters below.</p>
+  summary (object[]): <p>Aggregated summary metrics for the requested date range, representing the overall livestream performance of the selec
+    currency (string): <p>Currency code used for all amount-based metrics in the summary. Summary values are returned in USD.</p>
+    orders (int64): <p>Number of placed orders (paid and unpaid) during your Livestream, including cancelled orders.</p>
+    buyers (int64): <p>Number of unique buyers who placed order from your Livestream.</p>
+    likes (int64): <p>Total number of likes in your Livestream.</p>
+    comments (int64): <p>Total number of comments acquired during your Livestream.</p>
+    sales_gross (float): <p>Value of placed orders (paid and unpaid) during your Livestream, reflecting the sales amount received by sellers afte
+    units_sold (int64): <p>Number of items sold from placed orders during your Livestream.</p>
+    total_views (int64): <p>Total views from your Livestream.</p>
+    total_live_duration (int64): <p>Total duration of your Livestream.</p>
+    unique_viewers (int64): <p>Total unique viewers from your Livestream.</p>
+    atc_units (int64): <p>Number of Add To Cart button clicks for all products in the orange bag during your Livestream.</p>
+    total_livestreams (int64): <p>Total count of Livestream sessions in the selected period.</p>
+    average_live_duration (float): <p>Average duration of your Livestream.</p>
+    average_views_duration (float): <p>Average time viewers watch your Livestreams.</p>
+    new_followers (int64): <p>Total followers gained from your Livestream.</p>
+    new_buyers (int64): <p>Number of buyers who have not had placed orders (including paid and unpaid) via your Livestream in the past 365 days.
+    existing_buyers (int64): <p>Number of buyers who have already had placed orders (including paid and unpaid) via your Livestream in the past 365 d
+    sales_net (float): <p>Value of placed orders (paid and unpaid) during your Livestream, reflecting the sales amount received by sellers afte
+    conversion_rate (float): <p>Livestream orders / Livestream views.</p>
+  details (object[]): <p>List of region-level detail records that returns livestream performance metrics for each selected region within the r
+    region (string): <p>Region code of this detail item.</p>
+    currency (string): <p>Currency code used for all amount-based metrics of this region item.</p>
+    orders (int64): <p>Number of placed orders (paid and unpaid) during your Livestream, including cancelled orders.</p>
+    buyers (int64): <p>Number of unique buyers who placed order from your Livestream.</p>
+    likes (int64): <p>Total number of likes in your Livestream.</p>
+    comments (int64): <p>Total number of comments acquired during your Livestream.</p>
+    sales_gross (float): <p>Value of placed orders (paid and unpaid) during your Livestream, reflecting the sales amount received by sellers afte
+    units_sold (int64): <p>Number of items sold from placed orders during your Livestream.</p>
+    total_views (int64): <p>Total views from your Livestream.</p>
+    total_live_duration (int64): <p>Total duration of your Livestream.</p>
+    unique_viewers (int64): <p>Total unique viewers from your Livestream.</p>
+    atc_units (int64): <p>Number of Add To Cart button clicks for all products in the orange bag during your Livestream.</p>
+    total_livestreams (int64): <p>Total count of Livestream sessions in the selected period.</p>
+    average_live_duration (float): <p>Average duration of your Livestream.</p>
+    average_views_duration (float): <p>Average time viewers watch your Livestreams.</p>
+    new_followers (int64): <p>Total followers gained from your Livestream.</p>
+    new_buyers (int64): <p>Number of buyers who have not had placed orders (including paid and unpaid) via your Livestream in the past 365 days.
+    existing_buyers (int64): <p>Number of buyers who have already had placed orders (including paid and unpaid) via your Livestream in the past 365 d
+    sales_net (float): <p>Value of placed orders (paid and unpaid) during your Livestream, reflecting the sales amount received by sellers afte
+    conversion_rate (float): <p>Livestream orders / Livestream views.</p>
+
+## Response Sample
+
+```json
+{
+    "error": "",
+    "message": "",
+    "response": {
+        "summary": [
+            {
+                "currency": "USD",
+                "orders": 24544,
+                "buyers": 20011,
+                "likes": 822271,
+                "comments": 122356,
+                "sales_gross": 4939417.062404577,
+                "units_sold": 25027,
+                "total_views": 6041612,
+                "total_live_duration": 8061951,
+                "unique_viewers": 3850270,
+                "atc_units": 220831,
+                "total_livestreams": 472,
+                "average_live_duration": 17080.40466101695,
+                "average_views_duration": 47.91673441083353,
+                "new_followers": 30726,
+                "new_buyers": 19188,
+                "existing_buyers": 823,
+                "sales_net": 3478017.9173450004,
+                "conversion_rate": 0.004062491930961472
+            }
+        ],
+        "details": [
+            {
+                "region": "MY",
+                "currency": "USD",
+                "orders": 23767,
+                "buyers": 19345,
+                "likes": 800789,
+                "comments": 119351,
+                "sales_gross": 4747505.5402737735,
+                "units_sold": 24226,
+                "total_views": 5702168,
+                "total_live_duration": 6565127,
+                "unique_viewers": 3616306,
+                "atc_units": 214603,
+                "total_livestreams": 313,
+                "average_live_duration": 20974.846645367412,
+                "average_views_duration": 47.33443242911413,
+                "new_followers": 30022,
+                "new_buyers": 18535,
+                "existing_buyers": 810,
+                "sales_net": 3332254.597736,
+                "conversion_rate": 0.00416806379608598
+            },
+            {
+                "region": "SG",
+                "currency": "LOCAL",
+                "orders": 777,
+                "buyers": 666,
+                "likes": 21482,
+                "comments": 3005,
+                "sales_gross": 245043.32999999996,
+                "units_sold": 801,
+                "total_views": 339444,
+                "total_live_duration": 1496824,
+                "unique_viewers": 233964,
+                "atc_units": 6228,
+                "total_livestreams": 159,
+                "average_live_duration": 9413.987421383648,
+                "average_views_duration": 56.91718811441076,
+                "new_followers": 704,
+                "new_buyers": 653,
+                "existing_buyers": 13,
+                "sales_net": 186087.52,
+                "conversion_rate": 0.0022890373669883692
+            }
+        ]
+    },
+    "request_id": "ad13785b-402c-4896-84df-6dc6c008f90d"
+}
+```
+
+## Request Sample (Java)
+
+```java
+Unirest.setTimeouts(0, 0);
+HttpResponse<String> response = Unirest.post("https://partner.shopeemobile.com/api/v2/principal/get_principal_livestream_performance?access_token=access_token&partner_id=partner_id&principal_id=principal_id&sign=sign&timestamp=timestamp")
+.header("Content-Type","application/json")
+.body("{
+   \"end_date\": \"2026-01-31\",
+   \"granularity\": \"month\",
+   \"region_list\": [
+      {
+         \"currency\": \"USD\",
+         \"region\": \"MY\"
+      }
+   ],
+   \"start_date\": \"2026-01-01\",
+   \"timezone\": \"GMT+8\"
+}")
+.asString();
+```
+
+
+# v2.principal.get_principal_sales_performance_detail
+
+method: POST  path: /api/v2/principal/get_principal_sales_performance_detail
+
+## Request Parameters
+
+- start_date (string) REQUIRED
+  sample: 2026-01-01
+  desc: <p>Start date of the requested period in&nbsp;YYYY-MM-DD&nbsp;format.<br /><br />Limitations:<br /></p><p>- Must use the YYYY-MM-DD format.</p><p>- Mu
+- end_date (string) REQUIRED
+  sample: 2026-01-01
+  desc: <p>End date of the requested period in YYYY-MM-DD format.<br /><br />Limitations:<br /><br />- Must use the YYYY-MM-DD format.<br /><br />- Must be a 
+- timezone (string) REQUIRED
+  sample: GMT+8
+  desc: <p>Timezone used for date boundary calculation, selectable date validation, and timestamp conversion.<br /><br /></p><p>Limitations:</p><p>- Enum valu
+- granularity (string) REQUIRED
+  sample: day
+  desc: <p>Aggregation granularity that determines the validation rules for the requested date range and the reporting period.</p><p><br /></p><p>Limitations:
+- region_list (object[]) REQUIRED
+  desc: <p>List of principal regions to be queried.</p><p><br /></p><p>Limitations:</p><p>- Optional. If omitted or empty, the API queries all regions that be
+    - region (string) REQUIRED
+      sample: MY
+      desc: <p>Target region code of the principal to be queried.<br /><br /></p><p>Limitations:</p><p>- Required for every region object in region_list.</p><p>- 
+    - currency (string) REQUIRED
+      sample: USD
+      desc: <p>Currency used for amount-based metrics for the region.<br /><br /></p><p>Limitations:</p><p>- Optional for every region object in region_list.</p><
+
+## Response Parameters
+
+request_id (string): <p>The identifier for an API request, used for troubleshooting and log tracing.</p>
+error (string): <p>Indicate error type if any error happened. Empty string if no error.</p>
+message (string): <p>Indicate error details if any error happened. Empty string if no error.</p>
+response (object): <p>Business response payload. See&nbsp;Business Response Parameters&nbsp;below.</p>
+  summary (object[]): <p>Aggregated summary metrics for the requested date range and selected granularity, representing the overall performanc
+    currency (string): <p>Currency code used for all monetary metrics in the summary. When multiple regions are requested, the summary currency
+    sales (float): <p>Total order value (paid and unpaid) within the selected time period, reflecting the sales amount received by sellers 
+    orders (int64): <p>The number of placed orders, including unpaid orders.</p>
+    units_sold (int64): <p>The number of units associated with the orders placed, including unpaid orders.</p>
+    average_basket_size (float): <p>Average Basket Size = Sales ÷ Orders. It measures average sales per order.</p>
+    items_per_order (float): <p>Items Per Order = Units Sold ÷ Orders. It measures the average number of items sold per transaction.</p>
+    average_selling_price (float): <p>Average selling price = Sales ÷ Units Sold. It measures average sales per unit.</p>
+    product_clicks (int64): <p>Total number of times your item cards were clicked over the selected time period, on both App and PC. This metric is 
+    product_views (int64): <p>The number of visits to the product page.</p>
+    unique_visitors (int64): <p>Total number of unique visitors who viewed your shop or product pages over the selected time period. Multiple views b
+    item_conversion_rate (float): <p>Item conversion rate = Units Sold ÷ Product Views.</p>
+    order_conversion_rate (float): <p>Number of orders divided by total number of product clicks over the selected time period. This metric is only availab
+  details (object[]): <p>List of region-level detail records that returns performance metrics for each selected region within the requested da
+    region (string): <p>Region code.</p>
+    currency (string): <p>Currency code used for all monetary metrics of this region item.</p>
+    sales (float): <p>Total order value (paid and unpaid) within the selected time period, reflecting the sales amount received by sellers 
+    orders (int64): <p>The number of placed orders, including unpaid orders.</p>
+    units_sold (int64): <p>The number of units associated with the orders placed, including unpaid orders.</p>
+    average_basket_size (float): <p>Average Basket Size = Sales ÷ Orders. It measures average sales per order.</p>
+    items_per_order (float): <p>Items Per Order = Units Sold ÷ Orders. It measures the average number of items sold per transaction.</p>
+    average_selling_price (float): <p>Average selling price = Sales ÷ Units Sold. It measures average sales per unit.</p>
+    product_clicks (int64): <p>Total number of times your item cards were clicked over the selected time period, on both App and PC. This metric is 
+    product_views (int64): <p>The number of visits to the product page.</p>
+    unique_visitors (int64): <p>Total number of unique visitors who viewed your shop or product pages over the selected time period. Multiple views b
+    item_conversion_rate (float): <p>Item conversion rate = Units Sold ÷ Product Views.</p>
+    order_conversion_rate (float): <p>Number of orders divided by total number of product clicks over the selected time period. This metric is only availab
+
+## Response Sample
+
+```json
+{
+	"request_id": "d9572a36-1f32-4a81-8703-2626839661ff",
+	"error": "-",
+	"message": "-",
+	"response": {
+		"summary": [
+			{
+				"currency": "USD",
+				"sales": 512345.6789,
+				"orders": 2841,
+				"units_sold": 3017,
+				"average_basket_size": 180.33497606476593,
+				"items_per_order": 1.0619500175994367,
+				"average_selling_price": 169.78683460391116,
+				"product_clicks": 245611,
+				"product_views": 438204,
+				"unique_visitors": 501922,
+				"item_conversion_rate": 0.006885012912712344,
+				"order_conversion_rate": 0.01156784118186897
+			}
+		],
+		"details": [
+			{
+				"region": "MY",
+				"currency": "USD",
+				"sales": 264223.328658,
+				"orders": 1483,
+				"units_sold": 1527,
+				"average_basket_size": 178.16812451652055,
+				"items_per_order": 1.0296695886716116,
+				"average_selling_price": 173.0342689312377,
+				"product_clicks": 144826,
+				"product_views": 267188,
+				"unique_visitors": 297432,
+				"item_conversion_rate": 0.005715077024417264,
+				"order_conversion_rate": 0.010239874055763468
+			}
+		]
+	}
+}
+```
+
+## Request Sample (Java)
+
+```java
+Unirest.setTimeouts(0, 0);
+HttpResponse<String> response = Unirest.post("https://partner.shopeemobile.com/api/v2/principal/get_principal_sales_performance_detail?access_token=access_token&partner_id=partner_id&principal_id=principal_id&sign=sign&timestamp=timestamp")
+.header("Content-Type","application/json")
+.body("{
+   \"end_date\": \"2026-01-01\",
+   \"granularity\": \"day\",
+   \"region_list\": [
+      {
+         \"currency\": \"USD\",
+         \"region\": \"MY\"
+      }
+   ],
+   \"start_date\": \"2026-01-01\",
+   \"timezone\": \"GMT+8\"
+}")
+.asString();
+```
+
+
+# v2.principal.get_principal_video_performance
+
+method: POST  path: /api/v2/principal/get_principal_video_performance
+
+## Request Parameters
+
+- start_date (string) REQUIRED
+  sample: 2026-01-01
+  desc: <p>Start date of the requested period in YYYY-MM-DD format.<br /><br />Limitations:</p><p>- Must use the YYYY-MM-DD format.</p><p>- Must be a valid ca
+- end_date (string) REQUIRED
+  sample: 2026-01-31
+  desc: <p>End date of the requested period in YYYY-MM-DD format.<br /><br />Limitations:<br /><br />- Must use the YYYY-MM-DD format.<br /><br />- Must be a 
+- timezone (string) REQUIRED
+  sample: GMT+8
+  desc: <p>Timezone used for date boundary calculation, selectable date validation, and timestamp conversion.<br /><br />Limitations:</p><p>- Enum values: [\"
+- granularity (string) REQUIRED
+  sample: month
+  desc: <p>Aggregation granularity that determines the validation rules for the requested date range and the reporting period.</p><p><br /></p><p>Limitations:
+- region_list (object[]) REQUIRED
+  desc: <p>Optional list of principal regions to be queried.</p><p><br /></p><p>Limitations:</p><p>- When omitted or empty, the API queries all regions belong
+    - region (string) REQUIRED
+      sample: MY
+      desc: <p>Region code to be queried.<br /><br />Limitations:</p><p>- Required for every region object in region_list.</p><p>- Must be a valid region code sup
+    - currency (string) REQUIRED
+      sample: USD
+      desc: <p>Currency used for amount-based metrics for the region.<br /><br />Limitations:</p><p>- Optional for every region object in region_list.</p><p>- Sup
+
+## Response Parameters
+
+request_id (string): <p>The identifier for an API request, used for troubleshooting and log tracing.</p>
+error (string): <p>Indicate error type if any error happened. Empty string if no error.</p>
+message (string): <p>Indicate error details if any error happened. Empty string if no error.</p>
+response (object): <p>Business response payload. See Business Response Parameters below.</p>
+  summary (object[]): <p>Aggregated summary metrics for the requested date range, representing the overall video performance of the selected p
+    currency (string): <p>Currency code used for all amount-based metrics in the summary. Summary values are returned in USD.</p>
+    orders (int64): <p>Number of placed orders (paid and unpaid) during your Video, including cancelled orders.</p>
+    likes (int64): <p>Number of Like clicks from all videos.</p>
+    comments (int64): <p>Number of comments generated from all videos.</p>
+    share (int64): <p>Number of shares created from all videos.</p>
+    sales (float): <p>Value of placed orders (paid and unpaid) from all videos in the period, reflecting the sales amount received by selle
+    units_sold (int64): <p>Number of items sold from placed orders during your Video.</p>
+    effective_views (int64): <p>Number of views from the video that lasted for more than 3 seconds.</p>
+    unique_viewers (int64): <p>Number of video viewers in the selected period. Note: This data is unavailable when you select by month, by quarter, 
+    total_video_duration (float): <p>Total duration of your videos in minutes. This field is returned only in summary.</p>
+    atc_units (int64): <p>Number of Add To Cart button clicks for all products in the orange bag during your Video.</p>
+    average_video_duration (float): <p>Average duration of your videos in minutes.</p>
+    average_views_duration (float): <p>Average viewing duration per video in minutes.</p>
+    total_unique_buyers (int64): <p>Number of unique buyers who placed order from your Video. Note: This data is unavailable when you select by month, by
+    conversion_rate (float): <p>Video orders / effective video views.</p>
+  details (object[]): <p>List of region-level detail records that returns video performance metrics for each selected region within the reques
+    region (string): <p>Region code of this detail item.</p>
+    currency (string): <p>Currency code used for all amount-based metrics of this region item.</p>
+    orders (int64): <p>Number of placed orders (paid and unpaid) during your Video, including cancelled orders.</p>
+    likes (int64): <p>Number of Like clicks from all videos.</p>
+    comments (int64): <p>Number of comments generated from all videos.</p>
+    share (int64): <p>Number of shares created from all videos.</p>
+    sales (float): <p>Value of placed orders (paid and unpaid) from all videos in the period, reflecting the sales amount received by selle
+    units_sold (int64): <p>Number of items sold from placed orders during your Video.</p>
+    effective_views (int64): <p>Number of views from the video that lasted for more than 3 seconds.</p>
+    unique_viewers (int64): <p>Number of video viewers in the selected period. Note: This data is unavailable when you select by month, by quarter, 
+    atc_units (int64): <p>Number of Add To Cart button clicks for all products in the orange bag during your Video.</p>
+    average_video_duration (float): <p>Average duration of your videos in minutes.</p>
+    average_views_duration (float): <p>Average viewing duration per video in minutes.</p>
+    total_unique_buyers (int64): <p>Number of unique buyers who placed order from your Video. Note: This data is unavailable when you select by month, by
+    conversion_rate (float): <p>Video orders / effective video views.</p>
+
+## Response Sample
+
+```json
+{
+	"request_id": "0b9847f8-9091-44ea-9eb1-59f3ce3bdf83",
+	"error": "",
+	"message": "",
+	"response": {
+		"summary": [
+			{
+				"currency": "USD",
+				"orders": 5,
+				"likes": 2,
+				"comments": 0,
+				"share": 3,
+				"sales": 853.395968,
+				"units_sold": 5,
+				"effective_views": 651,
+				"unique_viewers": 771,
+				"total_video_duration": 0.1,
+				"atc_units": 31,
+				"average_video_duration": 0.1,
+				"average_views_duration": 2.1,
+				"total_unique_buyers": 4,
+				"conversion_rate": 0.0020601565718994645
+			}
+		],
+		"details": [
+			{
+				"region": "SG",
+				"currency": "LOCAL",
+				"orders": 5,
+				"likes": 2,
+				"comments": 0,
+				"share": 3,
+				"sales": 1090,
+				"units_sold": 5,
+				"effective_views": 651,
+				"unique_viewers": 771,
+				"atc_units": 31,
+				"average_video_duration": 0.1,
+				"average_views_duration": 2.63,
+				"total_unique_buyers": 4,
+				"conversion_rate": 0.0020601565718994645
+			}
+		]
+	}
+}
+```
+
+## Request Sample (Java)
+
+```java
+Unirest.setTimeouts(0, 0);
+HttpResponse<String> response = Unirest.post("https://partner.shopeemobile.com/api/v2/principal/get_principal_video_performance?access_token=access_token&partner_id=partner_id&principal_id=principal_id&sign=sign&timestamp=timestamp")
+.header("Content-Type","application/json")
+.body("{
+   \"end_date\": \"2026-01-31\",
+   \"granularity\": \"month\",
+   \"region_list\": [
+      {
+         \"currency\": \"USD\",
+         \"region\": \"MY\"
+      }
+   ],
+   \"start_date\": \"2026-01-01\",
+   \"timezone\": \"GMT+8\"
+}")
+.asString();
+```
+
+
+# v2.principal.get_session_livestream_performance
+
+method: POST  path: /api/v2/principal/get_session_livestream_performance
+
+## Request Parameters
+
+- start_date (string) REQUIRED
+  sample: 2026-01-01
+  desc: <p>Start date of the requested period in YYYY-MM-DD format.<br /><br />Limitations:</p><p>- Must use the YYYY-MM-DD format.</p><p>- Must be a valid ca
+- end_date (string) REQUIRED
+  sample: 2026-01-31
+  desc: <p>End date of the requested period in YYYY-MM-DD format.<br /><br />Limitations:<br /><br />- Must use the YYYY-MM-DD format.<br /><br />- Must be a 
+- timezone (string) REQUIRED
+  sample: GMT+8
+  desc: <p>Timezone used for date boundary calculation, selectable date validation, and timestamp conversion.<br /><br />Limitations:</p><p>- Enum values: [\"
+- granularity (string) REQUIRED
+  sample: month
+  desc: <p>Aggregation granularity that determines the validation rules for the requested date range and the reporting period.</p><p><br /></p><p>Limitations:
+- session_list (object[]) REQUIRED
+  desc: <p>List of livestream session query targets.</p><p><br /></p><p>Limitations:</p><p>- Must contain at least one object.</p><p>- Must contain at most 10
+    - shop_id (int64) REQUIRED
+      sample: 181050132
+      desc: <p>Shop identifier that owns the specified livestream sessions.<br /><br />Limitations:</p><p>- Required for every object in session_list.</p><p>- Mus
+    - session_ids (int64[]) REQUIRED
+      sample: [1453493,1453494]
+      desc: <p>List of livestream session identifiers to be queried under the specified shop.<br /><br />Limitations:</p><p>- Required for every object in session
+    - currency (string) REQUIRED
+      sample: LOCAL
+      desc: <p>Currency used for amount-based metrics for the specified livestream sessions.<br /><br />Limitations:</p><p>- Optional for every object in session_
+- page_size (int64) REQUIRED
+  sample: 100
+  desc: <p>Number of detail records to return in the current response page.</p><p><br /></p><p>Limitations:</p><p>- Only supported when session_list is omitte
+- cursor (int64) REQUIRED
+  sample: 0
+  desc: <p>Zero-based offset of the first detail record to return.</p><p><br /></p><p>Limitations:</p><p>- Only supported when session_list is omitted or an e
+
+## Response Parameters
+
+request_id (string): <p>The identifier for an API request, used for troubleshooting and log tracing.</p>
+error (string): <p>Indicate error type if any error happened. Empty string if no error.</p>
+message (string): <p>Indicate error details if any error happened. Empty string if no error.</p>
+response (object): <p>Business response payload. See Business Response Parameters below.</p>
+  summary (object[]): <p>Aggregated summary metrics for the requested date range, representing the overall livestream session performance of t
+    currency (string): <p>Currency code used for all amount-based metrics in the summary. Summary values are returned in USD.</p>
+    likes (int64): <p>Total number of likes in the selected livestream sessions.</p>
+    comments (int64): <p>Total number of comments acquired during the selected livestream sessions.</p>
+    buyers (int64): <p>Number of unique buyers who placed orders from the selected livestream sessions.</p>
+    orders (int64): <p>Number of placed orders (paid and unpaid) during the selected livestream sessions, including cancelled orders.</p>
+    total_views (int64): <p>Total views from the selected livestream sessions.</p>
+    unique_viewers (int64): <p>Total unique viewers from the selected livestream sessions.</p>
+    total_live_duration (int64): <p>Total duration of the selected livestream sessions.</p>
+    average_views_duration (float): <p>Average time viewers watch the selected livestream sessions.</p>
+    new_followers (int64): <p>Total followers gained from the selected livestream sessions.</p>
+    atc_units (int64): <p>Number of Add To Cart button clicks for all products in the orange bag during the selected livestream sessions.</p>
+    units_sold (int64): <p>Number of items sold from placed orders during the selected livestream sessions.</p>
+    sales_gross (float): <p>Value of placed orders (paid and unpaid) during the selected livestream sessions, reflecting the sales amount receive
+    sales_net (float): <p>Value of placed orders (paid and unpaid) during the selected livestream sessions, reflecting the sales amount receive
+    conversion_rate (float): <p>Livestream orders / Livestream views.</p>
+  details (object[]): <p>List of livestream session-level detail records that returns performance metrics for each selected session within the
+    region (string): <p>Region code of the shop that owns this livestream session.</p>
+    currency (string): <p>Currency code used for all amount-based metrics of this livestream session item.</p>
+    likes (int64): <p>Total number of likes in this livestream session.</p>
+    comments (int64): <p>Total number of comments acquired during this livestream session.</p>
+    buyers (int64): <p>Number of unique buyers who placed orders from this livestream session.</p>
+    orders (int64): <p>Number of placed orders (paid and unpaid) during this livestream session, including cancelled orders.</p>
+    shop_id (int64): <p>Shop identifier that owns this livestream session.</p>
+    shop_name (string): <p>Shop name that owns this livestream session.</p>
+    session_id (int64): <p>Livestream session identifier.</p>
+    session_name (string): <p>Livestream session name.</p>
+    total_views (int64): <p>Total views from this livestream session.</p>
+    unique_viewers (int64): <p>Total unique viewers from this livestream session.</p>
+    total_live_duration (int64): <p>Total duration of this livestream session.</p>
+    average_views_duration (float): <p>Average time viewers watch this livestream session.</p>
+    new_followers (int64): <p>Total followers gained from this livestream session.</p>
+    atc_units (int64): <p>Number of Add To Cart button clicks for all products in the orange bag during this livestream session.</p>
+    units_sold (int64): <p>Number of items sold from placed orders during this livestream session.</p>
+    sales_gross (float): <p>Value of placed orders (paid and unpaid) during this livestream session, reflecting the sales amount received by sell
+    sales_net (float): <p>Value of placed orders (paid and unpaid) during this livestream session, reflecting the sales amount received by sell
+    conversion_rate (float): <p>Livestream orders / Livestream views.</p>
+  next_cursor (int64): <p>Offset to be used in the next request for fetching the next page of detail records.</p><p>Notes:</p><p>- Returned onl
+
+## Response Sample
+
+```json
+{
+	"request_id": "bb8d45e5-db10-4de4-8fb6-56d2fb316996",
+	"error": "",
+	"message": "",
+	"response": {
+		"summary": [
+			{
+				"currency": "USD",
+				"likes": 11841,
+				"comments": 2007,
+				"buyers": 448,
+				"orders": 508,
+				"total_views": 201558,
+				"unique_viewers": 141232,
+				"total_live_duration": 1025729,
+				"average_views_duration": 47.39170301348136,
+				"new_followers": 468,
+				"atc_units": 4402,
+				"units_sold": 523,
+				"sales_gross": 120130.36750199998,
+				"sales_net": 90505.17313499999,
+				"conversion_rate": 0.002520366346163387
+			}
+		],
+		"details": [
+			{
+				"region": "SG",
+				"currency": "LOCAL",
+				"likes": 89,
+				"comments": 3,
+				"buyers": 2,
+				"orders": 2,
+				"shop_id": 181050132,
+				"shop_name": "Huawei Official Store",
+				"session_id": 1453493,
+				"session_name": "HUAWEI Mid-Month Madness",
+				"total_views": 575,
+				"unique_viewers": 441,
+				"total_live_duration": 7262,
+				"average_views_duration": 44.3968253968254,
+				"new_followers": 1,
+				"atc_units": 14,
+				"units_sold": 2,
+				"sales_gross": 420,
+				"sales_net": 420,
+				"conversion_rate": 0.0034782608695652175
+			}
+		],
+		"next_cursor": 100
+	}
+}
+```
+
+## Request Sample (Java)
+
+```java
+Unirest.setTimeouts(0, 0);
+HttpResponse<String> response = Unirest.post("https://partner.shopeemobile.com/api/v2/principal/get_session_livestream_performance?access_token=access_token&partner_id=partner_id&principal_id=principal_id&sign=sign&timestamp=timestamp")
+.header("Content-Type","application/json")
+.body("{
+   \"cursor\": 0,
+   \"end_date\": \"2026-01-31\",
+   \"granularity\": \"month\",
+   \"page_size\": 100,
+   \"session_list\": [
+      {
+         \"currency\": \"LOCAL\",
+         \"session_ids\": [
+            1453493,
+            1453494
+         ],
+         \"shop_id\": 181050132
+      }
+   ],
+   \"start_date\": \"2026-01-01\",
+   \"timezone\": \"GMT+8\"
+}")
+.asString();
+```
+
+
+# v2.principal.get_shop_affiliate_performance
+
+method: POST  path: /api/v2/principal/get_shop_affiliate_performance
+
+## Request Parameters
+
+- start_date (string) REQUIRED
+  sample: 2026-01-01
+  desc: <p>Start date of the requested period in&nbsp;YYYY-MM-DD&nbsp;format.<br /><br />Limitations:<br /></p><p>- Must use the YYYY-MM-DD format.</p><p>- Mu
+- end_date (string) REQUIRED
+  sample: 2026-01-01
+  desc: <p>End date of the requested period in YYYY-MM-DD format.<br /><br />Limitations:<br /><br />- Must use the YYYY-MM-DD format.<br /><br />- Must be a 
+- timezone (string) REQUIRED
+  sample: GMT+8
+  desc: <p>Timezone used for date boundary calculation, selectable date validation, and timestamp conversion.<br /><br /></p><p>Limitations:</p><p>- Enum valu
+- granularity (string) REQUIRED
+  sample: day
+  desc: <p>Aggregation granularity that determines the validation rules for the requested date range and the reporting period.</p><p><br /></p><p>Limitations:
+- shop_list (object[]) REQUIRED
+  desc: <p>List of shops to be queried. This field is optional. If omitted or passed as an empty array, the API will return data for all shops under the speci
+    - shop_id (int64) REQUIRED
+      sample: 181050132
+      desc: <p>Shop identifier of the target shop to be queried.<br /><br />Limitations:<br />- Required for every shop object when shop_list is provided as a non
+    - currency (string) REQUIRED
+      sample: USD
+      desc: <p>Currency used for amount-based metrics for the shop.<br /><br /></p><p>Limitations:</p><p>- Optional for every shop object in shop_list.</p><p>- Su
+
+## Response Parameters
+
+request_id (string): <p>The identifier for an API request, used for troubleshooting and log tracing.</p>
+error (string): <p>Indicate error type if any error happened. Empty string if no error.</p>
+message (string): <p>Indicate error details if any error happened. Empty string if no error.</p>
+response (object): <p>Business response payload. See&nbsp;Business Response Parameters&nbsp;below.</p>
+  summary (object[]): <p>Aggregated summary metrics for the requested date range, representing the overall affiliate performance of the reques
+    currency (string): <p>Currency code used for all amount-based metrics in the summary. Summary values are returned in USD.</p>
+    sales_placed (float): <p>Total value of placed orders generated through affiliate marketing during the selected period.</p>
+    sales_confirmed (float): <p>Total value of confirmed orders generated through affiliate marketing during the selected period. Confirmed orders ar
+    units_sold_placed (int64): <p>Total number of items sold in placed orders generated through affiliate marketing during the selected period.</p>
+    units_sold_confirmed (int64): <p>Total number of items sold in confirmed orders generated through affiliate marketing during the selected period.</p>
+    orders_placed (int64): <p>Total number of placed orders generated through affiliate marketing during the selected period.</p>
+    orders_confirmed (int64): <p>Total number of confirmed orders generated through affiliate marketing during the selected period. Confirmed orders a
+    estimated_commission_placed (float): <p>Estimated total payout from placed affiliate marketing orders during the selected period.</p>
+    estimated_commission_confirmed (float): <p>Estimated total payout from confirmed affiliate marketing orders during the selected period.</p>
+    roi_placed (float): <p>Return on Investment = Sales Placed / Estimated Commission Placed. It can be used to evaluate the efficiency of your 
+    roi_confirmed (float): <p>Return on Investment = Sales Confirmed / Estimated Commission Confirmed. It can be used to evaluate the efficiency of
+    buyers_placed (int64): <p>Total number of unique buyers who placed affiliate marketing orders from your shop set during the selected period.</p
+    buyers_confirmed (int64): <p>Total number of unique buyers with confirmed affiliate marketing orders from your shop set during the selected period
+    new_buyers_placed (int64): <p>Total number of unique new buyers who placed affiliate marketing orders from your shop set during the selected period
+    new_buyers_confirmed (int64): <p>Total number of unique new buyers with confirmed affiliate marketing orders from your shop set during the selected pe
+  details (object[]): <p>List of shop-level detail records that returns affiliate performance metrics for each selected shop within the reques
+    region (string): <p>Region code of the shop.</p>
+    currency (string): <p>Currency code used for all amount-based metrics of this shop item.</p>
+    shop_id (int64): <p>Shop identifier.</p>
+    shop_name (string): <p>Shop name.</p>
+    sales_placed (float): <p>Total value of placed orders generated through affiliate marketing during the selected period.</p>
+    sales_confirmed (float): <p>Total value of confirmed orders generated through affiliate marketing during the selected period. Confirmed orders ar
+    units_sold_placed (int64): <p>Total number of items sold in placed orders generated through affiliate marketing during the selected period.</p>
+    units_sold_confirmed (int64): <p>Total number of items sold in confirmed orders generated through affiliate marketing during the selected period.</p>
+    orders_placed (int64): <p>Total number of placed orders generated through affiliate marketing during the selected period.</p>
+    orders_confirmed (int64): <p>Total number of confirmed orders generated through affiliate marketing during the selected period. Confirmed orders a
+    estimated_commission_placed (float): <p>Estimated total payout from placed affiliate marketing orders during the selected period.</p>
+    estimated_commission_confirmed (float): <p>Estimated total payout from confirmed affiliate marketing orders during the selected period.</p>
+    roi_placed (float): <p>Return on Investment = Sales Placed / Estimated Commission Placed. It can be used to evaluate the efficiency of your 
+    roi_confirmed (float): <p>Return on Investment = Sales Confirmed / Estimated Commission Confirmed. It can be used to evaluate the efficiency of
+    buyers_placed (int64): <p>Total number of unique buyers who placed affiliate marketing orders from this shop during the selected period.</p>
+    buyers_confirmed (int64): <p>Total number of unique buyers with confirmed affiliate marketing orders from this shop during the selected period.</p
+    new_buyers_placed (int64): <p>Total number of unique new buyers who placed affiliate marketing orders from this shop during the selected period.</p
+    new_buyers_confirmed (int64): <p>Total number of unique new buyers with confirmed affiliate marketing orders from this shop during the selected period
+
+## Response Sample
+
+```json
+{
+    "error": "",
+    "message": "",
+    "response": {
+        "summary": [
+            {
+                "currency": "USD",
+                "sales_placed": 2638975.3032753896,
+                "sales_confirmed": 2614407.688750359,
+                "units_sold_placed": 20118,
+                "units_sold_confirmed": 19926,
+                "orders_placed": 22174,
+                "orders_confirmed": 19456,
+                "estimated_commission_placed": 76814.87132010002,
+                "estimated_commission_confirmed": 76075.89821397001,
+                "roi_placed": 34.355005195261626,
+                "roi_confirmed": 34.36578141209865,
+                "buyers_placed": 20676,
+                "buyers_confirmed": 18836,
+                "new_buyers_placed": 15175,
+                "new_buyers_confirmed": 13618
+            }
+        ],
+        "details": [
+            {
+                "region": "MY",
+                "currency": "USD",
+                "shop_id": 123793634,
+                "shop_name": "HUAWEI OFFICIAL STORE",
+                "sales_placed": 2196698.681816249,
+                "sales_confirmed": 2176115.5220428193,
+                "units_sold_placed": 17366,
+                "units_sold_confirmed": 17202,
+                "orders_placed": 19287,
+                "orders_confirmed": 16802,
+                "estimated_commission_placed": 57418.763793350015,
+                "estimated_commission_confirmed": 56850.331386400016,
+                "roi_placed": 38.257505677450006,
+                "roi_confirmed": 38.27797426988084,
+                "buyers_placed": 18003,
+                "buyers_confirmed": 16301,
+                "new_buyers_placed": 13300,
+                "new_buyers_confirmed": 11889
+            },
+            {
+                "region": "SG",
+                "currency": "LOCAL",
+                "shop_id": 181050132,
+                "shop_name": "Huawei Official Store",
+                "sales_placed": 567144.2500000002,
+                "sales_confirmed": 562035.1700000002,
+                "units_sold_placed": 2752,
+                "units_sold_confirmed": 2724,
+                "orders_placed": 2887,
+                "orders_confirmed": 2654,
+                "estimated_commission_placed": 24868.776899999997,
+                "estimated_commission_confirmed": 24649.923740000006,
+                "roi_placed": 22.80547420086431,
+                "roi_confirmed": 22.800685954576508,
+                "buyers_placed": 2673,
+                "buyers_confirmed": 2535,
+                "new_buyers_placed": 1875,
+                "new_buyers_confirmed": 1729
+            }
+        ]
+    },
+    "request_id": "d518f85d-e0af-41b8-aa72-2e43598031a1"
+}
+```
+
+## Request Sample (Java)
+
+```java
+Unirest.setTimeouts(0, 0);
+HttpResponse<String> response = Unirest.post("https://partner.shopeemobile.com/api/v2/principal/get_shop_affiliate_performance?access_token=access_token&partner_id=partner_id&principal_id=principal_id&sign=sign&timestamp=timestamp")
+.header("Content-Type","application/json")
+.body("{
+   \"end_date\": \"2026-01-01\",
+   \"granularity\": \"day\",
+   \"shop_list\": [
+      {
+         \"currency\": \"USD\",
+         \"shop_id\": 181050132
+      }
+   ],
+   \"start_date\": \"2026-01-01\",
+   \"timezone\": \"GMT+8\"
+}")
+.asString();
+```
+
+
+# v2.principal.get_shop_livestream_performance
+
+method: POST  path: /api/v2/principal/get_shop_livestream_performance
+
+## Request Parameters
+
+- start_date (string) REQUIRED
+  sample: 2026-01-01
+  desc: <p>Start date of the requested period in YYYY-MM-DD format.<br /><br />Limitations:</p><p>- Must use the YYYY-MM-DD format.</p><p>- Must be a valid ca
+- end_date (string) REQUIRED
+  sample: 2026-01-01
+  desc: <p>End date of the requested period in YYYY-MM-DD format.<br /><br />Limitations:<br /><br />- Must use the YYYY-MM-DD format.<br /><br />- Must be a 
+- timezone (string) REQUIRED
+  sample: GMT+8
+  desc: <p>Timezone used for date boundary calculation, selectable date validation, and timestamp conversion.<br /><br />Limitations:</p><p>- Enum values: [\"
+- granularity (string) REQUIRED
+  sample: day
+  desc: <p>Aggregation granularity that determines the validation rules for the requested date range and the reporting period.</p><p><br /></p><p>Limitations:
+- shop_list (object[]) REQUIRED
+  desc: <p>List of shops to be queried. This field is optional. If omitted or passed as an empty array, the API will return data for all shops under the speci
+    - shop_id (int64) REQUIRED
+      sample: 181050132
+      desc: <p>Shop identifier of the target shop to be queried.<br /><br />Limitations:<br />- Required for every shop object when shop_list is provided as a non
+    - currency (string) REQUIRED
+      sample: USD
+      desc: <p>Currency used for amount-based metrics for the shop.<br /><br />Limitations:</p><p>- Optional for every shop object in shop_list.</p><p>- Supported
+
+## Response Parameters
+
+request_id (string): <p>The identifier for an API request, used for troubleshooting and log tracing.</p>
+error (string): <p>Indicate error type if any error happened. Empty string if no error.</p>
+message (string): <p>Indicate error details if any error happened. Empty string if no error.</p>
+response (object): <p>Business response payload. See Business Response Parameters below.</p>
+  summary (object[]): <p>Aggregated summary metrics for the requested date range, representing the overall livestream performance of the reque
+    currency (string): <p>Currency code used for all amount-based metrics in the summary. Summary values are returned in USD.</p>
+    orders (int64): <p>Number of placed orders (paid and unpaid) during your Livestream, including cancelled orders.</p>
+    buyers (int64): <p>Number of unique buyers who placed order from your Livestream.</p>
+    likes (int64): <p>Total number of likes in your Livestream.</p>
+    comments (int64): <p>Total number of comments acquired during your Livestream.</p>
+    sales_gross (float): <p>Value of placed orders (paid and unpaid) during your Livestream, reflecting the sales amount received by sellers afte
+    units_sold (int64): <p>Number of items sold from placed orders during your Livestream.</p>
+    total_views (int64): <p>Total views from your Livestream.</p>
+    total_live_duration (int64): <p>Total duration of your Livestream.</p>
+    unique_viewers (int64): <p>Total unique viewers from your Livestream.</p>
+    atc_units (int64): <p>Number of Add To Cart button clicks for all products in the orange bag during your Livestream.</p>
+    total_livestreams (int64): <p>Total count of Livestream sessions in the selected period.</p>
+    average_live_duration (float): <p>Average duration of your Livestream.</p>
+    average_views_duration (float): <p>Average time viewers watch your Livestreams.</p>
+    new_followers (int64): <p>Total followers gained from your Livestream.</p>
+    new_buyers (int64): <p>Number of buyers who have not had placed orders (including paid and unpaid) via your Livestream in the past 365 days.
+    existing_buyers (int64): <p>Number of buyers who have already had placed orders (including paid and unpaid) via your Livestream in the past 365 d
+    sales_net (float): <p>Value of placed orders (paid and unpaid) during your Livestream, reflecting the sales amount received by sellers afte
+    conversion_rate (float): <p>Livestream orders / Livestream views.</p>
+  details (object[]): <p>List of shop-level detail records that returns livestream performance metrics for each selected shop within the reque
+    region (string): <p>Region code of the shop.</p>
+    currency (string): <p>Currency code used for all amount-based metrics of this shop item.</p>
+    orders (int64): <p>Number of placed orders (paid and unpaid) during your Livestream, including cancelled orders.</p>
+    buyers (int64): <p>Number of unique buyers who placed order from your Livestream.</p>
+    likes (int64): <p>Total number of likes in your Livestream.</p>
+    comments (int64): <p>Total number of comments acquired during your Livestream.</p>
+    shop_id (int64): <p>Shop identifier.</p>
+    shop_name (string): <p>Shop name.</p>
+    sales_gross (float): <p>Value of placed orders (paid and unpaid) during your Livestream, reflecting the sales amount received by sellers afte
+    units_sold (int64): <p>Number of items sold from placed orders during your Livestream.</p>
+    total_views (int64): <p>Total views from your Livestream.</p>
+    total_live_duration (int64): <p>Total duration of your Livestream.</p>
+    unique_viewers (int64): <p>Total unique viewers from your Livestream.</p>
+    atc_units (int64): <p>Number of Add To Cart button clicks for all products in the orange bag during your Livestream.</p>
+    total_livestreams (int64): <p>Total count of Livestream sessions in the selected period.</p>
+    average_live_duration (float): <p>Average duration of your Livestream.</p>
+    average_views_duration (float): <p>Average time viewers watch your Livestreams.</p>
+    new_followers (int64): <p>Total followers gained from your Livestream.</p>
+    new_buyers (int64): <p>Number of buyers who have not had placed orders (including paid and unpaid) via your Livestream in the past 365 days.
+    existing_buyers (int64): <p>Number of buyers who have already had placed orders (including paid and unpaid) via your Livestream in the past 365 d
+    sales_net (float): <p>Value of placed orders (paid and unpaid) during your Livestream, reflecting the sales amount received by sellers afte
+    conversion_rate (float): <p>Livestream orders / Livestream views.</p>
+
+## Response Sample
+
+```json
+{
+    "error": "",
+    "message": "",
+    "response": {
+        "summary": [
+            {
+                "currency": "USD",
+                "orders": 24544,
+                "buyers": 20011,
+                "likes": 822271,
+                "comments": 122356,
+                "sales_gross": 4939417.062404577,
+                "units_sold": 25027,
+                "total_views": 6041612,
+                "total_live_duration": 8061951,
+                "unique_viewers": 3850270,
+                "atc_units": 220831,
+                "total_livestreams": 472,
+                "average_live_duration": 17080.40466101695,
+                "average_views_duration": 47.91673441083353,
+                "new_followers": 30726,
+                "new_buyers": 19188,
+                "existing_buyers": 823,
+                "sales_net": 3478017.9173450004,
+                "conversion_rate": 0.004062491930961472
+            }
+        ],
+        "details": [
+            {
+                "region": "MY",
+                "currency": "USD",
+                "orders": 23767,
+                "buyers": 19345,
+                "likes": 800789,
+                "comments": 119351,
+                "shop_id": 123793634,
+                "shop_name": "HUAWEI OFFICIAL STORE",
+                "sales_gross": 4747505.5402737735,
+                "units_sold": 24226,
+                "total_views": 5702168,
+                "total_live_duration": 6565127,
+                "unique_viewers": 3616306,
+                "atc_units": 214603,
+                "total_livestreams": 313,
+                "average_live_duration": 20974.846645367412,
+                "average_views_duration": 47.33443242911413,
+                "new_followers": 30022,
+                "new_buyers": 18535,
+                "existing_buyers": 810,
+                "sales_net": 3332254.597736,
+                "conversion_rate": 0.00416806379608598
+            },
+            {
+                "region": "SG",
+                "currency": "LOCAL",
+                "orders": 777,
+                "buyers": 666,
+                "likes": 21482,
+                "comments": 3005,
+                "shop_id": 181050132,
+                "shop_name": "Huawei Official Store",
+                "sales_gross": 245043.32999999996,
+                "units_sold": 801,
+                "total_views": 339444,
+                "total_live_duration": 1496824,
+                "unique_viewers": 233964,
+                "atc_units": 6228,
+                "total_livestreams": 159,
+                "average_live_duration": 9413.987421383648,
+                "average_views_duration": 56.91718811441076,
+                "new_followers": 704,
+                "new_buyers": 653,
+                "existing_buyers": 13,
+                "sales_net": 186087.52,
+                "conversion_rate": 0.0022890373669883692
+            }
+        ]
+    },
+    "request_id": "ad13785b-402c-4896-84df-6dc6c008f90d"
+}
+```
+
+## Request Sample (Java)
+
+```java
+Unirest.setTimeouts(0, 0);
+HttpResponse<String> response = Unirest.post("https://partner.shopeemobile.com/api/v2/principal/get_shop_livestream_performance?access_token=access_token&partner_id=partner_id&principal_id=principal_id&sign=sign&timestamp=timestamp")
+.header("Content-Type","application/json")
+.body("{
+   \"end_date\": \"2026-01-01\",
+   \"granularity\": \"day\",
+   \"shop_list\": [
+      {
+         \"currency\": \"USD\",
+         \"shop_id\": 181050132
+      }
+   ],
+   \"start_date\": \"2026-01-01\",
+   \"timezone\": \"GMT+8\"
+}")
+.asString();
+```
+
+
+# v2.principal.get_shop_sales_performance_detail
+
+method: POST  path: /api/v2/principal/get_shop_sales_performance_detail
+
+## Request Parameters
+
+- start_date (string) REQUIRED
+  sample: 2026-01-01
+  desc: <p>Start date of the requested period in&nbsp;YYYY-MM-DD&nbsp;format.<br /><br />Limitations:<br /></p><p>- Must use the YYYY-MM-DD format.</p><p>- Mu
+- end_date (string) REQUIRED
+  sample: 2026-01-01
+  desc: <p>End date of the requested period in YYYY-MM-DD format.<br /><br />Limitations:<br /><br />- Must use the YYYY-MM-DD format.<br /><br />- Must be a 
+- timezone (string) REQUIRED
+  sample: GMT+8
+  desc: <p>Timezone used for date boundary calculation, selectable date validation, and timestamp conversion.<br /><br /></p><p>Limitations:</p><p>- Enum valu
+- granularity (string) REQUIRED
+  sample: day
+  desc: <p>Aggregation granularity that determines the validation rules for the requested date range and the reporting period.</p><p><br /></p><p>Limitations:
+- shop_list (object[]) REQUIRED
+  desc: <p>List of shops to be queried. This field is optional. If omitted or passed as an empty array, the API will return data for all shops under the speci
+    - shop_id (int64) REQUIRED
+      sample: 181050132
+      desc: <p>Shop identifier of the target shop to be queried.</p><p><br /></p><p>Limitations:</p><p>- Required for every shop object when shop_list is provided
+    - currency (string) REQUIRED
+      sample: USD
+      desc: <p>Currency used for amount-based metrics for the shop.<br /><br /></p><p>Limitations:</p><p>- Supported values are LOCAL and USD.</p><p>- Invalid cur
+
+## Response Parameters
+
+request_id (string): <p>The identifier for an API request, used for troubleshooting and log tracing.</p>
+error (string): <p>Indicate error type if any error happened. Empty string if no error.</p>
+message (string): <p>Indicate error details if any error happened. Empty string if no error.</p>
+response (object): <p>Business response payload. See&nbsp;Business Response Parameters&nbsp;below.</p>
+  summary (object[]): <p>Aggregated summary metrics for the requested date range and selected granularity, representing the overall performanc
+    currency (string): <p>currency code used for all monetary metrics of this shop item</p>
+    sales (float): <p>Total order value (paid and unpaid) within the selected time period, reflecting the sales amount received by sellers 
+    orders (int64): <p>The number of placed orders, including unpaid orders.</p>
+    units_sold (int64): <p>The number of units associated with the orders placed, including unpaid orders.</p>
+    average_basket_size (float): <p>Average Basket Size = Sales ÷ Orders. It measures average sales per order</p>
+    items_per_order (float): <p>Items Per Order = Units Sold ÷ Orders. It measures the average number of items sold per transaction.</p>
+    average_selling_price (float): <p>Average selling price=Sales ÷ Units Sold. It measures average sales per unit.</p>
+    product_clicks (int64): <p>Total number of times your item cards were clicked over the selected time period, on both App and PC. This metric is 
+    product_views (int64): <p>The number of visits to the product page.</p>
+    unique_visitors (int64): <p>Total number of unique visitors who viewed your shop, product detail pages, or item cards in Live or Video over the s
+    item_conversion_rate (float): <p>Item conversion rate = Units Sold ÷ Product Views.</p>
+    order_conversion_rate (float): <p>Number of orders divided by total number of product clicks, over the selected time period. This metric is only availa
+    flash_sale_sales (float): <p>Total flash sale order value (paid and unpaid) within the selected time period (done by both seller and platform flas
+    flash_sale_orders (int64): <p>The number of placed orders, including unpaid orders.This includes flash sales done by seller and platform.</p>
+    flash_sale_units_sold (int64): <p>The number of units associated with the orders placed, including unpaid orders.This includes flash sales done by sell
+    voucher_sales (float): <p>Total value of all placed orders using your vouchers, including shipping fees and excluding other promotions, over th
+    voucher_buyers (int64): <p>Total number of unique buyers who applied your vouchers at least once, in all placed orders over the selected time pe
+    voucher_usage_rate (float): <p>Usage Rate = Vouchers Redeemed / Vouchers Claimed * 100%</p>
+    voucher_cir (float): <p>Cost to Income Ratio (Voucher Cost/Gross Sales) measures the cost of vouchers relative to the revenue generated by th
+    voucher_cost (float): <p>Total cost of vouchers applied at checkout, including shipping fees and excluding other promotions, over the selected
+  details (object[]): <p>List of shop-level detail records that returns performance metrics for each selected shop within the requested date r
+    shop_id (int64): <p>Shop identifier.</p>
+    shop_name (string): <p>Shop name.</p>
+    shop_region_code (string): <p>Shop region code.</p>
+    currency (string): <p>currency code used for all monetary metrics of this shop item</p>
+    sales (float): <p>Total order value (paid and unpaid) within the selected time period, reflecting the sales amount received by sellers 
+    orders (int64): <p>The number of placed orders, including unpaid orders.</p>
+    units_sold (int64): <p>The number of units associated with the orders placed, including unpaid orders.</p>
+    average_basket_size (float): <p>Average Basket Size = Sales ÷ Orders. It measures average sales per order</p>
+    items_per_order (float): <p>Items Per Order = Units Sold ÷ Orders. It measures the average number of items sold per transaction.</p>
+    average_selling_price (float): <p>Average selling price=Sales ÷ Units Sold. It measures average sales per unit.</p>
+    product_clicks (int64): <p>Total number of times your item cards were clicked over the selected time period, on both App and PC. This metric is 
+    product_views (int64): <p>The number of visits to the product page.</p>
+    unique_visitors (int64): <p>Total number of unique visitors who viewed your shop, product detail pages, or item cards in Live or Video over the s
+    item_conversion_rate (float): <p>Item conversion rate = Units Sold ÷ Product Views.</p>
+    order_conversion_rate (float): <p>Number of orders divided by total number of product clicks, over the selected time period. This metric is only availa
+    atp_top_skus_l1d (float): <p>Average daily ATP% of top 80% GMV-contributing SKUs in the selected timeframe, the data will begin from 2023-10-01.</
+    atp_top_skus_l30d (float): <p>Average ATP% of top 80% GMV SKUs over a rolling 30-day period in the selected timeframe, the data will begin from 202
+    atp_live_skus_l1d (float): <p>Average daily ATP% of all GMV-contributing SKUs in the selected timeframe, the data will begin from 2023-10-01.</p>
+    atp_live_skus_l30d (float): <p>Average ATP% of all-GMV SKUs over a rolling 30-day period in the selected timeframe, the data will begin from 2023-10
+    flash_sale_sales (float): <p>Total flash sale order value (paid and unpaid) within the selected time period (done by both seller and platform flas
+    flash_sale_orders (int64): <p>The number of placed orders, including unpaid orders.This includes flash sales done by seller and platform.</p>
+    flash_sale_units_sold (int64): <p>The number of units associated with the orders placed, including unpaid orders.This includes flash sales done by sell
+    voucher_sales (float): <p>Total value of all placed orders using your vouchers, including shipping fees and excluding other promotions, over th
+    voucher_buyers (int64): <p>Total number of unique buyers who applied your vouchers at least once, in all placed orders over the selected time pe
+    voucher_usage_rate (float): <p>Usage Rate = Vouchers Redeemed / Vouchers Claimed * 100%</p>
+    voucher_cir (float): <p>Cost to Income Ratio (Voucher Cost/Gross Sales) measures the cost of vouchers relative to the revenue generated by th
+    voucher_cost (float): <p>Total cost of vouchers applied at checkout, including shipping fees and excluding other promotions, over the selected
+
+## Response Sample
+
+```json
+{
+	"request_id": "d9572a36-1f32-4a81-8703-2626839661ff",
+	"error": "",
+	"message": "",
+	"response": {
+		"summary": [
+			{
+				"currency": "USD",
+				"sales": 308731.453553,
+				"orders": 1672,
+				"units_sold": 1718,
+				"average_basket_size": 184.64799853648324,
+				"items_per_order": 1.027511961722488,
+				"average_selling_price": 179.70398926251454,
+				"product_clicks": 168951,
+				"product_views": 302274,
+				"unique_visitors": 381436,
+				"item_conversion_rate": 0.005683585091671795,
+				"order_conversion_rate": 0.009896360483217027,
+				"flash_sale_sales": 25065.505308,
+				"flash_sale_orders": 239,
+				"flash_sale_units_sold": 242,
+				"voucher_sales": 270680.340725,
+				"voucher_buyers": 1411,
+				"voucher_usage_rate": 0.019406593960154143,
+				"voucher_cir": 0.057889526978686705,
+				"voucher_cost": 15669.556886999999
+			}
+		],
+		"details": [
+			{
+				"shop_id": 123456789,
+				"shop_name": "OFFICIAL STORE",
+				"shop_region_code": "MY",
+				"currency": "USD",
+				"sales": 264223.328658,
+				"orders": 1483,
+				"units_sold": 123793634,
+				"average_basket_size": 178.16812451652055,
+				"items_per_order": 1.0296695886716116,
+				"average_selling_price": 173.0342689312377,
+				"product_clicks": 144826,
+				"product_views": 267188,
+				"unique_visitors": 297432,
+				"item_conversion_rate": 0.005715077024417264,
+				"order_conversion_rate": 0.010239874055763468,
+				"atp_top_skus_l1d": 0.9790209790209791,
+				"atp_top_skus_l30d": 0.8980855855855856,
+				"atp_live_skus_l1d": 0.9644097222222222,
+				"atp_live_skus_l30d": 0.7195289206917114,
+				"flash_sale_sales": 17250.836517,
+				"flash_sale_orders": 200,
+				"flash_sale_units_sold": 202,
+				"voucher_sales": 236492.24125199998,
+				"voucher_buyers": 1229,
+				"voucher_usage_rate": 0.018527764658255178,
+				"voucher_cir": 0.057245252027419355,
+				"voucher_cost": 13538.057953
+			}
+		]
+	}
+}
+```
+
+## Request Sample (Java)
+
+```java
+Unirest.setTimeouts(0, 0);
+HttpResponse<String> response = Unirest.post("https://partner.shopeemobile.com/api/v2/principal/get_shop_sales_performance_detail?access_token=access_token&partner_id=partner_id&principal_id=principal_id&sign=sign&timestamp=timestamp")
+.header("Content-Type","application/json")
+.body("{
+   \"end_date\": \"2026-01-01\",
+   \"granularity\": \"day\",
+   \"shop_list\": [
+      {
+         \"currency\": \"USD\",
+         \"shop_id\": 181050132
+      }
+   ],
+   \"start_date\": \"2026-01-01\",
+   \"timezone\": \"GMT+8\"
+}")
+.asString();
+```
+
+
+# v2.principal.get_shop_video_performance
+
+method: POST  path: /api/v2/principal/get_shop_video_performance
+
+## Request Parameters
+
+- start_date (string) REQUIRED
+  sample: 2026-01-01
+  desc: <p>Start date of the requested period in YYYY-MM-DD format.<br /><br />Limitations:</p><p>- Must use the YYYY-MM-DD format.</p><p>- Must be a valid ca
+- end_date (string) REQUIRED
+  sample: 2026-01-31
+  desc: <p>End date of the requested period in YYYY-MM-DD format.<br /><br />Limitations:<br /><br />- Must use the YYYY-MM-DD format.<br /><br />- Must be a 
+- timezone (string) REQUIRED
+  sample: GMT+8
+  desc: <p>Timezone used for date boundary calculation, selectable date validation, and timestamp conversion.<br /><br />Limitations:</p><p>- Enum values: [\"
+- granularity (string) REQUIRED
+  sample: month
+  desc: <p>Aggregation granularity that determines the validation rules for the requested date range and the reporting period.</p><p><br /></p><p>Limitations:
+- shop_list (object[]) REQUIRED
+  desc: <p>shops under the specified principal_id.<br />Limitations:<br />- If provided, must contain at most 50 shops.<br />- If omitted or passed as [], all
+    - shop_id (int64) REQUIRED
+      sample: 181050132
+      desc: <p>Shop identifier of the target shop to be queried.<br /><br />Limitations:<br />- Required for every shop object when shop_list is provided as a non
+    - currency (string) REQUIRED
+      sample: USD
+      desc: <p>Currency used for amount-based metrics for the shop.<br /><br />Limitations:</p><p>- Optional for every shop object in shop_list.</p><p>- Supported
+
+## Response Parameters
+
+request_id (string): <p>The identifier for an API request, used for troubleshooting and log tracing.</p>
+error (string): <p>Indicate error type if any error happened. Empty string if no error.</p>
+message (string): <p>Indicate error details if any error happened. Empty string if no error.</p>
+response (object): <p>Business response payload. See Business Response Parameters below.</p>
+  summary (object[]): <p>Aggregated summary metrics for the requested date range, representing the overall video performance of the requested 
+    currency (string): <p>Currency code used for all amount-based metrics in the summary. Summary values are returned in USD.</p>
+    orders (int64): <p>Number of placed orders (paid and unpaid) during your Video, including cancelled orders.</p>
+    likes (int64): <p>Number of Like clicks from all videos.</p>
+    comments (int64): <p>Number of comments generated from all videos.</p>
+    share (int64): <p>Number of shares created from all videos.</p>
+    sales (float): <p>Value of placed orders (paid and unpaid) from all videos in the period, reflecting the sales amount received by selle
+    units_sold (int64): <p>Number of items sold from placed orders during your Video.</p>
+    effective_views (int64): <p>Number of views from the video that lasted for more than 3 seconds.</p>
+    unique_viewers (int64): <p>Number of video viewers in the selected period. Note: This data is unavailable when you select by month, by quarter, 
+    total_video_duration (float): <p>Total duration of your videos in minutes. This field is returned only in summary.</p>
+    atc_units (int64): <p>Number of Add To Cart button clicks for all products in the orange bag during your Video.</p>
+    average_video_duration (float): <p>Average duration of your videos in minutes.</p>
+    average_views_duration (float): <p>Average viewing duration per video in minutes.</p>
+    total_unique_buyers (int64): <p>Number of unique buyers who placed order from your Video. Note: This data is unavailable when you select by month, by
+    conversion_rate (float): <p>Video orders / effective video views.</p>
+  details (object[]): <p>List of shop-level detail records that returns video performance metrics for each selected shop within the requested 
+    region (string): <p>Region code of the shop.</p>
+    currency (string): <p>Currency code used for all amount-based metrics of this shop item.</p>
+    orders (int64): <p>Number of placed orders (paid and unpaid) during your Video, including cancelled orders.</p>
+    likes (int64): <p>Number of Like clicks from all videos.</p>
+    comments (int64): <p>Number of comments generated from all videos.</p>
+    share (int64): <p>Number of shares created from all videos.</p>
+    shop_id (int64): <p>Shop identifier.</p>
+    shop_name (string): <p>Shop name.</p>
+    sales (float): <p>Value of placed orders (paid and unpaid) from all videos in the period, reflecting the sales amount received by selle
+    units_sold (int64): <p>Number of items sold from placed orders during your Video.</p>
+    effective_views (int64): <p>Number of views from the video that lasted for more than 3 seconds.</p>
+    unique_viewers (int64): <p>Number of video viewers in the selected period. Note: This data is unavailable when you select by month, by quarter, 
+    atc_units (int64): <p>Number of Add To Cart button clicks for all products in the orange bag during your Video.</p>
+    average_video_duration (float): <p>Average duration of your videos in minutes.</p>
+    average_views_duration (float): <p>Average viewing duration per video in minutes.</p>
+    total_unique_buyers (int64): <p>Number of unique buyers who placed order from your Video. Note: This data is unavailable when you select by month, by
+    conversion_rate (float): <p>Video orders / effective video views.</p>
+
+## Response Sample
+
+```json
+{
+	"request_id": "0b9847f8-9091-44ea-9eb1-59f3ce3bdf83",
+	"error": "",
+	"message": "",
+	"response": {
+		"summary": [
+			{
+				"currency": "USD",
+				"orders": 5,
+				"likes": 2,
+				"comments": 0,
+				"share": 3,
+				"sales": 853.395968,
+				"units_sold": 5,
+				"effective_views": 651,
+				"unique_viewers": 771,
+				"total_video_duration": 0.1,
+				"atc_units": 31,
+				"average_video_duration": 0.1,
+				"average_views_duration": 2.1,
+				"total_unique_buyers": 4,
+				"conversion_rate": 0.0020601565718994645
+			}
+		],
+		"details": [
+			{
+				"region": "SG",
+				"currency": "LOCAL",
+				"orders": 5,
+				"likes": 2,
+				"comments": 0,
+				"share": 3,
+				"shop_id": 181050132,
+				"shop_name": "Huawei Official Store",
+				"sales": 1090,
+				"units_sold": 5,
+				"effective_views": 651,
+				"unique_viewers": 771,
+				"atc_units": 31,
+				"average_video_duration": 0.1,
+				"average_views_duration": 2.1,
+				"total_unique_buyers": 4,
+				"conversion_rate": 0.0020601565718994645
+			}
+		]
+	}
+}
+```
+
+## Request Sample (Java)
+
+```java
+Unirest.setTimeouts(0, 0);
+HttpResponse<String> response = Unirest.post("https://partner.shopeemobile.com/api/v2/principal/get_shop_video_performance?access_token=access_token&partner_id=partner_id&principal_id=principal_id&sign=sign&timestamp=timestamp")
+.header("Content-Type","application/json")
+.body("{
+   \"end_date\": \"2026-01-31\",
+   \"granularity\": \"month\",
+   \"shop_list\": [
+      {
+         \"currency\": \"USD\",
+         \"shop_id\": 181050132
+      }
+   ],
+   \"start_date\": \"2026-01-01\",
+   \"timezone\": \"GMT+8\"
+}")
+.asString();
+```
+
+

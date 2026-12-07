@@ -1,0 +1,32 @@
+{
+  "update_logs": [
+    {
+      "ctime": 1660830540,
+      "description": "New Push Mechanism"
+    }
+  ],
+  "push_api": {
+    "push_category_id": 1001,
+    "push_content": "{\"content\":\"<pre><code class=\\\"json hljs\\\">{\\\"data\\\":{\\\"ordersn\\\":\\\"220809MDBFYFT2\\\",\\\"forder_id\\\":\\\"4965804244309504855\\\",\\\"package_number\\\":\\\"OFG113701539238152\\\",\\\"tracking_no\\\":\\\"BR222263688572VSPXLM71894\\\"},\\\"shop_id\\\":296363855,\\\"code\\\":4,\\\"timestamp\\\":1660123089}</code></pre>\",\"raw_content\":[{\"attributes\":{\"language\":\"json\"},\"name\":\"codeBlock\",\"children\":[{\"data\":\"{\\\"data\\\":{\\\"ordersn\\\":\\\"220809MDBFYFT2\\\",\\\"forder_id\\\":\\\"4965804244309504855\\\",\\\"package_number\\\":\\\"OFG113701539238152\\\",\\\"tracking_no\\\":\\\"BR222263688572VSPXLM71894\\\"},\\\"shop_id\\\":296363855,\\\"code\\\":4,\\\"timestamp\\\":1660123089}\"}]}]}",
+    "app_rules": [
+      1,
+      2,
+      3,
+      5,
+      18
+    ],
+    "retry_strategy": [
+      300,
+      1800,
+      10800
+    ],
+    "mtime": 1660830542,
+    "push_api_id": 2,
+    "push_timeout": 3,
+    "push_code": 4,
+    "push_params": "[{\"description\":\"<p>Main Push message data<br /></p>\",\"name\":\"data\",\"sample\":\"\",\"type\":\"object\",\"required\":null,\"key\":\"TBwCyYN\",\"children\":[{\"description\":\"<p>Shopee's unique identifier for an order.<br /></p>\",\"name\":\"ordersn\",\"sample\":\"220809MDBFYFT2\",\"type\":\"string\",\"required\":null,\"key\":\"JDCTy\"},{\"description\":\"<p>Coming offline</p>\",\"name\":\"forder_id\",\"sample\":\"4965804244309504855\",\"type\":\"string\",\"required\":null,\"key\":\"AanAwZD\"},{\"description\":\"<p>Shopee's unique identifier for the package under an order.<br /></p>\",\"name\":\"package_number\",\"sample\":\"OFG113701539238152\",\"type\":\"string\",\"required\":null,\"key\":\"ckJthYQ\"},{\"description\":\"<p>The tracking number of this order.<br /></p>\",\"name\":\"tracking_no\",\"sample\":\"BR222263688572VSPXLM71894\",\"type\":\"string\",\"required\":null,\"key\":\"atnpPfG\"}]},{\"description\":\"<p>Shopee's unique identifier for a shop. Required param for most APIs.<br /></p>\",\"name\":\"shop_id\",\"sample\":\"296363855\",\"type\":\"int\",\"required\":null,\"key\":\"ersdHrT\"},{\"description\":\"<p>Shopee's unique identifier for a push notification.<br /></p>\",\"name\":\"code\",\"sample\":\"4\",\"type\":\"int\",\"required\":null,\"key\":\"BaXfSPJ\"},{\"description\":\"<p>This is to indicate the timestamp of the request.<br /></p>\",\"name\":\"timestamp\",\"sample\":\"1660123089\",\"type\":\"timestamp\",\"required\":null,\"key\":\"aQTAKi\"}]",
+    "push_guarantee": 0,
+    "description": "Get notified immediately when order tracking numbers are updated so that you can ship promptly, and avoid having to query the v2.logistics.get_tracking_number API repeatedly. \nThis can be useful when logistics partners take some time to update tracking numbers which may be required on shipping documents.\n",
+    "push_api_name": "order_trackingno_push"
+  }
+}

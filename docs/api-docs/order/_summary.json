@@ -1,0 +1,278 @@
+[
+ {
+  "api": "v2.order.get_order_detail",
+  "http": 200,
+  "method": "POST",
+  "path": "/api/v2/order/get_order_detail",
+  "reqParams": [
+   "order_sn_list!:string",
+   "request_order_status_pending:boolean",
+   "response_optional_fields:string"
+  ],
+  "respTop": [
+   "order_list:object[]"
+  ],
+  "bytes": 56622
+ },
+ {
+  "api": "v2.order.search_package_list",
+  "http": 200,
+  "method": "POST",
+  "path": "/api/v2/order/search_package_list",
+  "reqParams": [
+   "filter:object",
+   "pagination!:object",
+   "sort:object"
+  ],
+  "respTop": [
+   "packages_list:object[]",
+   "pagination:object",
+   "sort:object"
+  ],
+  "bytes": 24478
+ },
+ {
+  "api": "v2.order.get_package_detail",
+  "http": 200,
+  "method": "POST",
+  "path": "/api/v2/order/get_package_detail",
+  "reqParams": [
+   "package_number_list!:string"
+  ],
+  "respTop": [
+   "package_list:object[]"
+  ],
+  "bytes": 39973
+ },
+ {
+  "api": "v2.order.split_order",
+  "http": 200,
+  "method": "POST",
+  "path": "/api/v2/order/split_order",
+  "reqParams": [
+   "order_sn!:string",
+   "package_list!:object[]"
+  ],
+  "respTop": [
+   "order_sn:string",
+   "package_list:object[]"
+  ],
+  "bytes": 22354
+ },
+ {
+  "api": "v2.order.unsplit_order",
+  "http": 200,
+  "method": "POST",
+  "path": "/api/v2/order/unsplit_order",
+  "reqParams": [
+   "order_sn!:string"
+  ],
+  "respTop": [],
+  "bytes": 12416
+ },
+ {
+  "api": "v2.order.cancel_order",
+  "http": 200,
+  "method": "POST",
+  "path": "/api/v2/order/cancel_order",
+  "reqParams": [
+   "order_sn!:string",
+   "cancel_reason!:string",
+   "item_list:object[]",
+   "partial_cancel_item_list:object[]"
+  ],
+  "respTop": [
+   "update_time:timestamp"
+  ],
+  "bytes": 17495
+ },
+ {
+  "api": "v2.order.handle_buyer_cancellation",
+  "http": 200,
+  "method": "POST",
+  "path": "/api/v2/order/handle_buyer_cancellation",
+  "reqParams": [
+   "order_sn!:string",
+   "operation!:string"
+  ],
+  "respTop": [
+   "update_time:timestamp"
+  ],
+  "bytes": 13195
+ },
+ {
+  "api": "v2.order.set_note",
+  "http": 200,
+  "method": "POST",
+  "path": "/api/v2/order/set_note",
+  "reqParams": [
+   "order_sn!:string",
+   "note!:string"
+  ],
+  "respTop": [],
+  "bytes": 12307
+ },
+ {
+  "api": "v2.order.get_pending_buyer_invoice_order_list",
+  "http": 200,
+  "method": "POST",
+  "path": "/api/v2/order/get_pending_buyer_invoice_order_list",
+  "reqParams": [
+   "cursor:string",
+   "page_size!:int"
+  ],
+  "respTop": [
+   "more:boolean",
+   "next_cursor:string",
+   "order_list:object[]"
+  ],
+  "bytes": 13280
+ },
+ {
+  "api": "v2.order.get_buyer_invoice_info",
+  "http": 200,
+  "method": "POST",
+  "path": "/api/v2/order/get_buyer_invoice_info",
+  "reqParams": [
+   "queries:object[]"
+  ],
+  "respTop": [],
+  "bytes": 27226
+ },
+ {
+  "api": "v2.order.upload_invoice_doc",
+  "http": 200,
+  "method": "POST",
+  "path": "/api/v2/order/upload_invoice_doc",
+  "reqParams": [
+   "order_sn!:string",
+   "file_type!:int",
+   "file!:file"
+  ],
+  "respTop": [],
+  "bytes": 12589
+ },
+ {
+  "api": "v2.order.download_invoice_doc",
+  "http": 200,
+  "method": "POST",
+  "path": "/api/v2/order/download_invoice_doc",
+  "reqParams": [
+   "order_sn!:string"
+  ],
+  "respTop": [],
+  "bytes": 11150
+ },
+ {
+  "api": "v2.order.handle_prescription_check",
+  "http": 200,
+  "method": "POST",
+  "path": "/api/v2/order/handle_prescription_check",
+  "reqParams": [
+   "order_sn!:string",
+   "is_approved!:boolean",
+   "reject_reason_code:int",
+   "items:object[]",
+   "pharmacist_name:string",
+   "free_text:string"
+  ],
+  "respTop": [
+   "is_success:boolean"
+  ],
+  "bytes": 16003
+ },
+ {
+  "api": "v2.order.get_warehouse_filter_config",
+  "http": 200,
+  "method": "POST",
+  "path": "/api/v2/order/get_warehouse_filter_config",
+  "reqParams": [],
+  "respTop": [
+   "warehouse_filters:object[]"
+  ],
+  "bytes": 12283
+ },
+ {
+  "api": "v2.order.get_booking_list",
+  "http": 200,
+  "method": "POST",
+  "path": "/api/v2/order/get_booking_list",
+  "reqParams": [
+   "time_range_field!:string",
+   "time_from!:int64",
+   "time_to!:int64",
+   "page_size!:int32",
+   "cursor:string",
+   "booking_status:string"
+  ],
+  "respTop": [
+   "more:boolean",
+   "booking_list:object[]"
+  ],
+  "bytes": 15285
+ },
+ {
+  "api": "v2.order.get_booking_detail",
+  "http": 200,
+  "method": "POST",
+  "path": "/api/v2/order/get_booking_detail",
+  "reqParams": [
+   "booking_sn_list!:string",
+   "response_optional_fields:string"
+  ],
+  "respTop": [
+   "booking_list:object[]"
+  ],
+  "bytes": 23036
+ },
+ {
+  "api": "v2.order.generate_fbs_invoices",
+  "http": 200,
+  "method": "POST",
+  "path": "/api/v2/order/generate_fbs_invoices",
+  "reqParams": [
+   "batch_download:object"
+  ],
+  "respTop": [],
+  "bytes": 12361
+ },
+ {
+  "api": "v2.order.get_fbs_invoices_result",
+  "http": 200,
+  "method": "POST",
+  "path": "/api/v2/order/get_fbs_invoices_result",
+  "reqParams": [
+   "request_id_list!:object"
+  ],
+  "respTop": [],
+  "bytes": 9550
+ },
+ {
+  "api": "v2.order.download_fbs_invoices",
+  "http": 200,
+  "method": "POST",
+  "path": "/api/v2/order/download_fbs_invoices",
+  "reqParams": [
+   "request_id_list:object"
+  ],
+  "respTop": [
+   "request_id:int64",
+   "file_link:string"
+  ],
+  "bytes": 9514
+ },
+ {
+  "api": "v2.order.get_estimate_cancel_value",
+  "http": 200,
+  "method": "POST",
+  "path": "/api/v2/order/get_estimate_cancel_value",
+  "reqParams": [
+   "order_sn!:string",
+   "partial_cancel_item_list!:object[]"
+  ],
+  "respTop": [
+   "cancel_value_price:string"
+  ],
+  "bytes": 14990
+ }
+]

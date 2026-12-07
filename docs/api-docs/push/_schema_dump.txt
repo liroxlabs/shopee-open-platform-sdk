@@ -1,0 +1,1638 @@
+# Push mechanism topic schemas (fetched 2026-11-26T02:45:33.422Z)
+# Source: open.shopee.com /opservice/api/v1/push/category + /push/doc?push_api_id=<id>
+
+============================================================
+TOPIC inbound_status_push  [push_api_id=20, code=21, category=Consignment Service Push]
+description: When the inbound status changed, it will send a push
+retry: [300,1800,10800]  timeout=3  guarantee=0
+--- push_params (envelope level: shop_id/code/timestamp + data) ---
+  data (object)  // 
+  inbound_id : string = INCNN00001
+      // inbound 唯一id
+  inbound_status : string = InboundStatusInTransit
+      // 入库单的状态，枚举：InboundStatusPendingSupplierDeclare-待申报InboundStatusInTransit-运输中 InboundStatusArrived-已到达 InboundStatusDone-已接收 InboundStatusRejected-已拒绝 InboundStatusCancelled-已取消
+  [envelope]
+  code : int
+  timestamp : timestamp
+  supplier_id : int
+--- push_content samples ---
+  <no samples in doc>
+
+============================================================
+TOPIC purchase_order_Push  [push_api_id=24, code=20, category=Consignment Service Push]
+description: When there is a new purchase order, a push will be sent
+retry: [300,1800,10800]  timeout=3  guarantee=0
+--- push_params (envelope level: shop_id/code/timestamp + data) ---
+  data (object)  // 
+  purchase_order_id : string = PO00001
+      // 采购单号 <path></path>
+  purchase_order_status : string = PoStatusPendingSupplierConfirmation
+      // 采购单据的状态枚举： PoStatusPendingSupplierConfirmation-待确认PoStatusPendingPurchaserConfirmation-待买手确认PoStatusPendingAsnCreation-待asn创建PoStatusPendingShipment-待发货PoStatusPartiallyInbound-部分入库 PoStatusInbound-入库完成 PoStatusCancelled-取消 PoStatusClosed-关闭
+  purchase_reason : string = FirstPurchase
+      // 采购原因可分为两类，用于区分该采购单是首单还是常规补货单枚举如下：FirstPurchase-首次备货 Replenishment-补货tips:不传参数类型，默认返回全部
+  purchase_function_tag_list : string[] = ["JIT","Urgent","InTransitSellable"]
+      // 采购单据的标签，采购单上可以有多个标签参数为枚举值，枚举映射如下：General-普通采购单JIT-准时化采购（just in time）的采购单 Urgent-加急的采购单InTransitSellable-在途可售的采购单tips:普通采购单没有标签
+  create_time : timestamp = 1234567890
+      // 采购单创建时间<path></path>
+  [envelope]
+  code : int32
+  timestamp : timestamp
+  supplier_id : int32
+--- push_content samples ---
+  <no samples in doc>
+
+============================================================
+TOPIC supplier_create_product_push  [push_api_id=22, code=18, category=Consignment Service Push]
+description: get message when product create success
+retry: [1,3,5]  timeout=3  guarantee=0
+--- push_params (envelope level: shop_id/code/timestamp + data) ---
+  data (object)  // 
+  supplier_product_id : string
+      // supplier_product_id
+  supplier_product_model_id_list : string[]
+      // supplier product model id list
+  create_time : int32
+  [envelope]
+  code : int32
+  timestamp : timestamp
+  supplier_id : int32
+--- push_content samples ---
+  <no samples in doc>
+
+============================================================
+TOPIC supplier_prouduct_review_result_push  [push_api_id=23, code=19, category=Consignment Service Push]
+description: get message when supplier product review result has change
+retry: [1,3,5]  timeout=3  guarantee=0
+--- push_params (envelope level: shop_id/code/timestamp + data) ---
+  data (object)  // 
+  supplier_product_id : string
+      // 货品id
+  supplier_product_model_id : string
+      // 货品规格id
+  approval_result : string
+      // 审核结果，值为下列结果之一："Pending Info Revision""Pending Sample Providing""Pending Sample Revision""Selected""Rejected"
+  approval_time : timestamp
+      // 审核时间
+  [envelope]
+  code : int32 = 18
+      // Shopee's unique identifier for a push notification
+  timestamp : timestamp
+      // Timestamp that indicates the message was sent.
+  supplier_id : int32
+--- push_content samples ---
+  <no samples in doc>
+
+============================================================
+TOPIC fbs_br_block_shop_push  [push_api_id=39, code=34, category=Fulfillment by Shopee Push]
+description: Get notified on FBS shop would be blocked due to invoice error. It is not allowed to raise new Inbound Request and not allow warehouse stock being sellable. Only for the Brazil Fulfilled-by-Shopee (FBS) service.
+retry: [60,300,1800]  timeout=3  guarantee=0
+--- push_params (envelope level: shop_id/code/timestamp + data) ---
+  data (object)  // Main Push message data
+  shop_id : int64
+      // Shopee's unique identifier for a shop.
+  [envelope]
+  code : int32
+      // Shopee's unique identifier for a push notification.
+  timestamp : int64
+      // Timestamp that indicates the message was sent.
+  shop_id : int64
+      // Shopee's unique identifier for a shop.
+--- push_content samples ---
+  <no samples in doc>
+
+============================================================
+TOPIC fbs_br_block_sku_push  [push_api_id=40, code=35, category=Fulfillment by Shopee Push]
+description: Get notified on FBS Product would be blocked due to invoice error. It is not allowed to raise new Inbound Request and not allow warehouse stock being sellable. Only for the Brazil Fulfilled-by-Shopee (FBS) service.
+retry: [60,300,1800]  timeout=3  guarantee=0
+--- push_params (envelope level: shop_id/code/timestamp + data) ---
+  data (object)  // Main Push message data
+  shop_sku_id : string
+      // itemID_modelID
+  shop_item_id : int64
+      // ID of item
+  shop_model_id : int64
+      // ID of model
+  shop_item_name : string
+      // Name of item
+  shop_model_name : string
+      // Name of model
+  [envelope]
+  code : int32
+      // Shopee's unique identifier for a push notification
+  timestamp : int64
+      // Timestamp that indicates the message was sent.
+  shop_id : int64
+      // Shopee's unique identifier for a shop
+--- push_content samples ---
+  <no samples in doc>
+
+============================================================
+TOPIC fbs_br_invoice_error_push  [push_api_id=38, code=33, category=Fulfillment by Shopee Push]
+description: Get notified on FBS relevant failed invoice issuance. This includes Inbound Request, RTS Request, sales orders and move transfer orders. Only for the Brazil Fulfilled-by-Shopee (FBS) service.
+retry: [60,300,1800]  timeout=3  guarantee=0
+--- push_params (envelope level: shop_id/code/timestamp + data) ---
+  data (object)  // Main Push message data
+  shop_id : int64
+      // Shopee's unique identifier for a shop.
+  biz_request_type : int32
+      // 1: Inbound2: Return From Warehouse3: Sales order invoice4: Move Transfer5：IA
+  biz_request_id : string
+      // Return by default. The business FBS request order ID.
+  fail_reason : string
+      // Invoice issuance failed reason.
+  fail_type : int32
+      // 1: sku tax info error2: seller tax info error
+  invoice_deadline_time : int64
+      // The expired time of this failed invoice. If expired, then this request order would be cancelled.
+  invoice_id : string
+      // Invoice ID
+  shop_sku_list : object[]
+    shop_item_id : int64
+        // ID of item
+    shop_model_id : int64
+        // ID of model
+    shop_item_name : string
+        // Name of item
+    shop_model_name : string
+        // Name of model
+    shop_sku_id : string
+        // itemID_modelID
+  [envelope]
+  code : int32 = 33
+      // Shopee's unique identifier for a push notification.
+  timestamp : timestamp
+      // Timestamp that indicates the message was sent.
+  shop_id : int64
+      // Shopee's unique identifier for a shop. Required param for most APIs.
+--- push_content samples ---
+  <no samples in doc>
+
+============================================================
+TOPIC fbs_br_invoice_issued_push  [push_api_id=41, code=31, category=Fulfillment by Shopee Push]
+description: Get notified when an FBS Brazil invoice is issued. Only for the Brazil Fulfilled-by-Shopee (FBS) service.
+retry: [30,600,1800]  timeout=3  guarantee=0
+--- push_params (envelope level: shop_id/code/timestamp + data) ---
+  data (object)  // 
+  document_type : string
+      // Remessa ReturnSymbolic ReturnSaleEntradaSymbolic Remessa All Export Cancellation Export_devolucao Transfer Transfer_remessa Reverse_transfer
+  order_sn : string
+      // if document_type = sale, then pass the related Order SN
+  issue_date : timestamp
+      // Timestamp that indicates the time invoice was issued.
+  [envelope]
+  update_time : timestamp
+      // Indicate when the push message was triggered
+  shop_id : int64
+      // Shopee’s unique identifier for shop. E.g. 1660123127
+  code : int32 = 31
+      // Shopee’s unique identifier for a push notification.
+--- push_content samples ---
+  <no samples in doc>
+
+============================================================
+TOPIC fbs_sellable_stock  [push_api_id=36, code=36, category=Fulfillment by Shopee Push]
+description: Get notified on the sellable stock in warehouse when there is any changing update in the stock. For the fbs_sellable_stock, which means that the sellable stock in the warehouse, exclude the stock in isolated zone and damage zone from the warehouse.Only for the Brazil Fulfilled-by-Shopee (FBS) service.
+retry: [60,300,1800]  timeout=3  guarantee=0
+--- push_params (envelope level: shop_id/code/timestamp + data) ---
+  data (object)  // Main Push message info.
+  list : object[]
+    mt_sku_id : string = 901240351_4259251776
+        // Warehouse SKU ID
+    whs_id : string = BRFSP1
+        // Warehouse ID
+    shop_id : int64 = 302235160
+        // Shop ID
+    whs_region : string = BR
+        // The region that warehouse located
+    whs_sellable_qty : int64 = 50
+        // Warehouse sellable stock qty
+    update_time : timestamp = 1750746789
+        // Update time
+  [envelope]
+  shop_id : int64 = 302235160
+      // Shop ID
+  code : int32 = 36
+      // Shopee's unique identifier for a push notification.
+  timestamp : timestamp = 1750746789
+      // Timestamp that indicates the message was sent.
+--- push_content samples ---
+  [sample 1]
+  {
+
+============================================================
+TOPIC item_promotion_push  [push_api_id=6, code=7, category=Marketing Push]
+description: Get the promotion update info
+retry: [300,1800,10800]  timeout=3  guarantee=0
+--- push_params (envelope level: shop_id/code/timestamp + data) ---
+  data (object)  // 
+  shop_id : int = 180727490
+      // Shopee's unique identifier for a shop.
+  item_id : int = 15183813372
+      // Shopee's unique identifier for an item.
+  variation_id : int = 12572585702
+      // Shopee's unique identifier for a variation of an item.
+  promotion_type : string = flash_sale
+      // Promotion type：seller_discount / product_promotion_SG / product_promotion_MY / product_promotion_ID / product_promotion_VN / product_promotion_TW / product_promotion_TH / product_promotion_PH / flash_sale (contains: in_shop_flash_sale, flash_sale, brand_sale) / add_on_deal_main / add_on_deal_sub / bundle_deal / group_buy / Platform Streaming / Seller Streaming / Campaign (contains: deep_discount, platform_sale, low_price_promotion)
+  promotion_id : int = 169262197127658
+      // The identity of item promotion.
+  action : string = promo_cancelled
+      // `action` could be one of `promo_lock_stock`, `promo_cancelled` and `promo_end`.
+  update_time : timestamp = 1660124045
+      // Promotion update time.
+  start_time : timestamp = 1660410000
+      // Promotion start time.
+  end_time : timestamp = 1660453200
+      // Promotion end time.
+  reserved_stock : int = 0
+      // The reserved stock set by the seller for the promotion.
+  [envelope]
+  shop_id : int = 18072749
+      // Shopee's unique identifier for a shop.
+  code : int = 7
+      // Shopee's unique identifier for a push notification.
+  timestamp : timestamp = 1660124045
+      // Timestamp that indicates the message was sent.
+--- push_content samples ---
+  [sample 1]  (action will return promo_lock_stock.)
+    {
+    "data": {
+      "shop_id": 46641242,
+      "item_id": 14946910660,
+      "variation_id": 58301485734,
+      "promotion_type": "flash_sale",
+      "promotion_id": 669260829761778,
+      "action": "promo_lock_stock",
+      "update_time": 1660123421,
+      "start_time": 1660453200,
+      "end_time": 1660474800,
+      "reserved_stock": 100
+    },
+    "shop_id": 46641242,
+    "code": 7,
+    "timestamp": 1660123421
+  }
+  [sample 2]  (2.When the promotion ends or)
+    {
+    "data": {
+      "shop_id": 180727490,
+      "item_id": 15183813372,
+      "variation_id": 125725857023,
+      "promotion_type": "flash_sale",
+      "promotion_id": 669262197127658,
+      "action": "promo_cancelled",
+      "update_time": 1660124045,
+      "start_time": 1660410000,
+      "end_time": 1660453200,
+      "reserved_stock": 0
+    },
+    "shop_id": 180727490,
+    "code": 7,
+    "timestamp": 1660124045
+  }
+  [sample 3]
+    {
+    "data": {
+      "shop_id": 498881374,
+      "item_id": 20109158685,
+      "variation_id": 87837495102,
+      "promotion_type": "flash_sale",
+      "promotion_id": 669083704356214,
+      "action": "promo_end",
+      "update_time": 1660122009,
+      "start_time": 1660114800,
+      "end_time": 1660122000,
+      "reserved_stock": 0
+    },
+    "shop_id": 498881374,
+    "code": 7,
+    "timestamp": 1660122018
+  }
+
+============================================================
+TOPIC promotion_update_push  [push_api_id=7, code=9, category=Marketing Push]
+description: Get the promotion update
+retry: [300,1800,10800]  timeout=3  guarantee=0
+--- push_params (envelope level: shop_id/code/timestamp + data) ---
+  data (object)  // 
+  shop_id : int = 122406687
+      // Shopee's unique identifier for a shop.
+  promotion_id : int = 965808642693807
+      // The identity of item promotion.
+  promotion_type : string = seller_discount
+      // The type of promotion.Promotion type：seller_discount / product_promotion_SG / product_promotion_MY / product_promotion_ID / product_promotion_VN / product_promotion_TW / product_promotion_TH / product_promotion_PH / flash_sale (contains: in_shop_flash_sale, flash_sale, brand_sale) / add_on_deal_main / add_on_deal_sub / bundle_deal / group_buy
+  end_time : timestamp = 1660123171
+      // Promotion end time.
+  action : string = promo_time_updated
+      // The action of the event. Action: added_in_promo / removed_from_promo / promo_time_updated
+  item_id : int = 89526059511
+      // Shopee's unique identifier for an item.
+  variation_id : int = 163967197734
+      // Shopee's unique identifier for a variation of an item.
+  [envelope]
+  shop_id : int = 122406687
+      // Shopee's unique identifier for a shop.
+  code : int = 9
+      // Shopee's unique identifier for a push notification.
+  timestamp : timestamp = 1660123173
+      // Timestamp that indicates the message was sent.
+--- push_content samples ---
+  [sample 1]  (1.)
+    {
+    "data": {
+      "shop_id": 712661865,
+      "promotion_id": 22775521,
+      "promotion_type": "bundle_deal",
+      "start_time": 1660124460,
+      "end_time": 1661943600,
+      "action": "added_in_promo",
+      "item_id": 14662380213,
+      "variation_id": 0
+    },
+    "shop_id": 712661865,
+    "code": 9,
+    "timestamp": 1660124466
+  }
+  [sample 2]  (2.)
+    {
+    "data": {
+      "shop_id": 526225965,
+      "promotion_id": 668908774363077,
+      "promotion_type": "seller_discount",
+      "action": "removed_from_promo",
+      "item_id": 20332329221,
+      "variation_id": 145413438373
+    },
+    "shop_id": 526225965,
+    "code": 9,
+    "timestamp": 1660124435
+  }
+  [sample 3]  (3.)
+    {
+    "data": {
+      "shop_id": 722406687,
+      "promotion_id": 665808642693807,
+      "promotion_type": "seller_discount",
+      "end_time": 1660123171,
+      "action": "promo_time_updated",
+      "item_id": 19526059511,
+      "variation_id": 163767197734
+    },
+    "shop_id": 722406687,
+    "code": 9,
+    "timestamp": 1660123173
+  }
+
+============================================================
+TOPIC booking_shipping_document_status_push  [push_api_id=28, code=25, category=Order Push]
+description: Get notified immediately when booking shipping document status is updated.
+retry: [300,1800,10800]  timeout=3  guarantee=0
+--- push_params (envelope level: shop_id/code/timestamp + data) ---
+  data (object)  // Main Push message data.
+  booking_sn : string = 201118BCKPJQQ8
+      // Shopee's unique identifier for a booking.
+  status : string = READY
+      // The status of the shipping document generation.-READY-FAILED
+  [envelope]
+  shop_id : int64 = 296363855
+      // Shopee's unique identifier for a shop. Required param for most APIs.
+  code : int32 = 15
+      // Shopee's unique identifier for a push notification.
+  timestamp : timestamp = 1660123089
+      // This is to indicate the timestamp of the request.
+--- push_content samples ---
+  <no samples in doc>
+
+============================================================
+TOPIC booking_status_push  [push_api_id=26, code=23, category=Order Push]
+description: Get notified immediately on all booking status updates. This includes booking cancellations that occur before shipping, so that you can take the necessary steps in time.
+retry: [300,1800,10800]  timeout=3  guarantee=0
+--- push_params (envelope level: shop_id/code/timestamp + data) ---
+  data (object)  // Main Push message data
+  booking_sn : string = 220810QSK8S7BX
+      // Return by default. Shopee's unique identifier for a booking.
+  booking_status : string = PROCESSED
+      // Return by default. Enumerated type that defines the current status of the booking.
+  update_time : timestamp = 1660123127
+      // Return by default. Timestamp that indicates the last time that there was a change in value of booking, such as booking status changed from 'Processed' to 'Shipped'.
+  [envelope]
+  shop_id : int64 = 727720655
+      // Shopee's unique identifier for a shop. Required param for most APIs.
+  code : int32 = 3
+      // Shopee's unique identifier for a push notification.
+  timestamp : timestamp = 1660123127
+      // Timestamp that indicates the message was sent.
+--- push_content samples ---
+  <no samples in doc>
+
+============================================================
+TOPIC booking_trackingno_push  [push_api_id=27, code=24, category=Order Push]
+description: Get notified immediately when booking tracking numbers are updated so that you can ship promptly, and avoid having to query the v2.logistics.get_booking_tracking_number API repeatedly. This can be useful when logistics partners take some time to update tracking numbers which may be required on shipping documents.
+retry: [300,1800,10800]  timeout=3  guarantee=0
+--- push_params (envelope level: shop_id/code/timestamp + data) ---
+  data (object)  // Main Push message data
+  booking_sn : string = 220809MDBFYFT2
+      // Shopee's unique identifier for a booking.
+  tracking_number : string = BR222263688572VSPXLM71894
+      // The tracking number of this booking.
+  [envelope]
+  shop_id : int64 = 296363855
+      // Shopee's unique identifier for a shop. Required param for most APIs.
+  code : int32 = 4
+      // Shopee's unique identifier for a push notification.
+  timestamp : timestamp = 1660123089
+      // This is to indicate the timestamp of the request.
+--- push_content samples ---
+  <no samples in doc>
+
+============================================================
+TOPIC courier_delivery_binding_status_push  [push_api_id=34, code=37, category=Order Push]
+description: Get notified immediately on all first mile tracking number status updates for courier delivery.
+retry: [300,1800,10800]  timeout=3  guarantee=0
+--- push_params (envelope level: shop_id/code/timestamp + data) ---
+  data (object)  // Main Push message data.
+  binding_id : string = DCN249237197572VU
+      // Binding ID.
+  first_mile_tracking_number : string = DCN249237197572VU
+      // The first mile tracking number.
+  status : string = ORDER_RECEIVED
+      // The logistics status for first-mile tracking number. Status could be: CANCELED CANCELING DELIVERED NOT_AVAILABLE ORDER_CREATED ORDER_RECEIVED PICKED_UP
+  update_time : timestamp = 1660123089
+      // Timestamp that indicates the last time that there was a change in value of first mile tracking number status, such as status changed from 'PICKED_UP' to 'ORDER_RECEIVED'.
+  [envelope]
+  shop_id : int64 = 296363855
+      // Shopee's unique identifier for a shop.
+  code : int32 = 37
+      // Shopee's unique identifier for a push notification.
+  timestamp : timestamp = 1660123089
+      // Timestamp that indicates the message was sent.
+--- push_content samples ---
+  [sample 1]
+  {
+
+============================================================
+TOPIC order_status_push  [push_api_id=1, code=3, category=Order Push]
+description: Get notified immediately on all order status updates. This includes order cancellations that occur before shipping, so that you can take the necessary steps in time.
+retry: [300,1800,10800]  timeout=3  guarantee=0
+--- push_params (envelope level: shop_id/code/timestamp + data) ---
+  data (object)  // Main Push message data
+  ordersn : string = 220810QSK8S7BX
+      // Return by default. Shopee's unique identifier for an order.
+  status : string = PROCESSED
+      // Return by default. Enumerated type that defines the current status of the order.
+  completed_scenario : string = NORMAL
+      // To indicate which COMPLETED status order is in. NORMAL: The order has been completed. RRAOC: The whole RRAOC (raise return&refund after order completed) progress has been completed.
+  update_time : timestamp = 1660123127
+      // Return by default. Timestamp that indicates the last time that there was a change in value of order, such as order status changed from 'Paid' to 'Completed'.
+  [envelope]
+  shop_id : int = 727720655
+      // Shopee's unique identifier for a shop. Required param for most APIs.
+  code : int = 3
+      // Shopee's unique identifier for a push notification.
+  timestamp : timestamp = 1660123127
+      // Timestamp that indicates the message was sent.
+--- push_content samples ---
+  [sample 1]
+    {
+    "data": {
+      "items": [],
+      "ordersn": "220810QSK8S7BX",
+      "status": "PROCESSED",
+      "completed_scenario": "",
+      "update_time": 1660123127
+    },
+    "shop_id": 727720655,
+    "code": 3,
+    "timestamp": 1660123127
+  }
+
+============================================================
+TOPIC order_trackingno_push  [push_api_id=2, code=4, category=Order Push]
+description: Get notified immediately when order tracking numbers are updated so that you can ship promptly, and avoid having to query the v2.logistics.get_tracking_number API repeatedly. This can be useful when logistics partners take some time to update tracking numbers which may be required on shipping documents.
+retry: [300,1800,10800]  timeout=3  guarantee=0
+--- push_params (envelope level: shop_id/code/timestamp + data) ---
+  data (object)  // Main Push message data
+  ordersn : string = 220809MDBFYFT2
+      // Shopee's unique identifier for an order.
+  forder_id : string = 4965804244309504855
+      // Coming offline
+  package_number : string = OFG113701539238152
+      // Shopee's unique identifier for the package under an order.
+  tracking_no : string = BR222263688572VSPXLM71894
+      // The tracking number of this order.
+  [envelope]
+  shop_id : int = 296363855
+      // Shopee's unique identifier for a shop. Required param for most APIs.
+  code : int = 4
+      // Shopee's unique identifier for a push notification.
+  timestamp : timestamp = 1660123089
+      // This is to indicate the timestamp of the request.
+--- push_content samples ---
+  [sample 1]
+    {
+    "data": {
+      "ordersn": "220809MDBFYFT2",
+      "forder_id": "4965804244309504855",
+      "package_number": "OFG113701539238152",
+      "tracking_no": "BR222263688572VSPXLM71894"
+    },
+    "shop_id": 296363855,
+    "code": 4,
+    "timestamp": 1660123089
+  }
+
+============================================================
+TOPIC package_fulfillment_status_push  [push_api_id=33, code=30, category=Order Push]
+description: Get notified immediately on all package fulfillment status updates. This includes package cancellations that occur before shipping, so that you can take the necessary steps in time.
+retry: [300,1800,10800]  timeout=3  guarantee=0
+--- push_params (envelope level: shop_id/code/timestamp + data) ---
+  data (object)  // 
+  ordersn : string = 250421TPSF33R6
+      // Shopee's unique identifier for an order.
+  package_number : string = OFG198917831207390
+      // Shopee's unique identifier for the package under an order.
+  fulfillment_status : string = LOGISTICS_REQUEST_CREATED
+      // The Shopee fulfillment status for the package. Applicable values: See V2.0 Data Definition - PackageFulfillmentStatus.
+  update_time : int64 = 1660123127
+      // Timestamp that indicates the last time that there was a change in value of package fulfillment status, such as package fulfillment status changed from 'LOGISTICS_READY' to 'LOGISTICS_REQUEST_CREATED'.
+  [envelope]
+  shop_id : int64 = 727720655
+      // Shopee's unique identifier for a shop.
+  code : int64 = 30
+      // Shopee's unique identifier for a push notification.
+  timestamp : int64 = 1660123127
+      // Timestamp that indicates the message was sent.
+--- push_content samples ---
+  [sample 1]
+    {
+    "data": {
+      "ordersn": "250421TPSF33R6",
+      "package_number": "OFG198917831207390",
+      "fulfillment_status": "LOGISTICS_REQUEST_CREATED",
+      "update_time": 1660123127
+    },
+    "shop_id": 727720655,
+    "code": 30,
+    "timestamp": 1660123127
+  }
+
+============================================================
+TOPIC package_info_push  [push_api_id=44, code=47, category=Order Push]
+description: Get notified immediately on package information updates, including Ship By Date and Logistics Channel changes, and Return Code generation for Return To Seller scenarios (Return Code only applies to packages under the SPX Instant & Sameday channel in ID region), so you can take the necessary steps in time.
+retry: [300,1800,10800]  timeout=3  guarantee=0
+--- push_params (envelope level: shop_id/code/timestamp + data) ---
+  data (object)  // 
+  order_sn : string = 2512017TFPB0HF
+      // Shopee's unique identifier for an order.
+  package_number : string = OFG218268963204539
+      // Shopee's unique identifier for the package under an order.
+  changed_fields : string[] = ["ship_by_date"]
+      // Returns value: ship_by_date, logistics_channel_id, or return_code, depending on which field has been updated. Both values will be returned if both fields have been updated.
+  old : object
+      // Previous Ship By Date and logistics channel assigned to order.
+    logistics_channel_id : int64 = 70124
+        // Shopee's unique identifier for the previous logistics channel assigned to the order.
+    ship_by_date : timestamp = 1764746165
+        // Previous Ship By Date assigned to the order.
+    return_code : string = ""
+        // The previous Return Code of the package. Note: Since return_code is generated only once and will not change, this field will always be empty when return_code is pushed.
+    pickup_time : int64 = 1660123127
+        // The old pickup start time assigned to the package.
+  new : object
+      // New Ship By Date and logistics channel assigned to order.
+    logistics_channel_id : int64 = 70124
+        // Shopee's unique identifier for the new logistics channel assigned to the order.
+    ship_by_date : timestamp = 1764573365
+        // New Ship By Date assigned to the order.
+    return_code : string = 1234
+        // The OTP generated after the package enters the RTS (Return to Seller) process. Sellers need to provide this OTP to the driver to complete the return confirmation. Note: This field only applies to packages under the SPX Instant& Sameday channel in ID region.
+    pickup_time : int64 = 1660123127
+        // The new pickup start time assigned to the package.
+  update_time : timestamp = 1764569831
+      // Timestamp that indicates the last time that there was a change in value of ship_by_date or logistics_channel_id or pickup_timestamp
+  [envelope]
+  shop_id : int64 = 220688102
+      // Shopee's unique identifier for a shop.
+  code : int32 = 47
+      // Shopee's unique identifier for a push notification.
+  timestamp : timestamp = 1764569832
+      // Timestamp that indicates the message was sent.
+--- push_content samples ---
+  [sample 1]
+  {
+
+============================================================
+TOPIC shipping_document_status_push  [push_api_id=17, code=15, category=Order Push]
+description: shipping_document_status_push
+retry: [300,1800,10800]  timeout=3  guarantee=0
+--- push_params (envelope level: shop_id/code/timestamp + data) ---
+  data (object)  // Main Push message data.
+  order_sn : string = 201118BCKPJQQ8
+      // Shopee's unique identifier for an order.
+  package_number : string = 2485710696837122445
+      // Shopee's unique identifier for the package under an order.
+  status : string = READY
+      // The status of the shipping document generation. -READY-FAILED
+  [envelope]
+  shop_id : int = 296363855
+      // Shopee's unique identifier for a shop. Required param for most APIs.
+  code : int = 15
+      // Shopee's unique identifier for a push notification.
+  timestamp : timestamp = 1660123089
+      // This is to indicate the timestamp of the request.
+--- push_content samples ---
+  [sample 1]
+    {
+    "data": {
+      "ordersn": "201118BCKPJQQ8",
+      "package_number": "2485710696837122445",
+      "status": "READY"
+    },
+    "shop_id": 296363855,
+    "code": 15,
+    "timestamp": 1660123089
+  }
+
+============================================================
+TOPIC brand_register_result  [push_api_id=13, code=13, category=Product Push]
+description: Get the brand register result
+retry: [300,1800,10800]  timeout=3  guarantee=0
+--- push_params (envelope level: shop_id/code/timestamp + data) ---
+  data (object)  // 
+  shop_id : int = 7487788
+      // Shopee's unique identifier for a shop.
+  register_brand : object
+      // Seller registered brand information.
+    brand_id : int = 3232262
+        // The brand id returned by Shopee for the brand registration.
+    brand_name : string = ABC
+        // The brand name applied by the seller.
+  register_result : object
+      // Registration result
+    result : string = Brand Registration Successfully
+        // Registration result. Can be Brand Registration Successfully / Brand Registration Reject / Brand combined with an exist brand
+    reason : string
+        // More detail about the result.
+  [envelope]
+  shop_id : int = 7487788
+      // Shopee's unique identifier for a shop.
+  code : int = 13
+      // Shopee's unique identifier for a shop.
+  timestamp : timestamp = 1660123176
+      // Timestamp that indicates the message was sent.
+--- push_content samples ---
+  [sample 1]  (1.After the brand is approved, the developer will receive Push messages, such as:)
+    {
+    "data": {
+      "shop_id": 748773,
+      "register_brand": {
+        "brand_id": 3232262,
+        "brand_name": "Omiz"
+      },
+      "register_result": {
+        "result": "Brand Registration Successfully",
+        "reason": ""
+      }
+    },
+    "shop_id": 74877883,
+    "code": 13,
+    "timestamp": 1660123176
+  }
+  [sample 2]  (2. When the brand is rejected, the developer will receive Push messages, such as:)
+    {
+    "data": {
+      "shop_id": 832182,
+      "register_brand": {
+        "brand_id": 3228538,
+        "brand_name": "Pop Up Squishy"
+      },
+      "register_result": {
+        "result": "Brand Registration Reject",
+        "reason": "Merek tidak sah."
+      }
+    },
+    "shop_id": 832182994,
+    "code": 13,
+    "timestamp": 1660122620
+  }
+  [sample 3]  (3. After the brand is merged, the developer will receive Push messages, such as:)
+    {
+    "data": {
+      "shop_id": 220181,
+      "register_brand": {
+        "brand_id": 3228577,
+        "brand_name": "Cavero"
+      },
+      "register_result": {
+        "result": "Brand combined with an exist brand",
+        "reason": ""
+      },
+      "combined_brand": {
+        "brand_id": 1017064,
+        "brand_name": "Cavero"
+      }
+    },
+    "shop_id": 220140481,
+    "code": 13,
+    "timestamp": 1660124291
+  }
+
+============================================================
+TOPIC item_price_update_push  [push_api_id=25, code=22, category=Product Push]
+description: Send the push when the seller updates the original_price of the item or model.
+retry: [300,1800,10800]  timeout=3  guarantee=0
+--- push_params (envelope level: shop_id/code/timestamp + data) ---
+  data (object)  // Main Push message info.
+  item_id : int64 = 1861418518
+      // Shopee's unique identifier for an item.
+  model_id : int64 = 8791278571
+      // Shopee's unique identifier for a model of an item.
+  update_field : string = "original_price"
+      // The field value we changed. It will be "original_price" and "local_price"
+  old_value : float = 119.99
+      // The original_price value before the updates.
+  new_value : float = 99.99
+      // The original_price value after the updates.
+  update_time : timestamp = 1660124246
+      // The time of original_price updates.
+  [envelope]
+  shop_id : int64 = 127449165
+      // Shopee's unique identifier for a shop.
+  code : int32 = 22
+      // Shopee's unique identifier for a push notification.
+  timestamp : timestamp = 1660124246
+      // Timestamp that indicates the message was sent.
+--- push_content samples ---
+  [sample 1]  (Action: Seller updates the original_price of the item or model.)
+  {
+
+============================================================
+TOPIC item_scheduled_publish_failed_push  [push_api_id=30, code=27, category=Product Push]
+description: Get notified when the product fails to publish at scheduled publish time
+retry: [300,1800,10800]  timeout=3  guarantee=0
+--- push_params (envelope level: shop_id/code/timestamp + data) ---
+  data (object)  // Main Push message info.
+  shop_id : int64 = 220904434
+      // Shopee's unique identifier for a shop.
+  item_id : int64 = 885138337
+      // Shopee's unique identifier for an item.
+  scheduled_publish_time : timestamp = 1725922200
+      // Scheduled publish time of this item.
+  [envelope]
+  shop_id : int64 = 220904434
+      // Shopee's unique identifier for a shop.
+  code : int32 = 27
+      // Shopee's unique identifier for a push notification.
+  timestamp : timestamp = 1725922200
+      // Timestamp that indicates the message was sent.
+--- push_content samples ---
+  [sample 1]  (If the product fails to publish at scheduled publish time：)
+    {
+    "data": {
+      "shop_id": 220904434,
+      "item_id": 885138337,
+      "scheduled_publish_time": 1725922200
+    },
+    "shop_id": 220904434,
+    "code": 27,
+    "timestamp": 1725922200
+  }
+
+============================================================
+TOPIC reserved_stock_change_push  [push_api_id=5, code=8, category=Product Push]
+description: Get the reserved stock change log
+retry: [300,1800,10800]  timeout=3  guarantee=0
+--- push_params (envelope level: shop_id/code/timestamp + data) ---
+  data (object)  // Main Push message info
+  shop_id : int = 12744916
+      // Shopee's unique identifier for a shop.
+  item_id : int = 1861418518
+      // Shopee's unique identifier for an item.
+  variation_id : int = 8791278571
+      // Shopee's unique identifier for a variation of an item.
+  changed_values : object[]
+      // Changed event.
+    name : string = reserved_stock
+        // The field value we changed.
+    old : int = 4951
+        // The value before change.
+    new : int = 4950
+        // The value after change.
+  promotion_type : string = flash_sale
+      // Promotion type：seller_discount / product_promotion_SG / product_promotion_MY / product_promotion_ID / product_promotion_VN / product_promotion_TW / product_promotion_TH / product_promotion_PH / flash_sale (contains: in_shop_flash_sale, flash_sale, brand_sale) / add_on_deal_main / add_on_deal_sub / bundle_deal / group_buy / Platform Streaming / Seller Streaming / Campaign (contains: deep_discount, platform_sale, low_price_promotion)
+  promotion_id : int = 137899002020202
+      // The identity of item promotion.
+  action : string = place_order
+      // The action of the event. Can be "place_order" or "cancel_order"
+  ordersn : string = 210810QXVJM3EX
+      // The ordersn associated with the event.
+  update_time : string = 1660124246
+      // The time of event.
+  [envelope]
+  shop_id : int = 127449165
+      // Shopee's unique identifier for a shop.
+  code : int = 8
+      // Shopee's unique identifier for a push notification
+  timestamp : timestamp = 1660124246
+      // Timestamp that indicates the message was sent.
+--- push_content samples ---
+  [sample 1]  (Action: place_order)
+    {
+    "data": {
+      "shop_id": 1274495,
+      "item_id": 18614185187,
+      "variation_id": 87912785718,
+      "changed_values": [
+        {
+          "name": "reserved_stock",
+          "old": 4951,
+          "new": 4950
+        }
+      ],
+      "promotion_type": "flash_sale",
+      "promotion_id": 104993304719361,
+      "action": "place_order",
+      "ordersn": "220810QXVJM3EX",
+      "update_time": 1660124246
+    },
+    "shop_id": 1274495,
+    "code": 8,
+    "timestamp": 1660124246
+  }
+  [sample 2]  (Action:cancel_order)
+    {
+    "data": {
+      "shop_id": 1274495,
+      "item_id": 19213740442,
+      "variation_id": 154918396482,
+      "changed_values": [
+        {
+          "name": "reserved_stock",
+          "old": 199,
+          "new": 200
+        }
+      ],
+      "promotion_type": "flash_sale",
+      "promotion_id": 103363389812736,
+      "action": "cancel_order",
+      "ordersn": "220809KS77DXTS",
+      "update_time": 1660124321
+    },
+    "shop_id": 1274495,
+    "code": 8,
+    "timestamp": 1660124321
+  }
+
+============================================================
+TOPIC v2.ssp_update_push  [push_api_id=45, code=48, category=Product Push]
+description: Unified SSP lifecycle push. Notify subscribed systems of SSP Profile updates, Shopee-initiated unlink results, validation results, automatic governance, seller unlink-review results and seller SSP-access status changes
+retry: [300,1800,10800]  timeout=3  guarantee=1
+--- push_params (envelope level: shop_id/code/timestamp + data) ---
+  data (object)  // 
+  [envelope]
+  event_type : int32
+      // enum SspUpdateEventType { SSP_UPDATE_EVENT_TYPE_UNSPECIFIED = 0; // Item-level offline consistency validation failed and unlink completed. SSP_UPDATE_EVENT_TYPE_ASYNC_ITEM_CONSISTENCY_VALIDATION_FAILED_UNLINKED = 1; // Model-level offline consistency validation failed and unlink completed. SSP_UPDATE_EVENT_TYPE_ASYNC_MODEL_CONSISTENCY_VALIDATION_FAILED_UNLINKED = 2; // Auto-enroll successfully linked all target models. SSP_UPDATE_EVENT_TYPE_AUTO_ENROLL_LINKED = 3; // ERP/in-house system directly requested unlink through Open API. SSP_UPDATE_EVENT_TYPE_OPEN_API_LINKAGE_UNLINKED = 4; // Seller quick-unlink completed without review. SSP_UPDATE_EVENT_TYPE_SELLER_QUICK_UNLINKED = 5; // Seller unlink review was approved and unlink completed. SSP_UPDATE_EVENT_TYPE_SELLER_UNLINK_REVIEW_APPROVED_UNLINKED = 6; // Seller unlink review expired and unlink completed. SSP_UPDATE_EVENT_TYPE_SELLER_UNLINK_REVIEW_EXPIRED_UNLINKED = 7; // SSP profile or SSP/CSSP relationship change caused unlink. SSP_UPDATE_EVENT_TYPE_SSP_LINKAGE_CHANGE_UNLINKED = 8; // Item entered SSP blacklist and its linkage was removed. SSP_UPDATE_EVENT_TYPE_ITEM_SSP_BLACKLIST_UNLINKED = 9; // Seller Education incorrect linkage expired and was automatically removed. SSP_UPDATE_EVENT_TYPE_SELLER_EDU_EXPIRED_UNLINKED = 10; }
+  item_id : int64
+  model_cssp_pairs : object[]
+      // message LinkModelCsspPair{ optional uint64 model_id = 1; optional uint64 cssp_id = 2; optional uint64 ssp_id = 3; }
+--- push_content samples ---
+  <no samples in doc>
+
+============================================================
+TOPIC video_upload_push  [push_api_id=11, code=11, category=Product Push]
+description: Get the video upload push result
+retry: [300,1800,10800]  timeout=3  guarantee=0
+--- push_params (envelope level: shop_id/code/timestamp + data) ---
+  data (object)  // 
+  video_upload_id : string = sg_a106a162-8a60-4a3e-9eba-7844d7a6f4f2_000197
+      // The identifier of this upload session, used in following video upload request and item creating and/or updating.
+  status : string = FAILED
+      // Video upload result. Can be SUCCEEDED / FAILED
+  message : string = Video is too short
+      // More about failed uploads.
+  video_info : object
+      // Video id and video url for each markets.
+    video_id : string
+        // Equal to video_upload_id, the identifier for this upload session, used for subsequent video upload requests and item creation and/or updates
+    video_url : object[]
+        // Video URLs for each markets
+      video_url_region : string
+          // Video region.
+      video_url : string
+          // Video URL
+    thumbnail_url : object[]
+        // Video thumbnails for each markets.
+      image_url_region : string
+          // Video Thumbnail region.
+      image_url : string
+          // image url.
+  [envelope]
+  shop_id : int = 608118757
+      // Shopee's unique identifier for a shop.
+  code : int = 11
+      // Shopee's unique identifier for a push notification.
+  timestamp : timestamp = 1660125113
+      // Timestamp that indicates the message was sent.
+--- push_content samples ---
+  [sample 1]  (If video upload successfully, push notification will be)
+  {
+  [sample 2]  (If video upload failed, push notification will be)
+    {
+    "data": {
+      "video_upload_id": "sg_a106a162-8a60-4a3e-9eba-7844d7a6f4f2_000197",
+      "status": "FAILED",
+      "message": "Video is too short"
+    },
+    "shop_id": 608118757,
+    "code": 11,
+    "timestamp": 1660125113
+  }
+
+============================================================
+TOPIC violation_item_push  [push_api_id=18, code=16, category=Product Push]
+description: Get notified when item status becomes BANNED or SHOPEE_DELETE, or marked as deboost, including the violation type, violation reason, suggestion and fix deadline time.
+retry: [300,1800,10800]  timeout=3  guarantee=0
+--- push_params (envelope level: shop_id/code/timestamp + data) ---
+  data (object)  // Main Push message data
+  item_id : int64 = 3400133011
+      // Shopee's unique identifier for an item.
+  item_name : string = test
+      // Name of the item.
+  item_status : string = BANNED
+      // Enumerated type that defines the current status of the item. Applicable values: NORMAL, BANNED, UNLIST, SELLER_DELETE, SHOPEE_DELETE, REVIEWING.
+  deboost : boolean = true
+      // If deboost is true, means that the item's search ranking is lowered.
+  item_status_details : object[]
+    violation_type : string = Prohibited Listing
+        // Violation types defined by Shopee. Applicable values: Prohibited ListingCounterfeit and IP InfringementSpamInappropriate ImageInsufficient InformationMall Listing ImprovementOther Listing Improvement
+    violation_reason : string = License Reason
+        // The reason for violation.
+    suggestion : string = Upload license
+        // Shopee provides you with suggestions for modifying items.
+    fix_deadline_time : timestamp = 1705227588
+        // Action required deadline. Empty if no deadline.
+    update_time : timestamp = 1705054788
+        // Latest update time.
+  deboost_details : object[]
+    violation_type : string = Prohibited Listing
+        // Violation types defined by Shopee. Applicable values: Prohibited ListingCounterfeit and IP InfringementSpamInappropriate ImageInsufficient InformationMall Listing ImprovementOther Listing Improvement
+    violation_reason : string = Wrong Category
+        // The reason for violation.
+    suggestion : string = The item is in wrong category, please update to the suggested_category
+        // Shopee provides you with suggestions for modifying items.
+    suggested_category : object[]
+      category_id : int64 = 107478
+          // ID for Shopee suggested category.
+      category_name : string = Personal Care
+          // Default name for Shopee suggested category.
+    fix_deadline_time : timestamp = 1705202227
+        // Action required deadline. Empty if no deadline.
+    update_time : timestamp = 1704943027
+        // Latest update time.
+  [envelope]
+  shop_id : int64
+      // Shopee's unique identifier for a shop.
+  code : int32
+      // Shopee's unique identifier for a push notification.
+  timestamp : timestamp
+      // Timestamp that indicates the message was sent.
+--- push_content samples ---
+  [sample 1]  (1. When the item is banned by Shopee:)
+  {
+  [sample 2]  (2. When the item is deleted by Shopee:)
+  {
+  [sample 3]  (3. When the item is marked as deboost by Shopee:)
+  {
+
+============================================================
+TOPIC return_updates_push  [push_api_id=32, code=29, category=Return Push]
+description: Get notified when the following fields of Return Refund change: return_status, return_solution, seller_proof_status, logistics_status
+retry: [300,1800,10800]  timeout=3  guarantee=0
+--- push_params (envelope level: shop_id/code/timestamp + data) ---
+  data (object)  // Main Push message data.
+  order_sn : string = 241128EDQ9YKJ0
+      // Return by default. Shopee's unique serial number identifier for an order.
+  return_sn : string = 2411280EDT4JRV5
+      // Return by default. Shopee's unique serial number identifier for a Return Refund request.
+  updated_values : object[]
+    update_field : string = return_status
+        // The field whose value is updated. - return_status- return_solution- seller_proof_status- logistics_status
+    old_value : string = JUDGING
+        // The value before the updates.
+    new_value : string = PROCESSING
+        // The value after the updates.
+    update_time : timestamp = 1732796767
+        // The time of the updates.
+  [envelope]
+  shop_id : int64 = 220004993
+      // Shopee's unique identifier for a shop. Required param for most APIs.
+  code : int64 = 29
+      // Shopee's unique identifier for a push notification.
+  timestamp : timestamp = 1732796767
+      // This is to indicate the timestamp of the request.
+--- push_content samples ---
+  [sample 1]
+  {
+
+============================================================
+TOPIC open_api_authorization_expiry  [push_api_id=12, code=12, category=Shopee Push]
+description: Push shops, merchants, and users whose authorization expires within a week.
+retry: [300,1800,10800]  timeout=3  guarantee=0
+--- push_params (envelope level: shop_id/code/timestamp + data) ---
+  data (object)  // 
+  merchant_expire_soon : int64[] = [123123,123123,4342,3242342]
+      // The merchant id of the merchants whose authorization expires within one week.
+  shop_expire_soon : int64[] = [23213,243242,342343,42342345656,45345]
+      // The shop id of the shops whose authorization expires within one week.
+  user_expire_soon : int64[] = [368765104, 368765105, 368765106]
+      // The user_id of the users whose authorization expires within one week.
+  expire_before : timestamp = 1619740800
+      // The expiration time of pushed merchants and shops is before this time
+  page_no : int32 = 1
+  total_page : int32 = 2
+  [envelope]
+  code : int32 = 12
+      // Shopee's unique identifier for a push notification
+  timestamp : timestamp = 1568606634
+      // Timestamp that indicates the message was sent.
+--- push_content samples ---
+  [sample 1]
+  {
+
+============================================================
+TOPIC shop_authorization_canceled_push  [push_api_id=16, code=2, category=Shopee Push]
+description: This push allows you to be notified once shops or merchants or users are deauthorized to your app
+retry: [300,1800,10800]  timeout=3  guarantee=0
+--- push_params (envelope level: shop_id/code/timestamp + data) ---
+  data (object)  // 
+  shop_id : int64 = 600000
+      // [Optional]Shopee's unique identifier for a shop. It indicates which shop has been cancel authorization.
+  shop_id_list : int64[] = [6000000,60000001]
+      // [Optional]Shopee's unique identifier for a shop. It indicates which shops have been cancel authorization.
+  merchant_id : int64 = 600000
+      // [Optional]Shopee's unique identifier for a merchant. It indicates which merchant has been cancel authorization.
+  merchant_id_list : int64[] = [6000000,60000001]
+      // [Optional]Shopee's unique identifier for a merchant. It indicates which merchants have been cancel authorization.
+  user_id : int64 = 368765104
+      // [Optional]Shopee's unique identifier for a user. It indicates which user has been cancel authorization.
+  user_id_list : int64[] = [368765100, 368765098, 368765097]
+      // [Optional]Shopee's unique identifier for a user. It indicates which users have been cancel authorization.
+  authorize_type : string = shop authorization by user
+      // In which way the authorization is cancelled
+  extra : string = shop id 600000 (SG) has been authorized
+      // Details of the deauthorization
+  main_account_id : int64 = 60000
+      // [Optional]Shopee's unique identifier for a main account. If a seller uses a main account to cancel authorize, it would have this parameter to indicate which main account seller use to cancel authorize.
+  success : int32 = 1
+      // Indicates if the push is success
+  [envelope]
+  partner_id : int64 = 200000
+      // Shopee's unique identifier for your App. Partner ID is assigned upon registration is successful.
+  code : int32 = 2
+      // Shopee's unique identifier for a push notification
+  timestamp : timestamp = 1610000000
+      // timestamp: Timestamp that indicates the message was sent.
+--- push_content samples ---
+  [sample 1]  (Shop authorization canecled by seller)
+    {
+    "data": {
+      "authorize_type": "user cancel shop authorization",
+      "success": 1,
+      "extra": "shop id 22000000 (VN) has been cancelled its authorization"
+    },
+    "code": 2,
+    "partner_id": 800000,
+    "timestamp": 1653394175
+  }
+  [sample 2]  (Seller uses a main account to cancel the authorization)
+    {
+    "data": {
+      "authorize_type": "user cancel merchant authorization",
+      "merchant_id_list": [
+        1001000
+      ],
+      "main_account_id": 19000,
+      "success": 1,
+      "extra": "merchant shop cancelled its authorization"
+    },
+    "code": 2,
+    "partner_id": 800000,
+    "timestamp": 1653026849
+  }
+  [sample 3]  (Authorization expired)
+    {
+    "data": {
+      "authorize_type": "expiry",
+      "shopid": 22000000,
+      "success": 1,
+      "extra": "The authorization is expired."
+    },
+    "code": 2,
+    "partner_id": 800000,
+    "timestamp": 1653026985
+  }
+  [sample 4]  (Deauthorization because of abnormal shop status)
+    {
+    "data": {
+      "authorize_type": "App status is abnormal",
+      "shopid": 22000000,
+      "success": 1,
+      "extra": "Shop ID 22000000 is currently frozen. The authorization cannot be completed."
+    },
+    "code": 2,
+    "partner_id": 800000,
+    "timestamp": 1653026985
+  }
+  [sample 5]  (Deauthorization because Shop and main account are disconnected)
+    {
+    "data": {
+      "authorize_type": "shop and main account is disconnected",
+      "shopid": 22000000,
+      "success": 1,
+      "extra": "Shop (ID: 22000000) is disconnected from the main seller account (ID:30000). The authorization cannot be completed."
+    },
+    "code": 2,
+    "partner_id": 800000,
+    "timestamp": 1653026985
+  }
+
+============================================================
+TOPIC shop_authorization_push  [push_api_id=15, code=1, category=Shopee Push]
+description: This push allows you to be notified once shops or merchants are authorized to your app
+retry: [300,1800,10800]  timeout=3  guarantee=0
+--- push_params (envelope level: shop_id/code/timestamp + data) ---
+  data (object)  // 
+  shop_id : int = 600000
+      // [Optional]Shopee's unique identifier for a shop. It indicates which shop has been authorized.
+  shop_id_list : int[] = [6000000,60000001]
+      // [Optional] If the seller uses a main account to authorize multiple shops at the same time, there will be this parameter to indicate all authorized shops
+  merchant_id : int = 600000
+      // [Optional]Shopee's unique identifier for a merchant. It indicates which merchant has been authorized.
+  merchant_id_list : int[] = [6000000,60000001]
+      // [Optional]If the seller uses a main account to authorize multiple merchants at the same time, there will be this parameter to indicate all authorized merchants
+  authorize_type : string = shop authorization by user
+      // In which way shops are authorized to App
+  extra : string = shop id 600000 (SG) has been authorized
+      // Details of the authorization
+  main_account_id : int = 60000
+      // [Optional]Shopee's unique identifier for a main account. If a seller uses a main account to authorize, it would have this parameter to indicate which main account seller use to authorize
+  success : int = 1
+      // Indicates if the push is success
+  [envelope]
+  partner_id : int = 200000
+      // Shopee's unique identifier for your App. Partner ID is assigned upon registration is successful.
+  code : int = 1
+      // Shopee's unique identifier for a push notification
+  timestamp : timestamp = 1610000000
+      // Timestamp that indicates the message was sent.
+--- push_content samples ---
+  [sample 1]  (Seller shop authorization)
+    {
+    "data": {
+      "authorize_type": "shop authorization by user",
+      "extra": "shop id 600000 (SG) has been authorized successfully",
+      "shop_id": 60011111,
+      "success": 1
+    },
+    "partner_id": 2000002,
+    "code": 1,
+    "timestamp": 1660616278
+  }
+  [sample 2]  (Seller uses main account to authorize shops)
+    {
+    "data": {
+      "authorize_type": "shop authorization by user",
+      "extra": "Shop has been authorized successfully",
+      "main_account_id": 68272,
+      "shop_id_list": [
+        62000001,
+        62000002,
+        62000003,
+        62000004
+      ],
+      "success": 1
+    },
+    "partner_id": 2000002,
+    "code": 1,
+    "timestamp": 1660616631
+  }
+  [sample 3]  (Seller uses main account to authorize a merchant)
+    {
+    "data": {
+      "authorize_type": "merchant authorization by user",
+      "extra": "merchant id 600000 has been authorized successfully",
+      "merchant_id": 600222872,
+      "success": 1
+    },
+    "partner_id": 2000007,
+    "code": 1,
+    "timestamp": 1660616278
+  }
+
+============================================================
+TOPIC shop_penalty_update_push  [push_api_id=31, code=28, category=Shopee Push]
+description: Get notified when shop's penalty such as penalty point or punishment tier are updated.
+retry: [300,1800,10800]  timeout=3  guarantee=0
+--- push_params (envelope level: shop_id/code/timestamp + data) ---
+  data (object)  // Main Push message info.
+  action_type : int32
+      // The action type of the event： 1: Penalty Point Issued2: Penalty Point Removed3: Punishment Tier Update
+  points_issued_data : object
+    issued_points : int32 = 3
+        // The penalty point issued of the updates.
+    violation_type : int32 = 10
+        // The violation type of the penalty point：5: High Late Shipment Rate 6: High Non-fulfillment Rate 7: High number of non-fulfilled orders 8: High number of late shipped orders 9: Prohibited Listings 10: Counterfeit / IP infringement 11: Spam 12: Copy/Steal images 13: Re-uploading deleted listings with no change 14: Bought counterfeit from mall 15: Counterfeit caught by Shopee 16: High percentage of pre-order listings 17: Confirmed Fraud attempts (total) 18: Confirmed Fraud attempts per week (All with vouchers only) 19: Fake return address 20: Shipping fraud/abuse 21: High No. of Non-responded Chat 22: Rude chat replies 23: Request buyer to cancel order 24: Rude reply to buyer's review 25: Violate Return/Refund policy 101: Tier Reason 3026: Misuse of Shopee’s IP 3028: Violate Shop Name Regulations 3030: Direct transactions outside of the Shopee platform 3032: Shipping empty / incomplete parcels 3034: Severe Violations on Shopee Feed 3036: Severe Violations on Shopee LIVE 3038: Misuse of Local Vendor Tag 3040: Use of misleading shop tag in listing image 3042","Counterfeit / IP Infringement test 3044: Repeat Offender - IP infringement and Counterfeit listings 3046: Violation of Live Animals Selling Policy 3048: Chat Spam 3050: High Overseas Return Refunds Rate 3052: Privacy breach in buyer's review reply 3054: Order Brushing 3056: porn image 3058: Incorrect Product Categories 3060: Extremely High Non-Fulfilment Rate 3062: Penalty of Affiliate Marketing Solution (AMS) Overdue Invoice Payment 3064: Government-related listing 3066: Listing invalid gifted items 3068: High non-fulfilment rate (Next Day Delivery Orders) 3070: High Late Shipment Rate (Next Day Delivery Orders) 3072: OPFR Violation Value 3074: Direct transactions outside Shopee platform via chat 3090: Prohibited Listings-Extreme Violations 3091: Prohibited Listings-High Violations 3092: Prohibited Listings-Mid Violations 3093: Prohibited Listings-Low Violations 3094: Counterfeit Listings-Extreme Violations 3095: Counterfeit Listings-High Violations 3096: Counterfeit Listings-Mid Violations 3097: Counterfeit Listings-Low Violations 3098: Spam Listings-Extreme Violations 3099: Spam Listings-High Violations 3100: Spam Listings-Mid Violations 3101: Spam Listings-Low Violations 3145: Return/Refund Rate (Non-integrated Channel)
+  points_removed_data : object
+    removed_points : int32 = 3
+        // The penalty point removed of the updates.
+    violation_type : int32 = 10
+        // The violation type of the penalty point：5: High Late Shipment Rate 6: High Non-fulfillment Rate 7: High number of non-fulfilled orders 8: High number of late shipped orders 9: Prohibited Listings 10: Counterfeit / IP infringement 11: Spam 12: Copy/Steal images 13: Re-uploading deleted listings with no change 14: Bought counterfeit from mall 15: Counterfeit caught by Shopee 16: High percentage of pre-order listings 17: Confirmed Fraud attempts (total) 18: Confirmed Fraud attempts per week (All with vouchers only) 19: Fake return address 20: Shipping fraud/abuse 21: High No. of Non-responded Chat 22: Rude chat replies 23: Request buyer to cancel order 24: Rude reply to buyer's review 25: Violate Return/Refund policy 101: Tier Reason 3026: Misuse of Shopee’s IP 3028: Violate Shop Name Regulations 3030: Direct transactions outside of the Shopee platform 3032: Shipping empty / incomplete parcels 3034: Severe Violations on Shopee Feed 3036: Severe Violations on Shopee LIVE 3038: Misuse of Local Vendor Tag 3040: Use of misleading shop tag in listing image 3042","Counterfeit / IP Infringement test 3044: Repeat Offender - IP infringement and Counterfeit listings 3046: Violation of Live Animals Selling Policy 3048: Chat Spam 3050: High Overseas Return Refunds Rate 3052: Privacy breach in buyer's review reply 3054: Order Brushing 3056: porn image 3058: Incorrect Product Categories 3060: Extremely High Non-Fulfilment Rate 3062: Penalty of Affiliate Marketing Solution (AMS) Overdue Invoice Payment 3064: Government-related listing 3066: Listing invalid gifted items 3068: High non-fulfilment rate (Next Day Delivery Orders) 3070: High Late Shipment Rate (Next Day Delivery Orders) 3072: OPFR Violation Value 3074: Direct transactions outside Shopee platform via chat 3090: Prohibited Listings-Extreme Violations 3091: Prohibited Listings-High Violations 3092: Prohibited Listings-Mid Violations 3093: Prohibited Listings-Low Violations 3094: Counterfeit Listings-Extreme Violations 3095: Counterfeit Listings-High Violations 3096: Counterfeit Listings-Mid Violations 3097: Counterfeit Listings-Low Violations 3098: Spam Listings-Extreme Violations 3099: Spam Listings-High Violations 3100: Spam Listings-Mid Violations 3101: Spam Listings-Low Violations 3145: Return/Refund Rate (Non-integrated Channel)
+    removed_reason : int32 = 102
+        // The reason for removing penalty points：101: Other Reasons 102: Shopee System Error103: Third Party Logistics Issue104: Weather / Natural disaster105: Special Exemption106: Waiver for SBS fulfillment107: Waiver for SIP listing violation108: Validated IPR
+  tier_update_data : object
+    old_tier : int32 = 3
+        // The punishment tier before the updates.
+    new_tier : int32 = 4
+        // The punishment tier after the updates.
+  update_time : timestamp = 1660124246
+      // The time of penalty point or punishment tier updates.
+  [envelope]
+  shop_id : int64 = 127449165
+      // Shopee's unique identifier for a shop.
+  code : int32 = 28
+      // Shopee's unique identifier for a push notification.
+  timestamp : timestamp = 1660124246
+      // Timestamp that indicates the message was sent.
+--- push_content samples ---
+  [sample 1]
+    {
+    "data": {
+      "action_type": 1,
+      "points_issued_data": {
+        "issued_points": 3,
+        "violation_type": 10
+      },
+      "update_time": 1660124246
+    },
+    "shop_id": 127449165,
+    "code": 28,
+    "timestamp": 1660124246
+  }
+
+============================================================
+TOPIC shopee_updates  [push_api_id=3, code=5, category=Shopee Push]
+description: The push refers to the Shopee updates under "My Inbox" in Seller Center. The push notification will include the title and content of the update but not the details.
+retry: [300,1800,10800]  timeout=3  guarantee=0
+--- push_params (envelope level: shop_id/code/timestamp + data) ---
+  data (object)  // 
+  actions : object[]
+      // It may include multiple Shopee Updates notifications.
+    content : string = Boost your growth when you engage a Shopee-Certified enabler ⭐ Learn how we can help optimise your performance during campaign season 👉
+        // Content of the Shopee Updates notification
+    update_time : timestamp = 1610000000
+        // The push time of the Shopee Updates notification.
+    title : string = Find a Shopee-endorsed enabler
+        // Title of the Shopee Updates notification
+    url : string = https://shopee.sg/m/shopee-certified-enablers-q2-2022
+        // The URL of the Shopee Updates notification
+  [envelope]
+  code : int = 5
+      // Shopee's unique identifier for a push notification
+  timestamp : timestamp = 1610000000
+      // Timestamp that indicates the message was sent.
+  shop_id : int = 1231234
+      // Shopee's unique identifier for a shop. It indicates which shop has been authorized.
+--- push_content samples ---
+  [sample 1]
+  {"code":5, "timestamp":1610000000 ,"shop_id":1231234, "data":{"actions":[{"content":"Boost your growth when you engage a Shopee-Certified enabler ⭐ Learn how we can help optimise your performance during campaign season 👉", "update_time":1610000000, "title":"Find a Shopee-endorsed enabler", "url":"https://shopee.sg/m/shopee-certified-enablers-q2-2022"}, {"content":"Your feedback matters. Help us shape your Shopee experience! Take part in our survey now.", "update_time":16100002222, "title":"We want to hear from you", "url":"https://shopee.qualtrics.com/"}]}
+
+============================================================
+TOPIC video_upload_result_push  [push_api_id=43, code=38, category=Shopee Push]
+description: Get notified immediately when a video upload reaches a final status (SUCCEEDED, FAILED, or CANCELLED). Intermediate status (INITIATED, UPLOADING, UPLOADED, PROCESSING) are not pushed to avoid unnecessary callbacks, can call v2.media.get_video_upload_result if need progress updates.
+retry: [300,1800,10800]  timeout=3  guarantee=0
+--- push_params (envelope level: shop_id/code/timestamp + data) ---
+  data (object)  // 
+  video_upload_id : string = sg-11110201-6kh48-mepm7a0ttcw3c3
+      // The unique ID of the upload task.
+  status : string = SUCCEEDED
+      // Final status of the upload task. Possible values:- SUCCEEDED- FAILED- CANCELLED Note: Intermediate status (INITIATED, UPLOADING, UPLOADED, PROCESSING) are not pushed to avoid unnecessary callbacks, can call v2.media.get_video_upload_result if need progress updates.
+  reason : string
+      // Detailed fail or cancel reason, will be returned if status is FAILED or CANCELLED.
+  video_info : object
+      // Transcoded video info, will be returned if status is SUCCEEDED.
+    video_url : string = http://play-src.vod.shopee.com/api/v4/11110201/mms/sg-11110201-6kh48-mepm7a0ttcw3c3.
+        // Video playback URL.
+    video_thumbnail_url : string = http://img.sp.mms.shopee.sg/sg-11110201-6kh48-mepm7a0ttcw3c3_cover
+        // Video thumbnail image URL.
+    thumbnail_width : int32 = 1920
+        // Video thumbnail image width.
+    thumbnail_height : int32 = 1080
+        // Video thumbnail image height.
+    duration : int32 = 105
+        // Video duration in seconds.
+    resolution : string = 960x540
+        // Video resolution, e.g., "1280x1280".
+  update_time : timestamp = 1758018336
+      // The time of video status updates.
+  [envelope]
+  code : int32 = 38
+      // Shopee's unique identifier for a push notification.
+  timestamp : timestamp = 1758018336
+      // Timestamp that indicates the message was sent.
+--- push_content samples ---
+  [sample 1]
+  {
+
+============================================================
+TOPIC webchat_push  [push_api_id=10, code=10, category=Webchat Push]
+description: Get the chat message
+retry: [1,2,3]  timeout=2  guarantee=1
+--- push_params (envelope level: shop_id/code/timestamp + data) ---
+  data (object)  // 
+  type : string
+      // Can be notification / message
+  region : string
+      // The region info.
+  content : object
+      // The detailed message.
+    user_id : string
+        // Returned when the type = notification.
+    conversation_id : string
+        // Shopee's unique identifier for a conversation.
+    type : string
+        // Returned when the type = notification.
+    timestamp : timestamp
+        // Returned when the type = notification.
+    msg_id : int64
+        // Returned when the type = notification.
+    biz_id : int64
+        // Returned when the type = notification.
+    message_id : string
+        // Returned when type= message. Shopee's unique identifier for a message.
+    shop_id : int64
+        // Returned when type= message. The shop_id of the shop message sent to (to_shop_id)
+    request_id : string
+        // Returned when type= message. The identifier for an request for error tracking.
+    from_user_name : string
+        // Returned when type= message. The user name for the message sender in the conversation.
+    from_id : int64
+        // The user id for the message sender in the conversation.
+    to_id : int64
+        // Returned when type= message. The user id for the message recipient in the conversation.
+    to_user_name : string
+        // Returned when type= message. The user name for the message recipient in the conversation.
+    message_type : string
+        // Returned when type= message. text / video / image / item / faq_liveagent
+    content : object
+      text : timestamp
+          // Returned when message type=text or faq_liveagent, specific dialog text information.
+      translation : object
+          // Returned when message type=text.
+        text : string
+        source : string
+        target_language : string
+        source_language : string
+      mid : object
+          // Returned when message type=text.
+        text : string
+        source : string
+        target_language : string
+        source_language : string
+      url : string
+          // Returned when message type=image.
+      thumb_url : string
+          // Returned when message type=image or video.
+      thumb_height : int64
+          // Returned when message type=image or video.
+      thumb_width : int64
+          // Returned when message type=image or video.
+      file_server_id : int64
+          // Returned when message type=image.
+      video_url : string
+          // Returned when message type=video.
+      duration_seconds : int64
+          // Returned when message type=video.
+      shop_id : int64
+          // Returned when message type=item. The shop_id of the shop message sent to (to_shop_id)
+      item_id : int64
+          // Returned when message type=item.
+      pass_through_data : string
+          // Returned when message type=faq_liveagent.
+      messages : string[] = ["23234234234","234232423"]
+          // Returned when type=bundle_message. return all the message_id in the bundle_message
+      shopee_chatbot_replied : boolean = true
+          // Return when message_type=bundle_message if there is Shopee Chatbot session in the bundle message We recommend transfer to manual reply mode if shopee_chatbot_replied=true(Shopee Chatbot already involved)
+    created_timestamp : timestamp
+        // Returned when type= message. The creation time of conversation.
+    region : string
+        // Returned when type= message. The region where the conversation take places.
+    is_in_chatbot_session : boolean
+        // Returned when type= message.
+    source_content : object
+        // Returned when type= message.
+      item_id : int
+          // Returned when message type= item.
+    sub_account_id : int64
+        // if the message is sent from sub-account/main account, then will indicate the sub_account_idIf not, =0
+    sub_account_name : string
+        // if the message is sent from sub-account/main account, then will indicate the sub_account_idIf not, =0
+    quoted_msg : object[]
+      message_id : int64
+          // Return message_id when a quoted message is present.If there is no quoted message, message_id will be empty.
+    business_type : int32
+        // business_type=0 means it is a conversation chat between buyer and sellerbusiness_type=11 means it is a conversation chat between affiliate and seller
+    to_shop_id : int64
+        // shopee shop id who receive the message <path></path>
+    from_shop_id : int64
+        // shopee shop id who send the message
+    status : string
+        // The message status, the possible values are: normal; auto_reply; blocked; user_chat; web_chat; censored_whitelist; censored_blacklist; offwork_autoreply
+  [envelope]
+  shop_id : int
+      // shop_id of shop receives the push messageShopee's unique identifier for a shop.
+  code : int
+      // Shopee's unique identifier for a push notification.
+  timestamp : timestamp
+      // Timestamp that indicates the message was sent.
+--- push_content samples ---
+  [sample 1]  (If it is notification type:)
+  {
+  [sample 2]  (If it is message type and message including text:)
+    {
+    "msg_id": "",
+    "data": {
+      "type": "message",
+      "region": "ID",
+      "content": {
+        "message_id": "2302748948493123953",
+        "shop_id": 165103149,
+        "request_id": "35f9478b-7482-46eb-a268-8f828fedb673",
+        "from_id": 165105353,
+        "from_user_name": "vn_cstoreponorogo",
+        "to_id": 947151379,
+        "to_user_name": "keelatofficial",
+        "message_type": "text",
+        "content": {
+          "text": "Baik kak .. 🤗"
+        },
+        "conversation_id": "709122092476686867",
+        "created_timestamp": 1726044721,
+        "region": "ID",
+        "is_in_chatbot_session": false,
+        "source_content": {},
+        "quoted_msg": {
+          "message_id": ""
+        },
+        "sub_account_id": 0,
+        "sub_account_name": 0
+      }
+    },
+    "shop_id": 947042923,
+    "code": 10,
+    "timestamp": 1726044722
+  }
+  [sample 3]  (If it is message type and message including video)
+    {
+    "data": {
+      "type": "message",
+      "region": "VN",
+      "content": {
+        "message_id": "2165920666211451249",
+        "shop_id": 123456789,
+        "request_id": "1091617252119662617",
+        "from_id": 161057467,
+        "from_user_name": "hyhy2606",
+        "to_id": 213245905,
+        "to_user_name": "sixhd.vn",
+        "message_type": "video",
+        "content": {
+          "video_url": "cf03c9e1fe2c0992cdb51c3cb6eab2bd",
+          "thumb_url": "6c710d7679c9f3a9a7287250421d17d3_dynamic_tn",
+          "thumb_width": 399,
+          "thumb_height": 713,
+          "duration_seconds": 15
+        },
+        "conversation_id": "691736553754845137",
+        "created_timestamp": 1660799912,
+        "region": "VN",
+        "is_in_chatbot_session": false,
+        "source_content": {},
+        "quoted_msg": {
+          "message_id": ""
+        },
+        "sub_account_id": 0,
+        "sub_account_name": 0
+      }
+    },
+    "shop_id": 123456789,
+    "code": 10,
+    "timestamp": 1660799912
+  }
+  [sample 4]  (If it is message type and message including image)
+    {
+    "data": {
+      "type": "message",
+      "region": "VN",
+      "content": {
+        "message_id": "2165920671942967665",
+        "shop_id": 123456789,
+        "request_id": "313F2D/BTMessage/p108",
+        "from_id": 679422730,
+        "from_user_name": "thutrang290402",
+        "to_id": 6343861,
+        "to_user_name": "thanhnga_hcm",
+        "message_type": "image",
+        "content": {
+          "url": "https://cf.shopee.vn/file/09591ecdc9f1dc7bd507817797d826fe_dynamic",
+          "thumb_url": "b9591ecdc9f1dc7bd507817797d826fe_dynamic_tn",
+          "thumb_height": 711,
+          "thumb_width": 400,
+          "file_server_id": 0
+        },
+        "conversation_id": "27246676204792586",
+        "created_timestamp": 1660799915,
+        "region": "VN",
+        "is_in_chatbot_session": false,
+        "source_content": {},
+        "quoted_msg": {
+          "message_id": ""
+        },
+        "sub_account_id": 0,
+        "sub_account_name": 0
+      }
+    },
+    "shop_id": 123456789,
+    "code": 10,
+    "timestamp": 1660799915
+  }
+  [sample 5]  (If it is message type and message including item info)
+    {
+    "data": {
+      "type": "message",
+      "region": "ID",
+      "content": {
+        "message_id": "2165920670806327665",
+        "shop_id": 123456789,
+        "request_id": "389465101372418716",
+        "from_id": 163219823,
+        "from_user_name": "fadlyjo.",
+        "to_id": 119159078,
+        "to_user_name": "zhousijia",
+        "message_type": "item",
+        "content": {
+          "shop_id": 109157255,
+          "item_id": 9112503530
+        },
+        "conversation_id": "511784343194732911",
+        "created_timestamp": 1660799914,
+        "region": "ID",
+        "is_in_chatbot_session": false,
+        "quoted_msg": {
+          "message_id": ""
+        },
+        "sub_account_id": 0,
+        "sub_account_name": 0,
+        "source_content": {
+          "item_id": 4112503530
+        }
+      }
+    },
+    "shop_id": 123456789,
+    "code": 10,
+    "timestamp": 1660799915
+  }
+  [sample 6]  (If it is message type and message including)
+    {
+    "data": {
+      "type": "message",
+      "region": "ID",
+      "content": {
+        "message_id": "2165920670296736113",
+        "shop_id": 123456789,
+        "request_id": "4600339818579251427",
+        "from_id": 172765311,
+        "from_user_name": "bundhakevinabizar",
+        "to_id": 94311357,
+        "to_user_name": "madamegieofficial",
+        "message_type": "faq_liveagent",
+        "content": {
+          "text": "Chat dengan Penjual",
+          "pass_through_data": ""
+        },
+        "conversation_id": "405064194129145983",
+        "created_timestamp": 1660799914,
+        "region": "ID",
+        "is_in_chatbot_session": false,
+        "quoted_msg": {
+          "message_id": ""
+        },
+        "sub_account_id": 0,
+        "sub_account_name": 0,
+        "source_content": {
+          "order_sn": "220818EGS328B9"
+        }
+      }
+    },
+    "shop_id": 123456789,
+    "code": 10,
+    "timestamp": 1660799915
+  }

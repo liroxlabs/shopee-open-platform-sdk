@@ -1,0 +1,43 @@
+{
+  "update_logs": [
+    {
+      "ctime": 1660830049,
+      "description": "New Push Mechanism"
+    }
+  ],
+  "push_api": {
+    "push_category_id": 1003,
+    "push_content": "{\"content\":\"<pre><code class=\\\"json hljs\\\">{\\\"code\\\":5, \\\"timestamp\\\":1610000000 ,\\\"shop_id\\\":1231234, \\\"data\\\":{\\\"actions\\\":[{\\\"content\\\":\\\"Boost your growth when you engage a Shopee-Certified enabler ⭐ Learn how we can help optimise your performance during campaign season 👉\\\", \\\"update_time\\\":1610000000, \\\"title\\\":\\\"Find a Shopee-endorsed enabler\\\", \\\"url\\\":\\\"https://shopee.sg/m/shopee-certified-enablers-q2-2022\\\"}, {\\\"content\\\":\\\"Your feedback matters. Help us shape your Shopee experience! Take part in our survey now.\\\", \\\"update_time\\\":16100002222, \\\"title\\\":\\\"We want to hear from you\\\", \\\"url\\\":\\\"https://shopee.qualtrics.com/\\\"}]}</code></pre>\",\"raw_content\":[{\"attributes\":{\"language\":\"json\"},\"name\":\"codeBlock\",\"children\":[{\"data\":\"{\\\"code\\\":5, \\\"timestamp\\\":1610000000 ,\\\"shop_id\\\":1231234, \\\"data\\\":{\\\"actions\\\":[{\\\"content\\\":\\\"Boost your growth when you engage a Shopee-Certified enabler ⭐ Learn how we can help optimise your performance during campaign season 👉\\\", \\\"update_time\\\":1610000000, \\\"title\\\":\\\"Find a Shopee-endorsed enabler\\\", \\\"url\\\":\\\"https://shopee.sg/m/shopee-certified-enablers-q2-2022\\\"}, {\\\"content\\\":\\\"Your feedback matters. Help us shape your Shopee experience! Take part in our survey now.\\\", \\\"update_time\\\":16100002222, \\\"title\\\":\\\"We want to hear from you\\\", \\\"url\\\":\\\"https://shopee.qualtrics.com/\\\"}]}\"}]}]}",
+    "app_rules": [
+      1,
+      2,
+      3,
+      8,
+      10,
+      11,
+      12,
+      13,
+      15,
+      18,
+      19,
+      21,
+      22,
+      24,
+      25,
+      27
+    ],
+    "retry_strategy": [
+      300,
+      1800,
+      10800
+    ],
+    "mtime": 1660830051,
+    "push_api_id": 3,
+    "push_timeout": 3,
+    "push_code": 5,
+    "push_params": "[{\"description\":\"<p>Shopee's unique identifier for a push notification<br /></p>\",\"name\":\"code\",\"sample\":\"5\",\"type\":\"int\",\"required\":null,\"key\":\"YEEWfHz\"},{\"description\":\"<p>Timestamp that indicates the message was sent.<br /></p>\",\"name\":\"timestamp\",\"sample\":\"1610000000\",\"type\":\"timestamp\",\"required\":null,\"key\":\"dxDMHfQ\"},{\"description\":\"<p>Shopee's unique identifier for a shop. It indicates which shop has been authorized.<br /></p>\",\"name\":\"shop_id\",\"sample\":\"1231234\",\"type\":\"int\",\"required\":null,\"key\":\"CdnXRsF\"},{\"description\":\"\",\"name\":\"data\",\"sample\":\"\",\"type\":\"object[]\",\"required\":null,\"key\":\"AmNHjCx\",\"children\":[{\"description\":\"<p>It may include multiple Shopee Updates notifications.</p>\",\"name\":\"actions\",\"sample\":\"\",\"type\":\"object[]\",\"required\":null,\"key\":\"zJKXZT\",\"children\":[{\"description\":\"<p>Content of the Shopee Updates notification</p>\",\"name\":\"content\",\"sample\":\"Boost your growth when you engage a Shopee-Certified enabler ⭐ Learn how we can help optimise your performance during campaign season 👉\",\"type\":\"string\",\"required\":null,\"key\":\"xmihfQ\"},{\"description\":\"<p>The push time of the Shopee Updates notification.<br /></p>\",\"name\":\"update_time\",\"sample\":\"1610000000\",\"type\":\"timestamp\",\"required\":null,\"key\":\"hFNDXHR\"},{\"description\":\"<p>Title of the Shopee Updates notification<br /></p>\",\"name\":\"title\",\"sample\":\"Find a Shopee-endorsed enabler\",\"type\":\"string\",\"required\":null,\"key\":\"WexjiPx\"},{\"description\":\"<p>The URL of the Shopee Updates notification<br /></p>\",\"name\":\"url\",\"sample\":\"https://shopee.sg/m/shopee-certified-enablers-q2-2022\",\"type\":\"string\",\"required\":null,\"key\":\"ArPtpc\"}]}]}]",
+    "push_guarantee": 0,
+    "description": "The push refers to the Shopee updates under \"My Inbox\" in Seller Center. The push notification will include the title and content of the update but not the details. ",
+    "push_api_name": "shopee_updates"
+  }
+}

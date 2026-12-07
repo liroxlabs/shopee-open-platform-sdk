@@ -1,0 +1,15 @@
+- v2.video.delete_video | POST /api/v2/video/delete_video | req=2 respTop=2 | spec 2210B
+- v2.video.edit_video_info | POST /api/v2/video/edit_video_info | req=2 respTop=2 | spec 4268B
+- v2.video.get_cover_list | GET /api/v2/video/get_cover_list | req=1 respTop=1 | spec 1272B
+- v2.video.get_metric_trend | GET /api/v2/video/get_metric_trend | req=2 respTop=1 | spec 4709B
+- v2.video.get_overview_performance | GET /api/v2/video/get_overview_performance | req=2 respTop=4 | spec 4715B
+- v2.video.get_prodcut_performance_list | GET /api/v2/video/get_prodcut_performance_list | req=8 respTop=3 | spec 3852B
+- v2.video.get_user_demographics | GET /api/v2/video/get_user_demographics | req=0 respTop=7 | spec 2776B
+- v2.video.get_video_detail | GET /api/v2/video/get_video_detail | req=2 respTop=16 | spec 4766B
+- v2.video.get_video_detail_audience_distribution | GET /api/v2/video/get_video_detail_audience_distribution | req=1 respTop=7 | spec 3270B
+- v2.video.get_video_detail_metric_trend | GET /api/v2/video/get_video_detail_metric_trend | req=2 respTop=1 | spec 1920B
+- v2.video.get_video_detail_performance | GET /api/v2/video/get_video_detail_performance | req=1 respTop=2 | spec 3526B
+- v2.video.get_video_detail_product_performance | GET /api/v2/video/get_video_detail_product_performance | req=5 respTop=3 | spec 3477B
+- v2.video.get_video_list | GET /api/v2/video/get_video_list | req=3 respTop=3 | spec 4883B
+- v2.video.get_video_performance_list | GET /api/v2/video/get_video_performance_list | req=7 respTop=3 | spec 5070B
+- v2.video.post_video | POST /api/v2/video/post_video | req=1 respTop=2 | spec 1802B

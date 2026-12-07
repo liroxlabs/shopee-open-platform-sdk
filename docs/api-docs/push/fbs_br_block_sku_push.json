@@ -1,0 +1,29 @@
+{
+  "update_logs": [
+    {
+      "ctime": 1755073119,
+      "description": "New Push"
+    }
+  ],
+  "push_api": {
+    "push_category_id": 2085,
+    "push_content": "{\"content\":\"\",\"raw_content\":[]}",
+    "app_rules": [
+      2,
+      3
+    ],
+    "retry_strategy": [
+      60,
+      300,
+      1800
+    ],
+    "mtime": 1786680523,
+    "push_api_id": 40,
+    "push_timeout": 3,
+    "push_code": 35,
+    "push_params": "[{\"description\":\"<p>Shopee's unique identifier for a push notification</p>\",\"name\":\"code\",\"sample\":\"\",\"type\":\"int32\",\"required\":null,\"key\":\"eZBhXis\"},{\"description\":\"<p>Timestamp that indicates the message was sent.</p>\",\"name\":\"timestamp\",\"sample\":\"\",\"type\":\"int64\",\"required\":null,\"key\":\"BTdTdRi\"},{\"description\":\"<p>Shopee's unique identifier for a shop</p>\",\"name\":\"shop_id\",\"sample\":\"\",\"type\":\"int64\",\"required\":null,\"key\":\"BKxzYnE\"},{\"description\":\"<p>Main Push message data</p>\",\"name\":\"data\",\"sample\":\"\",\"type\":\"object\",\"required\":null,\"key\":\"ZCzXyhM\",\"children\":[{\"description\":\"<p>itemID_modelID</p>\",\"name\":\"shop_sku_id\",\"sample\":\"\",\"type\":\"string\",\"required\":null,\"key\":\"aaMkNJT\"},{\"description\":\"<p>ID of item</p>\",\"name\":\"shop_item_id\",\"sample\":\"\",\"type\":\"int64\",\"required\":null,\"key\":\"tTJAdJC\"},{\"description\":\"<p>ID of model</p>\",\"name\":\"shop_model_id\",\"sample\":\"\",\"type\":\"int64\",\"required\":null,\"key\":\"MKKdJpk\"},{\"description\":\"<p>Name of item</p>\",\"name\":\"shop_item_name\",\"sample\":\"\",\"type\":\"string\",\"required\":null,\"key\":\"NTdeBT\"},{\"description\":\"<p>Name of model</p>\",\"name\":\"shop_model_name\",\"sample\":\"\",\"type\":\"string\",\"required\":null,\"key\":\"xHdrBYN\"}]}]",
+    "push_guarantee": 0,
+    "description": "Get notified on FBS Product would be blocked due to invoice error. It is not allowed to raise new Inbound Request and not allow warehouse stock being sellable. Only for the Brazil Fulfilled-by-Shopee (FBS) service.",
+    "push_api_name": "fbs_br_block_sku_push"
+  }
+}

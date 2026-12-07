@@ -1,0 +1,30 @@
+{
+  "update_logs": [
+    {
+      "ctime": 1789991707,
+      "description": "New Push"
+    }
+  ],
+  "push_api": {
+    "push_category_id": 1000,
+    "push_content": "{\"content\":\"\",\"raw_content\":[]}",
+    "app_rules": [
+      2,
+      3,
+      4
+    ],
+    "retry_strategy": [
+      300,
+      1800,
+      10800
+    ],
+    "mtime": 1789991736,
+    "push_api_id": 45,
+    "push_timeout": 3,
+    "push_code": 48,
+    "push_params": "[{\"description\":\"<p>enum SspUpdateEventType {<br />SSP_UPDATE_EVENT_TYPE_UNSPECIFIED = 0;<br /><br />// Item-level offline consistency validation failed and unlink completed.<br />SSP_UPDATE_EVENT_TYPE_ASYNC_ITEM_CONSISTENCY_VALIDATION_FAILED_UNLINKED = 1;<br /><br />// Model-level offline consistency validation failed and unlink completed.<br />SSP_UPDATE_EVENT_TYPE_ASYNC_MODEL_CONSISTENCY_VALIDATION_FAILED_UNLINKED = 2;<br /><br />// Auto-enroll successfully linked all target models.<br />SSP_UPDATE_EVENT_TYPE_AUTO_ENROLL_LINKED = 3;<br /><br />// ERP/in-house system directly requested unlink through Open API.<br />SSP_UPDATE_EVENT_TYPE_OPEN_API_LINKAGE_UNLINKED = 4;<br /><br />// Seller quick-unlink completed without review.<br />SSP_UPDATE_EVENT_TYPE_SELLER_QUICK_UNLINKED = 5;<br /><br />// Seller unlink review was approved and unlink completed.<br />SSP_UPDATE_EVENT_TYPE_SELLER_UNLINK_REVIEW_APPROVED_UNLINKED = 6;<br /><br />// Seller unlink review expired and unlink completed.<br />SSP_UPDATE_EVENT_TYPE_SELLER_UNLINK_REVIEW_EXPIRED_UNLINKED = 7;<br /><br />// SSP profile or SSP/CSSP relationship change caused unlink.<br />SSP_UPDATE_EVENT_TYPE_SSP_LINKAGE_CHANGE_UNLINKED = 8;<br /><br />// Item entered SSP blacklist and its linkage was removed.<br />SSP_UPDATE_EVENT_TYPE_ITEM_SSP_BLACKLIST_UNLINKED = 9;<br /><br />// Seller Education incorrect linkage expired and was automatically removed.<br />SSP_UPDATE_EVENT_TYPE_SELLER_EDU_EXPIRED_UNLINKED = 10;<br />}</p>\",\"name\":\"event_type\",\"sample\":\"\",\"type\":\"int32\",\"required\":null,\"key\":\"Jfhfyre\"},{\"description\":\"\",\"name\":\"item_id\",\"sample\":\"\",\"type\":\"int64\",\"required\":null,\"key\":\"zcMFJMG\"},{\"description\":\"<pre>message LinkModelCsspPair{<br />    optional uint64 model_id = 1;<br />    optional uint64 cssp_id = 2;<br />    optional uint64 ssp_id = 3;<br />}</pre>\",\"name\":\"model_cssp_pairs\",\"sample\":\"\",\"type\":\"object[]\",\"required\":null,\"key\":\"nYyrfBK\"}]",
+    "push_guarantee": 1,
+    "description": "Unified SSP lifecycle push. Notify subscribed systems of SSP Profile updates, Shopee-initiated unlink results, validation results, automatic governance, seller unlink-review results and seller SSP-access status changes",
+    "push_api_name": "v2.ssp_update_push"
+  }
+}

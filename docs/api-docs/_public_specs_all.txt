@@ -1,0 +1,294 @@
+# v2.public.get_access_token
+
+method: POST  path: /api/v2/auth/token/get
+
+## Request Parameters
+
+- code (string) REQUIRED
+  sample: 5a5477794a55537954697169514f4653
+  desc: The code in redirect url after the authorization. Valid for one-time use, expires in 10 minutes
+- partner_id (int64) REQUIRED
+  sample: 1001141
+  desc: Partner ID is assigned upon registration is successful. Required for all requests.
+- shop_id (int64) REQUIRED
+  desc: <p>Shopee's unique identifier for a shop.&nbsp;</p>
+- main_account_id (int64) REQUIRED
+  desc: <p>The main_account_id of the seller that authorized the developer.</p>
+
+## Response Parameters
+
+error (string): <p>Error codes for API requests; always returned.When the API call is successful, the error code returned is empty.<br /
+message (string): <p>Always returned. Provides detailed error information.<br /></p>
+request_id (string): <p>ID of API requests; always returned. Used to diagnose problems.<br /></p>
+shop_id_list (int64[]): <p>Returned all shop_ids authorized this time.</p>
+merchant_id_list (int64[]): <p>Returned all merchant_ids authorized this time.</p>
+supplier_id_list (int64[]): <p>Returned all supplier_ids authorized this time.</p>
+user_id_list (int64[]): <p>Returned all user_ids authorized this time.</p>
+principal_id_list (int64[]): <p>If the authorized role is principal administrator, return all principal_id under this authorization.</p>
+access_token (string): <p>Returned when the API call is successful. A dynamic token that can be used multiple times and expires after 4 hours.<
+refresh_token (string): <p>Returned when the API call is successful. Use refresh_token to get a new access_token. Valid for each shop_id, mercha
+expire_in (timestamp): <p>Returned when the API call is successful. The validity period of the access_token, in seconds.<br /></p>
+
+## Response Sample
+
+```json
+{
+    "error": "",
+    "message": ""
+    "request_id": "f2a678875e669fdbdb4cbc6a9a18b895",
+    "shop_id_list": [368765100, 368765098, 368765097],
+    "access_token": "6b5a46716e474d6f6e59777659459849",
+    "refresh_token": "4c7259534969484e71734d695a6e0d55",
+    "expire_in": 1767001812
+}
+```
+
+## Request Sample (Java)
+
+```java
+Unirest.setTimeouts(0, 0);
+HttpResponse<String> response = Unirest.post("https://partner.shopeemobile.com/api/v2/auth/token/get?partner_id=partner_id&sign=sign&timestamp=timestamp")
+.header("Content-Type","application/json")
+.body("{
+   \"code\": \"5a5477794a55537954697169514f4653\",
+   \"partner_id\": 1001141
+}")
+.asString();
+```
+
+
+# v2.public.get_merchants_by_partner
+
+method: GET  path: /api/v2/public/get_merchants_by_partner
+
+## Request Parameters
+
+- page_size (int) REQUIRED limits=100
+  sample: 1
+  desc: Each result set is returned as a page of entries. Use the "page_size" filters to control the maximum number of entries to retrieve per page (i.e., per
+- page_no (int) REQUIRED
+  sample: 1
+  desc: Specifies the page number of data to return in the current call. Starting from 1. if data is more than one page, the page_no can be some entry to star
+
+## Response Parameters
+
+authed_merchant_list (object[]): A list of merchants authorized to the partner.
+  region (string): Merchant's area
+  merchant_id (int): Shopee's unique identifier for a merchant.
+  auth_time (timestamp): The timestamp when the merchant was authorized to the partner.
+  expire_time (timestamp): Use this field to indicate the expiration date for merchant authorization.
+request_id (string): The identifier for an API request for error tracking.
+more (boolean): This is to indicate whether the list is more than one page. If this value is true, you may want to continue to check nex
+error (string): Indicate error type if hit error. Empty if no error happened.
+message (string): Indicate error details if hit error. Empty if no error happened.
+
+## Response Sample
+
+```json
+{"authed_merchant_list":[{"region":"KR","merchant_id":1,"auth_time":123,"expire_time":12312}],"request_id":"asdas","more":true}
+```
+
+## Request Sample (Java)
+
+```java
+Unirest.setTimeouts(0, 0);
+HttpResponse<String> response = Unirest.get("https://partner.shopeemobile.com/api/v2/public/get_merchants_by_partner?page_no=1&page_size=1&partner_id=partner_id&sign=sign&timestamp=timestamp")
+.asString();
+```
+
+
+# v2.public.get_shopee_ip_ranges
+
+method: GET  path: /api/v2/public/get_shopee_ip_ranges
+
+## Request Parameters
+
+
+## Response Parameters
+
+request_id (string): The identifier for an API request for error tracking.
+error (string): Indicate error type if hit error. Empty if no error happened.
+message (string): Indicate error details if hit error. Empty if no error happened.
+ip_list (string[]): <p>IP address ranges of Shopee</p>
+
+## Response Sample
+
+```json
+{
+	"request_id": "a3a4277823b1019960cc92cfd972c506",
+	"error": "-",
+	"message": "-",
+	"ip_list": [
+		"1.1.1.1/24",
+		"2.2.2.212/24"
+	]
+}
+```
+
+## Request Sample (Java)
+
+```java
+Unirest.setTimeouts(0, 0);
+HttpResponse<String> response = Unirest.get("https://partner.shopeemobile.com/api/v2/public/get_shopee_ip_ranges?partner_id=partner_id&sign=sign&timestamp=timestamp")
+.asString();
+```
+
+
+# v2.public.get_shops_by_partner
+
+method: GET  path: /api/v2/public/get_shops_by_partner
+
+## Request Parameters
+
+- page_size (int) REQUIRED limits=100
+  sample: 1
+  desc: Each result set is returned as a page of entries. Use the "page_size" filters to control the maximum number of entries to retrieve per page (i.e., per
+- page_no (int) REQUIRED
+  sample: 1
+  desc: Specifies the page number of data to return in the current call. Starting from 1. if data is more than one page, the page_no can be some entry to star
+
+## Response Parameters
+
+authed_shop_list (object[]): A list of shops authorized to the partner.
+  region (string): Shop's area
+  shop_id (int): Shop id
+  auth_time (timestamp): The timestamp when the shop was authorized to the partner.
+  expire_time (timestamp): Use this field to indicate the expiration date for shop authorization.
+  sip_affi_shop_list (object[]): SIP affiliate shops info list
+    region (string): Affiliate Shop's area
+    affi_shop_id (int): Affiliate shop's id
+request_id (string): The identifier for an API request for error tracking.
+more (boolean): This is to indicate whether the list is more than one page. If this value is true, you may want to continue to check nex
+
+## Response Sample
+
+```json
+ {"authed_shop_list":[{"shop_id":123,"region":"TW","sip_affi_shops":[{"affi_shop_id":261373,"region":"MY"},{"affi_shop_id":261374,"region":"ID"},{"affi_shop_id":261375,"region":"TH"},{"affi_shop_id":261376,"region":"PH"},{"affi_shop_id":261377,"region":"SG"},{"affi_shop_id":261378,"region":"VN"}],"auth_time":1610533441,"expire_time":1642069441}],"request_id":"0b8f39a76e6ada92247b416c768363ee","more":false}
+```
+
+## Request Sample (Java)
+
+```java
+Unirest.setTimeouts(0, 0);
+HttpResponse<String> response = Unirest.get("https://partner.shopeemobile.com/api/v2/public/get_shops_by_partner?page_no=1&page_size=1&partner_id=partner_id&sign=sign&timestamp=timestamp")
+.asString();
+```
+
+
+# v2.public.get_token_by_resend_code
+
+method: POST  path: /api/v2/public/get_token_by_resend_code
+
+## Request Parameters
+
+- resend_code (string) REQUIRED
+  sample: resend5a4d6e6a7a745a767276586f53476849
+  desc: the code in redirect url after you resend code in shop authorization management page. valid for one-time use, expires in 10minutes.
+
+## Response Parameters
+
+request_id (string): The identifier for an API request for error tracking.
+error (string): Indicate error type if hit error.
+message (string): Indicate error details if hit error.
+shop_id_list (int[]): Return when resend code in shop module
+merchant_id_list (int[]): Return when resend code in merchant module
+refresh_token (string): Use refresh_token to obtain new access_token. Valid for each shop_id and merchant_id respectively one-time use, expires 
+access_token (string): The token for API access, using to identify your permission to the api. Valid for multiple use and expires in 4 hours.
+expire_in (int): Access_token expiration time, unit is second.
+
+## Response Sample
+
+```json
+ {
+"request_id":"abdaweqweqweqe",
+"shop_id_list":[123],
+"refresh_token":"abcd",
+"access_token":"abcd",
+"expire_in":3600
+
+}
+```
+
+## Request Sample (Java)
+
+```java
+Unirest.setTimeouts(0, 0);
+HttpResponse<String> response = Unirest.post("https://partner.shopeemobile.com/api/v2/public/get_token_by_resend_code?partner_id=partner_id&sign=sign&timestamp=timestamp")
+.header("Content-Type","application/json")
+.body("{
+   \"resend_code\": \"resend5a4d6e6a7a745a767276586f53476849\"
+}")
+.asString();
+```
+
+
+# v2.public.refresh_access_token
+
+method: POST  path: /api/v2/auth/access_token/get
+
+## Request Parameters
+
+- refresh_token (string) REQUIRED
+  sample: 4c7259534969484e71734d695a6e6d55
+  desc: <p>Use refresh_token to get a new access_token.&nbsp;Each refresh_token is valid for 30 days, and can only be used once by either a shop_id or merchan
+- partner_id (int64) REQUIRED
+  sample: 2001887
+  desc: <p>The partner_id obtained from the App. This partner_id is inserted into the body.</p>
+- shop_id (int64) REQUIRED
+  sample: 322300222
+  desc: <p>The shop_id that granted authorization to your App. Only the shop_id&nbsp;or&nbsp;merchant_id or supplier_id or user_id can be selected as the inpu
+- merchant_id (int64) REQUIRED
+  desc: <p>The merchant_id that granted authorization to your App. Only the shop_id&nbsp;or&nbsp;merchant_id or supplier_id or user_id can be selected as the 
+- supplier_id (int64) REQUIRED
+  desc: <p>The supplier_id that granted authorization to your App. Only the shop_id&nbsp;or&nbsp;merchant_id or supplier_id or user_id can be selected as the 
+- user_id (int64) REQUIRED
+  desc: <p>The user_id that granted authorization to your App. Only the shop_id&nbsp;or&nbsp;merchant_id or supplier_id or user_id can be selected as the inpu
+- principal_id (int64) REQUIRED
+  desc: <p>Shopee's unique identifier for a principal.</p>
+
+## Response Parameters
+
+error (string): <p>Indicate error type if hit error. Empty if no error happened.</p>
+message (string): <p>Indicate error details if hit error. Empty if no error happened.<br /></p>
+request_id (string): <p>The identifier for an API request for error tracking.<br /></p>
+partner_id (int64): <p>Returned when the API call is successful. The partner_id you used for this refresh.<br /></p>
+principal_id (int64): <p>Returned when the API call is successful.The principal_id for this refresh.</p>
+shop_id (int64): <p>Returned when the API call is successful. The shop_id for this refresh.<br /></p>
+merchant_id (int64): <p>Returned when the API call is successful. The merchant_id for this refresh.<br /></p>
+supplier_id (int64): <p>Returned when the API call is successful. The supplier_id for this refresh.</p>
+user_id (int64): <p>Returned when the API call is successful. The user_id for this refresh.</p>
+access_token (string): <p>Returned when the API call is successful. Each new access_token is a dynamic token that can be used multiple times. I
+refresh_token (string): <p>New refresh_tokenReturned when the API call is successful. Use a refresh_token to get a new access_token. Each refres
+expire_in (timestamp): <p>Returned when the API call is successful. The validity period of the access_token, in seconds.<br /></p>
+
+## Response Sample
+
+```json
+{
+    "error": "",
+    "message": "",
+    "request_id": "83089a02e46d77b64882c0c93aba5267",
+    "partner_id": 2001887,
+    "shop_id": 322300222,
+    "access_token": "71594a4c54537649697341796363674a",
+    "refresh_token": "516c6b577753554375764a63704d7245",
+    "expire_in": 14400
+}
+
+```
+
+## Request Sample (Java)
+
+```java
+Unirest.setTimeouts(0, 0);
+HttpResponse<String> response = Unirest.post("https://partner.shopeemobile.com/api/v2/auth/access_token/get?partner_id=partner_id&sign=sign&timestamp=timestamp")
+.header("Content-Type","application/json")
+.body("{
+   \"partner_id\": 2001887,
+   \"refresh_token\": \"4c7259534969484e71734d695a6e6d55\",
+   \"shop_id\": 322300222
+}")
+.asString();
+```
+
+

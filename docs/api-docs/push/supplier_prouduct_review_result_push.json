@@ -1,0 +1,28 @@
+{
+  "update_logs": [
+    {
+      "ctime": 1711522526,
+      "description": "New Push"
+    }
+  ],
+  "push_api": {
+    "push_category_id": 2063,
+    "push_content": "{\"content\":\"\",\"raw_content\":[]}",
+    "app_rules": [
+      13
+    ],
+    "retry_strategy": [
+      1,
+      3,
+      5
+    ],
+    "mtime": 1745750341,
+    "push_api_id": 23,
+    "push_timeout": 3,
+    "push_code": 19,
+    "push_params": "[{\"description\":\"<p>Shopee's unique identifier for a push notification<br /></p>\",\"name\":\"code\",\"sample\":\"18\",\"type\":\"int32\",\"required\":null,\"key\":\"sFMmezY\"},{\"description\":\"<p>Timestamp that indicates the message was sent.<br /></p>\",\"name\":\"timestamp\",\"sample\":\"\",\"type\":\"timestamp\",\"required\":null,\"key\":\"jaPbYTc\"},{\"description\":\"\",\"name\":\"data\",\"sample\":\"\",\"type\":\"object[]\",\"required\":null,\"key\":\"ywZQdYB\",\"children\":[{\"description\":\"<p>货品id<br /></p>\",\"name\":\"supplier_product_id\",\"sample\":\"\",\"type\":\"string\",\"required\":null,\"key\":\"WKyMShP\"},{\"description\":\"<p>货品规格id<br /></p>\",\"name\":\"supplier_product_model_id\",\"sample\":\"\",\"type\":\"string\",\"required\":null,\"key\":\"cxJSezE\"},{\"description\":\"<p>审核结果，值为下列结果之一：\\\"Pending Info Revision\\\"\\\"Pending Sample Providing\\\"\\\"Pending Sample Revision\\\"\\\"Selected\\\"\\\"Rejected\\\"<br /></p>\",\"name\":\"approval_result\",\"sample\":\"\",\"type\":\"string\",\"required\":null,\"key\":\"rAtpaXR\"},{\"description\":\"<p>审核时间<br /></p>\",\"name\":\"approval_time\",\"sample\":\"\",\"type\":\"timestamp\",\"required\":null,\"key\":\"infYFx\"}]},{\"description\":\"\",\"name\":\"supplier_id\",\"sample\":\"\",\"type\":\"int32\",\"required\":null,\"key\":\"MyfRZMh\"}]",
+    "push_guarantee": 0,
+    "description": "get message when supplier product review result has change",
+    "push_api_name": "supplier_prouduct_review_result_push"
+  }
+}

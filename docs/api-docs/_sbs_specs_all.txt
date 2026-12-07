@@ -1,0 +1,734 @@
+# v2.sbs.get_bound_whs_info
+
+method: GET  path: /api/v2/sbs/get_bound_whs_info
+
+## Request Parameters
+
+
+## Response Parameters
+
+message (string): 
+response (object): 
+  list (object[]): 
+    shop_id (int64): 
+    bound_whs (object[]): 
+      whs_region (string): <p>the warehouse region bound with the shop</p>
+      whs_ids (string): <p>the warehouse id bound with the shop</p>
+error (string): 
+
+## Response Sample
+
+```json
+{
+	"message": "",
+	"response": {
+		"list": [
+			{
+				"shop_id": 123,
+				"bound_whs": [
+					{
+						"whs_region": "SG",
+						"whs_ids": "SGL,SGC"
+					}
+				]
+			}
+		]
+	},
+	"error": ""
+}
+```
+
+## Request Sample (Java)
+
+```java
+Unirest.setTimeouts(0, 0);
+HttpResponse<String> response = Unirest.get("https://partner.uat.shopeemobile.com/api/v2/fbs/shop/get_bound_whs_info?access_token=access_token&partner_id=partner_id&shop_id=shop_id&sign=sign&timestamp=timestamp")
+.asString();
+```
+
+
+# v2.sbs.get_current_inventory
+
+method: GET  path: /api/v2/sbs/get_current_inventory
+
+## Request Parameters
+
+- page_no (int32) REQUIRED
+  sample: 1
+  desc: <p>Specifies the page number of data to return in the current call. Starting from 1. if data is more than one page, the page_no can be some entry to s
+- page_size (int32) REQUIRED
+  sample: 10
+  desc: <p>Each result set is returned as a page of entries. Use the "page_size" filters to control the maximum number of entries to retrieve per page (i.e., 
+- search_type (int32) REQUIRED
+  sample: 2
+  desc: <p>0-All data；1-Product Name；2-SKU ID；3-Variations；4-Item ID</p>
+- keyword (string) REQUIRED
+  desc: <p>Bind Value and Search_type</p>
+- whs_ids (string) REQUIRED
+  sample: IDL,IDG
+  desc: <p>Whs ID list, comma-separated</p>
+- not_moving_tag (int32) REQUIRED
+  sample: 0
+  desc: <p>Blank-All；0-No；1-Yes</p>
+- inbound_pending_approval (int64) REQUIRED
+  sample: 0
+  desc: <p>Blank-All；0-No；1-Yes</p>
+- products_with_inventory (int32) REQUIRED
+  sample: 0
+  desc: <p>Blank-All；0-No；1-Yes</p>
+- category_id (int64) REQUIRED
+  sample: 100002
+  desc: <p>Category id. Here you need to call the&nbsp;get_category&nbsp;API to retrieve the first-tier category_id.<br /></p>
+- stock_levels (string) REQUIRED
+  sample: 1,2
+  desc: <p>1-Low Stock &amp; No Sellable stock; 2-Low Stock &amp; To replenish; 3-Low Stock &amp; Replenished; 4-Excess<br /></p>
+- whs_region (string) REQUIRED
+  sample: CN
+  desc: <p>The warehouse region you want to query, can only query one region in a request<br />Optional value: BR、CN、ID、MY、MX、TH、TW、PH、VN、SG<br /><br /><b>If 
+
+## Response Parameters
+
+request_id (string): <p>The identifier for an API request for error tracking.</p>
+error (string): <p>Indicate error type if hit error. Empty if no error happened.</p>
+message (string): <p>Indicate error details if hit error.&nbsp;Empty if no error happened.<br /></p>
+response (object): <p>Detail informations you are querying.<br /></p>
+  item_list (object[]): <p>Data list of item sku</p>
+    warehouse_item_id (string): <p>Warehouse item id; To indicate an unique item in a warehouse<br /><br />one warehouse item id can match with multiple
+    item_name (string): <p>item name</p>
+    item_image (string): <p>item image</p>
+    sku_list (object[]): <p>Data list of mtsku</p>
+      mtsku_id (string): <p>mtsku id</p>
+      model_id (string): <p>Warehouse model SKU ID</p><p>For CB global items, this is equal to the global model_id.</p><p>      </p><p>For local 
+      fulfill_mapping_mode (int32): <p>0-Null；1-Bundle SKU；2-Parent SKU</p>
+      model_name (string): <p>model name</p>
+      not_moving_tag (int32): 
+      whs_list (object[]): <p>Info of whs</p>
+        whs_id (string): <p>&nbsp;Warehouse ID</p>
+        stock_level (int32): <p>-1-No need to calculate stock level；0-None；1-Low Stock &amp; No Sellable stock; 2-Low Stock &amp; To replenish; 3-Low
+        ir_approval_qty (int64): <p>IR approval but no ASN generated will be included</p>
+        in_transit_pending_putaway_qty (int64): <p>ASN in-transit，ASN pending putaway, Move transfer in transit and Move transfer pending putaway will be included</p>
+        sellable_qty (int64): <p>Stocks that are available for sale. This includes warehouse sellable stock, move transfer &amp; rack transfer reserve
+        reserved_qty (int64): <p>Stocks reserved by buyer order, RTS. And also includes rack transfer reserved stock that are not available for sale<b
+        unsellable_qty (int64): <p>Stocks in the warehouse that are not available for sale. This includes damaged stocks, isolated stock due to expired/
+        excess_stock (int64): <p>Number of units that are above 6 days of sales coverage Days.</p>
+        coverage_days (float): <p>Days that the current sellable and pending inbound inventory are expected to last based on current selling speed.<br 
+        in_whs_coverage_days (float): <p>Days that the current sellable inventory are expected to last based on current selling speed.<br /></p>
+        selling_speed (float): <p>Average daily sold quantity</p>
+        last_7_sold (int64): <p>Sales qty last 7 days</p>
+        last_15_sold (int64): <p>Sales qty last 15 days<br /></p>
+        last_30_sold (int64): <p>Sales qty last 30 days<br /></p>
+        last_60_sold (int64): <p>Sales qty last 60 days<br /></p>
+        last_90_sold (int64): <p>Sales qty last 90 days<br /></p>
+      shop_sku_list (object[]): 
+        shop_sku_id (string): <p>shop level sku_id<br /><br />shop_sku_id="item_id" _ "model_id"</p>
+        shop_item_id (string): <p>shop_item_id="item_id" in Product Module<br /><br />For Global Item,&nbsp;warehouse_item_id=Global Item id<br />For L
+        shop_model_id (string): <p>&nbsp;shop_model_id= item level model_id<br /><br />For Global Item,&nbsp;warehouse_item_id=Global Item id<br />For L
+
+## Response Sample
+
+```json
+{
+	"request_id": "123456abc",
+	"error": "-",
+	"message": "-",
+	"response": {
+		"cursor": "eyJDdXJyZW50UGFnZU5vIjoxLCJMZWZ0U29ydFZhbHVlcyI6WyI5MDA2MjU0MzgiXSwiUmlnaHRTb3J0VmFsdWVzIjpbIjkwMDYyNjk0NCJdfQ==",
+		"item_list": [
+			{
+				"item_id": "900625438",
+				"item_name": "跨境商品测试00002 - 1666171590",
+				"item_image": "http://img.ws.mms.shopee.sg/08b3fc410c8eaa7e3f52b06b486a8658",
+				"sku_list": [
+					{
+						"mtsku_id": "900625438_10010402373",
+						"model_id": "10010402373",
+						"fulfill_mapping_mode": 1,
+						"model_name": "Yellow,Middle",
+						"not_moving_tag": 0,
+						"whs_list": [
+							{
+								"whs_id": "CNN",
+								"stock_level": -1,
+								"ir_approval_qty": 0,
+								"in_transit_pending_putaway_qty": 0,
+								"sellable_qty": 47,
+								"reserved_qty": 3,
+								"unsellable_qty": 0,
+								"excess_stock": 0,
+								"coverage_days": 0.1,
+								"in_whs_coverage_days": 0.1,
+								"selling_speed": 0.2,
+								"last_7_sold": 0,
+								"last_15_sold": 0,
+								"last_30_sold": 0,
+								"last_60_sold": 0,
+								"last_90_sold": 0
+							}
+						]
+					}
+				]
+			}
+		]
+	}
+}
+```
+
+
+# v2.sbs.get_expiry_report
+
+method: GET  path: /api/v2/sbs/get_expiry_report
+
+## Request Parameters
+
+- page_no (int32) REQUIRED
+  sample: 1
+  desc: <p>Specifies the page number of data to return in the current call. Starting from 1. if data is more than one page, the page_no can be some entry to s
+- page_size (int32) REQUIRED
+  sample: 10
+  desc: <p>Each result set is returned as a page of entries. Use the "page_size" filters to control the maximum number of entries to retrieve per page (i.e., 
+- whs_ids (string) REQUIRED
+  sample: IDL,IDG
+- expiry_status (string) REQUIRED
+  sample: 2,4
+  desc: <p>0-Expired，2-Expiring，4-expiry_blocked，5-damaged，6-normal。Multiple selections allowed, separated by commas.<br /></p>
+- category_id_l1 (int64) REQUIRED
+  sample: 100002
+  desc: <p>Only <b>Level 1 Category</b> can be filtered</p>
+- sku_id (string) REQUIRED
+  sample: 801866836_10006075010
+- item_id (string) REQUIRED
+  sample: 801866836
+- variation (string) REQUIRED
+- item_name (string) REQUIRED
+- whs_region (string) REQUIRED
+  sample: CN
+  desc: <p>Num value: BR、CN、ID、MY、MX、TH、TW、PH、VN、SG<br /><br /></p><p><b>If do not pass, will get error "block by gateway due to invalid cid"</b></p>
+
+## Response Parameters
+
+request_id (string): <p>The identifier for an API request for error tracking.<br /></p>
+error (string): <p>Indicate error type if hit error. Empty if no error happened.<br /></p>
+message (string): <p>Indicate error details if hit error.&nbsp;Empty if no error happened.<br /></p>
+response (object): <p>Detail informations you are querying.<br /></p>
+  item_list (object[]): 
+    warehouse_item_id (string): <p>Warehouse item id; To indicate an unique item in a warehouse<br />one warehouse item id can match with multiple shop_
+    item_name (string): 
+    item_image (string): 
+    sku_list (object[]): 
+      mtsku_id (string): <p>Unique ID for a warehouse SKU<br />"warehouse_item_id"_"warehouse_model_id"</p>
+      model_id (string): <p>Warehouse model SKU ID</p><p>For CB global items, this is equal to the global model_id.</p><p><br /></p><p>For local 
+      fulfill_mapping_mode (int32): <p>0-Null；1-Bundle SKU；2-Parent SKU<br /></p>
+      variation (string): 
+      shop_sku_list (object[]): 
+        shop_sku_id (string): <p>shop level sku_id<br /><br />shop_sku_id="item_id" _ "model_id"</p>
+        shop_item_id (string): <p>shop_item_id="item_id" in Product Module<br /><br />For Global Item,&nbsp;warehouse_item_id=Global Item id<br />For L
+        shop_model_id (string): <p>shop_model_id= item level model_id<br /><br />For Global Item,&nbsp;warehouse_item_id=Global Item id<br />For Local I
+      whs_list (object[]): 
+        whs_id (string): <p>warehouse ID</p>
+        expiring_qty (int64): <p>Stocks that are expiring soon and should be sold as soon as possible.<br /></p>
+        expired_qty (int64): <p>Stock past expiry date.<br /></p>
+        expiry_blocked_qty (int64): <p>Stocks that are too near to expiry and cannot be sold any more.<br /></p>
+        damaged_qty (int64): <p>Stock in damaged condition and cannot be sold.<br /></p>
+        normal_qty (int64): <p>Stocks that are normal.<br /></p>
+        total_qty (int64): <p>Total stocks on hand.<br /></p>
+
+## Response Sample
+
+```json
+{
+	"request_id": "-",
+	"error": "-",
+	"message": "-",
+	"response": {
+		"item_list": [
+			{
+				"item_id": "900625438",
+				"item_name": "跨境商品测试00002 - 1666171590",
+				"item_image": "http://mms.img.susercontent.com/08b3fc410c8eaa7e3f52b06b486a8658",
+				"sku_list": [
+					{
+						"mtsku_id": "900625438_10010402373",
+						"model_id": "10010402373",
+						"fulfill_mapping_mode": 1,
+						"variation": "Yellow,Middle",
+						"whs_list": [
+							{
+								"whs_id": "CNN",
+								"expiring_qty": 0,
+								"expired_qty": 0,
+								"expiry_blocked_qty": 0,
+								"damaged_qty": 0,
+								"normal_qty": 10,
+								"total_qty": 10
+							}
+						]
+					}
+				]
+			}
+		]
+	}
+}
+```
+
+
+# v2.sbs.get_fulfillment_mapping_inventory_list
+
+method: GET  path: /api/v2/sbs/get_fulfillment_mapping_inventory_list
+
+## Request Parameters
+
+- mtsku_ids (string) REQUIRED
+  sample: 58165469687_282851615193,58165469687_282851615192
+  desc: <p>The MTSKU ID of either a Bundle SKU or a Parent SKU in a fulfillment mapping relationship.</p><p>Up to 100 comma-separated MTSKU IDs can be queried
+- page_size (int64) REQUIRED
+  sample: 2
+  desc: <p>The number of records returned by each query.&nbsp;You can fill in value from&nbsp;[1-100].If not filled in, the default value is 100.</p>
+- next_cursor (string) REQUIRED
+  sample: eyJzb3J0X3ZhbHVlcyI6WyI1ODE2NTQ2OTY4N18yODI4NTE2MTUxOTNfTVlTIl19
+  desc: <p>The cursor for the next page query.&nbsp;The next_cursor will be returned from the response. If this field is not provided, the query starts from t
+
+## Response Parameters
+
+error (string): <p>Indicate error type if hit error. Empty if no error happened.</p>
+message (string): <p>Indicate error details if hit error. Empty if no error happened.</p>
+warning (string): <p>Indicate warning details if hit waring. Empty if no waring happened.</p>
+request_id (string): <p>The identifier for an API request for error tracking.</p>
+response (object): 
+  list (object[]): 
+    bundle_mtsku_id (string): <p>Bundle SKU.</p>
+    mapping_type (int64): <p>Fulfillment mapping&nbsp;type. (Enum:1-group; 2-lucky bag; 3-mapping list).</p>
+    whs_id (string): <p>Shopee warehouse id.</p>
+    stock_context (object): <p>Stock detail.</p>
+      physical_sellable_stock (int64): <p>The physical sellable stock for bundle MTSKU without any mapping convert stock.</p>
+      mapping_sellable_stock (int64): <p>The calculated mapping sellable stock that convert from Parent MTSKUs.</p>
+      parent_mtsku_list (object[]): 
+        parent_mtsku_id (string): <p>The MTSKU ID of a Parent SKU involved in the fulfillment mapping relationship.</p>
+        parent_mtsku_stock (int64): <p>Physical sellable stock of the parent MTSKU in the specified warehouse. It is the original quantity, not multiplied b
+    mapping_formula (string): <p>The fulfillment mapping formula of the Bundle MTSKU. It describes the Parent MTSKU composition or alternative mapping
+  total (int64): <p>The amount of data that meets the query conditions.</p>
+  next_cursor (string): <p>If the returned value is a non-empty string, it indicates that there is more data available. Include this returned va
+
+## Response Sample
+
+```json
+{
+    "request_id": "d3756fbb-29f0-4fe7-aa1e-0e019f552e59",
+    "error": "",
+    "message": "",
+    "warning": "",
+    "response": {
+        "list": [
+            {
+                "bundle_mtsku_id": "58165469687_282851615192",
+                "mapping_type": 3,
+                "mapping_formula": "[1 * 26050058034_240828857424, 1 * 58165469687_282851615192]",
+                "whs_id": "MYS",
+                "stock_context": {
+                    "physical_sellable_stock": 0,
+                    "parent_mtsku_list": [
+                        {
+                            "parent_mtsku_id": "26050058034_240828857424",
+                            "parent_mtsku_stock": 0
+                        },
+                        {
+                            "parent_mtsku_id": "58165469687_282851615192",
+                            "parent_mtsku_stock": 0
+                        }
+                    ],
+                    "mapping_sellable_stock": 0
+                }
+            }
+        ],
+        "total": 2,
+        "next_cursor": ""
+    }
+}
+```
+
+## Request Sample (Java)
+
+```java
+Unirest.setTimeouts(0, 0);
+HttpResponse<String> response = Unirest.get("https://partner.shopeemobile.com/api/v2/sbs/get_fulfillment_mapping_inventory_list?access_token=access_token&mtsku_ids=58165469687_282851615193%2C58165469687_282851615192&next_cursor=eyJzb3J0X3ZhbHVlcyI6WyI1ODE2NTQ2OTY4N18yODI4NTE2MTUxOTNfTVlTIl19&page_size=2&partner_id=partner_id&shop_id=shop_id&sign=sign&timestamp=timestamp")
+.asString();
+```
+
+
+# v2.sbs.get_stock_aging
+
+method: GET  path: /api/v2/sbs/get_stock_aging
+
+## Request Parameters
+
+- page_no (int32) REQUIRED
+  sample: 1
+  desc: <p>Specifies the page number of data to return in the current call. Starting from 1. if data is more than one page, the page_no can be some entry to s
+- page_size (int32) REQUIRED
+  sample: 10
+  desc: <p>Each result set is returned as a page of entries. Use the "page_size" filters to control the maximum number of entries to retrieve per page (i.e., 
+- search_type (int32) REQUIRED
+  sample: 2
+  desc: <p>1-Product Name；2-SKU ID；3-Variations；4-Item ID<br /></p>
+- keyword (string) REQUIRED
+  desc: <p>bound with search_type<br /></p>
+- whs_ids (string) REQUIRED
+  sample: IDL,IDG
+  desc: <p>split by comma<br /></p>
+- aging_storage_tag (int32) REQUIRED
+  sample: 0
+  desc: <p>0-false；1-true<br /></p>
+- excess_storage_tag (int32) REQUIRED
+  sample: 0
+  desc: <p>0-false；1-true<br /></p>
+- category_id (int64) REQUIRED
+  sample: 100002
+  desc: <p>L1-level product category ID. You need to call the get_category API to obtain the first-level category_id<br /></p>
+- whs_region (string) REQUIRED
+  sample: CN
+  desc: <p>BR、CN、ID、MY、MX、TH、TW、PH、VN、SG<br /></p><p><b>If do not pass, will get error "block by gateway due to invalid cid"</b></p>
+
+## Response Parameters
+
+error (string): <p>Indicate error type if hit error. Empty if no error happened.<br /></p>
+message (string): <p>Indicate error details if hit error.&nbsp;Empty if no error happened.<br /></p>
+request_id (string): <p>The identifier for an API request for error tracking.<br /></p>
+response (object): <p>Detail informations you are querying.<br /></p>
+  item_list (object[]): <p>Data list of item sku<br /></p>
+    warehouse_item_id (string): <p>Warehouse item id; To indicate an unique item in a warehouse<br />one warehouse item id can match with multiple shop_
+    item_name (string): <p>item name<br /></p>
+    item_image (string): <p>item image<br /></p>
+    sku_list (object[]): <p>Data list of mtsku<br /></p>
+      mtsku_id (string): <p>mtsku id<br /></p>
+      model_id (string): <p>Warehouse model SKU ID</p><p>For CB global items, this is equal to the global model_id.</p><p>For local items, it dif
+      fulfill_mapping_mode (int32): <p>0-Null；1-Bundle SKU；2-Parent SKU<br /></p>
+      model_name (string): <p>model name<br /></p>
+      barcode (string): 
+      whs_list (object[]): <p>Info of whs<br /></p>
+        whs_id (string): <p>Whs id<br /></p>
+        qty_of_stock_age_one (int64): <p>0-30Days<br /></p>
+        qty_of_stock_age_two (int64): <p>31-60Days<br /></p>
+        qty_of_stock_age_three (int64): <p>61-90Days<br /></p>
+        qty_of_stock_age_four (int64): <p>91-120Days<br /></p>
+        qty_of_stock_age_five (int64): <p>121-180Days<br /></p>
+        qty_of_stock_age_six (int64): <p>&gt;180Days<br /></p>
+        excess_stock (int64): <p>expired stock<br /></p>
+        aging_storage_tag (int32): 
+      shop_sku_list (object[]): 
+        shop_sku_id (string): <p>shop level sku_id<br /><br />shop_sku_id="item_id" _ "model_id"<br /></p>
+        shop_item_id (string): <p>shop_item_id="item_id" in Product Module<br /></p><p><br /></p><p>For Global Item,&nbsp;warehouse_item_id=Global Item
+        shop_model_id (string): <p>shop_model_id= item level model_id<br /><br />For Global Item,&nbsp;warehouse_item_id=Global Item id<br />For Local I
+
+## Response Sample
+
+```json
+{
+	"error": "-",
+	"message": "-",
+	"request_id": "-",
+	"response": {
+		"item_list": [
+			{
+				"item_id": "900626943",
+				"item_name": "跨境商品测试00002 - 1666171546",
+				"item_image": "http://mms.img.susercontent.com/08b3fc410c8eaa7e3f52b06b486a8658",
+				"sku_list": [
+					{
+						"mtsku_id": "900626943_15359982",
+						"model_id": "15359982",
+						"fulfill_mapping_mode": 1,
+						"model_name": "Orange,Large",
+						"barcode": "1231",
+						"whs_list": [
+							{
+								"whs_id": "CNN",
+								"qty_of_stock_age_one": 0,
+								"qty_of_stock_age_two": 0,
+								"qty_of_stock_age_three": 0,
+								"qty_of_stock_age_four": 0,
+								"qty_of_stock_age_five": 0,
+								"qty_of_stock_age_six": 0,
+								"excess_stock": 0,
+								"aging_storage_tag": 0
+							}
+						]
+					}
+				]
+			}
+		]
+	}
+}
+```
+
+
+# v2.sbs.get_stock_movement
+
+method: GET  path: /api/v2/sbs/get_stock_movement
+
+## Request Parameters
+
+- page_no (int32) REQUIRED
+  sample: 1
+  desc: <p>Specifies the page number of data to return in the current call. Starting from 1. if data is more than one page, the page_no can be some entry to s
+- page_size (int32) REQUIRED
+  sample: 10
+  desc: <p>Each result set is returned as a page of entries. Use the "page_size" filters to control the maximum number of entries to retrieve per page (i.e., 
+- start_time (string) REQUIRED
+  sample: 2025-02-01
+  desc: <p>Start date in YYYY-MM-DD format. Only data within the past 1 year can be queried, and the time range must not exceed 90 days.<br /></p>
+- end_time (string) REQUIRED
+  sample: 2025-02-24
+  desc: <p>End date in YYYY-MM-DD format. Only data within the past 1 year can be queried, and the time range must not exceed 90 days.<br /></p>
+- whs_ids (string) REQUIRED
+  sample: IDL,IDG
+  desc: <p>Multiple warehouse_id values should be separated by commas.<br /></p>
+- category_id_l1 (int64) REQUIRED
+  sample: 100002
+  desc: <p>L1-level category_id. You need to call the get_category API to retrieve the first-level category_id.<br /></p>
+- sku_id (string) REQUIRED
+  sample: 900626944_15359986
+- item_id (string) REQUIRED
+  sample: 900626944
+- item_name (string) REQUIRED
+  desc: <p>Product Name Filter<br /></p>
+- variation (string) REQUIRED
+- whs_region (string) REQUIRED
+  sample: CN
+  desc: <p>Warehouse Region. Enum values: BR, CN, ID, MY, MX, TH, TW, PH, VN, SG<br /></p><p><b>If do not pass, will get error "block by gateway due to invali
+
+## Response Parameters
+
+error (string): <p>Indicate error type if hit error. Empty if no error happened.<br /></p>
+message (string): <p>Indicate error details if hit error.&nbsp;Empty if no error happened.<br /></p>
+request_id (string): <p>The identifier for an API request for error tracking.<br /></p>
+response (object): <p>Detail informations you are querying.<br /></p>
+  total (int32): 
+  start_time (string): 
+  end_time (string): 
+  query_end_time (string): 
+  item_list (object[]): <p>Data list of item sku<br /></p>
+    warehouse_item_id (string): <p>Warehouse item id; To indicate an unique item in a warehouse<br /><br />one warehouse item id can match with multiple
+    item_name (string): <p>item name<br /></p>
+    item_image (string): <p>item image<br /></p>
+    sku_list (object[]): <p>Data list of mtsku<br /></p>
+      mtsku_id (string): <p>mtsku id<br /></p>
+      model_id (string): <p>model sku id<br /></p>
+      variation (string): 
+      fulfill_mapping_mode (int32): <p>0-Null；1-Bundle SKU；2-Parent SKU<br /></p>
+      barcode (string): 
+      whs_list (object[]): <p>Info of whs<br /></p>
+        whs_id (string): <p>Whs id<br /></p>
+        start_on_hand_total (int64): <p>Total warehouse inventory at the start time<br /></p>
+        inbound_total (int64): <p>Inbound quantity to the warehouse during the selected time period.<br /></p>
+        outbound_total (int64): <p>Outbound quantity from the warehouse during the selected time period<br /></p>
+        adjust_total (int64): <p>Inventory adjustment quantity in the warehouse during the selected time period<br /></p>
+        end_on_hand_total (int64): <p>Total warehouse inventory at the end time.<br /></p>
+      start_qty (object): <p>Inventory information at the start time.<br /></p>
+        start_on_hand_total (int64): <p>sku number at the start time<br /></p>
+        start_sellable (int64): <p>Number of sellable SKUs at the start time<br /></p>
+        start_reserved (int64): <p>Number of reserved SKUs at the start time.<br /></p>
+        start_unsellable (int64): 
+      end_qty (object): 
+        end_on_hand_total (int64): <p>Total inventory at the end time.<br /></p>
+        end_sellable (int64): 
+        end_reserved (int64): 
+        end_unsellable (int64): 
+      inbound_qty (object): <p>Inbound information during the selected time period<br /></p>
+        inbound_total (int64): <p>Total inbound quantity during the selected time period<br /></p>
+        inbound_my (int64): <p>Total merchant procurement quantity during the selected time period.<br /></p>
+        inbound_returned (int64): <p>Total number of SKUs returned by buyers and received into the warehouse during the selected time period.<br /></p>
+      outbound_qty (object): 
+        outbound_total (int64): <p>Total outbound quantity during the selected time period.</p>
+        outbound_sold (int64): <p>"Total sold quantity during the selected time period."</p>
+        outbound_returned (int64): <p>Total merchant return quantity during the selected time period.</p>
+        outbound_disposed (int64): <p>Total disposal quantity during the selected time period.</p>
+      adjust_qty (object): <p>"SKU change information during the selected time period."</p><p> </p><p><br /></p>
+        adjust_total (int64): <p>"Total number of SKU changes during the selected time period."</p>
+        adjust_lost_found (int64): <p>"Total quantity of lost or recovered items during the selected time period."</p>
+        adjust_trans_whs (int64): <p>Total quantity of transfer orders created by the warehouse during the selected time period<br /></p>
+      shop_sku_list (object[]): 
+        shop_sku_id (string): <p>shop level sku_id  shop_sku_id="item_id" _ "model_id"</p>
+        shop_item_id (string): <p>shop_item_id="item_id" in Product Module</p>
+        shop_model_id (string): <p>shop_model_id= item level model_id</p>
+
+## Response Sample
+
+```json
+{
+    "request_id": "0910ad85-cc2d-416e-ade9-3f9057ff3c99",
+    "error": "",
+    "message": "",
+    "response": {
+        "total": 1,
+        "start_time": "2026-02-01",
+        "end_time": "2026-02-28",
+        "query_end_time": "2026-02-28",
+        "item_list": [
+            {
+                "warehouse_item_id": "900626850",
+                "item_name": "跨境商品测试0006 - 1666235229",
+                "item_image": "http://mms.img.susercontent.com/08b3fc410c8eaa7e3f52b06b486a8658",
+                "sku_list": [
+                    {
+                        "variation": "White,Small",
+                        "mtsku_id": "900626850_10010403234",
+                        "model_id": "10010403234",
+                        "fulfill_mapping_mode": 0,
+                        "barcode": "900626850_10010403234",
+                        "shop_sku_list": [
+                            {
+                                "shop_sku_id": "900626817_10010403253",
+                                "shop_item_id": "900626817",
+                                "shop_model_id": "10010403253"
+                            }
+                        ],
+                        "whs_list": [
+                            {
+                                "start_on_hand_total": 11,
+                                "inbound_total": 0,
+                                "outbound_total": 0,
+                                "adjust_total": 0,
+                                "end_on_hand_total": 11,
+                                "whs_id": "CNN"
+                            }
+                        ],
+                        "start_qty": {
+                            "start_on_hand_total": 11,
+                            "start_sellable": 0,
+                            "start_reserved": 11,
+                            "start_unsellable": 0
+                        },
+                        "end_qty": {
+                            "end_on_hand_total": 11,
+                            "end_sellable": 0,
+                            "end_reserved": 11,
+                            "end_unsellable": 0
+                        },
+                        "inbound_qty": {
+                            "inbound_total": 0,
+                            "inbound_my": 0,
+                            "inbound_returned": 0
+                        },
+                        "outbound_qty": {
+                            "outbound_total": 0,
+                            "outbound_sold": 0,
+                            "outbound_returned": 0,
+                            "outbound_disposed": 0
+                        },
+                        "adjust_qty": {
+                            "adjust_total": 0,
+                            "adjust_lost_found": 0,
+                            "adjust_trans_whs": 0
+                        }
+                    },
+                    {
+                        "variation": "Yellow,Small",
+                        "mtsku_id": "900626850_10010403235",
+                        "model_id": "10010403235",
+                        "fulfill_mapping_mode": 0,
+                        "barcode": "900626850_10010403235",
+                        "shop_sku_list": [
+                            {
+                                "shop_sku_id": "900626817_10010403254",
+                                "shop_item_id": "900626817",
+                                "shop_model_id": "10010403254"
+                            }
+                        ],
+                        "whs_list": [
+                            {
+                                "start_on_hand_total": 0,
+                                "inbound_total": 0,
+                                "outbound_total": 0,
+                                "adjust_total": 0,
+                                "end_on_hand_total": 0,
+                                "whs_id": "CNN"
+                            }
+                        ],
+                        "start_qty": {
+                            "start_on_hand_total": 0,
+                            "start_sellable": 0,
+                            "start_reserved": 0,
+                            "start_unsellable": 0
+                        },
+                        "end_qty": {
+                            "end_on_hand_total": 0,
+                            "end_sellable": 0,
+                            "end_reserved": 0,
+                            "end_unsellable": 0
+                        },
+                        "inbound_qty": {
+                            "inbound_total": 0,
+                            "inbound_my": 0,
+                            "inbound_returned": 0
+                        },
+                        "outbound_qty": {
+                            "outbound_total": 0,
+                            "outbound_sold": 0,
+                            "outbound_returned": 0,
+                            "outbound_disposed": 0
+                        },
+                        "adjust_qty": {
+                            "adjust_total": 0,
+                            "adjust_lost_found": 0,
+                            "adjust_trans_whs": 0
+                        }
+                    },
+                    {
+                        "variation": "Yellow,Middle",
+                        "mtsku_id": "900626850_10010403236",
+                        "model_id": "10010403236",
+                        "fulfill_mapping_mode": 0,
+                        "barcode": "900626850_10010403236",
+                        "shop_sku_list": [
+                            {
+                                "shop_sku_id": "900626817_10010403255",
+                                "shop_item_id": "900626817",
+                                "shop_model_id": "10010403255"
+                            }
+                        ],
+                        "whs_list": [
+                            {
+                                "start_on_hand_total": 0,
+                                "inbound_total": 0,
+                                "outbound_total": 0,
+                                "adjust_total": 0,
+                                "end_on_hand_total": 0,
+                                "whs_id": "CNN"
+                            }
+                        ],
+                        "start_qty": {
+                            "start_on_hand_total": 0,
+                            "start_sellable": 0,
+                            "start_reserved": 0,
+                            "start_unsellable": 0
+                        },
+                        "end_qty": {
+                            "end_on_hand_total": 0,
+                            "end_sellable": 0,
+                            "end_reserved": 0,
+                            "end_unsellable": 0
+                        },
+                        "inbound_qty": {
+                            "inbound_total": 0,
+                            "inbound_my": 0,
+                            "inbound_returned": 0
+                        },
+                        "outbound_qty": {
+                            "outbound_total": 0,
+                            "outbound_sold": 0,
+                            "outbound_returned": 0,
+                            "outbound_disposed": 0
+                        },
+                        "adjust_qty": {
+                            "adjust_total": 0,
+                            "adjust_lost_found": 0,
+                            "adjust_trans_whs": 0
+                        }
+                    }
+                ]
+            }
+        ]
+    }
+}
+```
+
+

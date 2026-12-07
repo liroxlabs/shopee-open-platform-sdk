@@ -1,0 +1,33 @@
+{
+  "update_logs": [
+    {
+      "ctime": 1758247813,
+      "description": "New Push"
+    }
+  ],
+  "push_api": {
+    "push_category_id": 1003,
+    "push_content": "{\"content\":\"<pre><code class=\\\"json hljs\\\">{\\n   \\\"data\\\": {\\n       \\\"status\\\": \\\"SUCCEEDED\\\",\\n       \\\"reason\\\": \\\"\\\",\\n       \\\"update_time\\\": 1758018336,\\n       \\\"video_info\\\": {\\n           \\\"video_url\\\": \\\"http://play-src.vod.shopee.com/api/v4/11110201/mms/sg-11110201-6kh48-mepm7a0ttcw3c3.\\\",\\n           \\\"video_thumbnail_url\\\": \\\"http://img.sp.mms.shopee.sg/sg-11110201-6kh48-mepm7a0ttcw3c3_cover\\\",\\n           \\\"thumbnail_width\\\": 1920,\\n           \\\"thumbnail_height\\\": 1080,\\n           \\\"duration\\\": 105,\\n           \\\"resolution\\\": \\\"960x540\\\"\\n       }\\n   },\\n   \\\"code\\\": 37,\\n   \\\"timestamp\\\": 1758018336\\n}</code></pre>\",\"raw_content\":[{\"attributes\":{\"language\":\"json\"},\"name\":\"codeBlock\",\"children\":[{\"data\":\"{\"},{\"name\":\"softBreak\"},{\"data\":\"   \\\"data\\\": {\"},{\"name\":\"softBreak\"},{\"data\":\"       \\\"status\\\": \\\"SUCCEEDED\\\",\"},{\"name\":\"softBreak\"},{\"data\":\"       \\\"reason\\\": \\\"\\\",\"},{\"name\":\"softBreak\"},{\"data\":\"       \\\"update_time\\\": 1758018336,\"},{\"name\":\"softBreak\"},{\"data\":\"       \\\"video_info\\\": {\"},{\"name\":\"softBreak\"},{\"data\":\"           \\\"video_url\\\": \\\"http://play-src.vod.shopee.com/api/v4/11110201/mms/sg-11110201-6kh48-mepm7a0ttcw3c3.\\\",\"},{\"name\":\"softBreak\"},{\"data\":\"           \\\"video_thumbnail_url\\\": \\\"http://img.sp.mms.shopee.sg/sg-11110201-6kh48-mepm7a0ttcw3c3_cover\\\",\"},{\"name\":\"softBreak\"},{\"data\":\"           \\\"thumbnail_width\\\": 1920,\"},{\"name\":\"softBreak\"},{\"data\":\"           \\\"thumbnail_height\\\": 1080,\"},{\"name\":\"softBreak\"},{\"data\":\"           \\\"duration\\\": 105,\"},{\"name\":\"softBreak\"},{\"data\":\"           \\\"resolution\\\": \\\"960x540\\\"\"},{\"name\":\"softBreak\"},{\"data\":\"       }\"},{\"name\":\"softBreak\"},{\"data\":\"   },\"},{\"name\":\"softBreak\"},{\"data\":\"   \\\"code\\\": 37,\"},{\"name\":\"softBreak\"},{\"data\":\"   \\\"timestamp\\\": 1758018336\"},{\"name\":\"softBreak\"},{\"data\":\"}\"}]}]}",
+    "app_rules": [
+      2,
+      3,
+      4,
+      8,
+      13,
+      22
+    ],
+    "retry_strategy": [
+      300,
+      1800,
+      10800
+    ],
+    "mtime": 1762423145,
+    "push_api_id": 43,
+    "push_timeout": 3,
+    "push_code": 38,
+    "push_params": "[{\"description\":\"\",\"name\":\"data\",\"sample\":\"\",\"type\":\"object\",\"required\":null,\"key\":\"erMJAPr\",\"children\":[{\"description\":\"<p>The unique ID of the upload task.</p>\",\"name\":\"video_upload_id\",\"sample\":\"sg-11110201-6kh48-mepm7a0ttcw3c3\",\"type\":\"string\",\"required\":null,\"key\":\"spcEBW\"},{\"description\":\"<p>Final status of the upload task. Possible values:</p><p>- SUCCEEDED</p><p>- FAILED</p><p>- CANCELLED</p><p><br /></p><p>Note: Intermediate status (INITIATED, UPLOADING, UPLOADED, PROCESSING) are not pushed to avoid unnecessary callbacks, can call v2.media.get_video_upload_result if need progress updates.</p>\",\"name\":\"status\",\"sample\":\"SUCCEEDED\",\"type\":\"string\",\"required\":null,\"key\":\"NcdkaaS\"},{\"description\":\"<p>Detailed fail or cancel reason, will be returned if status is FAILED or CANCELLED.</p>\",\"name\":\"reason\",\"sample\":\"\",\"type\":\"string\",\"required\":null,\"key\":\"xGZZmMF\"},{\"description\":\"<p>Transcoded video info, will be returned if status is SUCCEEDED.</p>\",\"name\":\"video_info\",\"sample\":\"\",\"type\":\"object\",\"required\":null,\"key\":\"SWRnizR\",\"children\":[{\"description\":\"<p>Video playback URL.</p>\",\"name\":\"video_url\",\"sample\":\"http://play-src.vod.shopee.com/api/v4/11110201/mms/sg-11110201-6kh48-mepm7a0ttcw3c3.\",\"type\":\"string\",\"required\":null,\"key\":\"HXhMYTN\"},{\"description\":\"<p>Video thumbnail image URL.</p>\",\"name\":\"video_thumbnail_url\",\"sample\":\"http://img.sp.mms.shopee.sg/sg-11110201-6kh48-mepm7a0ttcw3c3_cover\",\"type\":\"string\",\"required\":null,\"key\":\"EzQEyaf\"},{\"description\":\"<p>Video thumbnail image width.</p>\",\"name\":\"thumbnail_width\",\"sample\":\"1920\",\"type\":\"int32\",\"required\":null,\"key\":\"ZaBRkn\"},{\"description\":\"<p>Video thumbnail image height.</p>\",\"name\":\"thumbnail_height\",\"sample\":\"1080\",\"type\":\"int32\",\"required\":null,\"key\":\"KcSZMNk\"},{\"description\":\"<p>Video duration in seconds.</p>\",\"name\":\"duration\",\"sample\":\"105\",\"type\":\"int32\",\"required\":null,\"key\":\"RMayCJH\"},{\"description\":\"<p>Video resolution, e.g., \\\"1280x1280\\\".</p>\",\"name\":\"resolution\",\"sample\":\"960x540\",\"type\":\"string\",\"required\":null,\"key\":\"MpXMGZf\"}]},{\"description\":\"<p>The time of video status updates.</p>\",\"name\":\"update_time\",\"sample\":\"1758018336\",\"type\":\"timestamp\",\"required\":null,\"key\":\"hajWDWQ\"}]},{\"description\":\"<p>Shopee's unique identifier for a push notification.</p>\",\"name\":\"code\",\"sample\":\"38\",\"type\":\"int32\",\"required\":null,\"key\":\"CNTZRWa\"},{\"description\":\"<p>Timestamp that indicates the message was sent.</p>\",\"name\":\"timestamp\",\"sample\":\"1758018336\",\"type\":\"timestamp\",\"required\":null,\"key\":\"ANDahzE\"}]",
+    "push_guarantee": 0,
+    "description": "Get notified immediately when a video upload reaches a final status (SUCCEEDED, FAILED, or CANCELLED). Intermediate status (INITIATED, UPLOADING, UPLOADED, PROCESSING) are not pushed to avoid unnecessary callbacks, can call v2.media.get_video_upload_result if need progress updates.",
+    "push_api_name": "video_upload_result_push"
+  }
+}

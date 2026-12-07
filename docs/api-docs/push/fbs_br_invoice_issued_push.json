@@ -1,0 +1,33 @@
+{
+  "update_logs": [
+    {
+      "ctime": 1793844948,
+      "description": "Update document_type description."
+    },
+    {
+      "ctime": 1752225102,
+      "description": "New Push"
+    }
+  ],
+  "push_api": {
+    "push_category_id": 2085,
+    "push_content": "{\"content\":\"\",\"raw_content\":[]}",
+    "app_rules": [
+      2,
+      3
+    ],
+    "retry_strategy": [
+      30,
+      600,
+      1800
+    ],
+    "mtime": 1793844948,
+    "push_api_id": 41,
+    "push_timeout": 3,
+    "push_code": 31,
+    "push_params": "[{\"description\":\"\",\"name\":\"data\",\"sample\":\"\",\"type\":\"object\",\"required\":null,\"key\":\"aeSwfcd\",\"children\":[{\"description\":\"<p>Remessa&nbsp;</p><p>Return</p><p>Symbolic Return</p><p>Sale</p><p>Entrada</p><p>Symbolic Remessa<br /></p><p>All<br />Export<br />Cancellation<br />Export_devolucao<br />Transfer<br />Transfer_remessa<br />Reverse_transfer</p>\",\"name\":\"document_type\",\"sample\":\"\",\"type\":\"string\",\"required\":null,\"key\":\"PpKsjZJ\"},{\"description\":\"<p>if document_type = sale, then pass the related Order SN</p>\",\"name\":\"order_sn\",\"sample\":\"\",\"type\":\"string\",\"required\":null,\"key\":\"mmkAjZY\"},{\"description\":\"<p>Timestamp that indicates the time invoice was issued.</p>\",\"name\":\"issue_date\",\"sample\":\"\",\"type\":\"timestamp\",\"required\":null,\"key\":\"CDTRPDY\"}]},{\"description\":\"<p>Indicate when the push message was triggered</p>\",\"name\":\"update_time\",\"sample\":\"\",\"type\":\"timestamp\",\"required\":null,\"key\":\"jnNBQGd\"},{\"description\":\"<p>Shopee’s unique identifier for shop.&nbsp;</p><p>E.g. 1660123127</p>\",\"name\":\"shop_id\",\"sample\":\"\",\"type\":\"int64\",\"required\":null,\"key\":\"YrtEmDe\"},{\"description\":\"<p>Shopee’s unique identifier for a push notification.</p>\",\"name\":\"code\",\"sample\":\"31\",\"type\":\"int32\",\"required\":null,\"key\":\"MYfSTXF\"}]",
+    "push_guarantee": 0,
+    "description": "Get notified when an FBS Brazil invoice is issued. Only for the Brazil Fulfilled-by-Shopee (FBS) service.",
+    "push_api_name": "fbs_br_invoice_issued_push"
+  }
+}

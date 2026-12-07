@@ -1,0 +1,2 @@
+- v2.installation.receive_installation_order | POST /api/v2/installation/receive_installation_order | req=2 respTop=0 | spec 1257B
+- v2.installation.validate_installation_otp_code | POST /api/v2/installation/validate_installation_otp_code | req=2 respTop=0 | spec 1211B

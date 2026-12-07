@@ -1,0 +1,28 @@
+{
+  "update_logs": [
+    {
+      "ctime": 1711522814,
+      "description": "New Push"
+    }
+  ],
+  "push_api": {
+    "push_category_id": 2063,
+    "push_content": "{\"content\":\"<p>{</p><p>&nbsp;&nbsp;&nbsp;&nbsp;\\\"purchase_order_id\\\":\\\"PO00001\\\",</p><p>\\\"purchase_order_status\\\":\\\"PoStatusPendingSupplierConfirmation\\\",</p><p>&nbsp;&nbsp;&nbsp;&nbsp;\\\"purchase_reason\\\":\\\"FirstPurchase\\\",</p><p>&nbsp;&nbsp;&nbsp;&nbsp;\\\"purchase_function_tag_list\\\":[\\\"JIT\\\",\\\"Urgent\\\",\\\"InTransitSellable\\\"],</p><p>&nbsp;&nbsp;&nbsp;&nbsp;\\\"create_time\\\":1234567890,</p><p>}</p><p>&nbsp;</p>\",\"raw_content\":[{\"name\":\"paragraph\",\"children\":[{\"data\":\"{\"}]},{\"name\":\"paragraph\",\"children\":[{\"data\":\"    \\\"purchase_order_id\\\":\\\"PO00001\\\",\"}]},{\"name\":\"paragraph\",\"children\":[{\"data\":\"\\\"purchase_order_status\\\":\\\"PoStatusPendingSupplierConfirmation\\\",\"}]},{\"name\":\"paragraph\",\"children\":[{\"data\":\"    \\\"purchase_reason\\\":\\\"FirstPurchase\\\",\"}]},{\"name\":\"paragraph\",\"children\":[{\"data\":\"    \\\"purchase_function_tag_list\\\":[\\\"JIT\\\",\\\"Urgent\\\",\\\"InTransitSellable\\\"],\"}]},{\"name\":\"paragraph\",\"children\":[{\"data\":\"    \\\"create_time\\\":1234567890,\"}]},{\"name\":\"paragraph\",\"children\":[{\"data\":\"}\"}]},{\"name\":\"paragraph\"}]}",
+    "app_rules": [
+      13
+    ],
+    "retry_strategy": [
+      300,
+      1800,
+      10800
+    ],
+    "mtime": 1745750489,
+    "push_api_id": 24,
+    "push_timeout": 3,
+    "push_code": 20,
+    "push_params": "[{\"description\":\"\",\"name\":\"code\",\"sample\":\"\",\"type\":\"int32\",\"required\":null,\"key\":\"XzNnnWb\"},{\"description\":\"\",\"name\":\"timestamp\",\"sample\":\"\",\"type\":\"timestamp\",\"required\":null,\"key\":\"ywMNWdR\"},{\"description\":\"\",\"name\":\"supplier_id\",\"sample\":\"\",\"type\":\"int32\",\"required\":null,\"key\":\"zYCXHEW\"},{\"description\":\"\",\"name\":\"data\",\"sample\":\"\",\"type\":\"object[]\",\"required\":null,\"key\":\"azCmwkQ\",\"children\":[{\"description\":\"<p>采购单号<br /></p><p>&lt;path&gt;&lt;/path&gt;<br /></p>\",\"name\":\"purchase_order_id\",\"sample\":\"PO00001\",\"type\":\"string\",\"required\":null,\"key\":\"dfTGNJx\"},{\"description\":\"<p>采购单据的状态枚举：&nbsp;PoStatusPendingSupplierConfirmation-待确认PoStatusPendingPurchaserConfirmation-待买手确认PoStatusPendingAsnCreation-待asn创建PoStatusPendingShipment-待发货PoStatusPartiallyInbound-部分入库&nbsp;PoStatusInbound-入库完成&nbsp;PoStatusCancelled-取消&nbsp;PoStatusClosed-关闭</p>\",\"name\":\"purchase_order_status\",\"sample\":\"PoStatusPendingSupplierConfirmation\",\"type\":\"string\",\"required\":null,\"key\":\"stMWcff\"},{\"description\":\"<p>采购原因可分为两类，用于区分该采购单是首单还是常规补货单枚举如下：FirstPurchase-首次备货&nbsp;Replenishment-补货tips:不传参数类型，默认返回全部</p>\",\"name\":\"purchase_reason\",\"sample\":\"FirstPurchase\",\"type\":\"string\",\"required\":null,\"key\":\"QsbRcCA\"},{\"description\":\"<p>采购单据的标签，采购单上可以有多个标签参数为枚举值，枚举映射如下：General-普通采购单JIT-准时化采购（just in time）的采购单&nbsp;Urgent-加急的采购单InTransitSellable-在途可售的采购单tips:普通采购单没有标签</p>\",\"name\":\"purchase_function_tag_list\",\"sample\":\"[\\\"JIT\\\",\\\"Urgent\\\",\\\"InTransitSellable\\\"]\",\"type\":\"string[]\",\"required\":null,\"key\":\"jbpMkhW\"},{\"description\":\"<p>采购单创建时间</p><p>&lt;path&gt;&lt;/path&gt;<br /></p>\",\"name\":\"create_time\",\"sample\":\"1234567890\",\"type\":\"timestamp\",\"required\":null,\"key\":\"KhxDhyY\"}]}]",
+    "push_guarantee": 0,
+    "description": "When there is a new purchase order, a push will be sent",
+    "push_api_name": "purchase_order_Push"
+  }
+}

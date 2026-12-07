@@ -1,0 +1,28 @@
+{
+  "update_logs": [
+    {
+      "ctime": 1711522296,
+      "description": "New Push"
+    }
+  ],
+  "push_api": {
+    "push_category_id": 2063,
+    "push_content": "{\"content\":\"<p>{</p><p>&nbsp;&nbsp;&nbsp;&nbsp;\\\"inbound_id\\\":\\\"INCNN00001\\\",</p><p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\\\"inbound_status\\\":\\\"InboundStatusInTransit\\\",</p><p>}</p>\",\"raw_content\":[{\"name\":\"paragraph\",\"children\":[{\"data\":\"{\"}]},{\"name\":\"paragraph\",\"children\":[{\"data\":\"    \\\"inbound_id\\\":\\\"INCNN00001\\\",\"}]},{\"name\":\"paragraph\",\"children\":[{\"data\":\"     \\\"inbound_status\\\":\\\"InboundStatusInTransit\\\",\"}]},{\"name\":\"paragraph\",\"children\":[{\"data\":\"}\"}]}]}",
+    "app_rules": [
+      13
+    ],
+    "retry_strategy": [
+      300,
+      1800,
+      10800
+    ],
+    "mtime": 1715676502,
+    "push_api_id": 20,
+    "push_timeout": 3,
+    "push_code": 21,
+    "push_params": "[{\"description\":\"\",\"name\":\"code\",\"sample\":\"\",\"type\":\"int\",\"required\":null,\"key\":\"xmCAPkC\"},{\"description\":\"\",\"name\":\"timestamp\",\"sample\":\"\",\"type\":\"timestamp\",\"required\":null,\"key\":\"Bjazmh\"},{\"description\":\"\",\"name\":\"supplier_id\",\"sample\":\"\",\"type\":\"int\",\"required\":null,\"key\":\"BQRZYJf\"},{\"description\":\"\",\"name\":\"data\",\"sample\":\"\",\"type\":\"object[]\",\"required\":null,\"key\":\"GbkkWyw\",\"children\":[{\"description\":\"<p>inbound 唯一id</p>\",\"name\":\"inbound_id\",\"sample\":\"INCNN00001\",\"type\":\"string\",\"required\":null,\"key\":\"nnjJNdf\"},{\"description\":\"<p>入库单的状态，枚举：</p><p>InboundStatusPendingSupplierDeclare-待申报</p><p>InboundStatusInTransit-运输中</p><p>&nbsp;InboundStatusArrived-已到达</p><p>&nbsp;InboundStatusDone-已接收</p><p>&nbsp;InboundStatusRejected-已拒绝</p><p>&nbsp;InboundStatusCancelled-已取消<br /></p>\",\"name\":\"inbound_status\",\"sample\":\"InboundStatusInTransit\",\"type\":\"string\",\"required\":null,\"key\":\"TrGxyCK\"}]}]",
+    "push_guarantee": 0,
+    "description": "When the inbound status changed, it will send a push",
+    "push_api_name": "inbound_status_push"
+  }
+}

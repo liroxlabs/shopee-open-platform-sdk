@@ -1,0 +1,38 @@
+{
+  "update_logs": [
+    {
+      "ctime": 1690879499,
+      "description": "update promotion_type"
+    },
+    {
+      "ctime": 1660826901,
+      "description": "New Push Mechanism"
+    }
+  ],
+  "push_api": {
+    "push_category_id": 1000,
+    "push_content": "{\"content\":\"<p>Action: place_order</p><pre><code class=\\\"json hljs\\\">{\\\"data\\\":{\\\"shop_id\\\":1274495,\\\"item_id\\\":18614185187,\\\"variation_id\\\":87912785718,\\\"changed_values\\\":[{\\\"name\\\":\\\"reserved_stock\\\",\\\"old\\\":4951,\\\"new\\\":4950}],\\\"promotion_type\\\":\\\"flash_sale\\\",\\\"promotion_id\\\":104993304719361,\\\"action\\\":\\\"place_order\\\",\\\"ordersn\\\":\\\"220810QXVJM3EX\\\",\\\"update_time\\\":1660124246},\\\"shop_id\\\":1274495,\\\"code\\\":8,\\\"timestamp\\\":1660124246}</code></pre><p>&nbsp;</p><p>&nbsp;</p><p>Action:cancel_order</p><pre><code class=\\\"json hljs\\\">{\\\"data\\\":{\\\"shop_id\\\":1274495,\\\"item_id\\\":19213740442,\\\"variation_id\\\":154918396482,\\\"changed_values\\\":[{\\\"name\\\":\\\"reserved_stock\\\",\\\"old\\\":199,\\\"new\\\":200}],\\\"promotion_type\\\":\\\"flash_sale\\\",\\\"promotion_id\\\":103363389812736,\\\"action\\\":\\\"cancel_order\\\",\\\"ordersn\\\":\\\"220809KS77DXTS\\\",\\\"update_time\\\":1660124321},\\\"shop_id\\\":1274495,\\\"code\\\":8,\\\"timestamp\\\":1660124321}</code></pre>\",\"raw_content\":[{\"name\":\"paragraph\",\"children\":[{\"data\":\"Action: place_order\"}]},{\"attributes\":{\"language\":\"json\"},\"name\":\"codeBlock\",\"children\":[{\"data\":\"{\\\"data\\\":{\\\"shop_id\\\":1274495,\\\"item_id\\\":18614185187,\\\"variation_id\\\":87912785718,\\\"changed_values\\\":[{\\\"name\\\":\\\"reserved_stock\\\",\\\"old\\\":4951,\\\"new\\\":4950}],\\\"promotion_type\\\":\\\"flash_sale\\\",\\\"promotion_id\\\":104993304719361,\\\"action\\\":\\\"place_order\\\",\\\"ordersn\\\":\\\"220810QXVJM3EX\\\",\\\"update_time\\\":1660124246},\\\"shop_id\\\":1274495,\\\"code\\\":8,\\\"timestamp\\\":1660124246}\"}]},{\"name\":\"paragraph\"},{\"name\":\"paragraph\"},{\"name\":\"paragraph\",\"children\":[{\"data\":\"Action:cancel_order\"}]},{\"attributes\":{\"language\":\"json\"},\"name\":\"codeBlock\",\"children\":[{\"data\":\"{\\\"data\\\":{\\\"shop_id\\\":1274495,\\\"item_id\\\":19213740442,\\\"variation_id\\\":154918396482,\\\"changed_values\\\":[{\\\"name\\\":\\\"reserved_stock\\\",\\\"old\\\":199,\\\"new\\\":200}],\\\"promotion_type\\\":\\\"flash_sale\\\",\\\"promotion_id\\\":103363389812736,\\\"action\\\":\\\"cancel_order\\\",\\\"ordersn\\\":\\\"220809KS77DXTS\\\",\\\"update_time\\\":1660124321},\\\"shop_id\\\":1274495,\\\"code\\\":8,\\\"timestamp\\\":1660124321}\"}]}]}",
+    "app_rules": [
+      1,
+      2,
+      3,
+      4,
+      7,
+      11,
+      18
+    ],
+    "retry_strategy": [
+      300,
+      1800,
+      10800
+    ],
+    "mtime": 1690879500,
+    "push_api_id": 5,
+    "push_timeout": 3,
+    "push_code": 8,
+    "push_params": "[{\"description\":\"<p>Main Push message info</p>\",\"name\":\"data\",\"sample\":\"\",\"type\":\"object\",\"required\":null,\"key\":\"MdSFpZr\",\"children\":[{\"description\":\"<p>Shopee's unique identifier for a shop.<br /></p>\",\"name\":\"shop_id\",\"sample\":\"12744916\",\"type\":\"int\",\"required\":null,\"key\":\"EmEaxpF\"},{\"description\":\"<p>Shopee's unique identifier for an item.<br /></p>\",\"name\":\"item_id\",\"sample\":\"1861418518\",\"type\":\"int\",\"required\":null,\"key\":\"xntBkdk\"},{\"description\":\"<p>Shopee's unique identifier for a variation of an item.<br /></p>\",\"name\":\"variation_id\",\"sample\":\"8791278571\",\"type\":\"int\",\"required\":null,\"key\":\"YYDhrNp\"},{\"description\":\"<p>Changed event.</p>\",\"name\":\"changed_values\",\"sample\":\"\",\"type\":\"object[]\",\"required\":null,\"key\":\"FxQemmZ\",\"children\":[{\"description\":\"<p>The field value we changed.</p>\",\"name\":\"name\",\"sample\":\"reserved_stock\",\"type\":\"string\",\"required\":null,\"key\":\"zRkWXjS\"},{\"description\":\"<p>The value before change.</p>\",\"name\":\"old\",\"sample\":\"4951\",\"type\":\"int\",\"required\":null,\"key\":\"kpPCRWf\"},{\"description\":\"<p>The value after change.</p>\",\"name\":\"new\",\"sample\":\"4950\",\"type\":\"int\",\"required\":null,\"key\":\"XWSEFTr\"}]},{\"description\":\"<p>Promotion type：seller_discount / product_promotion_SG / product_promotion_MY / product_promotion_ID / product_promotion_VN / product_promotion_TW / product_promotion_TH / product_promotion_PH / flash_sale (contains: in_shop_flash_sale, flash_sale, brand_sale) / add_on_deal_main / add_on_deal_sub / bundle_deal / group_buy / Platform Streaming / Seller Streaming / Campaign (contains: deep_discount, platform_sale, low_price_promotion)<br /></p>\",\"name\":\"promotion_type\",\"sample\":\"flash_sale\",\"type\":\"string\",\"required\":null,\"key\":\"cjarxZA\"},{\"description\":\"<p>The identity of item promotion.<br /></p>\",\"name\":\"promotion_id\",\"sample\":\"137899002020202\",\"type\":\"int\",\"required\":null,\"key\":\"AJGdCe\"},{\"description\":\"<p>The action of the event. Can be \\\"place_order\\\" or \\\"cancel_order\\\"<br /></p>\",\"name\":\"action\",\"sample\":\"place_order\",\"type\":\"string\",\"required\":null,\"key\":\"prKikBs\"},{\"description\":\"<p>The ordersn associated with the event.<br /></p>\",\"name\":\"ordersn\",\"sample\":\"210810QXVJM3EX\",\"type\":\"string\",\"required\":null,\"key\":\"NQMzzdB\"},{\"description\":\"<p>The time of event.<br /></p>\",\"name\":\"update_time\",\"sample\":\"1660124246\",\"type\":\"string\",\"required\":null,\"key\":\"KinnepB\"}]},{\"description\":\"<p>Shopee's unique identifier for a shop.<br /></p>\",\"name\":\"shop_id\",\"sample\":\"127449165\",\"type\":\"int\",\"required\":null,\"key\":\"SmhNQij\"},{\"description\":\"<p>Shopee's unique identifier for a push notification<br /></p>\",\"name\":\"code\",\"sample\":\"8\",\"type\":\"int\",\"required\":null,\"key\":\"XDNyhsE\"},{\"description\":\"<p>Timestamp that indicates the message was sent.<br /></p>\",\"name\":\"timestamp\",\"sample\":\"1660124246\",\"type\":\"timestamp\",\"required\":null,\"key\":\"QckkMc\"}]",
+    "push_guarantee": 0,
+    "description": "Get the reserved stock change log",
+    "push_api_name": "reserved_stock_change_push"
+  }
+}

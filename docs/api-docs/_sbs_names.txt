@@ -1,0 +1,1 @@
+get_bound_whs_info,get_current_inventory,get_expiry_report,get_stock_aging,get_stock_movement,get_fulfillment_mapping_inventory_list

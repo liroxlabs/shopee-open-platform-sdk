@@ -1,0 +1,6 @@
+- v2.merchant.get_merchant_info | GET /api/v2/merchant/get_merchant_info | req=0 respTop=0 | spec 1423B
+- v2.merchant.get_merchant_prepaid_account_list | GET /api/v2/merchant/get_merchant_prepaid_account_list | req=2 respTop=3 | spec 6798B
+- v2.merchant.get_merchant_warehouse_list | POST /api/v2/merchant/get_merchant_warehouse_list | req=2 respTop=3 | spec 11353B
+- v2.merchant.get_merchant_warehouse_location_list | GET /api/v2/merchant/get_merchant_warehouse_location_list | req=0 respTop=2 | spec 944B
+- v2.merchant.get_shop_list_by_merchant | GET /api/v2/merchant/get_shop_list_by_merchant | req=2 respTop=0 | spec 1595B
+- v2.merchant.get_warehouse_eligible_shop_list | POST /api/v2/merchant/get_warehouse_eligible_shop_list | req=3 respTop=2 | spec 2437B

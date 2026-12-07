@@ -1,0 +1,74 @@
+package io.github.liroxlabs.shopee.api.video.model.response;
+
+import java.util.List;
+
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
+import lombok.Setter;
+import lombok.ToString;
+
+/**
+ * Response of {@code v2.video.get_video_detail}: the detail of one video
+ * (draft or posted).
+ *
+ * <p>Note: the official response also carries a stray root-level
+ * {@code aigc_label} field outside the {@code response} object; it is not
+ * mapped here.
+ */
+@Getter
+@Setter
+@ToString
+@EqualsAndHashCode
+public class GetVideoDetailResult {
+
+    /** The ID of the uploaded video. */
+    private String videoUploadId;
+
+    /** The post id; only set when the status is 300 (POSTED). */
+    private String postId;
+
+    /** The time when the video was posted (millisecond timestamp). */
+    private Long postTime;
+
+    /** The video play url. */
+    private String videoUrl;
+
+    /** The video status (200 = DRAFT, 300 = POSTED, 400 = DELETED, 500 = SCHEDULED, ...). */
+    private Integer status;
+
+    /** The cover image url of the video. */
+    private String coverImageUrl;
+
+    /** The caption of the video. */
+    private String caption;
+
+    /** The video duration in milliseconds. */
+    private Integer duration;
+
+    /** The view count (only when posted). */
+    private Long views;
+
+    /** The like count (only when posted). */
+    private Long likes;
+
+    /** The comment count (only when posted). */
+    private Long comments;
+
+    /** Whether the video has metric data. */
+    private Boolean hasPerformance;
+
+    /** The products linked with the video. */
+    private List<VideoItemEntry> itemList;
+
+    /** Whether the video allows stitch and duet. */
+    private VideoAllowInfoEntry allowInfo;
+
+    /** The scheduled posting info. */
+    private VideoScheduledInfoEntry scheduledInfo;
+
+    /** The last update time of the video (millisecond timestamp). */
+    private Long updateTime;
+
+    public GetVideoDetailResult() {
+    }
+}

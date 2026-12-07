@@ -1,0 +1,6 @@
+- v2.media_space.cancel_video_upload | POST /api/v2/media_space/cancel_video_upload | req=1 respTop=0 | spec 718B
+- v2.media_space.complete_video_upload | POST /api/v2/media_space/complete_video_upload | req=3 respTop=0 | spec 1103B
+- v2.media_space.get_video_upload_result | GET /api/v2/media_space/get_video_upload_result | req=1 respTop=3 | spec 4206B
+- v2.media_space.init_video_upload | POST /api/v2/media_space/init_video_upload | req=2 respTop=1 | spec 948B
+- v2.media_space.upload_image | POST /api/v2/media_space/upload_image | req=3 respTop=2 | spec 2603B
+- v2.media_space.upload_video_part | POST /api/v2/media_space/upload_video_part | req=4 respTop=0 | spec 1374B

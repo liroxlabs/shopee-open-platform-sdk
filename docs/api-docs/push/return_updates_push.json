@@ -1,0 +1,33 @@
+{
+  "update_logs": [
+    {
+      "ctime": 1735008372,
+      "description": "New Push"
+    }
+  ],
+  "push_api": {
+    "push_category_id": 2078,
+    "push_content": "{\"content\":\"<pre><code class=\\\"json hljs\\\">{\\n   \\\"data\\\": {\\n       \\\"order_sn\\\": \\\"241128EDQ9YKJ0\\\",\\n       \\\"return_sn\\\": \\\"2411280EDT4JRV5\\\",\\n       \\\"updated_values\\\": [\\n           {\\n               \\\"update_field\\\": \\\"return_status\\\",\\n               \\\"old_value\\\": \\\"JUDGING\\\",\\n               \\\"new_value\\\": \\\"PROCESSING\\\",\\n               \\\"update_time\\\": 1732796767\\n           },\\n           {\\n               \\\"update_field\\\": \\\"logistics_status\\\",\\n               \\\"old_value\\\": \\\"LOGISTICS_NOT_STARTED\\\",\\n               \\\"new_value\\\": \\\"LOGISTICS_PENDING_ARRANGE\\\",\\n               \\\"update_time\\\": 1732796767\\n           }\\n       ]\\n   },\\n   \\\"shop_id\\\": 220004993,\\n   \\\"code\\\": 29,\\n   \\\"timestamp\\\": 1732796767\\n}</code></pre>\",\"raw_content\":[{\"attributes\":{\"language\":\"json\"},\"name\":\"codeBlock\",\"children\":[{\"data\":\"{\"},{\"name\":\"softBreak\"},{\"data\":\"   \\\"data\\\": {\"},{\"name\":\"softBreak\"},{\"data\":\"       \\\"order_sn\\\": \\\"241128EDQ9YKJ0\\\",\"},{\"name\":\"softBreak\"},{\"data\":\"       \\\"return_sn\\\": \\\"2411280EDT4JRV5\\\",\"},{\"name\":\"softBreak\"},{\"data\":\"       \\\"updated_values\\\": [\"},{\"name\":\"softBreak\"},{\"data\":\"           {\"},{\"name\":\"softBreak\"},{\"data\":\"               \\\"update_field\\\": \\\"return_status\\\",\"},{\"name\":\"softBreak\"},{\"data\":\"               \\\"old_value\\\": \\\"JUDGING\\\",\"},{\"name\":\"softBreak\"},{\"data\":\"               \\\"new_value\\\": \\\"PROCESSING\\\",\"},{\"name\":\"softBreak\"},{\"data\":\"               \\\"update_time\\\": 1732796767\"},{\"name\":\"softBreak\"},{\"data\":\"           },\"},{\"name\":\"softBreak\"},{\"data\":\"           {\"},{\"name\":\"softBreak\"},{\"data\":\"               \\\"update_field\\\": \\\"logistics_status\\\",\"},{\"name\":\"softBreak\"},{\"data\":\"               \\\"old_value\\\": \\\"LOGISTICS_NOT_STARTED\\\",\"},{\"name\":\"softBreak\"},{\"data\":\"               \\\"new_value\\\": \\\"LOGISTICS_PENDING_ARRANGE\\\",\"},{\"name\":\"softBreak\"},{\"data\":\"               \\\"update_time\\\": 1732796767\"},{\"name\":\"softBreak\"},{\"data\":\"           }\"},{\"name\":\"softBreak\"},{\"data\":\"       ]\"},{\"name\":\"softBreak\"},{\"data\":\"   },\"},{\"name\":\"softBreak\"},{\"data\":\"   \\\"shop_id\\\": 220004993,\"},{\"name\":\"softBreak\"},{\"data\":\"   \\\"code\\\": 29,\"},{\"name\":\"softBreak\"},{\"data\":\"   \\\"timestamp\\\": 1732796767\"},{\"name\":\"softBreak\"},{\"data\":\"}\"}]}]}",
+    "app_rules": [
+      2,
+      3,
+      5,
+      8,
+      17,
+      18
+    ],
+    "retry_strategy": [
+      300,
+      1800,
+      10800
+    ],
+    "mtime": 1735638183,
+    "push_api_id": 32,
+    "push_timeout": 3,
+    "push_code": 29,
+    "push_params": "[{\"description\":\"<p>Main Push message data.<br /></p>\",\"name\":\"data\",\"sample\":\"\",\"type\":\"object\",\"required\":null,\"key\":\"xGXwRKa\",\"children\":[{\"description\":\"<p>Return by default. Shopee's unique serial number identifier for an order.<br /></p>\",\"name\":\"order_sn\",\"sample\":\"241128EDQ9YKJ0\",\"type\":\"string\",\"required\":null,\"key\":\"KCGTEfx\"},{\"description\":\"<p>Return by default. Shopee's unique serial number identifier for a Return Refund request.<br /></p>\",\"name\":\"return_sn\",\"sample\":\"2411280EDT4JRV5\",\"type\":\"string\",\"required\":null,\"key\":\"fjkweTc\"},{\"description\":\"\",\"name\":\"updated_values\",\"sample\":\"\",\"type\":\"object[]\",\"required\":null,\"key\":\"aiksWxf\",\"children\":[{\"description\":\"<p>The field whose value is updated.&nbsp;</p><p>- return_status</p><p>- return_solution</p><p>- seller_proof_status</p><p>- logistics_status</p>\",\"name\":\"update_field\",\"sample\":\"return_status\",\"type\":\"string\",\"required\":null,\"key\":\"yJCkXYH\"},{\"description\":\"<p>The value before the updates.<br /></p>\",\"name\":\"old_value\",\"sample\":\"JUDGING\",\"type\":\"string\",\"required\":null,\"key\":\"WwETTBw\"},{\"description\":\"<p>The value after the updates.</p>\",\"name\":\"new_value\",\"sample\":\"PROCESSING\",\"type\":\"string\",\"required\":null,\"key\":\"KzNKhwr\"},{\"description\":\"<p>The time of the updates.</p>\",\"name\":\"update_time\",\"sample\":\"1732796767\",\"type\":\"timestamp\",\"required\":null,\"key\":\"jmyHhnj\"}]}]},{\"description\":\"<p>Shopee's unique identifier for a shop.&nbsp;Required param for most APIs.<br /></p>\",\"name\":\"shop_id\",\"sample\":\"220004993\",\"type\":\"int64\",\"required\":null,\"key\":\"ewKdxx\"},{\"description\":\"<p>Shopee's unique identifier for a push notification.<br /></p>\",\"name\":\"code\",\"sample\":\"29\",\"type\":\"int64\",\"required\":null,\"key\":\"mzmkYxb\"},{\"description\":\"<p>This is to indicate the timestamp of the request.</p>\",\"name\":\"timestamp\",\"sample\":\"1732796767\",\"type\":\"timestamp\",\"required\":null,\"key\":\"xZRZdCP\"}]",
+    "push_guarantee": 0,
+    "description": "Get notified when the following fields of Return Refund change: return_status, return_solution, seller_proof_status, logistics_status",
+    "push_api_name": "return_updates_push"
+  }
+}

@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.Properties;
 
@@ -19,7 +20,7 @@ class ShopeePropertiesTest {
     private Properties base() {
         Properties p = new Properties();
         p.setProperty("shopee.partner-id", "1");
-        p.setProperty("shopee.partner-key", "k");
+        p.setProperty("shopee.api-partner-key", "k");
         p.setProperty("shopee.shops[0].name", "s");
         p.setProperty("shopee.shops[0].shop-id", "1");
         p.setProperty("shopee.shops[0].site", "international");
@@ -80,5 +81,54 @@ class ShopeePropertiesTest {
         p.setProperty("shopee.token-store.type", "file");
         assertThrows(ShopeeApiException.class,
                 () -> ShopeeClientBuilder.fromProperties(p).build());
+    }
+
+    @Test
+    void renamedLegacyPartnerKeyRejected() {
+        // shopee.partner-key was renamed to shopee.api-partner-key (Open API and
+        // Push Mechanism now use separate keys); the old name must fail with a
+        // migration hint instead of being silently ignored
+        Properties p = new Properties();
+        p.setProperty("shopee.partner-id", "1");
+        p.setProperty("shopee.partner-key", "legacy");
+        p.setProperty("shopee.shops[0].name", "s");
+        p.setProperty("shopee.shops[0].shop-id", "1");
+        p.setProperty("shopee.shops[0].site", "international");
+        ShopeeApiException e = assertThrows(ShopeeApiException.class,
+                () -> ShopeeProperties.parse(p));
+        assertEquals("config_parse_error", e.getErrorCode());
+        assertTrue(e.getMessage().contains("api-partner-key"));
+
+        // even with the new key also present, the stale old key is rejected
+        p.setProperty("shopee.api-partner-key", "k");
+        assertThrows(ShopeeApiException.class, () -> ShopeeProperties.parse(p));
+    }
+
+    @Test
+    void pushPartnerKeyParsesWhenPresent() {
+        Properties p = base();
+        p.setProperty("shopee.push-partner-key", "push-k");
+        assertEquals("push-k", ShopeeProperties.parse(p).pushPartnerKey());
+    }
+
+    @Test
+    void pushPartnerKeyIsOptional() {
+        assertNull(ShopeeProperties.parse(base()).pushPartnerKey());
+    }
+
+    @Test
+    void pushPartnerKeyRelaxedBinding() {
+        Properties p = base();
+        p.setProperty("shopee.push_partner_key", "push-k");
+        assertEquals("push-k", ShopeeProperties.parse(p).pushPartnerKey());
+    }
+
+    @Test
+    void pushPartnerKeyWorksWithoutShops() {
+        // push-only setup: parse() alone does not require partner credentials
+        // or shops - the application reads pushPartnerKey() for the PushReceiver
+        Properties p = new Properties();
+        p.setProperty("shopee.push-partner-key", "push-k");
+        assertEquals("push-k", ShopeeProperties.parse(p).pushPartnerKey());
     }
 }

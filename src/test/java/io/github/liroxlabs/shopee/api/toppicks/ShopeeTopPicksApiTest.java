@@ -124,7 +124,7 @@ class ShopeeTopPicksApiTest {
     private ShopeeTopPicksApi api() {
         ShopeeClient client = new ShopeeClientBuilder()
                 .partnerId(PARTNER_ID)
-                .partnerKey(PARTNER_KEY)
+                .apiPartnerKey(PARTNER_KEY)
                 .host(host)
                 .build();
         return new ShopeeTopPicksApi(client);
@@ -133,12 +133,12 @@ class ShopeeTopPicksApiTest {
     private ShopeeTopPicksApi registryApi() {
         ShopRegistry registry = ShopRegistry.builder()
                 .partnerId(PARTNER_ID)
-                .partnerKey(PARTNER_KEY)
+                .apiPartnerKey(PARTNER_KEY)
                 .shop(ShopConfig.of("main", host, SHOP_ID, SHOP_TOKEN))
                 .build();
         ShopeeClient client = new ShopeeClientBuilder()
                 .partnerId(PARTNER_ID)
-                .partnerKey(PARTNER_KEY)
+                .apiPartnerKey(PARTNER_KEY)
                 .host(host)
                 .registry(registry)
                 .build();

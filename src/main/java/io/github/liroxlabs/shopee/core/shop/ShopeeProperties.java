@@ -21,7 +21,8 @@ import io.github.liroxlabs.shopee.core.store.TokenStoreSpec;
  * <p>Example (default prefix {@code shopee}):
  * <pre>
  * shopee.partner-id=80001
- * shopee.partner-key=${SHOPEE_PARTNER_KEY}
+ * shopee.api-partner-key=${SHOPEE_API_PARTNER_KEY}
+ * shopee.push-partner-key=${SHOPEE_PUSH_PARTNER_KEY}
  * shopee.host=https://partner.shopeemobile.com
  * shopee.auto-refresh-tokens=true
  *
@@ -56,7 +57,16 @@ public final class ShopeeProperties {
     public static final String DEFAULT_PREFIX = "shopee";
 
     private static final String K_PARTNER_ID = norm("partner-id");
-    private static final String K_PARTNER_KEY = norm("partner-key");
+    /**
+     * Legacy key ({@code partner-key}), renamed to {@code api-partner-key}
+     * because Open API and Push Mechanism now use separate keys. Kept only
+     * to detect the old name and fail with a migration hint.
+     */
+    private static final String K_OLD_PARTNER_KEY = norm("partner-key");
+    private static final String K_API_PARTNER_KEY = norm("api-partner-key");
+    /** Optional: the push mechanism key (Console &gt; Push Mechanism); the
+     *  application reads it for the PushReceiver - the SDK never validates it. */
+    private static final String K_PUSH_PARTNER_KEY = norm("push-partner-key");
     private static final String K_AUTO_REFRESH = norm("auto-refresh-tokens");
     private static final String K_HOST = norm("host");
     private static final String K_CONNECT_TIMEOUT = norm("connect-timeout-ms");
@@ -74,7 +84,8 @@ public final class ShopeeProperties {
     private static final Pattern SHOP_DOT = Pattern.compile("^shops\\.(\\d+)\\.(.+.)$");
 
     private final long partnerId;
-    private final String partnerKey;
+    private final String apiPartnerKey;
+    private final String pushPartnerKey;
     private final boolean autoRefreshTokens;
     private final String host;
     private final Integer connectTimeoutMs;
@@ -82,11 +93,13 @@ public final class ShopeeProperties {
     private final List<ShopConfig> shops;
     private final TokenStoreSpec tokenStore;
 
-    private ShopeeProperties(long partnerId, String partnerKey, boolean autoRefreshTokens,
-                             String host, Integer connectTimeoutMs, Integer readTimeoutMs,
-                             List<ShopConfig> shops, TokenStoreSpec tokenStore) {
+    private ShopeeProperties(long partnerId, String apiPartnerKey, String pushPartnerKey,
+                             boolean autoRefreshTokens, String host, Integer connectTimeoutMs,
+                             Integer readTimeoutMs, List<ShopConfig> shops,
+                             TokenStoreSpec tokenStore) {
         this.partnerId = partnerId;
-        this.partnerKey = partnerKey;
+        this.apiPartnerKey = apiPartnerKey;
+        this.pushPartnerKey = pushPartnerKey;
         this.autoRefreshTokens = autoRefreshTokens;
         this.host = host;
         this.connectTimeoutMs = connectTimeoutMs;
@@ -136,9 +149,20 @@ public final class ShopeeProperties {
                 throw configError("Invalid 'partner-id': " + partnerIdRaw);
             }
         }
-        String partnerKey = top.get(K_PARTNER_KEY);
-        if (partnerKey != null) {
-            partnerKey = ShopRegistry.placeholder(partnerKey);
+        if (top.containsKey(K_OLD_PARTNER_KEY)) {
+            throw configError("'" + p + ".partner-key' has been renamed to '" + p
+                    + ".api-partner-key' (Open API and Push Mechanism now use separate "
+                    + "keys); the old key is no longer read - please migrate");
+        }
+        String apiPartnerKey = top.get(K_API_PARTNER_KEY);
+        if (apiPartnerKey != null) {
+            apiPartnerKey = ShopRegistry.placeholder(apiPartnerKey);
+        }
+        // optional push key: never validated here - the application hands it
+        // to the PushReceiver (push signatures use it, not the API key)
+        String pushPartnerKey = top.get(K_PUSH_PARTNER_KEY);
+        if (pushPartnerKey != null) {
+            pushPartnerKey = ShopRegistry.placeholder(pushPartnerKey);
         }
         String autoRefreshRaw = top.get(K_AUTO_REFRESH);
         boolean autoRefresh = autoRefreshRaw == null || Boolean.parseBoolean(autoRefreshRaw.trim());
@@ -205,7 +229,7 @@ public final class ShopeeProperties {
                     emptyToNull(accessToken), emptyToNull(refreshToken)));
         }
 
-        return new ShopeeProperties(partnerId, partnerKey, autoRefresh, host,
+        return new ShopeeProperties(partnerId, apiPartnerKey, pushPartnerKey, autoRefresh, host,
                 connectTimeout, readTimeout, shops, tokenStore);
     }
 
@@ -218,8 +242,8 @@ public final class ShopeeProperties {
         if (partnerId <= 0) {
             throw configError("'partner-id' is required");
         }
-        if (partnerKey == null || partnerKey.isEmpty()) {
-            throw configError("'partner-key' is required (or set the matching ${ENV_VAR})");
+        if (apiPartnerKey == null || apiPartnerKey.isEmpty()) {
+            throw configError("'api-partner-key' is required (or set the matching ${ENV_VAR})");
         }
         if (shops.isEmpty()) {
             throw configError("No shops configured (add at least one '"
@@ -227,7 +251,7 @@ public final class ShopeeProperties {
         }
         ShopRegistry.Builder b = ShopRegistry.builder()
                 .partnerId(partnerId)
-                .partnerKey(partnerKey)
+                .apiPartnerKey(apiPartnerKey)
                 .autoRefreshTokens(autoRefreshTokens);
         for (ShopConfig s : shops) {
             b.shop(s);
@@ -239,8 +263,18 @@ public final class ShopeeProperties {
         return partnerId;
     }
 
-    public String partnerKey() {
-        return partnerKey;
+    public String apiPartnerKey() {
+        return apiPartnerKey;
+    }
+
+    /**
+     * The push mechanism partner key ({@code push-partner-key}), or null when
+     * not configured. Optional: the API client does not use it - hand it to
+     * the {@code PushReceiver} that verifies inbound pushes (push signatures
+     * are verified with this key, not with the API key).
+     */
+    public String pushPartnerKey() {
+        return pushPartnerKey;
     }
 
     public boolean autoRefreshTokens() {

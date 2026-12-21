@@ -203,7 +203,7 @@ class ShopeeLivestreamApiTest {
     private ShopeeClient newClient() {
         return new ShopeeClientBuilder()
                 .partnerId(PARTNER_ID)
-                .partnerKey(PARTNER_KEY)
+                .apiPartnerKey(PARTNER_KEY)
                 .host(host)
                 .build();
     }
@@ -215,12 +215,12 @@ class ShopeeLivestreamApiTest {
     private ShopeeLivestreamApi registryApi() {
         ShopRegistry registry = ShopRegistry.builder()
                 .partnerId(PARTNER_ID)
-                .partnerKey(PARTNER_KEY)
+                .apiPartnerKey(PARTNER_KEY)
                 .shop(ShopConfig.of("user-main", host, USER_ID, USER_TOKEN))
                 .build();
         ShopeeClient client = new ShopeeClientBuilder()
                 .partnerId(PARTNER_ID)
-                .partnerKey(PARTNER_KEY)
+                .apiPartnerKey(PARTNER_KEY)
                 .host(host)
                 .registry(registry)
                 .build();

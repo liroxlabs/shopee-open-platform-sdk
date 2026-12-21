@@ -15,7 +15,7 @@ import org.yaml.snakeyaml.Yaml;
  * <pre>
  * shopee:
  *   partner-id: 80001
- *   partner-key: ${SHOPEE_PARTNER_KEY}
+ *   api-partner-key: ${SHOPEE_API_PARTNER_KEY}
  *   host: china
  *   shops:
  *     - name: sg-main-shop

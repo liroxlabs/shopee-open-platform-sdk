@@ -65,7 +65,7 @@ class TokenSaveRetryTest {
         store = new CountingStore();
         registry = ShopRegistry.builder()
                 .partnerId(1L)
-                .partnerKey("k")
+                .apiPartnerKey("k")
                 .shop(ShopConfig.of("s", "http://h", SHOP_ID, "at-1", "rt-1"))
                 .build();
     }

@@ -4,7 +4,7 @@
 > 5 个网关站点、OAuth 授权、三种调用风格、4 种 token 持久化（redis 的
 > key/value 格式可经 `RedisTokenCodec` 自定义）、多店铺/多站点、
 > 推送接收（inbound）接线（第 14 章）、
-> Spring Boot 接入（4 种）、扩展新接口、测试手段、常见问题、扩展口子一览。
+> Spring Boot 接入（4 种）、配置存储位置推荐（第 16 章）、扩展新接口、测试手段、常见问题、扩展口子一览。
 >
 > 配套文档：
 > - [README.md](../README.md) —— 入口：5 分钟上手 + 接入清单 + 路线图
@@ -29,7 +29,8 @@
 12. [测试](#12-测试)
 13. [常见问题（FAQ）](#13-常见问题faq)
 14. [推送接收（inbound）：Shopee 推数据给你](#14-推送接收inboundshopee-推数据给你)
-15. [扩展口子一览（共19个）](#15-扩展口子一览共19个)
+15. [扩展口子一览（共21个）](#15-扩展口子一览共21个)
+16. [配置存储位置推荐（Nacos / Redis / 数据库）](#16-配置存储位置推荐nacos--redis--数据库)
 
 ---
 
@@ -60,9 +61,9 @@ Shopee 开放平台 **v2** 接口的 Java 客户端 SDK：签名、HTTP、JSON�
             ├─ 组装公共参数 partner_id / shop_id / timestamp / access_token
             ├─ ShopeeSigner 签名（HMAC-SHA256 → 64 位小写 hex）
             ├─ HttpExecutor 发送（GET: query 参数 / POST: JSON body）
-            ├─ 解析 {error, message, request_id, warning, response} 信封
-            ├─ 命中 common.error_auth？→ 自动刷新 token + 重试一次（业务无感）
-            └─ 返回 ShopeeApiResponse<T>
+             ├─ 解析 {error, message, request_id, warning, response} 信封
+             ├─ 命中 common.error_auth？→ 自动刷新，或从 store 重载更新 token，重试一次（业务无感，§8.5）
+             └─ 返回 ShopeeApiResponse<T>
 ```
 
 ---
@@ -90,7 +91,8 @@ mvn clean install
 
 ```properties
 shopee.partner-id=80001
-shopee.partner-key=${SHOPEE_PARTNER_KEY}     # 密钥用环境变量，不要写死
+shopee.api-partner-key=${SHOPEE_API_PARTNER_KEY}     # 密钥用环境变量，不要写死
+# shopee.push-partner-key=${SHOPEE_PUSH_PARTNER_KEY} # 可选：推送验签 key，接收推送才需要（§14）
 shopee.host=china                            # 按你的服务部署位置选，见第 5 章
 shopee.shops[0].name=sg-main-shop
 shopee.shops[0].shop-id=1001094
@@ -151,11 +153,17 @@ if(resp.isSuccess()){
 | 键                            | 必填 | 默认                                 | 说明                                       |
 |------------------------------|----|------------------------------------|------------------------------------------|
 | `shopee.partner-id`          | 是  | -                                  | partner 数字 id                            |
-| `shopee.partner-key`         | 是  | -                                  | partner 密钥（建议 `${ENV_VAR}`）              |
+| `shopee.api-partner-key`         | 是  | -                                  | partner 密钥（建议 `${ENV_VAR}`）              |
+| `shopee.push-partner-key`     | 否  | -                                  | 推送验签 key（交给 `PushReceiver`，§14；API client 不用它） |
 | `shopee.host`                | 否  | `https://partner.shopeemobile.com` | 客户端默认网关；站点名或完整 URL（见第 5 章）               |
-| `shopee.auto-refresh-tokens` | 否  | `true`                             | 命中 `common.error_auth` 时自动刷新 token 并重试一次 |
+| `shopee.auto-refresh-tokens` | 否  | `true`                             | 只控制「调刷新接口 + 写回」；error_auth 时「从 store 重载更新 token + 重试」的自愈不受此开关影响（§8.5） |
 | `shopee.connect-timeout-ms`  | 否  | `15000`                            | 连接超时                                     |
 | `shopee.read-timeout-ms`     | 否  | `30000`                            | 读取超时                                     |
+
+> **旧键迁移**：`shopee.partner-key` 已改名 `shopee.api-partner-key`（2025-02 起
+> Open API 与 Push Mechanism 密钥分离）。配置里仍出现旧键时解析直接抛
+> `config_parse_error`（带迁移提示），不再读取；推送验签 key 是另一个新的可选键
+> `shopee.push-partner-key`。
 
 ### 3.2 店铺列表（`shopee.shops[N].*`，至少一个；也可完全不配 → 显式 token 模式）
 
@@ -163,9 +171,13 @@ if(resp.isSuccess()){
 |------------------|-----|---------------------------------------------|
 | `.name`          | 是   | 店铺别名，代码里按它寻址（如 `sg-main-shop`）              |
 | `.shop-id`       | 是   | shopId（Merchant 接口为 merchantId）             |
-| `.site`          | 是   | 该店铺的网关：站点名或完整 URL（省略/留空时跟随 `shopee.host`）   |
+| `.site`          | 是   | 该店铺的网关：站点名或完整 URL（等价别名：`.host`）   |
 | `.access-token`  | 首次是 | 初始 access token（配了 token-store 后以 store 为准） |
 | `.refresh-token` | 建议  | refresh token（开启自动刷新必需）                     |
+
+> 店铺**不继承**全局 `shopee.host`：店铺缺 `.site`（或 `.host`）时解析直接抛
+> `config_parse_error`。只有代码侧 `addShop(name, shopId, String siteOrHost, ...)`
+> 重载在传 null/空串时回退客户端默认 host（`SiteEnum` 重载与 `ShopConfig.of(...)` 无此回退）。
 
 ### 3.3 token 持久化（`shopee.token-store.*`，可选，见第 8 章）
 
@@ -186,7 +198,7 @@ if(resp.isSuccess()){
 ```properties
 # ---- partner 凭证（必填）----
 shopee.partner-id=80001
-shopee.partner-key=${SHOPEE_PARTNER_KEY}
+shopee.api-partner-key=${SHOPEE_API_PARTNER_KEY}
 # ---- 客户端（可选）----
 shopee.host=https://partner.shopeemobile.com
 shopee.auto-refresh-tokens=true
@@ -221,7 +233,7 @@ shopee.shops[0].refresh-token=${SHOPEE_SG_REFRESH_TOKEN}
 ```yaml
 shopee:
     partner-id: 80001
-    partner-key: ${SHOPEE_PARTNER_KEY}
+    api-partner-key: ${SHOPEE_API_PARTNER_KEY}
     host: china
     auto-refresh-tokens: true
     
@@ -314,7 +326,8 @@ ShopeeClient c = ShopeeClientBuilder.fromClasspathYaml("application.yml").build(
 | 方法（⇔ setXxx）                               | 默认            | 对应配置键                           |
 |--------------------------------------------|---------------|---------------------------------|
 | `partnerId(long)`                          | -             | `shopee.partner-id`             |
-| `partnerKey(String)`                       | -             | `shopee.partner-key`            |
+| `apiPartnerKey(String)`                       | -             | `shopee.api-partner-key`            |
+| `apiPartnerKeyProvider(ApiPartnerKeyProvider)` | 无           | 仅代码可设（API key 轮换来源，§16.3） |
 | `host(String)`                             | international | `shopee.host`（站点名或完整 URL）       |
 | `connectTimeoutMs(int)`                    | 15000         | `shopee.connect-timeout-ms`     |
 | `readTimeoutMs(int)`                       | 30000         | `shopee.read-timeout-ms`        |
@@ -334,7 +347,7 @@ ShopeeClient c = ShopeeClientBuilder.fromClasspathYaml("application.yml").build(
 ```java
 ShopeeClient client = new ShopeeClientBuilder()
         .partnerId(80001L)
-        .partnerKey("你的partner_key")
+        .apiPartnerKey("你的api_partner_key")
         .host(HostConstants.CHINA)          // 同 shopee.host：站点名或完整 URL
         .build();
 
@@ -347,7 +360,7 @@ ShopeeApiResponse<GetOrderListResult> resp =
 ```java
 ShopeeClient client = new ShopeeClientBuilder()
         .partnerId(80001L)                          // shopee.partner-id
-        .partnerKey("你的partner_key")               // shopee.partner-key
+        .apiPartnerKey("你的api_partner_key")               // shopee.api-partner-key
         .host(HostConstants.CHINA)                  // shopee.host（店铺 site 省略时的默认网关）
         .autoRefreshTokens(true)                    // shopee.auto-refresh-tokens
         .connectTimeoutMs(15000)                    // shopee.connect-timeout-ms
@@ -388,7 +401,7 @@ clientBuilder.tokenStore(myCustomTokenStore);   // 自实现 TokenStore
 ```java
 ShopRegistry registry = ShopRegistry.builder()
         .partnerId(80001L)
-        .partnerKey("你的partner_key")
+        .apiPartnerKey("你的api_partner_key")
         .autoRefreshTokens(true)                  // 可选，默认 true
         .shop(ShopConfig.of("sg-main-shop", SiteEnum.INTERNATIONAL, 1001094L, "at1", "rt1"))
         .shop(ShopConfig.of("cn-cross-shop", HostConstants.CHINA, 209920L, "at2", "rt2"))
@@ -404,6 +417,9 @@ ShopeeClient client = new ShopeeClientBuilder()
 `ShopConfig.of(...)` 重载：`(name, hostString, scopeId, at[, rt])` 与
 `(name, SiteEnum, scopeId, at[, rt])`。
 
+也可以从配置直接构建 registry（无需先建 client）：`ShopRegistry registry =
+ShopeeProperties.parse(props).buildRegistry();`（partner 凭证或店铺列表缺失会抛异常）。
+
 ### 4.5 `ShopeeClient` 上的访问器（进阶/排错用）
 
 | 方法                                     | 说明                                           |
@@ -417,6 +433,9 @@ ShopeeClient client = new ShopeeClientBuilder()
 | `execute(request, accessToken, Class)` | 低层执行：显式 token（第 7.4 节）                       |
 | `execute(target, request, Class)`      | 低层执行：指定 `ShopTarget`（第 7.4 节）                |
 | `executeRaw(request)`                  | 签名后直发，不做信封解析（AuthClient 内部用）                 |
+| `download(target, request)`            | 二进制下载（非 JSON 信封）：返回 `BinaryHttpResponse`（`is2xx()` / `getStatus()` / `getBodyBytes()` / `getContentType()`）；4xx/5xx 体原样返回，不做 token 自动刷新（§11） |
+| `updateApiPartnerKey(String)`          | 运行期热替换 API key（如 Nacos listener 触发；在途请求保持旧签名，后续请求用新 key；§16.5） |
+| `reloadApiPartnerKey()`                | 从 provider 主动重读一次 key（不同才替换，返回是否变化；供轮询任务压缩自愈窗口；§16.5） |
 
 ---
 
@@ -560,6 +579,7 @@ if(resp.isSuccess()){
 | 4xx/5xx 且响应是 JSON 信封                    | 同上（错误码来自信封，`httpStatus` 有值）                                            |
 | 非 JSON 响应 / 网络故障                        | 抛 `ShopeeApiException`（`non_json_response.<status>` / `network_error`） |
 | 命中 `common.error_auth` 且有 refresh token | **自动刷新 + 重试一次**（对业务透明；刷新失败则把业务错误照常返回）                                  |
+| 命中 `common.error_auth`（auto-refresh 关闭或无 refresh token）且 store 里有更新的 token 对 | **从 store 重载 + 更新内存 + 重试一次**（不受 `auto-refresh-tokens` 影响，§8.5）                  |
 
 `ShopeeApiException`（继承 `RuntimeException`）提供：
 `getErrorCode()` / `getMessage()`（自动拼 `[code] - message (HTTP n) (requestId=...)`）/
@@ -591,8 +611,11 @@ ShopeeApiResponse<Map> r2 = client.execute(client.registry().target("sg-main-sho
 // 进阶：
 // ShopeeApiRequest
 //      .withHost("china") 覆盖网关；
-//      .withTimestamp(123L) 固定时间戳（测试）
-// ApiType：SHOP（shop_id）/ MERCHANT（merchant_id）/ PUBLIC（仅 partner_id，无 token）
+//      .withTimestamp(123L) 固定时间戳（测试）；
+//      getMulti(...) 多值 GET 参数（同名多值，如 item_status=NORMAL&item_status=BANNED）
+// ApiType：SHOP（shop_id）/ MERCHANT（merchant_id）/ USER（user_id）/
+//          PRINCIPAL（principal_id）/ PUBLIC（仅 partner_id，无 token）
+// 文件上传：ShopeeApiRequest.builder().multipart(MultipartForm)；二进制下载：client.download(target, req)（§11）
 ```
 
 `dataType` 可以是任意 POJO（字段驼峰自动映射 snake_case、未知字段忽略）或 `Map.class`。
@@ -784,7 +807,11 @@ ShopeeClient client = ShopeeClientBuilder.fromProperties(props)
 
 - `.tokenUpdateListener((shopId, at, rt) -> ...)` —— 挂自己的回调（与 store 写回**同时触发**，可并存；
   监听器抛异常会被吞掉并记日志，不会打断调用）
-- `ShopeeClientBuilder.autoRefreshTokens(false)` 或 `shopee.auto-refresh-tokens=false` —— 关闭自动刷新
+- `ShopeeClientBuilder.autoRefreshTokens(false)` 或 `shopee.auto-refresh-tokens=false` —— 关闭自动刷新。
+  **只关「调 `/auth/access_token/get` 刷新并写回」这一项**；`common.error_auth` 时「从 store 重载
+  更新 token 对 → 更新内存 → 重试一次」的自愈**始终生效**（适合外部程序接管刷新、多实例等场景：
+  别的实例/进程刷新后写回 store，本实例下次 error_auth 自动捡到新 token）；store 与内存一致或
+  无 store 时错误原样返回，不做无谓重试。
 
 ### 8.6 多实例部署（多机/多容器共享一个 token store）
 
@@ -873,6 +900,8 @@ CREATE TABLE shopee_token_lock (
 
 > **单实例部署完全不需要本节**：配 store 后 ① 自动生效，②③ 均只在多进程/多容器/多机时配置。
 
+> 各类配置（partner key / token / 刷新锁）该放 Nacos / Redis / 数据库的完整选型，见 §16。
+
 ### 8.7 Shopee 平台 token 语义（官方文档核实）
 
 §8.6 多实例设计的依据，摘自 Shopee 官方文档
@@ -913,7 +942,7 @@ r.require(1001094L);          // 取 ShopConfig，没有则抛 IllegalArgumentEx
 r.target("sg-main-shop");     // 取 ShopTarget（host + 当前 token）
 r.updateTokens(1001094L, newAt, newRt);   // 授权/手工换 token（null 保留旧值）
 r.partnerId();  
-r.partnerKey(); 
+r.apiPartnerKey(); 
 r.isAutoRefreshTokens();
 ```
 
@@ -994,12 +1023,308 @@ builder 每个 fluent setter 都有 `setXxx` 别名，所以可以直接绑：
 public ShopeeClientBuilder shopeeClientBuilder() {
     return new ShopeeClientBuilder();
 }
-// shopee.partner-id / partner-key / host / connect-timeout-ms / read-timeout-ms /
-// auto-refresh-tokens 自动绑到 setPartnerId / setPartnerKey / setHost / ...
+// shopee.partner-id / api-partner-key / host / connect-timeout-ms / read-timeout-ms /
+// auto-refresh-tokens 自动绑到 setPartnerId / setApiPartnerKey / setHost / ...
 ```
 
 注意：`shops[N].*`（索引化列表）走不了 JavaBean 属性绑定，店铺仍走 ①② 的
 `fromProperties`/`fromClasspathYaml` 入口或 `addShop(...)`。
+
+### 10.1 完整示例：Spring Boot + Nacos 配置中心
+
+> 场景：`shopee.*` 配置全部放 Nacos（含 `api-partner-key` / `push-partner-key`），
+> Spring Boot + `spring-cloud-starter-alibaba-nacos-config`。Nacos 变更后 Spring Cloud
+> 自动刷新 `Environment`，但 SDK 的 key 在 build 时就拷进了 signer 内部状态、不会回读
+> Environment——本节把 **key 热替换（listener 推送）+ provider 自愈（兜底）** 接上，
+> 运营时序见 §16.5。token 表建表 SQL 见 §8.2，OAuth 完整流程见 §6，推送接收端见 §14。
+
+**① Maven 依赖**
+
+```xml
+<dependency>
+    <groupId>io.github.liroxlabs</groupId>
+    <artifactId>shopee-open-platform-sdk</artifactId>
+    <version>1.0.0</version>
+</dependency>
+<!-- Nacos 配置中心（版本按你的 Spring Boot / Spring Cloud 官方兼容表选） -->
+<dependency>
+    <groupId>com.alibaba.cloud</groupId>
+    <artifactId>spring-cloud-starter-alibaba-nacos-config</artifactId>
+</dependency>
+<!-- token 表 database 模式：驱动由应用自带（SDK 不引入驱动/连接池） -->
+<dependency>
+    <groupId>com.mysql</groupId>
+    <artifactId>mysql-connector-j</artifactId>
+    <scope>runtime</scope>
+</dependency>
+```
+
+多实例部署另需刷新锁（§8.6）：DB 锁表版无新增依赖；Redis 版加 `io.lettuce:lettuce-core`。
+
+**② Nacos 配置中心**：新建配置，dataId `shopee-demo.properties`、group `DEFAULT_GROUP`、格式 Properties：
+
+```properties
+# ---- 凭证（不要明文写死：Nacos 加密配置或 ${ENV} 占位符）----
+shopee.partner-id=2001
+shopee.api-partner-key=${SHOPEE_API_PARTNER_KEY}
+shopee.push-partner-key=${SHOPEE_PUSH_PARTNER_KEY}    # 可选：接收推送才需要（§14）；用 ${ENV} 时确保环境变量已设
+
+# ---- 网关与超时（网关按服务部署位置选，见第 5 章；不配默认 international）----
+shopee.host=china
+shopee.connect-timeout-ms=15000
+shopee.read-timeout-ms=30000
+
+# ---- token 持久化：database 模式（建表 SQL 见 §8.2；数据源由应用侧提供）----
+shopee.token-store.type=database
+# shopee.token-store.db.table=shopee_shop_token       # 默认值，可省略
+
+# ---- 店铺列表（至少一个，§3.2）----
+shopee.shops[0].name=sg-main-shop
+shopee.shops[0].shop-id=1001094
+shopee.shops[0].site=international
+# 初始 access-token / refresh-token 可不配：首次 OAuth 授权后 SDK 写回 token 表（§6）
+```
+
+**③ 应用侧 `application.yml`**（只放 Nacos 接入与数据源，不放 `shopee.*` 业务配置）：
+
+```yaml
+spring:
+  application:
+    name: shopee-demo
+  config:
+    import:
+      - nacos:shopee-demo.properties        # spring-cloud-alibaba 2021.0.x+；老 2.x 版本用 bootstrap.yml
+  cloud:
+    nacos:
+      config:
+        server-addr: 127.0.0.1:8848
+        # namespace: <namespace-id>          # dev/test/prod 用命名空间隔离（§16）
+  datasource:                               # token 表所在库（§8.2），SDK 直接复用
+    url: jdbc:mysql://127.0.0.1:3306/shopee?useSSL=false&serverTimezone=UTC
+    username: shopee
+    password: ${MYSQL_PASSWORD}
+```
+
+> 刷新生效的前提：含 key 的 dataId 必须在刷新范围内（`spring.config.import` 引入的
+> dataId 默认被监听）；否则 `Environment` 本身不会变，任何 listener 都救不了。
+
+**④ Java 三个类**
+
+`ShopeePropsBinder`：复用上文 ② 的那个（从 `Environment` 一次性收集 `shopee.*`），照抄进工程。
+
+```java
+@Configuration
+public class ShopeeConfig {
+
+    @Bean
+    public ShopeeClient shopeeClient(ConfigurableEnvironment env, DataSource dataSource) {
+        return ShopeeClientBuilder.fromProperties(ShopeePropsBinder.bind(env, "shopee"))
+                // token-store.type=database 时必传：复用 Spring 数据源（建表 SQL §8.2）
+                .dataSource(dataSource)
+                // 错误路径自愈兜底：error_partner_key_expired / error_sign 时自动
+                // 重读最新 key 并重试一次（每实例至多一次失败调用，§16.5）；
+                // provider 只在错误路径被调用，不是每请求
+                .apiPartnerKeyProvider(() -> env.getProperty("shopee.api-partner-key"))
+                .build();
+    }
+
+    // 接收推送（§14）才注册这个 bean；key 为空构造抛 IllegalArgumentException
+    @Bean
+    @ConditionalOnProperty(name = "shopee.push-partner-key")
+    public PushReceiver pushReceiver(ConfigurableEnvironment env) {
+        PushReceiver receiver = new PushReceiver(env.getProperty("shopee.push-partner-key"));
+        // 验签失败自愈：轮换后平台可能已用新 key 签名而本实例还持旧 key（§14.7）
+        receiver.setPushPartnerKeyProvider(() -> env.getProperty("shopee.push-partner-key"));
+        return receiver;
+    }
+}
+```
+
+```java
+/**
+ * Nacos 配置变更 → Spring Cloud 刷新 Environment 并发事件 → 把新 key 主动推给 SDK
+ * （秒级、零失败轮换，§16.5 ③）。在途请求保持旧签名，后续请求用新 key。
+ * 两类事件都监听（不同 spring-cloud-alibaba 版本触发的不同）；重复触发无害：
+ * 同 key 更新是幂等的，PushReceiver 轮换到同 key 会保留既有宽限窗口。
+ */
+@Component
+public class ShopeeKeyRefresher {
+
+    private final ShopeeClient client;
+    private final ObjectProvider<PushReceiver> pushReceiver;
+    private final Environment env;
+
+    public ShopeeKeyRefresher(ShopeeClient client, ObjectProvider<PushReceiver> pushReceiver,
+            Environment env) {
+        this.client = client;
+        this.pushReceiver = pushReceiver;
+        this.env = env;
+    }
+
+    @EventListener({RefreshEvent.class, EnvironmentChangeEvent.class})
+    public void onConfigRefresh(Object event) {
+        String api = env.getProperty("shopee.api-partner-key");
+        if (api != null && !api.isEmpty()) {
+            client.updateApiPartnerKey(api);          // null/空抛 IllegalArgumentException，必须判空
+        }
+        PushReceiver receiver = pushReceiver.getIfAvailable();
+        if (receiver != null) {
+            String push = env.getProperty("shopee.push-partner-key");
+            if (push != null && !push.isEmpty()) {
+                receiver.updatePushPartnerKey(push);  // 默认保留 24h 旧 key 宽限窗口（§14.7）
+            }
+        }
+    }
+}
+```
+
+> import：`org.springframework.cloud.context.environment.RefreshEvent` /
+> `EnvironmentChangeEvent`、`org.springframework.context.event.EventListener`、
+> `org.springframework.beans.factory.ObjectProvider`。
+>
+> **不要给 `ShopeeClient` bean 加 `@RefreshScope`**——重建 client 代价大（重连 token
+> store、重建 registry），且持有旧引用的 bean 看不到新实例；SDK 的设计是热替换而非重建。
+
+**⑤ 使用：OAuth 授权 + 业务调用**
+
+```java
+@RestController
+@RequestMapping("/shopee")
+public class ShopeeController {
+
+    private final ShopeeClient client;
+
+    public ShopeeController(ShopeeClient client) {
+        this.client = client;
+    }
+
+    // 1) 生成授权链接，发给店铺负责人打开（§6）
+    @GetMapping("/auth-url")
+    public String authUrl() {
+        return client.auth().buildShopAuthUrl("https://你的域名/shopee/callback");
+    }
+
+    // 2) Shopee 回调：code 换 token 对并写 token 表（§6 第 3/4 步）
+    @GetMapping("/callback")
+    public String callback(@RequestParam String code, @RequestParam("shop_id") long shopId) {
+        TokenResult t = client.auth().exchangeShopToken(code, shopId).requireSuccess();
+        client.registry().updateTokens(shopId, t.getAccessToken(), t.getRefreshToken());
+        return "ok";
+    }
+
+    // 3) 业务调用（§7）；多店铺换个店名即可
+    @GetMapping("/orders")
+    public List<String> recentOrders() {
+        long now = System.currentTimeMillis() / 1000;
+        GetOrderListRequest req = GetOrderListRequest.builder()
+                .timeRangeField(TimeRangeField.CREATE_TIME)
+                .timeFrom(now - 3600).timeTo(now)
+                .pageSize(50)
+                .build();
+        ShopeeApiResponse<GetOrderListResult> resp =
+                new ShopeeOrderApi(client).getOrderList(req, "sg-main-shop");
+        if (!resp.isSuccess()) {
+            throw new IllegalStateException(resp.getError() + ": " + resp.getMessage());
+        }
+        List<String> sns = new ArrayList<>();
+        resp.getData().getOrderList().forEach(o -> sns.add(o.getOrderSn()));
+        return sns;
+    }
+}
+```
+
+**⑥ 多实例部署**（生产形态，§16.5）：
+
+- 全部实例监听同一个 Nacos dataId：换 key 后各实例的 `ShopeeKeyRefresher` 先后切换
+  （秒级、零失败）；漏切的实例在下次 `error_partner_key_expired` / `error_sign`（或推送
+  验签失败）时自愈，平台 3 次重试兜底。
+- token 表共享同一个库；**必须开刷新分布式锁**（§8.6：refresh_token 一次性，并发刷新
+  同一店铺后完成者必败）——在 ④ 的 `shopeeClient` 里加一行：
+
+```java
+// holderId 用主机名 / Pod 名等实例唯一标识；锁表 DDL 见 §8.6
+.refreshCoordinator(new DatabaseTokenRefreshCoordinator(dataSource, instanceId))
+// 或 Redis 版（多实例不要把 Redis 当 token 主存储，§16.4/§16.5）：
+// .refreshCoordinator(new RedisTokenRefreshCoordinator(commands, instanceId))
+```
+
+### 10.2 token-store 模式变体（redis / 内存）
+
+> §10.1 用的是 `database` 模式（多实例权威选择）。builder 按 `shopee.token-store.type`
+> 自动装配 store（ShopeeClientBuilder L619-640）；另外两种模式**只是配置和依赖不同，
+> Java 接线（listener / provider / 自愈）与 §10.1 完全一样**。存储选型理由见 §16.2/§16.4。
+
+**装配规则速查**
+
+| `shopee.token-store.*` 配置 | builder 行为 |
+|---|---|
+| 不配置 | 无 store：token 只来自配置 + 内存，**重启即丢** |
+| `type=database` | `DatabaseTokenStore`；**必须同时调 `.dataSource(...)`**，否则 build 抛 `config_parse_error` |
+| `type=redis` | `RedisTokenStore.create(spec)`；classpath 需 `io.lettuce:lettuce-core`，否则 build 报错提示补依赖；**build 时即建连**，Redis 不可达则启动失败 |
+| 其它值 | `config_parse_error`（expected database / redis） |
+
+**① redis 模式（单实例、重启不丢）**
+
+Nacos 配置里把 §10.1 ② 的 token 持久化段换成（此模式不需要 DataSource）：
+
+```properties
+# ---- token 持久化：redis 模式 ----
+shopee.token-store.type=redis
+shopee.token-store.redis.host=127.0.0.1                 # 默认 127.0.0.1
+shopee.token-store.redis.port=6379                      # 默认 6379
+# shopee.token-store.redis.password=${REDIS_PASSWORD}   # Redis 有密码时必填
+# shopee.token-store.redis.database=0                   # 默认 0
+# shopee.token-store.redis.timeout-ms=2000              # 默认 2000
+# shopee.token-store.redis.key-prefix=shopee:token:     # 默认前缀
+```
+
+Maven 补 lettuce（SDK 的可选依赖；工程已有 `spring-boot-starter-data-redis` 时版本
+由 Spring Boot 管理，可不写 version）：
+
+```xml
+<dependency>
+    <groupId>io.lettuce</groupId>
+    <artifactId>lettuce-core</artifactId>
+    <version>6.9.0.RELEASE</version>   <!-- 与 SDK 可选依赖一致 -->
+</dependency>
+```
+
+Java 唯一改动：去掉 `.dataSource(dataSource)`（及方法入参），其余与 §10.1 ④ 相同：
+
+```java
+@Bean
+public ShopeeClient shopeeClient(ConfigurableEnvironment env) {
+    return ShopeeClientBuilder.fromProperties(ShopeePropsBinder.bind(env, "shopee"))
+            // redis 模式没有 .dataSource(...)；builder 读 redis.* 配置自动装配，build 时即建连
+            .apiPartnerKeyProvider(() -> env.getProperty("shopee.api-partner-key"))
+            .build();
+}
+```
+
+> 进阶：工程已有 Spring 管理的 Lettuce 连接、想复用时，可自建 store 走 `.tokenStore(...)`
+> 入口（显式 store 优先于配置驱动装配）：`.tokenStore(RedisTokenStore.of(connection, "shopee:token:"))`。
+
+适用场景与风险（详见 §16.2/§16.4）：
+
+- **适用**：单实例部署、需要 token 重启不丢、手头没有 MySQL。
+- **风险**：Redis 重启 / key 被逐出 / 主从异步复制丢数据 = **全部店铺重新授权**。
+  多实例场景不要把 Redis 当唯一权威存储；生产多实例用 database + 刷新锁（§10.1 ⑥），
+  Redis 也可只当刷新锁（`RedisTokenRefreshCoordinator`）。
+
+**② 内存模式（最简，仅本地调试）**
+
+完全不配 `shopee.token-store.*`；Java 同 ①（无 `.dataSource(...)`），无新增依赖：
+
+```properties
+# （不配 token-store = 内存模式；token 只存内存，重启即丢）
+```
+
+- OAuth 写回 / 自动刷新后**不落盘，重启全部店铺重新授权**（§6）。
+- 只适合本地开发和演示；任何"允许重启但不允许重新授权"的环境选 ① 或 database。
+
+**③ database + Redis 刷新锁（多实例生产形态）**
+
+见 §10.1 ⑥：`DatabaseTokenStore` 主存储 + `.refreshCoordinator(...)`（DB 锁表版或 Redis 版）。
 
 ---
 
@@ -1099,14 +1424,14 @@ public class ShopeeXxxApi {
 | **沙箱环境**             | `host("sandbox")` / `sandbox-china` 用沙箱凭证联调                                                                  |
 | **签名黄金向量**           | 参照 `ShopeeSignerTest`：固定输入断言 HMAC-SHA256 输出，保证签名实现不漂移                                                        |
 
-SDK 当前 119 个测试类 / 482 个用例（签名、DTO 校验、JSON 映射、URL、registry、
-properties 解析、H2 store、mock Lettuce store、客户端端到端、构建器、
-Order 模块 19 个请求 DTO 单测 + 23 个接口端到端用例，
-Product 模块 65 个接口端到端 + 54 个 DTO 单测，
-Shop 模块 9 个接口端到端 + 5 个 DTO 单测，
-Voucher 模块 6 个接口端到端 + 6 个 DTO 单测，
-Chat 模块 18 个接口端到端 + 9 个 DTO 单测），
-`mvn test` 全量回归约 15 秒。
+SDK 当前 **151 个测试类共 1142 个用例（全绿，`mvn test`）**：签名黄金向量
+（含推送签名）、DTO 校验与 JSON 映射、properties/YAML 解析（relaxed binding、
+两种索引写法、前缀、占位符）、ShopRegistry、database store H2 端到端、
+redis store（mock Lettuce，含自定义 codec）、多实例刷新锁（H2 锁表 / Redis SET NX）
+与 token 自愈合、token 保存失败退避重试、客户端执行链路与构建器校验
+（含 API/push key 轮换与 provider 自愈）、31 个业务模块门面端到端
+（本地 mock HTTP server）、推送接收端 35 topic 路由/解析/双 key 宽限期。
+核心测试类清单见 feature-overview.md「测试」节。
 
 ---
 
@@ -1145,8 +1470,10 @@ Shopee 金额是字符串（`"35.00"`），DTO 用 `String` 接收，展示层�
 `ShopeeApiResponse.getRawBody()`。
 
 **Q10：能关掉自动刷新吗？**
-`shopee.auto-refresh-tokens=false` 或 `ShopeeClientBuilder.autoRefreshTokens(false)`；
-关闭后 `common.error_auth` 会原样返回给业务，由你处理。
+`shopee.auto-refresh-tokens=false` 或 `ShopeeClientBuilder.autoRefreshTokens(false)`。
+关的只是「SDK 调 `/auth/access_token/get` 刷新并写回」；`common.error_auth` 时**从 store 重载
+更新 token 对并重试一次**的自愈不受影响（§8.5）——适合你自己管刷新（外部任务刷新后写 store，
+本实例自动捡起）。store 里也没有更新 token 时，错误才原样返回给业务。
 
 **Q11：`addShop` 和 `registry(...)` 能一起用吗？**
 不能，混用 `build()` 直接抛 `IllegalArgumentException`（二选一）。
@@ -1154,6 +1481,13 @@ Shopee 金额是字符串（`"35.00"`），DTO 用 `String` 接收，展示层�
 **Q12：配置前缀必须是 `shopee` 吗？**
 不是。`fromXxx(props, "myapp.shopee")` 可整体换前缀；relaxed binding 让
 `partner-id`/`partnerId`/`partner_id` 等价。
+
+**Q13：解析报 `config_parse_error: ...'partner-key' has been renamed...`？**
+旧配置键 `shopee.partner-key` 已改名 `shopee.api-partner-key`（2025-02 起 Open API
+与 Push Mechanism 密钥分离），把键名改掉即可；代码侧
+`ShopRegistry.Builder.partnerKey(...)` / `ShopRegistry.partnerKey()` 也已改名
+`apiPartnerKey(...)`。推送验签 key 是另一个新的可选键
+`shopee.push-partner-key`（接收推送才需要，§14）。
 
 ---
 
@@ -1183,8 +1517,11 @@ Shopee 会把业务变化（订单状态、包裹、售后、Webchat 消息、�
 ### 14.2 接回调端点（约 5 行）
 
 ```java
-// 一次构建，全应用共用（无状态、线程安全）
-PushReceiver receiver = new PushReceiver(partnerKey); // app 的 partner key，与出站 API 签名同一个
+// 一次构建，全应用共用（线程安全；支持运行期轮换 key，§14.7）
+// push key 与出站 API key 独立（2025-02 起 Console > Push Mechanism > Set Push 有独立
+// Live Push Partner Key；2025-02 前启用 Live Push 的应用，push key = 原 API key，直到重置）
+String pushPartnerKey = ShopeeProperties.parse(props).pushPartnerKey(); // shopee.push-partner-key
+PushReceiver receiver = new PushReceiver(pushPartnerKey);
 
 @PostMapping("/shopee/push/callback")
 public void onPush(HttpServletRequest req) throws IOException {
@@ -1210,14 +1547,73 @@ public void onPush(HttpServletRequest req) throws IOException {
 ```
 
 验签公式（`PushVerifier`）：`Authorization` 头 =
-`HMAC-SHA256(key = partnerKey, data = callbackUrl + "|" + rawBody)` 的小写 hex；
+`HMAC-SHA256(key = pushPartnerKey, data = callbackUrl + "|" + rawBody)` 的小写 hex；
 比较用 `MessageDigest.isEqual`（**常量时间**，防时序侧信道）。
 
-本地调试：`PushVerifier.sign(url, body, partnerKey)` 自己算合法签名，
+本地调试：`PushVerifier.sign(url, body, pushPartnerKey)` 自己算合法签名，
 用 `curl -H "Authorization: <sign>" --data @body.json <url>` 打端点即可
 （`docs/api-docs/push/` 有各 topic 的 payload 样例可当 body）。
 
 ### 14.3 事件分发（PushEvent → 业务）
+
+**信封 vs payload：为什么 payload DTO 里没有 shop_id / code / timestamp**
+
+Shopee 推送的是**通用信封**，topic 专属业务数据挂在 `data` 下（以 webchat，
+code=10 为例；完整官方样例见 `docs/api-docs/push/webchat_push.json` 快照）：
+
+```json
+{
+  "data": { "type": "message", "region": "ID", "content": { "message_id": "2302...", "shop_id": 165103149 } },
+  "shop_id": 947042923,
+  "code": 10,
+  "timestamp": 1726044722
+}
+```
+
+SDK 把信封映射为**两层**，`PushReceiver.handle()` 负责拆封：
+
+| 层 | 类 | 承载内容 |
+|----|----|----------|
+| 信封层 | `PushEvent<T>` | `code` / `shopId` / `partnerId` / `timestamp` / `rawBody` / `topic`（路由结果） |
+| payload 层 | `payload/` 下 35 个 DTO（如 `WebchatPushData`） | **只映射 `data` 节点**，不重复信封字段 |
+
+拆封流程（各步失败 → rejected 原因见 §14.4）：
+
+1. 验签通过 → 解析整个 body（非 JSON 对象 `malformed_json`；缺 `code` /
+   `code` 非整数 `missing_code` / `invalid_code`）；
+2. 读 `code` → `PushTopic.fromCode(code)` 路由到 topic（10 → `WEBCHAT`；
+   未知 code → `unknown_topic_code=<code>`）；
+3. 取 `data` 节点 → `convertValue(dataNode, topic.getDataClass())` 转强类型
+   DTO（结构不匹配 → `parse_error`）；
+4. 信封的 `shop_id` / `partner_id` / `timestamp` 填入 `PushEvent`，
+   包成 `PushResult.accepted` 返回。
+
+为什么不让每个 DTO 重复 shop_id / code / timestamp：
+
+- 信封字段是 **35 个 topic 共用**的，集中在 `PushEvent` 一处；若每个 DTO
+  重复三个字段就是 35 份拷贝；
+- `code` 用于**路由**、`shop_id` 用于定位接收店铺，都是接收器职责，且已在
+  接收端统一校验；业务 payload 无需关心；
+- **语义不同**：webchat 的 `data` 里也有 `shop_id`（`content.shop_id` /
+  `to_shop_id` / `from_shop_id`），但那是**消息内容里**的店铺（消息从哪个店
+  发到哪个店），与信封 `shop_id`（这条推送投递给哪个店）不是一回事——合并
+  进同一个类反而混淆。
+
+调用方两层都能拿到（`PushResult` 便捷访问器，rejected 时均为 null）：
+
+```java
+PushResult<WebchatPushData> r = receiver.handle(url, body, auth);
+WebchatPushData data = r.getData();          // data 节点，强类型
+Long shopId          = r.getShopId();        // 信封 shop_id
+Long ts              = r.getTimestamp();     // 信封 timestamp
+PushTopic topic      = r.getTopic();         // 路由结果
+Integer code         = r.getEvent().getCode();// 信封 code 原值
+```
+
+想要「完整信封 + 强类型 data」的单一对象，用 `PushEvent<WebchatPushData>`
+（即 `r.getEvent()`）。
+
+**分发给业务**
 
 `PushEvent<T>` 字段：`topic`（`PushTopic` 枚举）/ `data`（强类型 payload，
 `api/push/inbound/payload/` 下 35 个 DTO）/ `code`（信封原值）/
@@ -1238,8 +1634,7 @@ private void onPushEvent(PushEvent<?> event) {
 }
 ```
 
-`PushResult` 上有便捷访问器 `getTopic()` / `getData()` / `getShopId()` /
-`getPartnerId()` / `getTimestamp()`（rejected 时均为 null）。
+便捷访问器与两层取法见上文「信封 vs payload」一节。
 
 ### 14.4 拒绝原因（rejected → 记日志 + 告警）
 
@@ -1272,16 +1667,53 @@ private void onPushEvent(PushEvent<?> event) {
 - **先回 200 再干活**：同步做重活超过 3s → 触发重试 → 业务重复
 - **幂等**：按业务键去重（同一事件 4 次内到达合法）
 - **不要把推送当状态源**：回查对应查询 API 才是最终一致
-- **partnerKey 必须与出站一致**：推送签名用的是 app 的 partner key；
-  配错 → 所有推送 `invalid_signature`
+- **push key 与出站 API key 独立**（2025-02 起）：验签 key 是 `shopee.push-partner-key`
+  （Console > Push Mechanism > Set Push）；2025-02 前启用 Live Push 的应用，push key =
+  原 API key，直到重置 push key；配错 → 所有推送 `invalid_signature`（轮换见 §14.7）
 - **一个端点服务所有店铺**：`shop_id` 在信封里，无需按店开端点
   （店铺授权/取消类推送是 `partner_id`，无 `shop_id`）
 
+### 14.7 push key 轮换（宽限期双 key，平台强制）
+
+**平台事实**（[公告 1089](https://open.shopee.com/announcements/1089)，2025-02）：推送机制有
+独立的 Live Push Partner Key（Console > Push Mechanism > Set Push）；2025-02 前启用 Live Push
+的应用，push key = 原 API key；重置 API key 不影响 push key。重置 push key 时可选生效时间：
+**生效时间后新推送用新 key 签名，历史未送达的推送仍用旧 key 签名**——因此平台要求重置后
+**至少 1 天新旧两个 key 都能验签通过**。
+
+SDK 把这个要求实现为「当前 key + 宽限期 key」双 key 验签（`PushReceiver`）：
+
+```
+① Console 重置 push key（选生效时间，如 +1 天）
+② 新 key 写入权威来源（Nacos / DB，与 api-partner-key 同一选型逻辑，§16.3）
+③ 应用侧感知后调 receiver.updatePushPartnerKey(newKey)：
+   - Nacos listener 式：直接调用，旧 key 默认保留 24h
+   - 轮询 / 自愈式：receiver.setPushPartnerKeyProvider(...)，验签失败时自动 reload 一次
+④ 宽限期内：新 key（current）+ 旧 key（grace）都能验签；到期旧 key 自动失效
+   （默认 24h；可 updatePushPartnerKey(newKey, Duration) 覆盖，如 Duration.ofDays(2)）
+⑤ 业务确认收敛后可 clearGracePushPartnerKey() 提前收紧（可选）
+```
+
+要点：
+
+- **默认宽限 24h**（`PushReceiver.DEFAULT_GRACE_PERIOD`），正好满足平台「≥1 天」下限；
+  未送达推送较多的业务可调大
+- **宽限期与平台生效时间对齐**：若 Console 生效时间选了未来时刻（如 +1 天），应用默认
+  24h 宽限（从 `updatePushPartnerKey` 调用时刻起算）可能在平台旧 key 重试结束
+  （最晚生效时间 +3h）之前就到期——此时用 `updatePushPartnerKey(newKey, Duration.ofDays(2))`
+  调大宽限；或生效时间选立即（平台 ≥1 天双 key 要求不变，默认 24h 宽限正好覆盖）
+- **自愈**：重置后应用还没拿到新 key（listener 断 / 配置错）时，新 key 签名的推送会验签
+  失败 → 配了 `PushPartnerKeyProvider` 则 SDK 自动 reload 一次再验；平台 3 次重试
+  （300s/1800s/10800s，§14.1）兜底，实例在重试窗口内恢复即不丢推送
+- **验签失败 ≠ 盲目 reload**：当前 + 宽限 key 都失败、且 provider 返回的还是同一个 key →
+  直接 `invalid_signature`（安全事件，记日志告警，§14.4）
+- 旧访问器 `getPartnerKey()` 已改名 `getPushPartnerKey()`（key 语义现在分开了）
+
 ---
 
-## 15. 扩展口子一览（共19个）
+## 15. 扩展口子一览（共21个）
 
-SDK 共开放 19 个自定义口子。**完整清单（含源码位置）的唯一事实源是
+SDK 共开放 21 个自定义口子。**完整清单（含源码位置）的唯一事实源是
 [feature-overview.md](feature-overview.md) 第 7 章**；本节是速查索引，
 每个口子在本手册都有具体示例。
 
@@ -1294,8 +1726,10 @@ SDK 共开放 19 个自定义口子。**完整清单（含源码位置）的唯�
 - 预构建店铺集合（`registry`，§4.4 形态③）
 - 时钟注入（`clock`，§12）
 - 低层调任意 v2 端点（`ShopeeApiRequest` + `execute`/`executeRaw`，§7.4）
-- 手动接管刷新（`autoRefreshTokens(false)` + `auth()`，§6）
+- 手动接管刷新（`autoRefreshTokens(false)` + `auth()`，§6；error_auth 的 store 重载自愈仍生效，§8.5）
 - 多实例刷新锁（`refreshCoordinator` + 内置 DB/Redis 实现，§8.6）
+- API key 轮换来源（`apiPartnerKeyProvider`，§16.3）
+- push key 轮换来源（`PushPartnerKeyProvider` + 宽限双 key，§14.7）
 
 **参数级（传值调行为）**：
 - 配置来源与前缀（7 入口 × `prefix`，§3、§4）
@@ -1310,3 +1744,155 @@ SDK 共开放 19 个自定义口子。**完整清单（含源码位置）的唯�
 
 **故意不开放的边界**：
 - HTTP 客户端（`HttpURLConnection` 写死）、JSON 约定（snake_case / 忽略未知字段 / 空值不发送）、签名算法（v2 规范）、错误模型与枚举值。
+
+---
+
+## 16. 配置存储位置推荐（Nacos / Redis / 数据库）
+
+Shopee 相关配置并不都是"应用配置"。按**性质**分三类放，放错会出事故：
+token 丢了要全店重新授权，partner key 丢了整个应用所有 API 全灭。
+完整的 Spring Boot + Nacos 接入示例（含 key 热替换 / 自愈接线）见 §10.1，
+token-store 各模式变体（redis / 内存）见 §10.2。
+
+### 16.1 按性质三分
+
+| 性质 | 特征 | 归属 |
+|---|---|---|
+| **配置（Config）** | 低频变更、启动读取、与环境绑定、需要灰度/审计/版本 | **Nacos**（没有则本地文件 + env） |
+| **密钥（Secret）** | 敏感、定期轮换、运行期只读 | **Nacos 加密配置**（唯一权威来源） |
+| **状态（State）** | 运行期高频读写、SDK 自动写回、丢失要出事故 | **数据库**（首选）/ Redis（协同类） |
+
+两条红线（为什么不能混）：
+
+- **token 不进 Nacos**：token 是状态不是配置——SDK 每 4 小时写回一次（§8.5），
+  N 个店铺就是 N 倍 churn；配置中心的版本/推送/监听语义全是无意义事件，
+  且它没有为高频写设计。
+- **partner key 不长期存 Redis**：Redis 易失（无 AOF/RDB 时重启即丢、无审计无版本）。
+  丢 token 还能靠刷新/重新授权补救（§6/§8），**丢 partner key 是整个应用所有 API
+  全灭**——密钥的持久性要求比 token 更高，不是更低。
+
+### 16.2 逐项放置表
+
+| 配置项 | 性质 | 归属 | 说明 |
+|---|---|---|---|
+| `shopee.partner-id` | 配置（静态） | Nacos | 重建应用才变 |
+| `shopee.host` / 按店 `site` | 配置（环境相关） | Nacos | namespace/group 隔离 dev/test/prod（§5） |
+| `connect-timeout-ms` / `read-timeout-ms` / `auto-refresh-tokens` / proxy / `ignore-ssl-check` | 配置 | Nacos（或本地文件） | 纯应用参数（§3.1、§4.4） |
+| **`shopee.api-partner-key`** | **密钥 + 定期轮换** | **Nacos 加密配置** 或 **数据库**（二选一做唯一权威来源，见 §16.3） | 180 天有效期、Console 人工重置（运营时序见 §16.5） |
+| **`shopee.push-partner-key`** | **密钥 + 定期轮换** | **与 api-partner-key 同一权威来源**（Nacos 或 DB，§16.3） | 推送机制独立 key（2025-02 起）；重置后 ≥1 天双 key 验签（§14.7） |
+| 推送回调 URL | 配置 | Nacos | 随部署域名变（§14） |
+| `shopee.shops[N].name/shop-id/site` | 配置/状态混合 | 少而固定 → Nacos；**动态接入 → DB** | 见 §16.6「店铺名单」 |
+| **`access-token` / `refresh-token`** | **状态（SDK 自动写回）** | **数据库（首选，§8.2）** | 丢失 = 店铺重新授权，代价最高；Redis 模式（§8.3）须开 AOF |
+| token 刷新分布式锁 | 协同状态 | **Redis**（§8.6）或 DB 锁表 | 仅多实例需要 |
+| `shopee.token-store.type` / `db.*` / `redis.*` | 配置 | Nacos | SDK 已支持 properties 解析（§3.3） |
+
+### 16.3 api-partner-key 权威来源选型：Nacos vs 数据库
+
+`ApiPartnerKeyProvider`（已实现）是来源无关的：Nacos 加密配置
+和数据库都是正当的权威来源。真实差异只有一条——**变更通知**，其余维度两者打平
+或 DB 反而更强：
+
+| 维度 | Nacos 加密配置 | 数据库 |
+|---|---|---|
+| **变更通知（唯一实质差异）** | listener 推送，秒级 → **零失败轮换** | 无推送：① 过期错误自愈（每实例至多一次失败调用 + 重试即成功），或 ② 应用侧定时任务轮询 `reloadApiPartnerKey()`（如每 5 分钟）压缩窗口 |
+| 读取频率 | 仅错误路径读，极低 | 同样极低——DB 读延迟无所谓（不同于 token 的每请求读写） |
+| 审计 / 版本 | Nacos 控制台历史（保留期有限） | **完全自主**：version / updated_by / updated_at / 历史行，SQL 可查可留档 |
+| 权限控制 | Nacos 命名空间/配置权限 | DB 账号权限；任何有 SELECT 权限者都能读，需应用侧加密（主密钥走 env/KMS）才更安全 |
+| 管理界面 | 自带（Nacos 控制台） | 要自建，或复用已有配置管理系统 |
+| 组件成本 | 需要引入 Nacos | **若 token 表本来就在 MySQL（§8.2 生产必配），零新增组件** |
+| 故障耦合 | Nacos 挂 → 读不到新 key（内存旧 key 照常，happy path 不受影响） | DB 挂 → 同理；且应用本就依赖该 DB 存 token，耦合是既有的 |
+
+**按场景选**：
+
+- **没有 Nacos、且 MySQL 迟早要有**（token 表生产必配，§8.2）→ **DB 是更务实的选择**：
+  零新增组件；轮换流程 = Console 重置（设宽限）→ 新 key 写入表 → 各实例第一次过期
+  错误时自愈（或轮询任务提前拉到，§16.5）。
+- **Nacos 已在技术栈** → 仍推荐 Nacos 加密配置：listener 推送可做到零失败轮换，
+  「配置进配置中心」的运维心智也更统一。
+- **混合**：Nacos 做权威来源、DB 存审计镜像（每次轮换落一行历史），两全其美。
+
+**选 DB 的三个要点**：
+
+1. **权威来源必须只有一个**——要么 Nacos 要么 DB，另一边只能做镜像/审计，
+   否则会出现「provider 读到哪边算哪边」的分裂。
+2. **provider 仍然只在错误路径读**——不做每请求查询、不需要缓存层；
+   轮询是应用侧可选任务，不是 SDK 职责。
+3. **审计历史只存旧 key 的指纹/哈希，不存明文**——宽限期内的旧 key 还算有效凭证，
+   但轮换完成、宽限结束后旧 key 明文没有保留价值，落库只会扩大密钥暴露面。
+
+```sql
+CREATE TABLE shopee_api_partner_key (
+    partner_id  BIGINT PRIMARY KEY,
+    active_key  VARCHAR(256) NOT NULL,   -- 当前生效 key（建议应用侧加密后存储）
+    version     INT NOT NULL,
+    updated_by  VARCHAR(64),
+    updated_at  TIMESTAMP NOT NULL
+);
+-- 可选审计表：shopee_api_partner_key_history(version, key_fingerprint, rotated_by, rotated_at)
+-- 只存指纹（如 SHA-256 前 16 位），用于核对「哪个实例收敛到了哪一版」
+```
+
+> key 与 token 放**同一个 DB 实例**没有冲突——两张表、两种访问模式（key 表人写机读、
+> 极低频；token 表 SDK 高频写回），互不干扰。
+>
+> push key（`shopee.push-partner-key`）复用同一套选型：权威来源唯一（Nacos 或 DB），
+> 应用侧 listener 把新值推给 `PushReceiver`（或 `PushPartnerKeyProvider` 自愈），
+> 见 §14.7；选 DB 时给 key 表加一行（或另建 `shopee_push_partner_key` 表）即可，
+> 访问模式与 API key 表相同。
+
+### 16.4 单机部署推荐
+
+| 存储 | 放什么 | 理由 |
+|---|---|---|
+| Nacos（没有则本地文件 + env） | 全部静态配置 + **api-partner-key / push-partner-key 权威来源**（Nacos 或数据库，§16.3） | 换 key 时经应用侧感知即时生效（listener → `updateApiPartnerKey` / `updatePushPartnerKey`；或 `reloadXxxKey()` 轮询；或错误路径自愈），无需重启（§16.5） |
+| **数据库**（单机 MySQL 即可） | **token 表（首选，§8.2）** | 持久性是第一位：Redis 默认配置重启丢 token → 全店重新授权，代价远大于多养一个 DB |
+| Redis | 可选，**不推荐做单机 token 唯一存储** | 除非确认 AOF=always/on 并接受运维复杂度；单机无刷新锁需求（§8.6） |
+
+### 16.5 多机部署推荐
+
+| 存储 | 放什么 | 理由 |
+|---|---|---|
+| **Nacos** | 静态配置 + （可选）**api-partner-key / push-partner-key 权威来源（必须全实例共享，§16.3）** | 唯一变更点；换 key 各实例 listener 即时感知 |
+| **数据库** | **token 表（首选，§8.2）+ 动态店铺名单 + （可选）api-partner-key / push-partner-key 权威来源（§16.3）** | 共享持久化、行级更新、可审计；多实例共享同一个库（§8.6）；key 表与 token 表互不干扰（§16.3） |
+| **Redis** | **刷新分布式锁（必需，§8.6）** | Shopee 的 refresh_token 一次性（§8.7）：两实例并发刷新同一店铺，后完成者拿着已失效的旧 refresh_token 必败；锁从源头消并发（SDK 另有自愈合兜底） |
+| —— | **多机不把 Redis 当 token 主存储** | 易失风险 + 多实例写并发语义不如 DB 行级干净 |
+
+**partner key 轮换运营时序**（平台事实：180 天有效期、过期不自动重置、重置后新 key
+立即生效、旧 key 可设最长 72h 宽限、重置不需要卖家重新授权——
+[公告 871](https://open.shopee.cn/announcements/871)、
+[公告 1180](https://open.shopee.com/announcements/1180)、
+[勘误 1307](https://open.shopee.com/announcements/1307)）：
+
+```
+① Console 重置 key（API key：旧 key 宽限期设 ≤72h；push key：选生效时间）
+   —— 平台在此刻才生成并展示新 key（通常仅展示一次，立即复制）
+② 新 key 立即写入权威来源（Nacos 或数据库，全实例可达）—— 新 key 只在重置后存在，
+   此步必须在 ① 之后
+③ 各实例切换新 key（Nacos listener → `updateApiPartnerKey` / `updatePushPartnerKey`，
+   秒级、无需重启；轮询 → `reloadApiPartnerKey()`；错误路径自愈兜底）
+④ ①→③ 的间隙由旧 key 覆盖（API 旧 key 宽限 / push 旧 key 验签）；漏更新的实例在
+   下一次 `error_partner_key_expired` / `error_sign`（API）或验签失败（push）时自愈，
+   平台 3 次重试兜底 → 观察全部收敛
+⑤ 窗口过后清理权威来源中的旧值
+```
+
+> 顺序关键：**重置之后才下发（②在①后）**——新 key 由 Console 在重置瞬间生成展示，
+> 无法提前写入权威来源；即便能提前拿到也不能提前切：应用在重置前切到平台尚不认识的
+> key，调用/验签会立即全灭。旧 key 宽限期正是「重置 → 下发 → 切换」这段间隙的缓冲。
+> 真正的 deadline 不是 180 天，而是**重置后宽限期结束时刻**；不设宽限（或设 0）
+> 时重置瞬间旧 key 调用立即全灭。
+
+> **key 轮换已支持运行期热替换**（无需重启）：API 侧 `ShopeeClient` 提供
+> `updateApiPartnerKey(newKey)`（listener 式）与 `reloadApiPartnerKey()`（轮询式）；
+> 配了 `ApiPartnerKeyProvider` 时，`error_partner_key_expired` / `error_sign` 会自动
+> 触发一次 reload + 重试（每实例至多一次失败调用）。推送侧 `PushReceiver` 提供
+> `updatePushPartnerKey` / `reloadPushPartnerKey` / `PushPartnerKeyProvider` 自愈，
+> 轮换后旧 key 在宽限期内继续可验签（默认 24h，平台要求 ≥1 天，§14.7）。
+
+### 16.6 两个补充
+
+- **店铺名单是状态**：新店铺经 `shop_authorization_push` 动态出现（§14），SDK 的
+  `ShopRegistry` 只是运行期内存视图（`updateTokens` 只更新 token）——动态接入场景
+  「管哪些店」的名单放 **DB**，启动时加载进 registry（§4.4 形态③）。
+- **密钥不进 git**：partner key 与店铺 token 的权威来源用 Nacos 加密配置 /
+  `${ENV}` 占位（§3.1）；填了真实值的 properties 不提交（安全建议见 README §四）。

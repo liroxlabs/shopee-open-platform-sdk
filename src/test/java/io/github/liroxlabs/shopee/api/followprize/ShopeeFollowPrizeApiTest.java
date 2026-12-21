@@ -129,7 +129,7 @@ class ShopeeFollowPrizeApiTest {
     private ShopeeFollowPrizeApi api() {
         ShopeeClient client = new ShopeeClientBuilder()
                 .partnerId(PARTNER_ID)
-                .partnerKey(PARTNER_KEY)
+                .apiPartnerKey(PARTNER_KEY)
                 .host(host)
                 .build();
         return new ShopeeFollowPrizeApi(client);
@@ -138,12 +138,12 @@ class ShopeeFollowPrizeApiTest {
     private ShopeeFollowPrizeApi registryApi() {
         ShopRegistry registry = ShopRegistry.builder()
                 .partnerId(PARTNER_ID)
-                .partnerKey(PARTNER_KEY)
+                .apiPartnerKey(PARTNER_KEY)
                 .shop(ShopConfig.of("main", host, SHOP_ID, SHOP_TOKEN))
                 .build();
         ShopeeClient client = new ShopeeClientBuilder()
                 .partnerId(PARTNER_ID)
-                .partnerKey(PARTNER_KEY)
+                .apiPartnerKey(PARTNER_KEY)
                 .host(host)
                 .registry(registry)
                 .build();

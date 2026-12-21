@@ -17,10 +17,14 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.Statement;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Properties;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicReference;
 
 import javax.sql.DataSource;
 
@@ -85,6 +89,10 @@ class ShopeeClientTest {
     private volatile int cannedStatus = 200;
     /** Makes the refresh endpoint answer with an error (multi-instance tests). */
     private volatile boolean refreshFails = false;
+    /** When non-null, responses come from this list in order (last one
+     *  repeats); used by the API-key rotation tests. */
+    private volatile List<String> scriptedBodies;
+    private final AtomicInteger scriptedIndex = new AtomicInteger();
 
     @BeforeEach
     void startServer() throws IOException {
@@ -101,7 +109,13 @@ class ShopeeClientTest {
 
     private void handleCanned(HttpExchange ex) throws IOException {
         CapturedRequest c = capture(ex);
-        byte[] resp = cannedBody.getBytes("UTF-8");
+        String bodyText = cannedBody;
+        List<String> script = scriptedBodies;
+        if (script != null && !script.isEmpty()) {
+            int idx = scriptedIndex.getAndIncrement();
+            bodyText = script.get(Math.min(idx, script.size() - 1));
+        }
+        byte[] resp = bodyText.getBytes("UTF-8");
         ex.getResponseHeaders().add("Content-Type", "application/json");
         ex.sendResponseHeaders(cannedStatus, resp.length == 0 ? -1 : resp.length);
         OutputStream os = ex.getResponseBody();
@@ -129,7 +143,7 @@ class ShopeeClientTest {
     private ShopeeClient newClient() {
         return new ShopeeClientBuilder()
                 .partnerId(PARTNER_ID)
-                .partnerKey(PARTNER_KEY)
+                .apiPartnerKey(PARTNER_KEY)
                 .host(host)
                 .build();
     }
@@ -277,12 +291,223 @@ class ShopeeClientTest {
         assertEquals(expected, q.get("sign"));
     }
 
+    // ------------------------------------------------------------------
+    // API partner key rotation
+    // ------------------------------------------------------------------
+
+    private static final String NEW_KEY =
+            "aabbccddeeff00112233445566778899aabbccddeeff00112233445566778899";
+
+    /** Official-style error sample: partner key expired (Console reset). */
+    private static final String KEY_EXPIRED_ERR =
+            "{\"error\":\"common.error_partner_key_expired\","
+                    + "\"message\":\"Your API partner key has expired, please reset the Live API "
+                    + "Partner Key in Console to get a new valid partner key to call open api.\","
+                    + "\"request_id\":\"a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6\"}";
+
+    /** Official-style error sample: wrong sign (rotated key, grace over). */
+    private static final String SIGN_ERR =
+            "{\"error\":\"common.error_sign\",\"message\":\"Wrong sign.\","
+                    + "\"request_id\":\"f6e5d4c3b2a19876543210fedcba987654\"}";
+
+    private ShopeeClient newClientWithProvider(final String providerKey) {
+        return newClientWithDynamicProvider(new ApiPartnerKeyProvider() {
+            @Override
+            public String currentApiPartnerKey() {
+                return providerKey;
+            }
+        });
+    }
+
+    private ShopeeClient newClientWithDynamicProvider(final ApiPartnerKeyProvider provider) {
+        return new ShopeeClientBuilder()
+                .partnerId(PARTNER_ID)
+                .apiPartnerKey(PARTNER_KEY)
+                .apiPartnerKeyProvider(provider)
+                .host(host)
+                .build();
+    }
+
+    @Test
+    void partnerKeyErrorTriggersProviderReloadAndOneRetry() {
+        scriptedBodies = Arrays.asList(KEY_EXPIRED_ERR, ORDER_LIST_OK);
+        ShopeeClient client = newClientWithProvider(NEW_KEY);
+
+        ShopeeApiResponse<GetOrderListResult> rsp =
+                new ShopeeOrderApi(client).getOrderList(validRequest(), SHOP_ID, SHOP_TOKEN);
+
+        assertTrue(rsp.isSuccess());
+        assertEquals(2, captured.size(), "exactly one retry after the key error");
+        assertEquals(NEW_KEY, client.signer().getApiPartnerKey());
+        // the retried request must be signed with the reloaded key
+        Map<String, String> q = splitQuery(URI.create(captured.get(1).pathAndQuery).getQuery());
+        String expectedSign = new ShopeeSigner(NEW_KEY).sign(ApiType.SHOP,
+                "/api/v2/order/get_order_list", PARTNER_ID,
+                Long.parseLong(q.get("timestamp")), SHOP_TOKEN, SHOP_ID);
+        assertEquals(expectedSign, q.get("sign"));
+    }
+
+    @Test
+    void signErrorAlsoTriggersProviderReload() {
+        scriptedBodies = Arrays.asList(SIGN_ERR, ORDER_LIST_OK);
+        ShopeeClient client = newClientWithProvider(NEW_KEY);
+
+        ShopeeApiResponse<GetOrderListResult> rsp =
+                new ShopeeOrderApi(client).getOrderList(validRequest(), SHOP_ID, SHOP_TOKEN);
+
+        assertTrue(rsp.isSuccess());
+        assertEquals(2, captured.size());
+        assertEquals(NEW_KEY, client.signer().getApiPartnerKey());
+    }
+
+    @Test
+    void keyErrorRetryHappensAtMostOnce() {
+        // success is queued third, but the call must not make a third attempt
+        scriptedBodies = Arrays.asList(KEY_EXPIRED_ERR, KEY_EXPIRED_ERR, ORDER_LIST_OK);
+        ShopeeClient client = newClientWithProvider(NEW_KEY);
+
+        ShopeeApiResponse<GetOrderListResult> rsp =
+                new ShopeeOrderApi(client).getOrderList(validRequest(), SHOP_ID, SHOP_TOKEN);
+
+        assertFalse(rsp.isSuccess());
+        assertEquals("common.error_partner_key_expired", rsp.getError());
+        assertEquals(2, captured.size());
+    }
+
+    @Test
+    void partnerKeyErrorWithUnchangedProviderKeyDoesNotRetry() {
+        scriptedBodies = Collections.singletonList(KEY_EXPIRED_ERR);
+        // provider hands back the same key -> retrying would be pointless
+        ShopeeClient client = newClientWithProvider(PARTNER_KEY);
+
+        ShopeeApiResponse<GetOrderListResult> rsp =
+                new ShopeeOrderApi(client).getOrderList(validRequest(), SHOP_ID, SHOP_TOKEN);
+
+        assertFalse(rsp.isSuccess());
+        assertEquals("common.error_partner_key_expired", rsp.getError());
+        assertEquals(1, captured.size());
+        assertEquals(PARTNER_KEY, client.signer().getApiPartnerKey());
+    }
+
+    @Test
+    void partnerKeyErrorWithoutProviderDoesNotRetry() {
+        scriptedBodies = Collections.singletonList(KEY_EXPIRED_ERR);
+        ShopeeClient client = newClient();
+
+        ShopeeApiResponse<GetOrderListResult> rsp =
+                new ShopeeOrderApi(client).getOrderList(validRequest(), SHOP_ID, SHOP_TOKEN);
+
+        assertFalse(rsp.isSuccess());
+        assertEquals(1, captured.size());
+    }
+
+    @Test
+    void providerFailureKeepsCurrentKeyAndDoesNotRetry() {
+        scriptedBodies = Collections.singletonList(KEY_EXPIRED_ERR);
+        ShopeeClient client = newClientWithDynamicProvider(new ApiPartnerKeyProvider() {
+            @Override
+            public String currentApiPartnerKey() {
+                throw new IllegalStateException("config source down");
+            }
+        });
+
+        ShopeeApiResponse<GetOrderListResult> rsp =
+                new ShopeeOrderApi(client).getOrderList(validRequest(), SHOP_ID, SHOP_TOKEN);
+
+        assertFalse(rsp.isSuccess());
+        assertEquals(1, captured.size());
+        assertEquals(PARTNER_KEY, client.signer().getApiPartnerKey());
+    }
+
+    @Test
+    void updateApiPartnerKeyChangesOutboundSignature() {
+        ShopeeClient client = newClient();
+        new ShopeeOrderApi(client).getOrderList(validRequest(), SHOP_ID, SHOP_TOKEN);
+
+        client.updateApiPartnerKey(NEW_KEY);
+        new ShopeeOrderApi(client).getOrderList(validRequest(), SHOP_ID, SHOP_TOKEN);
+
+        assertEquals(2, captured.size());
+        Map<String, String> q = splitQuery(URI.create(captured.get(1).pathAndQuery).getQuery());
+        String expectedSign = new ShopeeSigner(NEW_KEY).sign(ApiType.SHOP,
+                "/api/v2/order/get_order_list", PARTNER_ID,
+                Long.parseLong(q.get("timestamp")), SHOP_TOKEN, SHOP_ID);
+        assertEquals(expectedSign, q.get("sign"));
+    }
+
+    @Test
+    void updateApiPartnerKeyRejectsEmptyKey() {
+        ShopeeClient client = newClient();
+        assertThrows(IllegalArgumentException.class, () -> client.updateApiPartnerKey(null));
+        assertThrows(IllegalArgumentException.class, () -> client.updateApiPartnerKey(""));
+        assertEquals(PARTNER_KEY, client.signer().getApiPartnerKey());
+    }
+
+    @Test
+    void reloadApiPartnerKeyReflectsProviderChanges() {
+        final AtomicReference<String> source = new AtomicReference<String>(NEW_KEY);
+        ShopeeClient client = newClientWithDynamicProvider(new ApiPartnerKeyProvider() {
+            @Override
+            public String currentApiPartnerKey() {
+                return source.get();
+            }
+        });
+        assertEquals(PARTNER_KEY, client.signer().getApiPartnerKey());
+
+        assertTrue(client.reloadApiPartnerKey());
+        assertEquals(NEW_KEY, client.signer().getApiPartnerKey());
+
+        assertFalse(client.reloadApiPartnerKey(), "second reload with unchanged source is a no-op");
+
+        String thirdKey = "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20";
+        source.set(thirdKey);
+        assertTrue(client.reloadApiPartnerKey());
+        assertEquals(thirdKey, client.signer().getApiPartnerKey());
+    }
+
+    @Test
+    void reloadApiPartnerKeyWithoutProviderIsNoop() {
+        ShopeeClient client = newClient();
+        assertFalse(client.reloadApiPartnerKey());
+        assertEquals(PARTNER_KEY, client.signer().getApiPartnerKey());
+    }
+
+    @Test
+    void providerOnlyBuildPullsInitialKeyFromProvider() {
+        // no static key and no shops: the initial key comes from the provider
+        ShopeeClient client = new ShopeeClientBuilder()
+                .partnerId(PARTNER_ID)
+                .apiPartnerKeyProvider(new ApiPartnerKeyProvider() {
+                    @Override
+                    public String currentApiPartnerKey() {
+                        return NEW_KEY;
+                    }
+                })
+                .host(host)
+                .build();
+        assertEquals(NEW_KEY, client.signer().getApiPartnerKey());
+    }
+
+    @Test
+    void providerOnlyBuildWithEmptyProviderFails() {
+        ShopeeClientBuilder builder = new ShopeeClientBuilder()
+                .partnerId(PARTNER_ID)
+                .apiPartnerKeyProvider(new ApiPartnerKeyProvider() {
+                    @Override
+                    public String currentApiPartnerKey() {
+                        return null;
+                    }
+                })
+                .host(host);
+        assertThrows(IllegalArgumentException.class, builder::build);
+    }
+
     @Test
     void clientFromPropertiesEndToEnd() {
         // the shop's site is the mock server URL -> proves per-shop host override
         Properties p = new Properties();
         p.setProperty("shopee.partner-id", String.valueOf(PARTNER_ID));
-        p.setProperty("shopee.partner-key", PARTNER_KEY);
+        p.setProperty("shopee.api-partner-key", PARTNER_KEY);
         p.setProperty("shopee.host", host);
         p.setProperty("shopee.shops[0].name", "sg");
         p.setProperty("shopee.shops[0].shop-id", String.valueOf(SHOP_ID));
@@ -310,7 +535,7 @@ class ShopeeClientTest {
                 .fromClasspathProperties("application-test.properties")
                 .build();
 
-        assertEquals("classpath-key", client.registry().partnerKey());
+        assertEquals("classpath-key", client.registry().apiPartnerKey());
         assertEquals(80001L, client.partnerId());
         assertEquals(HostConstants.INTERNATIONAL, client.registry().require("cs-shop").getHost());
         assertEquals("t-cs", client.registry().target(555L).getAccessToken());
@@ -325,7 +550,7 @@ class ShopeeClientTest {
         // everything the properties file offers, set value-by-value in code
         ShopeeClient client = new ShopeeClientBuilder()
                 .partnerId(PARTNER_ID)
-                .partnerKey(PARTNER_KEY)
+                .apiPartnerKey(PARTNER_KEY)
                 .host(host)
                 .addShop("manual-shop", SHOP_ID, host, "t-cs", "r-cs")
                 .build();
@@ -357,7 +582,7 @@ class ShopeeClientTest {
 
         Properties p = new Properties();
         p.setProperty("shopee.partner-id", String.valueOf(PARTNER_ID));
-        p.setProperty("shopee.partner-key", PARTNER_KEY);
+        p.setProperty("shopee.api-partner-key", PARTNER_KEY);
         p.setProperty("shopee.host", host);
         p.setProperty("shopee.shops[0].name", "sg");
         p.setProperty("shopee.shops[0].shop-id", String.valueOf(SHOP_ID));
@@ -402,7 +627,7 @@ class ShopeeClientTest {
 
         ShopRegistry registry = ShopRegistry.builder()
                 .partnerId(PARTNER_ID)
-                .partnerKey(PARTNER_KEY)
+                .apiPartnerKey(PARTNER_KEY)
                 .shop(ShopConfig.of("sg", host, SHOP_ID, "stale-token", "old-refresh"))
                 .build();
         final long[] seenScope = {0L};
@@ -483,7 +708,7 @@ class ShopeeClientTest {
     private ShopeeClientBuilder storeBuilder(DataSource ds) {
         Properties p = new Properties();
         p.setProperty("shopee.partner-id", String.valueOf(PARTNER_ID));
-        p.setProperty("shopee.partner-key", PARTNER_KEY);
+        p.setProperty("shopee.api-partner-key", PARTNER_KEY);
         p.setProperty("shopee.host", host);
         p.setProperty("shopee.shops[0].name", "sg");
         p.setProperty("shopee.shops[0].shop-id", String.valueOf(SHOP_ID));
@@ -603,7 +828,7 @@ class ShopeeClientTest {
 
         ShopRegistry registry = ShopRegistry.builder()
                 .partnerId(PARTNER_ID)
-                .partnerKey(PARTNER_KEY)
+                .apiPartnerKey(PARTNER_KEY)
                 .shop(ShopConfig.of("sg", host, SHOP_ID, "stale-token", "old-refresh"))
                 .build();
         ShopeeClient client = new ShopeeClientBuilder()
@@ -631,6 +856,99 @@ class ShopeeClientTest {
         assertTrue(captured.get(1).pathAndQuery.startsWith("/api/v2/auth/access_token/get"));
         Map<String, String> q = splitQuery(URI.create(captured.get(2).pathAndQuery).getQuery());
         assertEquals("new-token", q.get("access_token"));
+    }
+
+    @Test
+    void storeReloadSelfHealWorksWithAutoRefreshDisabled() throws Exception {
+        // autoRefreshTokens=false must NOT disable the store-reload self-heal:
+        // memory stale + store healed -> reload, update memory, retry once,
+        // and the refresh endpoint is never called.
+        JdbcDataSource ds = emptyDbWithTokenTable("shopee_disabled_heal");
+        try (Connection c = ds.getConnection(); Statement st = c.createStatement()) {
+            st.execute("INSERT INTO shopee_shop_token VALUES (" + SHOP_ID
+                    + ", 'healed-token', 'healed-refresh')");
+        }
+        restartServer(this::handleSelfHealFlow);
+        refreshFails = true; // would fail if ever called - it must not be
+
+        ShopeeClient client = storeBuilder(ds).autoRefreshTokens(false).build();
+        makeMemoryStaleStoreHealed2(client, ds);
+
+        ShopeeApiResponse<GetOrderListResult> resp =
+                new ShopeeOrderApi(client).getOrderList(validRequest(), "sg");
+
+        assertTrue(resp.isSuccess());
+        // order(stale) -> order(healed, retry): the refresh endpoint was never hit
+        assertEquals(2, captured.size());
+        for (CapturedRequest c : captured) {
+            assertFalse(c.pathAndQuery.startsWith("/api/v2/auth/access_token/get"),
+                    "auto-refresh disabled: the refresh endpoint must not be called");
+        }
+        // the in-memory pair was updated from the store
+        assertEquals("healed-token", client.registry().target(SHOP_ID).getAccessToken());
+        assertEquals("healed-refresh", client.registry().target(SHOP_ID).getRefreshToken());
+    }
+
+    @Test
+    void storeReloadIsNoopWithAutoRefreshDisabledWhenStoreInSync() throws Exception {
+        // autoRefreshTokens=false + nobody refreshed (store == memory):
+        // nothing to heal with -> the auth error is returned as-is, no retry.
+        JdbcDataSource ds = emptyDbWithTokenTable("shopee_disabled_insync");
+        try (Connection c = ds.getConnection(); Statement st = c.createStatement()) {
+            st.execute("INSERT INTO shopee_shop_token VALUES (" + SHOP_ID
+                    + ", 'stale-token', 'old-refresh')");
+        }
+        restartServer(this::handleSelfHealFlow);
+        refreshFails = true;
+
+        ShopeeClient client = storeBuilder(ds).autoRefreshTokens(false).build();
+
+        ShopeeApiResponse<GetOrderListResult> resp =
+                new ShopeeOrderApi(client).getOrderList(validRequest(), "sg");
+
+        assertFalse(resp.isSuccess());
+        assertEquals("common.error_auth", resp.getError());
+        // order(stale) only: no retry, no refresh call
+        assertEquals(1, captured.size());
+    }
+
+    @Test
+    void storeReloadSelfHealWorksWithoutRefreshToken() throws Exception {
+        // autoRefreshTokens=true but the shop has no refresh token: capability
+        // A cannot run; capability B still heals from the store.
+        JdbcDataSource ds = emptyDbWithTokenTable("shopee_no_rt_heal");
+        restartServer(this::handleSelfHealFlow);
+        refreshFails = true;
+
+        Properties p = new Properties();
+        p.setProperty("shopee.partner-id", String.valueOf(PARTNER_ID));
+        p.setProperty("shopee.api-partner-key", PARTNER_KEY);
+        p.setProperty("shopee.host", host);
+        p.setProperty("shopee.shops[0].name", "sg");
+        p.setProperty("shopee.shops[0].shop-id", String.valueOf(SHOP_ID));
+        p.setProperty("shopee.shops[0].site", host);
+        p.setProperty("shopee.shops[0].access-token", "stale-token");
+        // no refresh-token: the refresh endpoint can never be called
+        p.setProperty("shopee.token-store.type", "database");
+        // build BEFORE seeding the store: the registry then keeps the config
+        // pair (stale, no refresh token) instead of loading a stored one
+        ShopeeClient client = ShopeeClientBuilder.fromProperties(p).dataSource(ds).build();
+        // another instance (or an external refresher) wrote a fresh pair meanwhile
+        try (Connection c = ds.getConnection(); Statement st = c.createStatement()) {
+            st.execute("INSERT INTO shopee_shop_token VALUES (" + SHOP_ID
+                    + ", 'healed-token', 'healed-refresh')");
+        }
+
+        ShopeeApiResponse<GetOrderListResult> resp =
+                new ShopeeOrderApi(client).getOrderList(validRequest(), "sg");
+
+        assertTrue(resp.isSuccess());
+        assertEquals(2, captured.size());
+        for (CapturedRequest c : captured) {
+            assertFalse(c.pathAndQuery.startsWith("/api/v2/auth/access_token/get"),
+                    "no refresh token: the refresh endpoint must not be called");
+        }
+        assertEquals("healed-token", client.registry().target(SHOP_ID).getAccessToken());
     }
 
     private void restartServer(HttpHandler handler) throws IOException {

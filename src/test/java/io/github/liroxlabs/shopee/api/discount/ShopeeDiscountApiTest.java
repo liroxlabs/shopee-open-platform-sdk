@@ -245,7 +245,7 @@ class ShopeeDiscountApiTest {
     private ShopeeClient newClient() {
         return new ShopeeClientBuilder()
                 .partnerId(PARTNER_ID)
-                .partnerKey(PARTNER_KEY)
+                .apiPartnerKey(PARTNER_KEY)
                 .host(host)
                 .build();
     }

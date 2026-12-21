@@ -45,4 +45,34 @@ public final class ApiConstants {
     // ------------------------------------------------------------------
     /** Returned when the access token is invalid or expired. */
     public static final String ERROR_AUTH = "common.error_auth";
+
+    /** Returned when the API partner key expired (180-day lifetime) or was
+     *  reset outside the old-key grace window. */
+    public static final String ERROR_PARTNER_KEY_EXPIRED = "common.error_partner_key_expired";
+
+    /** Returned when the request signature does not verify; also the platform
+     *  signal for a partner key that no longer matches (e.g. rotated key with
+     *  the grace window over). */
+    public static final String ERROR_SIGN = "common.error_sign";
+
+    /**
+     * True for envelope errors indicating the API partner key is no longer
+     * accepted - the ones {@code ShopeeClient} reacts to with a one-shot
+     * provider reload + retry. Both the {@code common.}-prefixed and the bare
+     * forms are matched (the platform lists these under "Common Error Codes").
+     * A false positive is harmless: when the provider hands back the same key,
+     * no retry is made.
+     *
+     * <p>Note: a plain timestamp expiry comes back as {@code error_param}, not
+     * one of these codes, so clock skew never triggers a reload.
+     */
+    public static boolean isPartnerKeyError(String error) {
+        if (error == null) {
+            return false;
+        }
+        return ERROR_PARTNER_KEY_EXPIRED.equalsIgnoreCase(error)
+                || "error_partner_key_expired".equalsIgnoreCase(error)
+                || ERROR_SIGN.equalsIgnoreCase(error)
+                || "error_sign".equalsIgnoreCase(error);
+    }
 }

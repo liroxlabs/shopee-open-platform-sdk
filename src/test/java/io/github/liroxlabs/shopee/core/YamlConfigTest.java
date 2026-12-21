@@ -57,7 +57,7 @@ class YamlConfigTest {
     void fromYamlParsesFullDocument() {
         String yaml = "shopee:\n"
                 + "  partner-id: 80001\n"
-                + "  partner-key: yaml-key\n"
+                + "  api-partner-key: yaml-key\n"
                 + "  host: china\n"
                 + "  shops:\n"
                 + "    - name: sg-shop\n"
@@ -88,7 +88,7 @@ class YamlConfigTest {
         Path tmp = Files.createTempFile("shopee-yaml", ".yml");
         Files.write(tmp, ("shopee:\n"
                 + "  partner-id: 80001\n"
-                + "  partner-key: e2e-key\n"
+                + "  api-partner-key: e2e-key\n"
                 + "  host: " + host + "\n"
                 + "  shops:\n"
                 + "    - name: yml-shop\n"

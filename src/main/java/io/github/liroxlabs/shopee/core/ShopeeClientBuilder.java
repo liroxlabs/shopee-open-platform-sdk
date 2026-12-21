@@ -46,10 +46,10 @@ import org.slf4j.LoggerFactory;
  *       {@code .yml}/{@code .yaml} (same {@code shopee} prefix keys in YAML
  *       syntax, requires the optional {@code org.yaml:snakeyaml} dependency -
  *       Spring Boot includes it).</li>
- *   <li>single-shop / explicit tokens: set {@code partnerId} + {@code partnerKey}
+ *   <li>single-shop / explicit tokens: set {@code partnerId} + {@code apiPartnerKey}
  *       (+ optional host) and pass the access token per call</li>
  *   <li>multi-shop hard-coded, value by value: call {@link #addShop} for each
- *       shop, with {@code partnerId} / {@code partnerKey} / {@code host} set
+ *       shop, with {@code partnerId} / {@code apiPartnerKey} / {@code host} set
  *       the same way as in the properties file - everything that
  *       {@code shopee.*} / {@code shopee.shops[N].*} accepts is available as
  *       a fluent setter. Each fluent setter also exists in JavaBean form
@@ -66,7 +66,8 @@ public final class ShopeeClientBuilder {
     private static final Logger log = LoggerFactory.getLogger(ShopeeClientBuilder.class);
 
     private long partnerId;
-    private String partnerKey;
+    private String apiPartnerKey;
+    private ApiPartnerKeyProvider apiPartnerKeyProvider;
     private String host = HostConstants.INTERNATIONAL;
     private int connectTimeoutMs = 15000;
     private int readTimeoutMs = 30000;
@@ -105,7 +106,7 @@ public final class ShopeeClientBuilder {
         ShopeeProperties sp = ShopeeProperties.parse(props, prefix);
         ShopeeClientBuilder b = new ShopeeClientBuilder()
                 .partnerId(sp.partnerId())
-                .partnerKey(sp.partnerKey())
+                .apiPartnerKey(sp.apiPartnerKey())
                 .autoRefreshTokens(sp.autoRefreshTokens());
         if (sp.host() != null && !sp.host().isEmpty()) {
             b.host(sp.host());
@@ -273,14 +274,32 @@ public final class ShopeeClientBuilder {
         return partnerId(partnerId);
     }
 
-    public ShopeeClientBuilder partnerKey(String partnerKey) {
-        this.partnerKey = partnerKey;
+    public ShopeeClientBuilder apiPartnerKey(String apiPartnerKey) {
+        this.apiPartnerKey = apiPartnerKey;
         return this;
     }
 
-    /** JavaBean-style alias of {@link #partnerKey(String)}. */
-    public ShopeeClientBuilder setPartnerKey(String partnerKey) {
-        return partnerKey(partnerKey);
+    /** JavaBean-style alias of {@link #apiPartnerKey(String)}. */
+    public ShopeeClientBuilder setApiPartnerKey(String apiPartnerKey) {
+        return apiPartnerKey(apiPartnerKey);
+    }
+
+    /**
+     * Rotation source for the API partner key. The SDK consults it only on
+     * partner-key errors (one failed call per instance, then a retry) and on
+     * explicit {@link ShopeeClient#reloadApiPartnerKey()} - never per request.
+     * With a registry or {@code addShop(...)} the static key stays the
+     * initial one; without both, the initial key is pulled from this provider
+     * at build time. See {@link ApiPartnerKeyProvider}.
+     */
+    public ShopeeClientBuilder apiPartnerKeyProvider(ApiPartnerKeyProvider apiPartnerKeyProvider) {
+        this.apiPartnerKeyProvider = apiPartnerKeyProvider;
+        return this;
+    }
+
+    /** JavaBean-style alias of {@link #apiPartnerKeyProvider(ApiPartnerKeyProvider)}. */
+    public ShopeeClientBuilder setApiPartnerKeyProvider(ApiPartnerKeyProvider apiPartnerKeyProvider) {
+        return apiPartnerKeyProvider(apiPartnerKeyProvider);
     }
 
     /** Gateway host; defaults to the international site. */
@@ -335,7 +354,13 @@ public final class ShopeeClientBuilder {
         return ignoreSslCheck(ignoreSslCheck);
     }
 
-    /** Enables transparent access-token refresh on {@code common.error_auth}. */
+    /**
+     * Enables transparent access-token refresh on {@code common.error_auth}:
+     * the client calls {@code /auth/access_token/get} and writes the new pair
+     * back to the {@link TokenStore}. Does NOT gate the store-reload self-heal:
+     * on auth errors the client still re-loads a newer pair from the store and
+     * retries once, even when auto-refresh is disabled.
+     */
     public ShopeeClientBuilder autoRefreshTokens(boolean autoRefreshTokens) {
         this.autoRefreshTokens = autoRefreshTokens;
         return this;
@@ -364,7 +389,7 @@ public final class ShopeeClientBuilder {
     /**
      * Adds one manually configured shop (equivalent of a
      * {@code shopee.shops[N].*} block). Use together with
-     * {@link #partnerId} / {@link #partnerKey} / {@link #host}; do not mix
+     * {@link #partnerId} / {@link #apiPartnerKey} / {@link #host}; do not mix
      * with {@link #registry(ShopRegistry)}.
      */
     public ShopeeClientBuilder addShop(ShopConfig shop) {
@@ -504,12 +529,12 @@ public final class ShopeeClientBuilder {
             if (partnerId <= 0) {
                 throw new IllegalArgumentException("partnerId is required when using addShop(...)");
             }
-            if (partnerKey == null || partnerKey.isEmpty()) {
-                throw new IllegalArgumentException("partnerKey is required when using addShop(...)");
+            if (apiPartnerKey == null || apiPartnerKey.isEmpty()) {
+                throw new IllegalArgumentException("apiPartnerKey is required when using addShop(...)");
             }
             ShopRegistry.Builder rb = ShopRegistry.builder()
                     .partnerId(partnerId)
-                    .partnerKey(partnerKey)
+                    .apiPartnerKey(apiPartnerKey)
                     .autoRefreshTokens(autoRefreshTokens);
             for (ShopConfig c : shops) {
                 rb.shop(c);
@@ -517,11 +542,11 @@ public final class ShopeeClientBuilder {
             registry = rb.build();
         }
         if (registry != null) {
-            if (partnerId == 0 && partnerKey == null) {
+            if (partnerId == 0 && apiPartnerKey == null) {
                 partnerId = registry.partnerId();
-                partnerKey = registry.partnerKey();
+                apiPartnerKey = registry.apiPartnerKey();
             } else if (partnerId != registry.partnerId()
-                    || !safeEquals(partnerKey, registry.partnerKey())) {
+                    || !safeEquals(apiPartnerKey, registry.apiPartnerKey())) {
                 throw new IllegalArgumentException(
                         "Builder credentials do not match the ShopRegistry credentials");
             }
@@ -567,8 +592,18 @@ public final class ShopeeClientBuilder {
         if (partnerId <= 0) {
             throw new IllegalArgumentException("partnerId is required (or provide a ShopRegistry)");
         }
-        if (partnerKey == null || partnerKey.isEmpty()) {
-            throw new IllegalArgumentException("partnerKey is required (or provide a ShopRegistry)");
+        if (registry == null && (apiPartnerKey == null || apiPartnerKey.isEmpty())
+                && apiPartnerKeyProvider != null) {
+            // provider-only setup: no static key and no registry - pull the
+            // initial key from the provider (it then also drives rotation)
+            String fromProvider = apiPartnerKeyProvider.currentApiPartnerKey();
+            if (fromProvider != null && !fromProvider.isEmpty()) {
+                apiPartnerKey = fromProvider;
+            }
+        }
+        if (apiPartnerKey == null || apiPartnerKey.isEmpty()) {
+            throw new IllegalArgumentException(
+                    "apiPartnerKey is required (or provide a ShopRegistry / apiPartnerKeyProvider)");
         }
         if (host == null || host.isEmpty()) {
             throw new IllegalArgumentException("host is required");
@@ -582,8 +617,9 @@ public final class ShopeeClientBuilder {
 
         boolean autoRefresh = autoRefreshTokens
                 && (registry == null || registry.isAutoRefreshTokens());
-        return new ShopeeClient(partnerId, host, new ShopeeSigner(partnerKey), http,
-                new JsonMapper(), registry, store, refreshCoordinator, autoRefresh, clock);
+        return new ShopeeClient(partnerId, host, new ShopeeSigner(apiPartnerKey), http,
+                new JsonMapper(), registry, store, refreshCoordinator, autoRefresh, clock,
+                apiPartnerKeyProvider);
     }
 
     private TokenStore createStoreFromSpec(TokenStoreSpec spec) {

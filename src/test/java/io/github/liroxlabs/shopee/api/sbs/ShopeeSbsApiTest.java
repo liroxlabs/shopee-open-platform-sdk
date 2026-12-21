@@ -127,7 +127,7 @@ class ShopeeSbsApiTest {
     private ShopeeSbsApi api() {
         ShopeeClient client = new ShopeeClientBuilder()
                 .partnerId(PARTNER_ID)
-                .partnerKey(PARTNER_KEY)
+                .apiPartnerKey(PARTNER_KEY)
                 .host(host)
                 .build();
         return new ShopeeSbsApi(client);
@@ -136,12 +136,12 @@ class ShopeeSbsApiTest {
     private ShopeeSbsApi registryApi() {
         ShopRegistry registry = ShopRegistry.builder()
                 .partnerId(PARTNER_ID)
-                .partnerKey(PARTNER_KEY)
+                .apiPartnerKey(PARTNER_KEY)
                 .shop(ShopConfig.of("main", host, SHOP_ID, SHOP_TOKEN))
                 .build();
         ShopeeClient client = new ShopeeClientBuilder()
                 .partnerId(PARTNER_ID)
-                .partnerKey(PARTNER_KEY)
+                .apiPartnerKey(PARTNER_KEY)
                 .host(host)
                 .registry(registry)
                 .build();

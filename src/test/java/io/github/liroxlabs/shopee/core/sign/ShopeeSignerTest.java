@@ -1,6 +1,7 @@
 package io.github.liroxlabs.shopee.core.sign;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -59,5 +60,31 @@ class ShopeeSignerTest {
     void rejectsEmptyPartnerKey() {
         assertThrows(IllegalArgumentException.class, () -> new ShopeeSigner(""));
         assertThrows(IllegalArgumentException.class, () -> new ShopeeSigner(null));
+    }
+
+    @Test
+    void hotSwapChangesSignatureToTheNewKey() {
+        String newKey = "fedcba9876543210fedcba9876543210";
+        ShopeeSigner signer = new ShopeeSigner(SHOP_KEY);
+        String before = signer.sign(ApiType.SHOP, "/api/v2/order/get_order_list", 80001L,
+                1607235072L, "6a55746e6e61746f7075796276637464", 1001094L);
+
+        signer.updateApiPartnerKey(newKey);
+
+        assertEquals(newKey, signer.getApiPartnerKey());
+        String after = signer.sign(ApiType.SHOP, "/api/v2/order/get_order_list", 80001L,
+                1607235072L, "6a55746e6e61746f7075796276637464", 1001094L);
+        assertFalse(before.equals(after), "signature must change after a key hot-swap");
+        assertEquals(new ShopeeSigner(newKey).sign(ApiType.SHOP, "/api/v2/order/get_order_list",
+                        80001L, 1607235072L, "6a55746e6e61746f7075796276637464", 1001094L),
+                after, "hot-swapped signer must equal a fresh signer with the new key");
+    }
+
+    @Test
+    void updateRejectsEmptyKeysAndKeepsCurrent() {
+        ShopeeSigner signer = new ShopeeSigner(SHOP_KEY);
+        assertThrows(IllegalArgumentException.class, () -> signer.updateApiPartnerKey(null));
+        assertThrows(IllegalArgumentException.class, () -> signer.updateApiPartnerKey(""));
+        assertEquals(SHOP_KEY, signer.getApiPartnerKey());
     }
 }

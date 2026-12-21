@@ -37,7 +37,7 @@ import org.slf4j.LoggerFactory;
 /**
  * Shopee Open Platform v2 API client.
  *
- * <p>One client per partner (partnerId + partnerKey); shops are addressed per
+ * <p>One client per partner (partnerId + apiPartnerKey); shops are addressed per
  * call either with an explicit access token or through a {@link ShopRegistry}
  * (multi-shop setups). The client:
  *
@@ -46,13 +46,23 @@ import org.slf4j.LoggerFactory;
  *       timestamp, access_token) and signs the request (HMAC-SHA256, lowercase hex)</li>
  *   <li>GET: business parameters go to the query string; POST: JSON body</li>
  *   <li>parses the {@code {error, message, request_id, warning, response}} envelope</li>
- *   <li>on {@code common.error_auth}, transparently refreshes the access token
- *       (when a refresh token is available) and retries once</li>
+ *   <li>on {@code common.error_auth}, two independent self-heals:
+ *       (a) transparently refresh the access token via
+ *       {@code /auth/access_token/get} and write the new pair back - gated by
+ *       {@code autoRefreshTokens} (and requires a refresh token);
+ *       (b) reload a newer pair from the {@link TokenStore} and retry once -
+ *       always on, regardless of {@code autoRefreshTokens}: another instance
+ *       or an external refresher may have refreshed already</li>
  *   <li>multi-instance hardening (when a {@link TokenStore} is configured):
  *       an optional {@link TokenRefreshCoordinator} lets only one instance
  *       refresh at a time (losers wait for the store to change); a failed
  *       refresh re-loads the store in case another instance already
  *       refreshed, and retries once with the stored pair</li>
+ *   <li>API partner key rotation: on {@code error_partner_key_expired} /
+ *       {@code error_sign} a configured {@link ApiPartnerKeyProvider} is
+ *       consulted once and the call retried when the key changed; keys can
+ *       also be hot-swapped via {@link #updateApiPartnerKey(String)} or
+ *       {@link #reloadApiPartnerKey()}</li>
  * </ol>
  *
  * <p>Business errors are returned in {@link ShopeeApiResponse} (check
@@ -68,6 +78,9 @@ public final class ShopeeClient {
     private final long partnerId;
     private final String defaultHost;
     private final ShopeeSigner signer;
+    /** Nullable: rotation source, consulted on partner-key errors and on
+     *  explicit reloads - never per request. */
+    private final ApiPartnerKeyProvider apiPartnerKeyProvider;
     private final HttpExecutor httpExecutor;
     private final JsonMapper jsonMapper;
     private final ShopRegistry registry;
@@ -84,10 +97,11 @@ public final class ShopeeClient {
     ShopeeClient(long partnerId, String defaultHost, ShopeeSigner signer, HttpExecutor httpExecutor,
                  JsonMapper jsonMapper, ShopRegistry registry, TokenStore tokenStore,
                  TokenRefreshCoordinator refreshCoordinator, boolean autoRefreshTokens,
-                 LongSupplier clock) {
+                 LongSupplier clock, ApiPartnerKeyProvider apiPartnerKeyProvider) {
         this.partnerId = partnerId;
         this.defaultHost = defaultHost;
         this.signer = signer;
+        this.apiPartnerKeyProvider = apiPartnerKeyProvider;
         this.httpExecutor = httpExecutor;
         this.jsonMapper = jsonMapper;
         this.registry = registry;
@@ -154,6 +168,59 @@ public final class ShopeeClient {
             }
         }
         return local;
+    }
+
+    // ------------------------------------------------------------------
+    // API partner key rotation
+    // ------------------------------------------------------------------
+
+    /**
+     * Hot-swaps the API partner key used for signing - e.g. from a Nacos
+     * config listener (listener fires &rarr; call this with the new key). No
+     * provider is required for this path; requests already on the wire keep
+     * the signature they were built with, subsequent ones use the new key.
+     *
+     * @param newKey the new key; must not be null/empty
+     * @throws IllegalArgumentException when the key is null/empty
+     */
+    public void updateApiPartnerKey(String newKey) {
+        signer.updateApiPartnerKey(newKey);
+        log.info("Shopee API partner key updated for partnerId={}", partnerId);
+    }
+
+    /**
+     * Re-reads the key from the configured {@link ApiPartnerKeyProvider} and
+     * hot-swaps it when it differs from the current one. Use from a polling
+     * task to compress the error-path self-heal window; the provider is also
+     * consulted automatically on partner-key errors (see
+     * {@code ApiConstants.isPartnerKeyError}). A provider failure or an
+     * empty/null result keeps the current key.
+     *
+     * @return true when the key changed
+     */
+    public boolean reloadApiPartnerKey() {
+        if (apiPartnerKeyProvider == null) {
+            return false;
+        }
+        String latest;
+        try {
+            latest = apiPartnerKeyProvider.currentApiPartnerKey();
+        } catch (RuntimeException e) {
+            log.warn("Shopee ApiPartnerKeyProvider failed for partnerId={}; "
+                    + "keeping the current key", partnerId, e);
+            return false;
+        }
+        if (latest == null || latest.isEmpty()) {
+            log.warn("Shopee ApiPartnerKeyProvider returned no key for partnerId={}; "
+                    + "keeping the current key", partnerId);
+            return false;
+        }
+        if (latest.equals(signer.getApiPartnerKey())) {
+            return false;
+        }
+        signer.updateApiPartnerKey(latest);
+        log.info("Shopee API partner key reloaded from provider for partnerId={}", partnerId);
+        return true;
     }
 
     // ------------------------------------------------------------------
@@ -264,69 +331,103 @@ public final class ShopeeClient {
                     truncate(http.getBody()), null, http.getStatus());
         }
 
-        // transparent token refresh on auth errors (multi-instance hardened)
+        // Transparent token handling on auth errors (multi-instance hardened).
+        // Two independent capabilities:
+        //   A. call /auth/access_token/get and write the new pair back - gated
+        //      by autoRefreshTokens (and needs a refresh token to call with);
+        //   B. reload a newer pair from the store and retry - always on, NOT
+        //      gated by autoRefreshTokens: another instance or an external
+        //      refresher may have refreshed already, so this instance only
+        //      needs to pick the stored pair up.
         if (!response.isSuccess()
                 && ApiConstants.ERROR_AUTH.equalsIgnoreCase(response.getError())
-                && target.getRefreshToken() != null
-                && autoRefreshTokens
                 && !retried) {
-            // Multi-instance: only the instance holding the lock may call the
-            // refresh endpoint. A loser first waits for another instance's
-            // refreshed pair to appear in the store.
-            boolean holdsLock = true;
-            if (refreshCoordinator != null && target.getScopeId() != null) {
-                holdsLock = tryAcquireRefreshLock(target.getScopeId());
-                if (!holdsLock) {
-                    TokenPair stored = waitForStoreChange(target);
-                    if (stored != null) {
-                        applyStoredTokens(target, stored);
-                        log.info("Shopee token reloaded from store for scopeId={} while waiting "
-                                + "for the refresh lock", target.getScopeId());
-                        ShopTarget healed = target.withTokens(stored.getAccessToken(),
-                                stored.getRefreshToken());
-                        return executeCore(request, healed, dataConverter, true);
-                    }
+            if (autoRefreshTokens && target.getRefreshToken() != null) {
+                // ---- capability A: transparent endpoint refresh ----
+                // Multi-instance: only the instance holding the lock may call the
+                // refresh endpoint. A loser first waits for another instance's
+                // refreshed pair to appear in the store.
+                boolean holdsLock = true;
+                if (refreshCoordinator != null && target.getScopeId() != null) {
                     holdsLock = tryAcquireRefreshLock(target.getScopeId());
-                    // still no lock: degrade to an unlocked refresh (the lock
-                    // should have expired by now, or the coordinator is down)
+                    if (!holdsLock) {
+                        TokenPair stored = waitForStoreChange(target);
+                        if (stored != null) {
+                            applyStoredTokens(target, stored);
+                            log.info("Shopee token reloaded from store for scopeId={} while waiting "
+                                    + "for the refresh lock", target.getScopeId());
+                            ShopTarget healed = target.withTokens(stored.getAccessToken(),
+                                    stored.getRefreshToken());
+                            return executeCore(request, healed, dataConverter, true);
+                        }
+                        holdsLock = tryAcquireRefreshLock(target.getScopeId());
+                        // still no lock: degrade to an unlocked refresh (the lock
+                        // should have expired by now, or the coordinator is down)
+                    }
+                }
+                TokenResult tr;
+                try {
+                    tr = auth().refreshAccessToken(request.getApiType(), target.getScopeId(),
+                            target.getRefreshToken(), host);
+                } finally {
+                    if (holdsLock && refreshCoordinator != null) {
+                        safeEndRefresh(target.getScopeId());
+                    }
+                }
+                if (tr.isSuccess()) {
+                    if (registry != null) {
+                        Long expireAtEpochSec = tr.getExpireIn() != null
+                                ? clock.getAsLong() + tr.getExpireIn()
+                                : null;
+                        registry.updateTokens(target.getScopeId(), tr.getAccessToken(),
+                                tr.getRefreshToken(), expireAtEpochSec);
+                    }
+                    log.info("Shopee access token refreshed for scopeId={} after {}",
+                            target.getScopeId(), response.getError());
+                    ShopTarget refreshed = target.withTokens(tr.getAccessToken(), tr.getRefreshToken());
+                    return executeCore(request, refreshed, dataConverter, true);
+                }
+                // Self-heal: our refresh may have failed because another instance
+                // refreshed first and our refresh_token was rotated out from under
+                // us - the store then already holds a usable pair.
+                TokenPair healed = loadNewerTokensFromStore(target);
+                if (healed != null) {
+                    applyStoredTokens(target, healed);
+                    log.info("Shopee token reloaded from store for scopeId={} after refresh failure",
+                            target.getScopeId());
+                    ShopTarget healedTarget = target.withTokens(healed.getAccessToken(),
+                            healed.getRefreshToken());
+                    return executeCore(request, healedTarget, dataConverter, true);
+                }
+                log.warn("Shopee token refresh failed for scopeId={}: {} {}",
+                        target.getScopeId(), tr.getError(), tr.getMessage());
+            } else {
+                // ---- capability B: store-reload self-heal (no endpoint call,
+                // not gated by autoRefreshTokens) ----
+                TokenPair stored = loadNewerTokensFromStore(target);
+                if (stored != null) {
+                    applyStoredTokens(target, stored);
+                    log.info("Shopee token reloaded from store for scopeId={} after {} - retrying",
+                            target.getScopeId(), response.getError());
+                    ShopTarget healed = target.withTokens(stored.getAccessToken(),
+                            stored.getRefreshToken());
+                    return executeCore(request, healed, dataConverter, true);
                 }
             }
-            TokenResult tr;
-            try {
-                tr = auth().refreshAccessToken(request.getApiType(), target.getScopeId(),
-                        target.getRefreshToken(), host);
-            } finally {
-                if (holdsLock && refreshCoordinator != null) {
-                    safeEndRefresh(target.getScopeId());
-                }
+        }
+
+        // transparent API-key reload on partner-key errors (rotation
+        // self-heal): the provider is consulted at most once per call, and
+        // the retry only happens when it handed back a different key
+        if (!response.isSuccess()
+                && apiPartnerKeyProvider != null
+                && !retried
+                && ApiConstants.isPartnerKeyError(response.getError())) {
+            if (reloadApiPartnerKey()) {
+                log.info("Shopee API partner key reloaded after {} - retrying",
+                        response.getError());
+                return executeCore(request, target, dataConverter, true);
             }
-            if (tr.isSuccess()) {
-                if (registry != null) {
-                    Long expireAtEpochSec = tr.getExpireIn() != null
-                            ? clock.getAsLong() + tr.getExpireIn()
-                            : null;
-                    registry.updateTokens(target.getScopeId(), tr.getAccessToken(),
-                            tr.getRefreshToken(), expireAtEpochSec);
-                }
-                log.info("Shopee access token refreshed for scopeId={} after {}",
-                        target.getScopeId(), response.getError());
-                ShopTarget refreshed = target.withTokens(tr.getAccessToken(), tr.getRefreshToken());
-                return executeCore(request, refreshed, dataConverter, true);
-            }
-            // Self-heal: our refresh may have failed because another instance
-            // refreshed first and our refresh_token was rotated out from under
-            // us - the store then already holds a usable pair.
-            TokenPair healed = loadNewerTokensFromStore(target);
-            if (healed != null) {
-                applyStoredTokens(target, healed);
-                log.info("Shopee token reloaded from store for scopeId={} after refresh failure",
-                        target.getScopeId());
-                ShopTarget healedTarget = target.withTokens(healed.getAccessToken(),
-                        healed.getRefreshToken());
-                return executeCore(request, healedTarget, dataConverter, true);
-            }
-            log.warn("Shopee token refresh failed for scopeId={}: {} {}",
-                    target.getScopeId(), tr.getError(), tr.getMessage());
         }
 
         if (!response.isSuccess()) {

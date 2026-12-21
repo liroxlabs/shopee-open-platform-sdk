@@ -26,7 +26,7 @@ import org.slf4j.LoggerFactory;
  * <p>Example properties (prefix {@code shopee}):
  * <pre>
  * shopee.partner-id=80001
- * shopee.partner-key=${SHOPEE_PARTNER_KEY}
+ * shopee.api-partner-key=${SHOPEE_API_PARTNER_KEY}
  * shopee.auto-refresh-tokens=true
  *
  * shopee.shops[0].name=sg-main-shop
@@ -41,15 +41,15 @@ public final class ShopRegistry {
     private static final Logger log = LoggerFactory.getLogger(ShopRegistry.class);
 
     private final long partnerId;
-    private final String partnerKey;
+    private final String apiPartnerKey;
     private final boolean autoRefreshTokens;
     private final Map<Long, ShopConfig> shopsById = new LinkedHashMap<Long, ShopConfig>();
     private final Map<String, ShopConfig> shopsByName = new LinkedHashMap<String, ShopConfig>();
     private volatile TokenUpdateListener tokenUpdateListener;
 
-    private ShopRegistry(long partnerId, String partnerKey, boolean autoRefreshTokens) {
+    private ShopRegistry(long partnerId, String apiPartnerKey, boolean autoRefreshTokens) {
         this.partnerId = partnerId;
-        this.partnerKey = partnerKey;
+        this.apiPartnerKey = apiPartnerKey;
         this.autoRefreshTokens = autoRefreshTokens;
     }
 
@@ -61,8 +61,8 @@ public final class ShopRegistry {
         return partnerId;
     }
 
-    public String partnerKey() {
-        return partnerKey;
+    public String apiPartnerKey() {
+        return apiPartnerKey;
     }
 
     public boolean isAutoRefreshTokens() {
@@ -204,7 +204,7 @@ public final class ShopRegistry {
     public static final class Builder {
 
         private long partnerId;
-        private String partnerKey;
+        private String apiPartnerKey;
         private boolean autoRefreshTokens = true;
         private final Map<Long, ShopConfig> byId = new LinkedHashMap<Long, ShopConfig>();
         private final Map<String, ShopConfig> byName = new LinkedHashMap<String, ShopConfig>();
@@ -214,8 +214,8 @@ public final class ShopRegistry {
             return this;
         }
 
-        public Builder partnerKey(String partnerKey) {
-            this.partnerKey = partnerKey;
+        public Builder apiPartnerKey(String apiPartnerKey) {
+            this.apiPartnerKey = apiPartnerKey;
             return this;
         }
 
@@ -239,13 +239,13 @@ public final class ShopRegistry {
             if (partnerId <= 0) {
                 throw new IllegalArgumentException("partnerId is required");
             }
-            if (partnerKey == null || partnerKey.isEmpty()) {
-                throw new IllegalArgumentException("partnerKey is required");
+            if (apiPartnerKey == null || apiPartnerKey.isEmpty()) {
+                throw new IllegalArgumentException("apiPartnerKey is required");
             }
             if (byId.isEmpty()) {
                 throw new IllegalArgumentException("At least one shop is required");
             }
-            ShopRegistry r = new ShopRegistry(partnerId, partnerKey, autoRefreshTokens);
+            ShopRegistry r = new ShopRegistry(partnerId, apiPartnerKey, autoRefreshTokens);
             for (ShopConfig c : byId.values()) {
                 r.shopsById.put(c.getScopeId(), c);
                 if (c.getName() != null) {

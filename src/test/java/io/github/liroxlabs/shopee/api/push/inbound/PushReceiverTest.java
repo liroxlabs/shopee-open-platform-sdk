@@ -10,15 +10,18 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
 
+import java.time.Duration;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.function.LongSupplier;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
@@ -399,5 +402,129 @@ class PushReceiverTest {
         } catch (IllegalArgumentException expected) {
             // ok
         }
+    }
+
+    // ------------------------------------------------------------------
+    // push key rotation (grace window)
+    // ------------------------------------------------------------------
+
+    private static final String NEW_PUSH_KEY =
+            "aabbccddeeff00112233445566778899aabbccddeeff00112233445566778899";
+
+    /** Mutable-clock seam for grace-window tests (unix seconds). */
+    private static LongSupplier clockAt(final long[] nowSeconds) {
+        return new LongSupplier() {
+            @Override
+            public long getAsLong() {
+                return nowSeconds[0];
+            }
+        };
+    }
+
+    /** One envelope without a {@code data} node (skips payload parsing -
+     *  rotation tests only exercise the signature path), signed with {@code key}. */
+    private PushResult<Object> handleSignedWith(PushReceiver r, String key) {
+        String body = "{\"shop_id\":" + SHOP_ID
+                + ",\"code\":" + PushTopic.INBOUND_STATUS.getCode()
+                + ",\"timestamp\":1660123127}";
+        String sig = PushVerifier.sign(CALLBACK_URL, body, key);
+        return r.handle(CALLBACK_URL, body, sig);
+    }
+
+    @Test
+    void rotationAcceptsNewKeyAndOldKeyWithinGraceThenExpires() {
+        long[] now = {1_000_000L};
+        PushReceiver r = new PushReceiver(PARTNER_KEY, null, clockAt(now));
+        r.updatePushPartnerKey(NEW_PUSH_KEY);
+        assertEquals(NEW_PUSH_KEY, r.getPushPartnerKey());
+
+        // the new key is current
+        assertTrue(handleSignedWith(r, NEW_PUSH_KEY).isAccepted());
+        // the old key is still accepted inside the 24h grace window (+1h)
+        now[0] += 3_600L;
+        assertTrue(handleSignedWith(r, PARTNER_KEY).isAccepted());
+        // past the grace expiry (1_000_000 + 24h): the old key is rejected
+        now[0] += 86_400L;
+        assertFalse(handleSignedWith(r, PARTNER_KEY).isAccepted());
+        // the new key keeps working
+        assertTrue(handleSignedWith(r, NEW_PUSH_KEY).isAccepted());
+    }
+
+    @Test
+    void zeroGraceDropsOldKeyImmediately() {
+        PushReceiver r = new PushReceiver(PARTNER_KEY, null, clockAt(new long[]{1_000_000L}));
+        r.updatePushPartnerKey(NEW_PUSH_KEY, Duration.ZERO);
+        assertTrue(handleSignedWith(r, NEW_PUSH_KEY).isAccepted());
+        assertFalse(handleSignedWith(r, PARTNER_KEY).isAccepted());
+    }
+
+    @Test
+    void clearGraceRejectsOldKey() {
+        PushReceiver r = new PushReceiver(PARTNER_KEY, null, clockAt(new long[]{1_000_000L}));
+        r.updatePushPartnerKey(NEW_PUSH_KEY);
+        assertTrue(handleSignedWith(r, PARTNER_KEY).isAccepted(), "old key inside grace");
+        r.clearGracePushPartnerKey();
+        assertFalse(handleSignedWith(r, PARTNER_KEY).isAccepted());
+        assertTrue(handleSignedWith(r, NEW_PUSH_KEY).isAccepted());
+    }
+
+    @Test
+    void rotatingToSameKeyKeepsExistingGraceWindow() {
+        long[] now = {1_000_000L};
+        PushReceiver r = new PushReceiver(PARTNER_KEY, null, clockAt(now));
+        r.updatePushPartnerKey(NEW_PUSH_KEY); // old key in grace until 1_086_400
+        now[0] = 1_082_800L;                  // +23h
+        r.updatePushPartnerKey(NEW_PUSH_KEY); // same-key no-op must not refresh the window
+        now[0] = 1_086_401L;                  // just past the original expiry
+        assertFalse(handleSignedWith(r, PARTNER_KEY).isAccepted());
+    }
+
+    @Test
+    void providerSelfHealsStaleKeyOnVerificationFailure() {
+        // this instance still holds the old key while the platform already
+        // signs with the new one: verification fails, reload, re-verify
+        PushReceiver r = new PushReceiver(PARTNER_KEY, null, clockAt(new long[]{1_000_000L}));
+        r.setPushPartnerKeyProvider(new PushPartnerKeyProvider() {
+            @Override
+            public String currentPushPartnerKey() {
+                return NEW_PUSH_KEY;
+            }
+        });
+
+        assertTrue(handleSignedWith(r, NEW_PUSH_KEY).isAccepted());
+        assertEquals(NEW_PUSH_KEY, r.getPushPartnerKey());
+        // the demoted old key stays valid inside the grace window
+        assertTrue(handleSignedWith(r, PARTNER_KEY).isAccepted());
+        // provider now returns the same key: reload is a no-op
+        assertFalse(r.reloadPushPartnerKey());
+    }
+
+    @Test
+    void providerReturningSameKeyIsNoop() {
+        PushReceiver r = new PushReceiver(PARTNER_KEY, null, clockAt(new long[]{1_000_000L}));
+        r.setPushPartnerKeyProvider(new PushPartnerKeyProvider() {
+            @Override
+            public String currentPushPartnerKey() {
+                return PARTNER_KEY;
+            }
+        });
+        assertTrue(handleSignedWith(r, PARTNER_KEY).isAccepted());
+        assertFalse(r.reloadPushPartnerKey());
+        assertEquals(PARTNER_KEY, r.getPushPartnerKey());
+    }
+
+    @Test
+    void reloadWithoutProviderIsNoop() {
+        PushReceiver r = new PushReceiver(PARTNER_KEY);
+        assertFalse(r.reloadPushPartnerKey());
+        assertEquals(PARTNER_KEY, r.getPushPartnerKey());
+    }
+
+    @Test
+    void updateRejectsEmptyKeyAndKeepsCurrent() {
+        PushReceiver r = new PushReceiver(PARTNER_KEY);
+        assertThrows(IllegalArgumentException.class, () -> r.updatePushPartnerKey(null));
+        assertThrows(IllegalArgumentException.class, () -> r.updatePushPartnerKey(""));
+        assertEquals(PARTNER_KEY, r.getPushPartnerKey());
     }
 }

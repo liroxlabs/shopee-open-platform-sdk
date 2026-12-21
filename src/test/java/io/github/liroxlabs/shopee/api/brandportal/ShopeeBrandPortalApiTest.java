@@ -160,7 +160,7 @@ class ShopeeBrandPortalApiTest {
     private ShopeeBrandPortalApi api() {
         ShopeeClient client = new ShopeeClientBuilder()
                 .partnerId(PARTNER_ID)
-                .partnerKey(PARTNER_KEY)
+                .apiPartnerKey(PARTNER_KEY)
                 .host(host)
                 .build();
         return new ShopeeBrandPortalApi(client);
@@ -169,12 +169,12 @@ class ShopeeBrandPortalApiTest {
     private ShopeeBrandPortalApi registryApi() {
         ShopRegistry registry = ShopRegistry.builder()
                 .partnerId(PARTNER_ID)
-                .partnerKey(PARTNER_KEY)
+                .apiPartnerKey(PARTNER_KEY)
                 .shop(ShopConfig.of("brand-main", host, PRINCIPAL_ID, PRINCIPAL_TOKEN))
                 .build();
         ShopeeClient client = new ShopeeClientBuilder()
                 .partnerId(PARTNER_ID)
-                .partnerKey(PARTNER_KEY)
+                .apiPartnerKey(PARTNER_KEY)
                 .host(host)
                 .registry(registry)
                 .build();

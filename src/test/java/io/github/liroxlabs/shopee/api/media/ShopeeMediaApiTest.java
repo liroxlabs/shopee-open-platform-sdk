@@ -123,7 +123,7 @@ class ShopeeMediaApiTest {
     private ShopeeMediaApi api() {
         ShopeeClient client = new ShopeeClientBuilder()
                 .partnerId(PARTNER_ID)
-                .partnerKey(PARTNER_KEY)
+                .apiPartnerKey(PARTNER_KEY)
                 .host(host)
                 .build();
         return new ShopeeMediaApi(client);

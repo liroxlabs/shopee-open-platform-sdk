@@ -20,21 +20,45 @@ import io.github.liroxlabs.shopee.core.request.ApiType;
  *   <li>PUBLIC:   partner_id + api_path + timestamp</li>
  * </ul>
  *
- * <p>The signature is the HMAC-SHA256 of the base string with the partner key
- * as the MAC key, rendered as a 64-character <b>lowercase</b> hex string.
+ * <p>The signature is the HMAC-SHA256 of the base string with the API partner
+ * key as the MAC key, rendered as a 64-character <b>lowercase</b> hex string.
  */
 public final class ShopeeSigner {
 
     private static final Charset UTF8 = Charset.forName("UTF-8");
     private static final char[] HEX = "0123456789abcdef".toCharArray();
 
-    private final String partnerKey;
+    /** Volatile: the key can be hot-swapped while requests are in flight
+     *  ({@link #updateApiPartnerKey}); each {@link #sign} call reads it once,
+     *  so every signature uses one key consistently. */
+    private volatile String apiPartnerKey;
 
-    public ShopeeSigner(String partnerKey) {
-        if (partnerKey == null || partnerKey.isEmpty()) {
-            throw new IllegalArgumentException("partnerKey is required");
+    public ShopeeSigner(String apiPartnerKey) {
+        if (apiPartnerKey == null || apiPartnerKey.isEmpty()) {
+            throw new IllegalArgumentException("apiPartnerKey is required");
         }
-        this.partnerKey = partnerKey;
+        this.apiPartnerKey = apiPartnerKey;
+    }
+
+    /**
+     * Hot-swaps the key used for signing (API partner key rotation, e.g. from
+     * a config listener or {@code ShopeeClient.reloadApiPartnerKey()}).
+     * Subsequent signatures use the new key; requests already on the wire
+     * keep the signature they were built with.
+     *
+     * @param apiPartnerKey the new key; must not be null/empty
+     * @throws IllegalArgumentException when the key is null/empty
+     */
+    public void updateApiPartnerKey(String apiPartnerKey) {
+        if (apiPartnerKey == null || apiPartnerKey.isEmpty()) {
+            throw new IllegalArgumentException("apiPartnerKey must not be empty");
+        }
+        this.apiPartnerKey = apiPartnerKey;
+    }
+
+    /** The key currently used for signing (identify the key; never display it). */
+    public String getApiPartnerKey() {
+        return apiPartnerKey;
     }
 
     /**
@@ -66,7 +90,7 @@ public final class ShopeeSigner {
     private String hmacSha256HexLower(String data) {
         try {
             Mac mac = Mac.getInstance("HmacSHA256");
-            mac.init(new SecretKeySpec(partnerKey.getBytes(UTF8), "HmacSHA256"));
+            mac.init(new SecretKeySpec(apiPartnerKey.getBytes(UTF8), "HmacSHA256"));
             byte[] bytes = mac.doFinal(data.getBytes(UTF8));
             StringBuilder hex = new StringBuilder(bytes.length * 2);
             for (byte b : bytes) {

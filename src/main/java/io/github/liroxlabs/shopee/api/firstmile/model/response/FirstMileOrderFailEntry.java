@@ -2,6 +2,7 @@ package io.github.liroxlabs.shopee.api.firstmile.model.response;
 
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 
@@ -10,6 +11,7 @@ import lombok.ToString;
  * ({@code order_sn}, {@code package_number}, {@code fail_error},
  * {@code fail_message}).
  */
+@NoArgsConstructor
 @Getter
 @Setter
 @ToString
@@ -27,9 +29,6 @@ public class FirstMileOrderFailEntry {
 
     /** The error details when this order failed. */
     private String failMessage;
-
-    public FirstMileOrderFailEntry() {
-    }
 
     public FirstMileOrderFailEntry(String orderSn, String packageNumber,
                                    String failError, String failMessage) {

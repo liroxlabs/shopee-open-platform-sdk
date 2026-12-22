@@ -1,19 +1,21 @@
 package io.github.liroxlabs.shopee.api.bundledeal.model.request;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
+import io.github.liroxlabs.shopee.api.bundledeal.model.common.ItemEntry;
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
-import io.github.liroxlabs.shopee.api.bundledeal.model.common.ItemEntry;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 /**
  * Request of {@code v2.bundle_deal.add_bundle_deal_item}
  * ({@code POST /api/v2/bundle_deal/add_bundle_deal_item}).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -23,13 +25,10 @@ public class AddBundleDealItemRequest {
     private Long bundleDealId;
     private List<ItemEntry> itemList;
 
-    private AddBundleDealItemRequest(Builder b) {
-        this.bundleDealId = b.bundleDealId;
-        this.itemList = b.itemList;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private AddBundleDealItemRequest(Long bundleDealId, List<ItemEntry> itemList) {
+        this.bundleDealId = bundleDealId;
+        this.itemList = itemList;
+        validate();
     }
 
     /** JSON payload for the POST request. */
@@ -61,27 +60,4 @@ public class AddBundleDealItemRequest {
     }
 
     /** One item of the bundle deal. */
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Long bundleDealId;
-        private List<ItemEntry> itemList;
-
-        public Builder bundleDealId(Long bundleDealId) {
-            this.bundleDealId = bundleDealId;
-            return this;
-        }
-
-        public Builder itemList(List<ItemEntry> itemList) {
-            this.itemList = itemList;
-            return this;
-        }
-
-        public AddBundleDealItemRequest build() {
-            AddBundleDealItemRequest request = new AddBundleDealItemRequest(this);
-            request.validate();
-            return request;
-        }
-    }
 }

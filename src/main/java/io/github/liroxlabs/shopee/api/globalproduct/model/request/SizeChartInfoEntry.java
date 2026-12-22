@@ -2,6 +2,7 @@ package io.github.liroxlabs.shopee.api.globalproduct.model.request;
 
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 
@@ -9,6 +10,7 @@ import lombok.ToString;
  * Size chart block ({@code size_chart_info} parameter) shared by
  * {@code add_global_item} and {@code update_global_item}.
  */
+@NoArgsConstructor
 @Getter
 @Setter
 @ToString
@@ -26,9 +28,6 @@ public class SizeChartInfoEntry {
      * chart.
      */
     private Long sizeChartId;
-
-    public SizeChartInfoEntry() {
-    }
 
     public SizeChartInfoEntry(String sizeChart, Long sizeChartId) {
         this.sizeChart = sizeChart;

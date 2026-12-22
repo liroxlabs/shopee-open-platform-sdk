@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.video.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Request of {@code v2.video.get_metric_trend}: the trend of the total
  * video metrics for a period.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -27,13 +29,10 @@ public class GetMetricTrendRequest {
     /** The end of the period (YYYY-MM-DD). Required. */
     private String endDate;
 
-    private GetMetricTrendRequest(Builder b) {
-        this.periodType = b.periodType;
-        this.endDate = b.endDate;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetMetricTrendRequest(String periodType, String endDate) {
+        this.periodType = periodType;
+        this.endDate = endDate;
+        validate();
     }
 
     /** Query parameters for the GET request. */
@@ -48,28 +47,5 @@ public class GetMetricTrendRequest {
     public void validate() {
         VideoValidate.periodType("periodType", periodType);
         VideoValidate.date("endDate", endDate);
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private String periodType;
-        private String endDate;
-
-        public Builder periodType(String periodType) {
-            this.periodType = periodType;
-            return this;
-        }
-
-        public Builder endDate(String endDate) {
-            this.endDate = endDate;
-            return this;
-        }
-
-        public GetMetricTrendRequest build() {
-            GetMetricTrendRequest request = new GetMetricTrendRequest(this);
-            request.validate();
-            return request;
-        }
     }
 }

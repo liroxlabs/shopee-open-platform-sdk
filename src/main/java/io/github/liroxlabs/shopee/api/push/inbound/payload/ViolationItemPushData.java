@@ -2,6 +2,7 @@ package io.github.liroxlabs.shopee.api.push.inbound.payload;
 
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 
@@ -16,14 +17,12 @@ import java.util.List;
  * Fields follow the Push Parameters table; the doc sample is truncated in the
  * source documentation, so values in tests are synthetic.
  */
+@NoArgsConstructor
 @Getter
 @Setter
 @ToString
 @EqualsAndHashCode
 public class ViolationItemPushData {
-
-    public ViolationItemPushData() {
-    }
 
     /** Item id. */
     private Long itemId;

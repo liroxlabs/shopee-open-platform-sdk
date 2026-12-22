@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.payment.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Request of {@code v2.payment.get_payout_detail}
  * ({@code GET /api/v2/payment/get_payout_detail}).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -33,15 +35,12 @@ public class GetPayoutDetailRequest {
     /** End time. */
     private Long payoutTimeTo;
 
-    private GetPayoutDetailRequest(Builder b) {
-        this.pageSize = b.pageSize;
-        this.pageNo = b.pageNo;
-        this.payoutTimeFrom = b.payoutTimeFrom;
-        this.payoutTimeTo = b.payoutTimeTo;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetPayoutDetailRequest(Long pageSize, Long pageNo, Long payoutTimeFrom, Long payoutTimeTo) {
+        this.pageSize = pageSize;
+        this.pageNo = pageNo;
+        this.payoutTimeFrom = payoutTimeFrom;
+        this.payoutTimeTo = payoutTimeTo;
+        validate();
     }
 
     /** Query parameters for the GET request. */
@@ -70,41 +69,6 @@ public class GetPayoutDetailRequest {
         }
         if (payoutTimeTo == null) {
             throw new IllegalArgumentException("payoutTimeTo is required");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Long pageSize;
-        private Long pageNo;
-        private Long payoutTimeFrom;
-        private Long payoutTimeTo;
-
-        public Builder pageSize(Long pageSize) {
-            this.pageSize = pageSize;
-            return this;
-        }
-
-        public Builder pageNo(Long pageNo) {
-            this.pageNo = pageNo;
-            return this;
-        }
-
-        public Builder payoutTimeFrom(Long payoutTimeFrom) {
-            this.payoutTimeFrom = payoutTimeFrom;
-            return this;
-        }
-
-        public Builder payoutTimeTo(Long payoutTimeTo) {
-            this.payoutTimeTo = payoutTimeTo;
-            return this;
-        }
-
-        public GetPayoutDetailRequest build() {
-            GetPayoutDetailRequest request = new GetPayoutDetailRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

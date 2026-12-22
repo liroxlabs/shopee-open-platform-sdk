@@ -1,14 +1,12 @@
 package io.github.liroxlabs.shopee.core.store;
 
+import io.github.liroxlabs.shopee.core.ShopeeApiException;
+
+import javax.sql.DataSource;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.sql.Statement;
-
-import javax.sql.DataSource;
-
-import io.github.liroxlabs.shopee.core.ShopeeApiException;
 
 /**
  * Token store backed by any relational database through the JDK
@@ -29,12 +27,12 @@ import io.github.liroxlabs.shopee.core.ShopeeApiException;
  * <p>Save strategy: {@code UPDATE} by {@code shop_id}; when the row does
  * not exist yet it is {@code INSERT}ed.
  */
-public final class DatabaseTokenStore implements TokenStore {
+public final class ShopeeDatabaseTokenStore implements ShopeeTokenStore {
 
     private final DataSource dataSource;
     private final String table;
 
-    public DatabaseTokenStore(DataSource dataSource, String table) {
+    public ShopeeDatabaseTokenStore(DataSource dataSource, String table) {
         if (dataSource == null) {
             throw new IllegalArgumentException("dataSource is required");
         }
@@ -51,14 +49,14 @@ public final class DatabaseTokenStore implements TokenStore {
     }
 
     @Override
-    public TokenPair load(long shopId) {
+    public ShopeeTokenPair load(long shopId) {
         String sql = "SELECT access_token, refresh_token FROM " + table + " WHERE shop_id = ?";
         try (Connection c = dataSource.getConnection();
              PreparedStatement ps = c.prepareStatement(sql)) {
             ps.setLong(1, shopId);
             try (ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
-                    return new TokenPair(rs.getString(1), rs.getString(2));
+                    return new ShopeeTokenPair(rs.getString(1), rs.getString(2));
                 }
                 return null;
             }

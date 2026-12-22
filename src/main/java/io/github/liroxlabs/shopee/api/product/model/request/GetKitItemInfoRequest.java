@@ -1,16 +1,18 @@
 package io.github.liroxlabs.shopee.api.product.model.request;
 
-import java.util.LinkedHashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.ToString;
+
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 /**
  * Request of {@code v2.product.get_kit_item_info}
  * ({@code GET /api/v2/product/get_kit_item_info}).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @ToString
 @EqualsAndHashCode
@@ -18,12 +20,9 @@ public final class GetKitItemInfoRequest {
 
     private final long itemId;
 
-    private GetKitItemInfoRequest(Builder b) {
-        this.itemId = b.itemId;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetKitItemInfoRequest(final long itemId) {
+        this.itemId = itemId;
+        validate();
     }
 
     /** Business query parameters (null fields omitted). */
@@ -36,23 +35,6 @@ public final class GetKitItemInfoRequest {
     public void validate() {
         if (itemId <= 0) {
             throw new IllegalArgumentException("itemId is required");
-        }
-    }
-
-    public static final class Builder {
-
-        private long itemId;
-
-        /** Required: id of the kit item. */
-        public Builder itemId(long itemId) {
-            this.itemId = itemId;
-            return this;
-        }
-
-        public GetKitItemInfoRequest build() {
-            GetKitItemInfoRequest request = new GetKitItemInfoRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

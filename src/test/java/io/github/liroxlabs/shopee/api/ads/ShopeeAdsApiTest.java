@@ -1,11 +1,17 @@
 package io.github.liroxlabs.shopee.api.ads;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import com.sun.net.httpserver.HttpExchange;
+import com.sun.net.httpserver.HttpServer;
+import io.github.liroxlabs.shopee.api.ads.model.request.*;
+import io.github.liroxlabs.shopee.api.ads.model.response.*;
+import io.github.liroxlabs.shopee.core.ShopeeClient;
+import io.github.liroxlabs.shopee.core.ShopeeClientBuilder;
+import io.github.liroxlabs.shopee.core.response.ShopeeApiResponse;
+import io.github.liroxlabs.shopee.core.shop.ShopeeShopConfig;
+import io.github.liroxlabs.shopee.core.shop.ShopeeShopRegistry;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -13,64 +19,9 @@ import java.io.OutputStream;
 import java.net.InetSocketAddress;
 import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
-import io.github.liroxlabs.shopee.api.ads.model.request.CreateGmsProductCampaignRequest;
-import io.github.liroxlabs.shopee.api.ads.model.request.CreateManualProductAdsRequest;
-import io.github.liroxlabs.shopee.api.ads.model.request.EditGmsItemProductCampaignRequest;
-import io.github.liroxlabs.shopee.api.ads.model.request.EditGmsProductCampaignRequest;
-import io.github.liroxlabs.shopee.api.ads.model.request.EditManualProductAdKeywordsRequest;
-import io.github.liroxlabs.shopee.api.ads.model.request.EditManualProductAdsRequest;
-import io.github.liroxlabs.shopee.api.ads.model.request.GetAllCpcAdsDailyPerformanceRequest;
-import io.github.liroxlabs.shopee.api.ads.model.request.GetAllCpcAdsHourlyPerformanceRequest;
-import io.github.liroxlabs.shopee.api.ads.model.request.GetCreateProductAdBudgetSuggestionRequest;
-import io.github.liroxlabs.shopee.api.ads.model.request.GetGmsCampaignPerformanceRequest;
-import io.github.liroxlabs.shopee.api.ads.model.request.GetGmsItemPerformanceRequest;
-import io.github.liroxlabs.shopee.api.ads.model.request.GetProductCampaignDailyPerformanceRequest;
-import io.github.liroxlabs.shopee.api.ads.model.request.GetProductCampaignHourlyPerformanceRequest;
-import io.github.liroxlabs.shopee.api.ads.model.request.GetProductLevelCampaignIdListRequest;
-import io.github.liroxlabs.shopee.api.ads.model.request.GetProductLevelCampaignSettingInfoRequest;
-import io.github.liroxlabs.shopee.api.ads.model.request.GetProductRecommendedRoiTargetRequest;
-import io.github.liroxlabs.shopee.api.ads.model.request.GetRecommendedKeywordListRequest;
-import io.github.liroxlabs.shopee.api.ads.model.request.ListGmsUserDeletedItemRequest;
-import io.github.liroxlabs.shopee.api.ads.model.response.AdsCampaignIdEntry;
-import io.github.liroxlabs.shopee.api.ads.model.response.CheckCreateGmsProductCampaignEligibilityResult;
-import io.github.liroxlabs.shopee.api.ads.model.response.CpcAdsDailyMetricsEntry;
-import io.github.liroxlabs.shopee.api.ads.model.response.CpcAdsHourlyMetricsEntry;
-import io.github.liroxlabs.shopee.api.ads.model.response.CreateGmsProductCampaignResult;
-import io.github.liroxlabs.shopee.api.ads.model.response.EditGmsItemProductCampaignResult;
-import io.github.liroxlabs.shopee.api.ads.model.response.EditGmsProductCampaignResult;
-import io.github.liroxlabs.shopee.api.ads.model.response.EditManualProductAdKeywordsResultEntry;
-import io.github.liroxlabs.shopee.api.ads.model.response.GetAdsFacilShopRateResult;
-import io.github.liroxlabs.shopee.api.ads.model.response.GetCreateProductAdBudgetSuggestionResult;
-import io.github.liroxlabs.shopee.api.ads.model.response.GetGmsCampaignPerformanceResult;
-import io.github.liroxlabs.shopee.api.ads.model.response.GetGmsItemPerformanceResult;
-import io.github.liroxlabs.shopee.api.ads.model.response.GetProductLevelCampaignIdListResult;
-import io.github.liroxlabs.shopee.api.ads.model.response.GetProductLevelCampaignSettingInfoResult;
-import io.github.liroxlabs.shopee.api.ads.model.response.GetProductRecommendedRoiTargetResult;
-import io.github.liroxlabs.shopee.api.ads.model.response.GetRecommendedKeywordListResult;
-import io.github.liroxlabs.shopee.api.ads.model.response.GetShopToggleInfoResult;
-import io.github.liroxlabs.shopee.api.ads.model.response.GetTotalBalanceResult;
-import io.github.liroxlabs.shopee.api.ads.model.response.ListGmsUserDeletedItemResult;
-import io.github.liroxlabs.shopee.api.ads.model.response.ProductCampaignPerformanceEntry;
-import io.github.liroxlabs.shopee.api.ads.model.response.RecommendedItemEntry;
-import io.github.liroxlabs.shopee.core.ShopeeClient;
-import io.github.liroxlabs.shopee.core.ShopeeClientBuilder;
-import io.github.liroxlabs.shopee.core.response.ShopeeApiResponse;
-import io.github.liroxlabs.shopee.core.shop.ShopConfig;
-import io.github.liroxlabs.shopee.core.shop.ShopRegistry;
-import com.sun.net.httpserver.HttpExchange;
-import com.sun.net.httpserver.HttpServer;
-
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * End-to-end tests of the Ads (v2.ads.*) module against a local
@@ -207,10 +158,10 @@ class ShopeeAdsApiTest {
     }
 
     private ShopeeAdsApi registryApi() {
-        ShopRegistry registry = ShopRegistry.builder()
+        ShopeeShopRegistry registry = ShopeeShopRegistry.builder()
                 .partnerId(PARTNER_ID)
                 .apiPartnerKey(PARTNER_KEY)
-                .shop(ShopConfig.of("shop-main", host, SHOP_ID, SHOP_TOKEN))
+                .shop(ShopeeShopConfig.of("shop-main", host, SHOP_ID, SHOP_TOKEN))
                 .build();
         ShopeeClient client = new ShopeeClientBuilder()
                 .partnerId(PARTNER_ID)

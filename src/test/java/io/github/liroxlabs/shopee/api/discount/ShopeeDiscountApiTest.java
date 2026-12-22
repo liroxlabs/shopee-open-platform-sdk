@@ -1,55 +1,24 @@
 package io.github.liroxlabs.shopee.api.discount;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import com.sun.net.httpserver.HttpExchange;
+import com.sun.net.httpserver.HttpServer;
+import io.github.liroxlabs.shopee.api.discount.model.request.*;
+import io.github.liroxlabs.shopee.api.discount.model.response.*;
+import io.github.liroxlabs.shopee.core.ShopeeClient;
+import io.github.liroxlabs.shopee.core.ShopeeClientBuilder;
+import io.github.liroxlabs.shopee.core.response.ShopeeApiResponse;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
-import io.github.liroxlabs.shopee.api.discount.model.request.AddDiscountItemRequest;
-import io.github.liroxlabs.shopee.api.discount.model.request.AddDiscountRequest;
-import io.github.liroxlabs.shopee.api.discount.model.request.DeleteDiscountItemRequest;
-import io.github.liroxlabs.shopee.api.discount.model.request.DeleteDiscountRequest;
-import io.github.liroxlabs.shopee.api.discount.model.request.DeleteSipDiscountRequest;
-import io.github.liroxlabs.shopee.api.discount.model.request.EndDiscountRequest;
-import io.github.liroxlabs.shopee.api.discount.model.request.GetDiscountListRequest;
-import io.github.liroxlabs.shopee.api.discount.model.request.GetDiscountRequest;
-import io.github.liroxlabs.shopee.api.discount.model.request.GetSipDiscountsRequest;
-import io.github.liroxlabs.shopee.api.discount.model.request.SetSipDiscountRequest;
-import io.github.liroxlabs.shopee.api.discount.model.request.UpdateDiscountItemRequest;
-import io.github.liroxlabs.shopee.api.discount.model.request.UpdateDiscountRequest;
-import io.github.liroxlabs.shopee.api.discount.model.response.AddDiscountItemResult;
-import io.github.liroxlabs.shopee.api.discount.model.response.AddDiscountResult;
-import io.github.liroxlabs.shopee.api.discount.model.response.DeleteDiscountItemResult;
-import io.github.liroxlabs.shopee.api.discount.model.response.DeleteSipDiscountResult;
-import io.github.liroxlabs.shopee.api.discount.model.response.DiscountModifyResult;
-import io.github.liroxlabs.shopee.api.discount.model.response.GetDiscountListResult;
-import io.github.liroxlabs.shopee.api.discount.model.response.GetDiscountResult;
-import io.github.liroxlabs.shopee.api.discount.model.response.GetSipDiscountsResult;
-import io.github.liroxlabs.shopee.api.discount.model.response.SipDiscountEntry;
-import io.github.liroxlabs.shopee.api.discount.model.response.UpdateDiscountItemResult;
-import io.github.liroxlabs.shopee.core.ShopeeClient;
-import io.github.liroxlabs.shopee.core.ShopeeClientBuilder;
-import io.github.liroxlabs.shopee.core.response.ShopeeApiResponse;
-import com.sun.net.httpserver.HttpExchange;
-import com.sun.net.httpserver.HttpServer;
-
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * End-to-end tests of the discount module against a local

@@ -1,18 +1,20 @@
 package io.github.liroxlabs.shopee.api.globalproduct.model.request;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
 /**
  * Request of {@code v2.global_product.update_tier_variation}: update
  * the tier variation assignment of existing models.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -28,14 +30,14 @@ public class UpdateTierVariationRequest {
     /** Standardise tier variation of the item. */
     private List<StandardiseTierVariationEntry> standardiseTierVariation;
 
-    private UpdateTierVariationRequest(Builder b) {
-        this.globalItemId = b.globalItemId;
-        this.modelList = b.modelList;
-        this.standardiseTierVariation = b.standardiseTierVariation;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private UpdateTierVariationRequest(
+            Long globalItemId,
+            List<ModelTierEntry> modelList,
+            List<StandardiseTierVariationEntry> standardiseTierVariation) {
+        this.globalItemId = globalItemId;
+        this.modelList = modelList;
+        this.standardiseTierVariation = standardiseTierVariation;
+        validate();
     }
 
     /** JSON payload of the POST request. */
@@ -77,37 +79,6 @@ public class UpdateTierVariationRequest {
         public ModelTierEntry(Long modelId, Integer tierIndex) {
             this.modelId = modelId;
             this.tierIndex = tierIndex;
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Long globalItemId;
-        private List<ModelTierEntry> modelList;
-        private List<StandardiseTierVariationEntry> standardiseTierVariation;
-
-        public Builder globalItemId(Long globalItemId) {
-            this.globalItemId = globalItemId;
-            return this;
-        }
-
-        public Builder modelList(List<ModelTierEntry> modelList) {
-            this.modelList = modelList;
-            return this;
-        }
-
-        public Builder standardiseTierVariation(
-                List<StandardiseTierVariationEntry> standardiseTierVariation) {
-            this.standardiseTierVariation = standardiseTierVariation;
-            return this;
-        }
-
-        public UpdateTierVariationRequest build() {
-            UpdateTierVariationRequest request =
-                    new UpdateTierVariationRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

@@ -1,11 +1,12 @@
 package io.github.liroxlabs.shopee.api.voucher.model.request;
 
-import java.util.List;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.List;
 
 /**
  * Request of {@code v2.voucher.add_voucher}
@@ -15,6 +16,7 @@ import lombok.ToString;
  * but the descriptions say they must only be filled in depending on the
  * voucher/reward type - this DTO enforces that conditional shape.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -78,25 +80,36 @@ public class AddVoucherRequest {
      */
     private Long displayStartTime;
 
-    private AddVoucherRequest(Builder b) {
-        this.voucherName = b.voucherName;
-        this.voucherCode = b.voucherCode;
-        this.startTime = b.startTime;
-        this.endTime = b.endTime;
-        this.voucherType = b.voucherType;
-        this.rewardType = b.rewardType;
-        this.usageQuantity = b.usageQuantity;
-        this.minBasketPrice = b.minBasketPrice;
-        this.discountAmount = b.discountAmount;
-        this.percentage = b.percentage;
-        this.maxPrice = b.maxPrice;
-        this.displayChannelList = b.displayChannelList;
-        this.itemIdList = b.itemIdList;
-        this.displayStartTime = b.displayStartTime;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private AddVoucherRequest(
+            String voucherName,
+            String voucherCode,
+            Long startTime,
+            Long endTime,
+            Integer voucherType,
+            Integer rewardType,
+            Integer usageQuantity,
+            Double minBasketPrice,
+            Double discountAmount,
+            Integer percentage,
+            Double maxPrice,
+            List<Integer> displayChannelList,
+            List<Long> itemIdList,
+            Long displayStartTime) {
+        this.voucherName = voucherName;
+        this.voucherCode = voucherCode;
+        this.startTime = startTime;
+        this.endTime = endTime;
+        this.voucherType = voucherType;
+        this.rewardType = rewardType;
+        this.usageQuantity = usageQuantity;
+        this.minBasketPrice = minBasketPrice;
+        this.discountAmount = discountAmount;
+        this.percentage = percentage;
+        this.maxPrice = maxPrice;
+        this.displayChannelList = displayChannelList;
+        this.itemIdList = itemIdList;
+        this.displayStartTime = displayStartTime;
+        validate();
     }
 
     /** JSON payload of the request (null fields omitted). */
@@ -160,101 +173,6 @@ public class AddVoucherRequest {
                 && (itemIdList == null || itemIdList.isEmpty())) {
             throw new IllegalArgumentException(
                     "itemIdList is required for product vouchers");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private String voucherName;
-        private String voucherCode;
-        private Long startTime;
-        private Long endTime;
-        private Integer voucherType;
-        private Integer rewardType;
-        private Integer usageQuantity;
-        private Double minBasketPrice;
-        private Double discountAmount;
-        private Integer percentage;
-        private Double maxPrice;
-        private List<Integer> displayChannelList;
-        private List<Long> itemIdList;
-        private Long displayStartTime;
-
-        public Builder voucherName(String voucherName) {
-            this.voucherName = voucherName;
-            return this;
-        }
-
-        public Builder voucherCode(String voucherCode) {
-            this.voucherCode = voucherCode;
-            return this;
-        }
-
-        public Builder startTime(Long startTime) {
-            this.startTime = startTime;
-            return this;
-        }
-
-        public Builder endTime(Long endTime) {
-            this.endTime = endTime;
-            return this;
-        }
-
-        public Builder voucherType(Integer voucherType) {
-            this.voucherType = voucherType;
-            return this;
-        }
-
-        public Builder rewardType(Integer rewardType) {
-            this.rewardType = rewardType;
-            return this;
-        }
-
-        public Builder usageQuantity(Integer usageQuantity) {
-            this.usageQuantity = usageQuantity;
-            return this;
-        }
-
-        public Builder minBasketPrice(Double minBasketPrice) {
-            this.minBasketPrice = minBasketPrice;
-            return this;
-        }
-
-        public Builder discountAmount(Double discountAmount) {
-            this.discountAmount = discountAmount;
-            return this;
-        }
-
-        public Builder percentage(Integer percentage) {
-            this.percentage = percentage;
-            return this;
-        }
-
-        public Builder maxPrice(Double maxPrice) {
-            this.maxPrice = maxPrice;
-            return this;
-        }
-
-        public Builder displayChannelList(List<Integer> displayChannelList) {
-            this.displayChannelList = displayChannelList;
-            return this;
-        }
-
-        public Builder itemIdList(List<Long> itemIdList) {
-            this.itemIdList = itemIdList;
-            return this;
-        }
-
-        public Builder displayStartTime(Long displayStartTime) {
-            this.displayStartTime = displayStartTime;
-            return this;
-        }
-
-        public AddVoucherRequest build() {
-            AddVoucherRequest request = new AddVoucherRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

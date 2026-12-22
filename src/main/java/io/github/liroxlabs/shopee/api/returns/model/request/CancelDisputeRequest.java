@@ -1,5 +1,6 @@
 package io.github.liroxlabs.shopee.api.returns.model.request;
 
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
@@ -11,6 +12,7 @@ import lombok.ToString;
  *
  * <p>Sellers can only cancel compensation disputes.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -23,13 +25,10 @@ public class CancelDisputeRequest {
     /** The operator's email address (for operation record keeping). */
     private String email;
 
-    private CancelDisputeRequest(Builder b) {
-        this.returnSn = b.returnSn;
-        this.email = b.email;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private CancelDisputeRequest(String returnSn, String email) {
+        this.returnSn = returnSn;
+        this.email = email;
+        validate();
     }
 
     /** JSON payload of the request. */
@@ -46,29 +45,6 @@ public class CancelDisputeRequest {
         }
         if (email == null || email.isEmpty()) {
             throw new IllegalArgumentException("email is required");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private String returnSn;
-        private String email;
-
-        public Builder returnSn(String returnSn) {
-            this.returnSn = returnSn;
-            return this;
-        }
-
-        public Builder email(String email) {
-            this.email = email;
-            return this;
-        }
-
-        public CancelDisputeRequest build() {
-            CancelDisputeRequest request = new CancelDisputeRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

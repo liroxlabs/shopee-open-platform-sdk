@@ -1,63 +1,22 @@
 package io.github.liroxlabs.shopee.api.chat;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-
-import java.io.File;
-import java.io.FileOutputStream;
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.OutputStream;
-import java.net.InetSocketAddress;
-import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
-
-import io.github.liroxlabs.shopee.api.chat.model.request.DeleteConversationRequest;
-import io.github.liroxlabs.shopee.api.chat.model.request.DeleteMessageRequest;
-import io.github.liroxlabs.shopee.api.chat.model.request.GetConversationListRequest;
-import io.github.liroxlabs.shopee.api.chat.model.request.GetCsatMsgDetailsRequest;
-import io.github.liroxlabs.shopee.api.chat.model.request.GetMessageRequest;
-import io.github.liroxlabs.shopee.api.chat.model.request.GetOneConversationRequest;
-import io.github.liroxlabs.shopee.api.chat.model.request.GetUnreadConversationCountRequest;
-import io.github.liroxlabs.shopee.api.chat.model.request.GetVideoUploadResultRequest;
-import io.github.liroxlabs.shopee.api.chat.model.request.MuteConversationRequest;
-import io.github.liroxlabs.shopee.api.chat.model.request.PinConversationRequest;
-import io.github.liroxlabs.shopee.api.chat.model.request.ReadConversationRequest;
-import io.github.liroxlabs.shopee.api.chat.model.request.SendMessageRequest;
-import io.github.liroxlabs.shopee.api.chat.model.request.SendAutoreplyMessageRequest;
-import io.github.liroxlabs.shopee.api.chat.model.request.UnmuteConversationRequest;
-import io.github.liroxlabs.shopee.api.chat.model.request.UnpinConversationRequest;
-import io.github.liroxlabs.shopee.api.chat.model.request.UnreadConversationRequest;
-import io.github.liroxlabs.shopee.api.chat.model.request.UploadImageRequest;
-import io.github.liroxlabs.shopee.api.chat.model.request.UploadVideoRequest;
-import io.github.liroxlabs.shopee.api.chat.model.response.ConversationEntry;
-import io.github.liroxlabs.shopee.api.chat.model.response.GetConversationListResult;
-import io.github.liroxlabs.shopee.api.chat.model.response.GetCsatMsgDetailsResult;
-import io.github.liroxlabs.shopee.api.chat.model.response.GetMessageResult;
-import io.github.liroxlabs.shopee.api.chat.model.response.GetOneConversationResult;
-import io.github.liroxlabs.shopee.api.chat.model.response.GetUnreadConversationCountResult;
-import io.github.liroxlabs.shopee.api.chat.model.response.GetVideoUploadResultResult;
-import io.github.liroxlabs.shopee.api.chat.model.response.MessageEntry;
-import io.github.liroxlabs.shopee.api.chat.model.response.SendMessageResult;
-import io.github.liroxlabs.shopee.api.chat.model.response.SendAutoreplyMessageResult;
-import io.github.liroxlabs.shopee.api.chat.model.response.UploadImageResult;
-import io.github.liroxlabs.shopee.api.chat.model.response.UploadVideoResult;
+import com.sun.net.httpserver.HttpExchange;
+import com.sun.net.httpserver.HttpServer;
+import io.github.liroxlabs.shopee.api.chat.model.request.*;
+import io.github.liroxlabs.shopee.api.chat.model.response.*;
 import io.github.liroxlabs.shopee.core.ShopeeClient;
 import io.github.liroxlabs.shopee.core.ShopeeClientBuilder;
 import io.github.liroxlabs.shopee.core.response.ShopeeApiResponse;
-import com.sun.net.httpserver.HttpExchange;
-import com.sun.net.httpserver.HttpServer;
-
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
+import java.io.*;
+import java.net.InetSocketAddress;
+import java.nio.charset.StandardCharsets;
+import java.util.*;
+
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * End-to-end tests of the chat (sellerchat) module against a local

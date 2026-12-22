@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.discount.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Request of {@code v2.discount.get_discount}
  * ({@code GET /api/v2/discount/get_discount}).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -29,14 +31,11 @@ public class GetDiscountRequest {
     /** 1..100. */
     private Integer pageSize;
 
-    private GetDiscountRequest(Builder b) {
-        this.discountId = b.discountId;
-        this.pageNo = b.pageNo;
-        this.pageSize = b.pageSize;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetDiscountRequest(Long discountId, Integer pageNo, Integer pageSize) {
+        this.discountId = discountId;
+        this.pageNo = pageNo;
+        this.pageSize = pageSize;
+        validate();
     }
 
     /** Query parameters for the GET request. */
@@ -59,35 +58,6 @@ public class GetDiscountRequest {
         if (pageSize == null || pageSize < 1 || pageSize > MAX_PAGE_SIZE) {
             throw new IllegalArgumentException(
                     "pageSize is required (1.." + MAX_PAGE_SIZE + ")");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Long discountId;
-        private Integer pageNo;
-        private Integer pageSize;
-
-        public Builder discountId(Long discountId) {
-            this.discountId = discountId;
-            return this;
-        }
-
-        public Builder pageNo(Integer pageNo) {
-            this.pageNo = pageNo;
-            return this;
-        }
-
-        public Builder pageSize(Integer pageSize) {
-            this.pageSize = pageSize;
-            return this;
-        }
-
-        public GetDiscountRequest build() {
-            GetDiscountRequest request = new GetDiscountRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

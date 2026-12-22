@@ -1,56 +1,26 @@
 package io.github.liroxlabs.shopee.api.addondeal;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import com.sun.net.httpserver.HttpExchange;
+import com.sun.net.httpserver.HttpServer;
+import io.github.liroxlabs.shopee.api.addondeal.model.common.MainItemEntry;
+import io.github.liroxlabs.shopee.api.addondeal.model.common.SubItemEntry;
+import io.github.liroxlabs.shopee.api.addondeal.model.request.*;
+import io.github.liroxlabs.shopee.api.addondeal.model.response.*;
+import io.github.liroxlabs.shopee.core.ShopeeClient;
+import io.github.liroxlabs.shopee.core.ShopeeClientBuilder;
+import io.github.liroxlabs.shopee.core.response.ShopeeApiResponse;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
-import io.github.liroxlabs.shopee.api.addondeal.model.request.AddAddOnDealMainItemRequest;
-import io.github.liroxlabs.shopee.api.addondeal.model.request.AddAddOnDealRequest;
-import io.github.liroxlabs.shopee.api.addondeal.model.request.AddAddOnDealSubItemRequest;
-import io.github.liroxlabs.shopee.api.addondeal.model.request.DeleteAddOnDealMainItemRequest;
-import io.github.liroxlabs.shopee.api.addondeal.model.request.DeleteAddOnDealRequest;
-import io.github.liroxlabs.shopee.api.addondeal.model.request.DeleteAddOnDealSubItemRequest;
-import io.github.liroxlabs.shopee.api.addondeal.model.request.EndAddOnDealRequest;
-import io.github.liroxlabs.shopee.api.addondeal.model.request.GetAddOnDealIdRequest;
-import io.github.liroxlabs.shopee.api.addondeal.model.request.GetAddOnDealListRequest;
-import io.github.liroxlabs.shopee.api.addondeal.model.request.UpdateAddOnDealMainItemRequest;
-import io.github.liroxlabs.shopee.api.addondeal.model.request.UpdateAddOnDealRequest;
-import io.github.liroxlabs.shopee.api.addondeal.model.request.UpdateAddOnDealSubItemRequest;
-import io.github.liroxlabs.shopee.api.addondeal.model.response.AddAddOnDealSubItemResult;
-import io.github.liroxlabs.shopee.api.addondeal.model.response.AddOnDealIdResult;
-import io.github.liroxlabs.shopee.api.addondeal.model.response.AddOnDealInfoResult;
-import io.github.liroxlabs.shopee.api.addondeal.model.response.AddOnDealMainItemResult;
-import io.github.liroxlabs.shopee.api.addondeal.model.response.DeleteAddOnDealMainItemResult;
-import io.github.liroxlabs.shopee.api.addondeal.model.response.DeleteAddOnDealSubItemResult;
-import io.github.liroxlabs.shopee.api.addondeal.model.response.GetAddOnDealListResult;
-import io.github.liroxlabs.shopee.api.addondeal.model.response.GetAddOnDealSubItemResult;
-import io.github.liroxlabs.shopee.api.addondeal.model.response.UpdateAddOnDealSubItemResult;
-import io.github.liroxlabs.shopee.core.ShopeeClient;
-import io.github.liroxlabs.shopee.core.ShopeeClientBuilder;
-import io.github.liroxlabs.shopee.core.response.ShopeeApiResponse;
-import com.sun.net.httpserver.HttpExchange;
-import com.sun.net.httpserver.HttpServer;
-
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-import io.github.liroxlabs.shopee.api.addondeal.model.common.MainItemEntry;
-import io.github.liroxlabs.shopee.api.addondeal.model.common.SubItemEntry;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * End-to-end tests of the add on deal module against a local

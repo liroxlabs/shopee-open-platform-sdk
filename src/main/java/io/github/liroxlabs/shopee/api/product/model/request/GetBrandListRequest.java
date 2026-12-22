@@ -1,16 +1,18 @@
 package io.github.liroxlabs.shopee.api.product.model.request;
 
-import java.util.LinkedHashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.ToString;
+
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 /**
  * Request of {@code v2.product.get_brand_list}
  * ({@code GET /api/v2/product/get_brand_list}).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @ToString
 @EqualsAndHashCode
@@ -22,16 +24,18 @@ public final class GetBrandListRequest {
     private final int status;
     private final String language;
 
-    private GetBrandListRequest(Builder b) {
-        this.offset = b.offset;
-        this.pageSize = b.pageSize;
-        this.categoryId = b.categoryId;
-        this.status = b.status;
-        this.language = b.language;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetBrandListRequest(
+            final long offset,
+            final int pageSize,
+            final long categoryId,
+            final int status,
+            final String language) {
+        this.offset = offset;
+        this.pageSize = pageSize;
+        this.categoryId = categoryId;
+        this.status = status;
+        this.language = language;
+        validate();
     }
 
     /** Business query parameters (null fields omitted). */
@@ -60,51 +64,6 @@ public final class GetBrandListRequest {
         }
         if (language == null || language.trim().isEmpty()) {
             throw new IllegalArgumentException("language is required");
-        }
-    }
-
-    public static final class Builder {
-
-        private long offset;
-        private int pageSize;
-        private long categoryId;
-        private int status;
-        private String language;
-
-        /** Starting entry of this call (default 0). */
-        public Builder offset(long offset) {
-            this.offset = offset;
-            return this;
-        }
-
-        /** Entries per page, 1-100. */
-        public Builder pageSize(int pageSize) {
-            this.pageSize = pageSize;
-            return this;
-        }
-
-        /** Required: category to list brands for. */
-        public Builder categoryId(long categoryId) {
-            this.categoryId = categoryId;
-            return this;
-        }
-
-        /** Required: 1 = normal brand, 2 = pending brand. */
-        public Builder status(int status) {
-            this.status = status;
-            return this;
-        }
-
-        /** Required, e.g. {@code zh-hans}. */
-        public Builder language(String language) {
-            this.language = language;
-            return this;
-        }
-
-        public GetBrandListRequest build() {
-            GetBrandListRequest request = new GetBrandListRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

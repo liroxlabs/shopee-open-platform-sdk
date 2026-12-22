@@ -1,11 +1,6 @@
 package io.github.liroxlabs.shopee.api.push.inbound;
 
-import io.github.liroxlabs.shopee.api.push.inbound.payload.OrderStatusPushData;
-import io.github.liroxlabs.shopee.api.push.inbound.payload.PackageInfoPushData;
-import io.github.liroxlabs.shopee.api.push.inbound.payload.ReservedStockChangePushData;
-import io.github.liroxlabs.shopee.api.push.inbound.payload.ShopAuthorizationPushData;
-import io.github.liroxlabs.shopee.api.push.inbound.payload.V2SspUpdatePushData;
-import io.github.liroxlabs.shopee.api.push.inbound.payload.WebchatPushData;
+import io.github.liroxlabs.shopee.api.push.inbound.payload.*;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
@@ -16,13 +11,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.function.LongSupplier;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertSame;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * Tests for {@link PushReceiver} — signature verification, envelope routing by
@@ -47,7 +36,7 @@ class PushReceiverTest {
     // ------------------------------------------------------------------
 
     /** Build a signed, well-formed envelope for one topic and process it. */
-    private PushResult<Object> handleEnvelope(int code, String dataJson, Long shopId, Long partnerId) {
+    private ShopeePushResult<Object> handleEnvelope(int code, String dataJson, Long shopId, Long partnerId) {
         StringBuilder env = new StringBuilder("{");
         env.append("\"data\":").append(dataJson == null ? "null" : dataJson);
         if (shopId != null) {
@@ -58,13 +47,13 @@ class PushReceiverTest {
         }
         env.append(",\"code\":").append(code).append(",\"timestamp\":1660123127}");
         String body = env.toString();
-        String sig = PushVerifier.sign(CALLBACK_URL, body, PARTNER_KEY);
+        String sig = ShopeePushVerifier.sign(CALLBACK_URL, body, PARTNER_KEY);
         return receiver.handle(CALLBACK_URL, body, sig);
     }
 
     /** Convenience overload for the common shop-scoped case. */
-    private <T> PushResult<T> signedData(PushTopic topic, String dataJson) {
-        return (PushResult<T>) handleEnvelope(topic.getCode(), dataJson, SHOP_ID, null);
+    private <T> ShopeePushResult<T> signedData(ShopeePushTopic topic, String dataJson) {
+        return (ShopeePushResult<T>) handleEnvelope(topic.getCode(), dataJson, SHOP_ID, null);
     }
 
     /** The {@code data} node fixture per topic name (35 entries). */
@@ -227,13 +216,13 @@ class PushReceiverTest {
     // ------------------------------------------------------------------
 
     @ParameterizedTest
-    @EnumSource(PushTopic.class)
-    void routesAndParsesEveryTopic(PushTopic topic) {
+    @EnumSource(ShopeePushTopic.class)
+    void routesAndParsesEveryTopic(ShopeePushTopic topic) {
         String dataJson = FIXTURES.get(topic.getName());
         assertNotNull(dataJson, "missing fixture for " + topic.getName());
 
         Long shopId = "open_api_authorization_expiry".equals(topic.getName()) ? null : SHOP_ID;
-        PushResult<Object> result = handleEnvelope(topic.getCode(), dataJson, shopId, null);
+        ShopeePushResult<Object> result = handleEnvelope(topic.getCode(), dataJson, shopId, null);
 
         assertTrue(result.isAccepted(), () -> topic.getName() + " rejected: " + result.getRejectReason());
         assertSame(topic, result.getTopic());
@@ -247,9 +236,9 @@ class PushReceiverTest {
 
     @Test
     void allThirtyFiveTopicsCovered() {
-        assertEquals(35, PushTopic.values().length);
+        assertEquals(35, ShopeePushTopic.values().length);
         assertEquals(35, FIXTURES.size());
-        for (PushTopic topic : PushTopic.values()) {
+        for (ShopeePushTopic topic : ShopeePushTopic.values()) {
             assertNotNull(FIXTURES.get(topic.getName()), "missing fixture for " + topic.getName());
         }
     }
@@ -260,7 +249,7 @@ class PushReceiverTest {
 
     @Test
     void reservedStockChangeDeepParse() {
-        PushResult<ReservedStockChangePushData> r = signedData(PushTopic.RESERVED_STOCK_CHANGE,
+        ShopeePushResult<ReservedStockChangePushData> r = signedData(ShopeePushTopic.RESERVED_STOCK_CHANGE,
                 FIXTURES.get("reserved_stock_change_push"));
         assertTrue(r.isAccepted(), r.getRejectReason());
         ReservedStockChangePushData d = r.getData();
@@ -273,7 +262,7 @@ class PushReceiverTest {
 
     @Test
     void webchatDeepParse() {
-        PushResult<WebchatPushData> r = signedData(PushTopic.WEBCHAT, FIXTURES.get("webchat_push"));
+        ShopeePushResult<WebchatPushData> r = signedData(ShopeePushTopic.WEBCHAT, FIXTURES.get("webchat_push"));
         assertTrue(r.isAccepted(), r.getRejectReason());
         WebchatPushData d = r.getData();
         assertEquals("sg", d.getRegion());
@@ -291,7 +280,7 @@ class PushReceiverTest {
 
     @Test
     void packageInfoDeepParseOldNewSnapshot() {
-        PushResult<PackageInfoPushData> r = signedData(PushTopic.PACKAGE_INFO, FIXTURES.get("package_info_push"));
+        ShopeePushResult<PackageInfoPushData> r = signedData(ShopeePushTopic.PACKAGE_INFO, FIXTURES.get("package_info_push"));
         assertTrue(r.isAccepted(), r.getRejectReason());
         PackageInfoPushData d = r.getData();
         assertEquals(Arrays.asList("ship_by_date"), d.getChangedFields());
@@ -302,7 +291,7 @@ class PushReceiverTest {
 
     @Test
     void sspUpdateDeepParse() {
-        PushResult<V2SspUpdatePushData> r = signedData(PushTopic.SSP_UPDATE, FIXTURES.get("v2.ssp_update_push"));
+        ShopeePushResult<V2SspUpdatePushData> r = signedData(ShopeePushTopic.SSP_UPDATE, FIXTURES.get("v2.ssp_update_push"));
         assertTrue(r.isAccepted(), r.getRejectReason());
         V2SspUpdatePushData d = r.getData();
         assertEquals(3, d.getEventType().intValue());
@@ -312,7 +301,7 @@ class PushReceiverTest {
 
     @Test
     void orderStatusDeepParse() {
-        PushResult<OrderStatusPushData> r = signedData(PushTopic.ORDER_STATUS, FIXTURES.get("order_status_push"));
+        ShopeePushResult<OrderStatusPushData> r = signedData(ShopeePushTopic.ORDER_STATUS, FIXTURES.get("order_status_push"));
         assertTrue(r.isAccepted(), r.getRejectReason());
         OrderStatusPushData d = r.getData();
         assertEquals("220810QSK8S7BX", d.getOrdersn());
@@ -323,7 +312,7 @@ class PushReceiverTest {
     @Test
     void shopAuthorizationCarriesPartnerIdNotShopId() {
         String dataJson = FIXTURES.get("shop_authorization_push");
-        PushResult<Object> r = handleEnvelope(1, dataJson, null, 80001L);
+        ShopeePushResult<Object> r = handleEnvelope(1, dataJson, null, 80001L);
         assertTrue(r.isAccepted(), r.getRejectReason());
         ShopAuthorizationPushData d = (ShopAuthorizationPushData) r.getData();
         assertEquals(80001L, r.getPartnerId().longValue());
@@ -339,8 +328,8 @@ class PushReceiverTest {
     @Test
     void rejectsInvalidSignature() {
         String body = "{\"data\":{},\"code\":3,\"shop_id\":1}";
-        String badSig = PushVerifier.sign(CALLBACK_URL, "some other body", PARTNER_KEY);
-        PushResult<Object> r = receiver.handle(CALLBACK_URL, body, badSig);
+        String badSig = ShopeePushVerifier.sign(CALLBACK_URL, "some other body", PARTNER_KEY);
+        ShopeePushResult<Object> r = receiver.handle(CALLBACK_URL, body, badSig);
         assertFalse(r.isAccepted());
         assertEquals("invalid_signature", r.getRejectReason());
         assertNull(r.getTopic());
@@ -349,7 +338,7 @@ class PushReceiverTest {
 
     @Test
     void rejectsUnknownTopicCode() {
-        PushResult<Object> r = handleEnvelope(999, "{}", SHOP_ID, null);
+        ShopeePushResult<Object> r = handleEnvelope(999, "{}", SHOP_ID, null);
         assertFalse(r.isAccepted());
         assertEquals("unknown_topic_code=999", r.getRejectReason());
     }
@@ -357,8 +346,8 @@ class PushReceiverTest {
     @Test
     void rejectsMissingCode() {
         String body = "{\"data\":{},\"shop_id\":1,\"timestamp\":1}";
-        String sig = PushVerifier.sign(CALLBACK_URL, body, PARTNER_KEY);
-        PushResult<Object> r = receiver.handle(CALLBACK_URL, body, sig);
+        String sig = ShopeePushVerifier.sign(CALLBACK_URL, body, PARTNER_KEY);
+        ShopeePushResult<Object> r = receiver.handle(CALLBACK_URL, body, sig);
         assertFalse(r.isAccepted());
         assertEquals("missing_code", r.getRejectReason());
     }
@@ -366,8 +355,8 @@ class PushReceiverTest {
     @Test
     void rejectsMalformedJson() {
         String body = "this is not json";
-        String sig = PushVerifier.sign(CALLBACK_URL, body, PARTNER_KEY);
-        PushResult<Object> r = receiver.handle(CALLBACK_URL, body, sig);
+        String sig = ShopeePushVerifier.sign(CALLBACK_URL, body, PARTNER_KEY);
+        ShopeePushResult<Object> r = receiver.handle(CALLBACK_URL, body, sig);
         assertFalse(r.isAccepted());
         assertEquals("malformed_json", r.getRejectReason());
     }
@@ -375,16 +364,16 @@ class PushReceiverTest {
     @Test
     void rejectsParseErrorWhenDataShapeMismatched() {
         // code 3 = order_status_push expects an object payload
-        PushResult<Object> r = handleEnvelope(3, "123", SHOP_ID, null);
+        ShopeePushResult<Object> r = handleEnvelope(3, "123", SHOP_ID, null);
         assertFalse(r.isAccepted());
         assertTrue(r.getRejectReason().startsWith("parse_error"), r.getRejectReason());
     }
 
     @Test
     void acceptsMissingDataAsNull() {
-        PushResult<Object> r = handleEnvelope(21, null, SHOP_ID, null);
+        ShopeePushResult<Object> r = handleEnvelope(21, null, SHOP_ID, null);
         assertTrue(r.isAccepted(), r.getRejectReason());
-        assertSame(PushTopic.INBOUND_STATUS, r.getTopic());
+        assertSame(ShopeePushTopic.INBOUND_STATUS, r.getTopic());
         assertNull(r.getData());
     }
 
@@ -423,11 +412,11 @@ class PushReceiverTest {
 
     /** One envelope without a {@code data} node (skips payload parsing -
      *  rotation tests only exercise the signature path), signed with {@code key}. */
-    private PushResult<Object> handleSignedWith(PushReceiver r, String key) {
+    private ShopeePushResult<Object> handleSignedWith(PushReceiver r, String key) {
         String body = "{\"shop_id\":" + SHOP_ID
-                + ",\"code\":" + PushTopic.INBOUND_STATUS.getCode()
+                + ",\"code\":" + ShopeePushTopic.INBOUND_STATUS.getCode()
                 + ",\"timestamp\":1660123127}";
-        String sig = PushVerifier.sign(CALLBACK_URL, body, key);
+        String sig = ShopeePushVerifier.sign(CALLBACK_URL, body, key);
         return r.handle(CALLBACK_URL, body, sig);
     }
 

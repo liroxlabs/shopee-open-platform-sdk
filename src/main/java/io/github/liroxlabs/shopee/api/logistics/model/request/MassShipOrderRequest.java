@@ -1,11 +1,11 @@
 package io.github.liroxlabs.shopee.api.logistics.model.request;
 
-import java.util.List;
-
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.List;
 
 /**
  * Request of {@code v2.logistics.mass_ship_order}

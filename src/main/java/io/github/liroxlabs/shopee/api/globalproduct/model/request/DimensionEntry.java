@@ -2,6 +2,7 @@ package io.github.liroxlabs.shopee.api.globalproduct.model.request;
 
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 
@@ -11,6 +12,7 @@ import lombok.ToString;
  * {@code add_global_model}, {@code update_global_model} and
  * {@code init_tier_variation}. Units are centimetres.
  */
+@NoArgsConstructor
 @Getter
 @Setter
 @ToString
@@ -25,9 +27,6 @@ public class DimensionEntry {
 
     /** Height of package in CM. */
     private Long packageHeight;
-
-    public DimensionEntry() {
-    }
 
     public DimensionEntry(Long packageLength, Long packageWidth, Long packageHeight) {
         this.packageLength = packageLength;

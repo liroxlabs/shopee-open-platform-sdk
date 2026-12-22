@@ -1,19 +1,21 @@
 package io.github.liroxlabs.shopee.api.globalproduct.model.request;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
+import io.github.liroxlabs.shopee.api.globalproduct.model.common.PreOrderEntry;
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
-import io.github.liroxlabs.shopee.api.globalproduct.model.common.PreOrderEntry;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 /**
  * Request of {@code v2.global_product.update_global_model}: update the
  * sku settings of existing global models (1..50 per call).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -29,13 +31,10 @@ public class UpdateGlobalModelRequest {
     /** Sku settings for global model (required, 1..50). */
     private List<UpdateGlobalModelEntry> globalModel;
 
-    private UpdateGlobalModelRequest(Builder b) {
-        this.globalItemId = b.globalItemId;
-        this.globalModel = b.globalModel;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private UpdateGlobalModelRequest(Long globalItemId, List<UpdateGlobalModelEntry> globalModel) {
+        this.globalItemId = globalItemId;
+        this.globalModel = globalModel;
+        validate();
     }
 
     /** JSON payload of the POST request. */
@@ -96,30 +95,6 @@ public class UpdateGlobalModelRequest {
                                       Long globalModelId) {
             this.globalModelSku = globalModelSku;
             this.globalModelId = globalModelId;
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Long globalItemId;
-        private List<UpdateGlobalModelEntry> globalModel;
-
-        public Builder globalItemId(Long globalItemId) {
-            this.globalItemId = globalItemId;
-            return this;
-        }
-
-        public Builder globalModel(List<UpdateGlobalModelEntry> globalModel) {
-            this.globalModel = globalModel;
-            return this;
-        }
-
-        public UpdateGlobalModelRequest build() {
-            UpdateGlobalModelRequest request =
-                    new UpdateGlobalModelRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

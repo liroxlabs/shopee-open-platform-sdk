@@ -1,11 +1,12 @@
 package io.github.liroxlabs.shopee.api.order.model.request;
 
-import java.util.LinkedHashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.ToString;
+
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 /**
  * Request of {@code v2.order.get_package_detail}
@@ -17,6 +18,7 @@ import lombok.ToString;
  *   <li>{@code package_number_list} required, at most 50 comma separated ids</li>
  * </ul>
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @ToString
 @EqualsAndHashCode
@@ -24,12 +26,9 @@ public final class GetPackageDetailRequest {
 
     private final String packageNumberList;
 
-    private GetPackageDetailRequest(Builder b) {
-        this.packageNumberList = b.packageNumberList;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetPackageDetailRequest(final String packageNumberList) {
+        this.packageNumberList = packageNumberList;
+        validate();
     }
 
     /** Serializes non-null fields to snake_case query parameters. */
@@ -42,25 +41,5 @@ public final class GetPackageDetailRequest {
     /** Validates the required fields. */
     public void validate() {
         IdListParam.validate("packageNumberList", packageNumberList, 50);
-    }
-
-    public static final class Builder {
-
-        private String packageNumberList;
-
-        /**
-         * Required: the set of package_number, English comma separated, max 50.
-         * E.g. {@code "OFG1156498731071468,OFG199593509207187"}.
-         */
-        public Builder packageNumberList(String packageNumberList) {
-            this.packageNumberList = packageNumberList;
-            return this;
-        }
-
-        public GetPackageDetailRequest build() {
-            GetPackageDetailRequest request = new GetPackageDetailRequest(this);
-            request.validate();
-            return request;
-        }
     }
 }

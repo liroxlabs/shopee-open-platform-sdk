@@ -1,10 +1,11 @@
 package io.github.liroxlabs.shopee.api.order.model.request;
 
-import java.util.List;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.ToString;
+
+import java.util.List;
 
 /**
  * Request of {@code v2.order.get_buyer_invoice_info}
@@ -18,6 +19,7 @@ import lombok.ToString;
  * <p>Shopee limitation enforced by {@link #validate()} (called from
  * {@link Builder#build()}): {@code queries} required, non-empty.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @ToString
 @EqualsAndHashCode
@@ -25,12 +27,9 @@ public final class GetBuyerInvoiceInfoRequest {
 
     private final List<BuyerInvoiceQuery> queries;
 
-    private GetBuyerInvoiceInfoRequest(Builder b) {
-        this.queries = b.queries;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetBuyerInvoiceInfoRequest(final List<BuyerInvoiceQuery> queries) {
+        this.queries = queries;
+        validate();
     }
 
     /** The request as its JSON payload. */
@@ -48,23 +47,6 @@ public final class GetBuyerInvoiceInfoRequest {
                 throw new IllegalArgumentException("queries must not contain null entries");
             }
             query.validate();
-        }
-    }
-
-    public static final class Builder {
-
-        private List<BuyerInvoiceQuery> queries;
-
-        /** Required: the orders to look up. */
-        public Builder queries(List<BuyerInvoiceQuery> queries) {
-            this.queries = queries;
-            return this;
-        }
-
-        public GetBuyerInvoiceInfoRequest build() {
-            GetBuyerInvoiceInfoRequest request = new GetBuyerInvoiceInfoRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

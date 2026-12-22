@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.brandportal.model.request;
 
-import java.util.List;
-
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.List;
 
 /**
  * One entry of the {@code session_list} request parameter of
  * {@code v2.principal.get_session_livestream_performance}: a shop and the
  * livestream session ids to query under it.
  */
+@NoArgsConstructor
 @Getter
 @Setter
 @ToString
@@ -29,9 +31,6 @@ public class SessionEntry {
      * when omitted.
      */
     private String currency;
-
-    public SessionEntry() {
-    }
 
     public SessionEntry(Long shopId, List<Long> sessionIds, String currency) {
         this.shopId = shopId;

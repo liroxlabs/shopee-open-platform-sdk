@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.shopflashsale.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Request of {@code v2.shop_flash_sale.get_time_slot_id}
  * ({@code GET /api/v2/shop_flash_sale/get_time_slot_id}).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -24,13 +26,10 @@ public class GetTimeSlotIdRequest {
     /** End time; should be greater than start_time. */
     private Long endTime;
 
-    private GetTimeSlotIdRequest(Builder b) {
-        this.startTime = b.startTime;
-        this.endTime = b.endTime;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetTimeSlotIdRequest(Long startTime, Long endTime) {
+        this.startTime = startTime;
+        this.endTime = endTime;
+        validate();
     }
 
     /** Query parameters for the GET request. */
@@ -51,29 +50,6 @@ public class GetTimeSlotIdRequest {
         }
         if (endTime <= startTime) {
             throw new IllegalArgumentException("endTime must be greater than startTime");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Long startTime;
-        private Long endTime;
-
-        public Builder startTime(Long startTime) {
-            this.startTime = startTime;
-            return this;
-        }
-
-        public Builder endTime(Long endTime) {
-            this.endTime = endTime;
-            return this;
-        }
-
-        public GetTimeSlotIdRequest build() {
-            GetTimeSlotIdRequest request = new GetTimeSlotIdRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

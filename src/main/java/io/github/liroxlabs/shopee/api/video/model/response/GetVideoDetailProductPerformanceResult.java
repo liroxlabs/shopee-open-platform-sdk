@@ -1,16 +1,18 @@
 package io.github.liroxlabs.shopee.api.video.model.response;
 
-import java.util.List;
-
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.List;
 
 /**
  * Response of {@code v2.video.get_video_detail_product_performance}: the
  * performance of the products linked to one posted video (paged).
  */
+@NoArgsConstructor
 @Getter
 @Setter
 @ToString
@@ -25,9 +27,6 @@ public class GetVideoDetailProductPerformanceResult {
 
     /** Whether more pages exist. */
     private Boolean hasMore;
-
-    public GetVideoDetailProductPerformanceResult() {
-    }
 
     /** The performance of one product. */
     @Getter

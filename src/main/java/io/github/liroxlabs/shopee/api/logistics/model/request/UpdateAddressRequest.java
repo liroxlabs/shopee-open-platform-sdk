@@ -1,5 +1,6 @@
 package io.github.liroxlabs.shopee.api.logistics.model.request;
 
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
@@ -12,6 +13,7 @@ import lombok.ToString;
  * <p>Note: the region cannot actually be changed; the field is still
  * required on the wire.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -54,22 +56,30 @@ public class UpdateAddressRequest {
      */
     private String geoInfo;
 
-    private UpdateAddressRequest(Builder b) {
-        this.addressId = b.addressId;
-        this.region = b.region;
-        this.state = b.state;
-        this.city = b.city;
-        this.district = b.district;
-        this.town = b.town;
-        this.address = b.address;
-        this.zipcode = b.zipcode;
-        this.name = b.name;
-        this.phone = b.phone;
-        this.geoInfo = b.geoInfo;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private UpdateAddressRequest(
+            Long addressId,
+            String region,
+            String state,
+            String city,
+            String district,
+            String town,
+            String address,
+            String zipcode,
+            String name,
+            String phone,
+            String geoInfo) {
+        this.addressId = addressId;
+        this.region = region;
+        this.state = state;
+        this.city = city;
+        this.district = district;
+        this.town = town;
+        this.address = address;
+        this.zipcode = zipcode;
+        this.name = name;
+        this.phone = phone;
+        this.geoInfo = geoInfo;
+        validate();
     }
 
     /** JSON payload of the request. */
@@ -113,83 +123,6 @@ public class UpdateAddressRequest {
         }
         if (geoInfo == null) {
             throw new IllegalArgumentException("geoInfo is required");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Long addressId;
-        private String region;
-        private String state;
-        private String city;
-        private String district;
-        private String town;
-        private String address;
-        private String zipcode;
-        private String name;
-        private String phone;
-        private String geoInfo;
-
-        public Builder addressId(Long addressId) {
-            this.addressId = addressId;
-            return this;
-        }
-
-        public Builder region(String region) {
-            this.region = region;
-            return this;
-        }
-
-        public Builder state(String state) {
-            this.state = state;
-            return this;
-        }
-
-        public Builder city(String city) {
-            this.city = city;
-            return this;
-        }
-
-        public Builder district(String district) {
-            this.district = district;
-            return this;
-        }
-
-        public Builder town(String town) {
-            this.town = town;
-            return this;
-        }
-
-        public Builder address(String address) {
-            this.address = address;
-            return this;
-        }
-
-        public Builder zipcode(String zipcode) {
-            this.zipcode = zipcode;
-            return this;
-        }
-
-        public Builder name(String name) {
-            this.name = name;
-            return this;
-        }
-
-        public Builder phone(String phone) {
-            this.phone = phone;
-            return this;
-        }
-
-        public Builder geoInfo(String geoInfo) {
-            this.geoInfo = geoInfo;
-            return this;
-        }
-
-        public UpdateAddressRequest build() {
-            UpdateAddressRequest request = new UpdateAddressRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

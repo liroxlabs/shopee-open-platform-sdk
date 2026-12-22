@@ -1,12 +1,13 @@
 package io.github.liroxlabs.shopee.api.followprize.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * Request of {@code v2.follow_prize.add_follow_prize}: creates a follow
@@ -22,6 +23,7 @@ import lombok.ToString;
  *   <li>{@code maxPrice} - only for reward type 2 (required then).</li>
  * </ul>
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -64,20 +66,26 @@ public class AddFollowPrizeRequest {
     /** The max discount a user can enjoy (reward type 2 only). */
     private Double maxPrice;
 
-    private AddFollowPrizeRequest(Builder b) {
-        this.followPrizeName = b.followPrizeName;
-        this.startTime = b.startTime;
-        this.endTime = b.endTime;
-        this.usageQuantity = b.usageQuantity;
-        this.minSpend = b.minSpend;
-        this.rewardType = b.rewardType;
-        this.discountAmount = b.discountAmount;
-        this.percentage = b.percentage;
-        this.maxPrice = b.maxPrice;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private AddFollowPrizeRequest(
+            String followPrizeName,
+            Long startTime,
+            Long endTime,
+            Integer usageQuantity,
+            Double minSpend,
+            Integer rewardType,
+            Double discountAmount,
+            Integer percentage,
+            Double maxPrice) {
+        this.followPrizeName = followPrizeName;
+        this.startTime = startTime;
+        this.endTime = endTime;
+        this.usageQuantity = usageQuantity;
+        this.minSpend = minSpend;
+        this.rewardType = rewardType;
+        this.discountAmount = discountAmount;
+        this.percentage = percentage;
+        this.maxPrice = maxPrice;
+        validate();
     }
 
     /** Payload for the POST request. */
@@ -141,71 +149,6 @@ public class AddFollowPrizeRequest {
         }
         if (rewardType < 1 || rewardType > 3) {
             throw new IllegalArgumentException("rewardType must be 1, 2 or 3: " + rewardType);
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private String followPrizeName;
-        private Long startTime;
-        private Long endTime;
-        private Integer usageQuantity;
-        private Double minSpend;
-        private Integer rewardType;
-        private Double discountAmount;
-        private Integer percentage;
-        private Double maxPrice;
-
-        public Builder followPrizeName(String followPrizeName) {
-            this.followPrizeName = followPrizeName;
-            return this;
-        }
-
-        public Builder startTime(Long startTime) {
-            this.startTime = startTime;
-            return this;
-        }
-
-        public Builder endTime(Long endTime) {
-            this.endTime = endTime;
-            return this;
-        }
-
-        public Builder usageQuantity(Integer usageQuantity) {
-            this.usageQuantity = usageQuantity;
-            return this;
-        }
-
-        public Builder minSpend(Double minSpend) {
-            this.minSpend = minSpend;
-            return this;
-        }
-
-        public Builder rewardType(Integer rewardType) {
-            this.rewardType = rewardType;
-            return this;
-        }
-
-        public Builder discountAmount(Double discountAmount) {
-            this.discountAmount = discountAmount;
-            return this;
-        }
-
-        public Builder percentage(Integer percentage) {
-            this.percentage = percentage;
-            return this;
-        }
-
-        public Builder maxPrice(Double maxPrice) {
-            this.maxPrice = maxPrice;
-            return this;
-        }
-
-        public AddFollowPrizeRequest build() {
-            AddFollowPrizeRequest request = new AddFollowPrizeRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.globalproduct.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Request of {@code v2.global_product.update_size_chart}: set the size
  * chart image of a global item.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -24,13 +26,10 @@ public class UpdateSizeChartRequest {
     /** Image id of size chart (required). */
     private String sizeChart;
 
-    private UpdateSizeChartRequest(Builder b) {
-        this.globalItemId = b.globalItemId;
-        this.sizeChart = b.sizeChart;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private UpdateSizeChartRequest(Long globalItemId, String sizeChart) {
+        this.globalItemId = globalItemId;
+        this.sizeChart = sizeChart;
+        validate();
     }
 
     /** JSON payload of the POST request. */
@@ -48,30 +47,6 @@ public class UpdateSizeChartRequest {
         }
         if (sizeChart == null || sizeChart.trim().isEmpty()) {
             throw new IllegalArgumentException("sizeChart is required");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Long globalItemId;
-        private String sizeChart;
-
-        public Builder globalItemId(Long globalItemId) {
-            this.globalItemId = globalItemId;
-            return this;
-        }
-
-        public Builder sizeChart(String sizeChart) {
-            this.sizeChart = sizeChart;
-            return this;
-        }
-
-        public UpdateSizeChartRequest build() {
-            UpdateSizeChartRequest request =
-                    new UpdateSizeChartRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

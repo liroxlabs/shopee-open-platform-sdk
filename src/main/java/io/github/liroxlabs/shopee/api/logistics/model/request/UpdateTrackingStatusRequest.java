@@ -1,5 +1,6 @@
 package io.github.liroxlabs.shopee.api.logistics.model.request;
 
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
@@ -15,6 +16,7 @@ import lombok.ToString;
  * {@code logistics_delivery_failed} (BR Instant Delivery channel); only
  * {@code orderSn} and {@code logisticsStatus} are strictly required.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -49,16 +51,18 @@ public class UpdateTrackingStatusRequest {
      */
     private String failedReason;
 
-    private UpdateTrackingStatusRequest(Builder b) {
-        this.orderSn = b.orderSn;
-        this.trackingNumber = b.trackingNumber;
-        this.trackingUrl = b.trackingUrl;
-        this.logisticsStatus = b.logisticsStatus;
-        this.failedReason = b.failedReason;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private UpdateTrackingStatusRequest(
+            String orderSn,
+            String trackingNumber,
+            String trackingUrl,
+            String logisticsStatus,
+            String failedReason) {
+        this.orderSn = orderSn;
+        this.trackingNumber = trackingNumber;
+        this.trackingUrl = trackingUrl;
+        this.logisticsStatus = logisticsStatus;
+        this.failedReason = failedReason;
+        validate();
     }
 
     /** JSON payload of the request. */
@@ -75,47 +79,6 @@ public class UpdateTrackingStatusRequest {
         }
         if (logisticsStatus == null || logisticsStatus.isEmpty()) {
             throw new IllegalArgumentException("logisticsStatus is required");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private String orderSn;
-        private String trackingNumber;
-        private String trackingUrl;
-        private String logisticsStatus;
-        private String failedReason;
-
-        public Builder orderSn(String orderSn) {
-            this.orderSn = orderSn;
-            return this;
-        }
-
-        public Builder trackingNumber(String trackingNumber) {
-            this.trackingNumber = trackingNumber;
-            return this;
-        }
-
-        public Builder trackingUrl(String trackingUrl) {
-            this.trackingUrl = trackingUrl;
-            return this;
-        }
-
-        public Builder logisticsStatus(String logisticsStatus) {
-            this.logisticsStatus = logisticsStatus;
-            return this;
-        }
-
-        public Builder failedReason(String failedReason) {
-            this.failedReason = failedReason;
-            return this;
-        }
-
-        public UpdateTrackingStatusRequest build() {
-            UpdateTrackingStatusRequest request = new UpdateTrackingStatusRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

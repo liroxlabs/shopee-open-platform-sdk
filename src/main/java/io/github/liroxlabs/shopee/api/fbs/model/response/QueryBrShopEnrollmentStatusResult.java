@@ -2,6 +2,7 @@ package io.github.liroxlabs.shopee.api.fbs.model.response;
 
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 
@@ -9,6 +10,7 @@ import lombok.ToString;
  * Response of {@code v2.fbs.query_br_shop_enrollment_status}: the FBS
  * enrollment status of the shop (BR).
  */
+@NoArgsConstructor
 @Getter
 @Setter
 @ToString
@@ -34,6 +36,4 @@ public class QueryBrShopEnrollmentStatusResult {
     /** The time (unix seconds) from which the shop may enroll FBS. */
     private Long enableEnrollmentTime;
 
-    public QueryBrShopEnrollmentStatusResult() {
-    }
 }

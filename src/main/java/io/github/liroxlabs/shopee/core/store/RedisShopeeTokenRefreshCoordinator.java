@@ -3,12 +3,10 @@ package io.github.liroxlabs.shopee.core.store;
 import io.lettuce.core.ScriptOutputType;
 import io.lettuce.core.SetArgs;
 import io.lettuce.core.api.sync.RedisCommands;
-
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 
 /**
- * {@link TokenRefreshCoordinator} backed by Redis:
+ * {@link ShopeeTokenRefreshCoordinator} backed by Redis:
  * {@code SET <prefix><shopId> <holder> NX PX <ttl>}. Release is a Lua
  * compare-and-delete so a stale release can never remove another holder's
  * lock. The TTL (default 10s) bounds how long a crashed holder can block the
@@ -16,13 +14,11 @@ import org.slf4j.LoggerFactory;
  *
  * <p>Lettuce is an <b>optional</b> dependency of this SDK; the commands
  * object is passed in (e.g. from the same Lettuce connection used by a
- * {@link RedisTokenStore#of(io.lettuce.core.api.StatefulRedisConnection, String)}
+ * {@link ShopeeRedisTokenStore#of(io.lettuce.core.api.StatefulRedisConnection, String)}
  * store), so this class adds no dependency of its own.
  */
-public final class RedisTokenRefreshCoordinator implements TokenRefreshCoordinator {
-
-    private static final Logger log =
-            LoggerFactory.getLogger(RedisTokenRefreshCoordinator.class);
+@Slf4j
+public final class RedisShopeeTokenRefreshCoordinator implements ShopeeTokenRefreshCoordinator {
 
     public static final String DEFAULT_KEY_PREFIX = "shopee:token:lock:";
     public static final long DEFAULT_TTL_MILLIS = 10_000L;
@@ -36,18 +32,18 @@ public final class RedisTokenRefreshCoordinator implements TokenRefreshCoordinat
     private final String holderId;
     private final long ttlMillis;
 
-    public RedisTokenRefreshCoordinator(RedisCommands<String, String> commands, String holderId) {
+    public RedisShopeeTokenRefreshCoordinator(RedisCommands<String, String> commands, String holderId) {
         this(commands, DEFAULT_KEY_PREFIX, holderId, DEFAULT_TTL_MILLIS);
     }
 
-    public RedisTokenRefreshCoordinator(RedisCommands<String, String> commands, String keyPrefix,
-                                        String holderId) {
+    public RedisShopeeTokenRefreshCoordinator(RedisCommands<String, String> commands, String keyPrefix,
+                                              String holderId) {
         this(commands, keyPrefix, holderId, DEFAULT_TTL_MILLIS);
     }
 
     /** Package-visible constructor with an injectable TTL (tests). */
-    RedisTokenRefreshCoordinator(RedisCommands<String, String> commands, String keyPrefix,
-                                 String holderId, long ttlMillis) {
+    RedisShopeeTokenRefreshCoordinator(RedisCommands<String, String> commands, String keyPrefix,
+                                       String holderId, long ttlMillis) {
         if (commands == null) {
             throw new IllegalArgumentException("commands is required");
         }

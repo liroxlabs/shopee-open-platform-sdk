@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.followprize.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Request of {@code v2.follow_prize.end_follow_prize}: ends (cancels) an
  * ongoing follow prize campaign.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -21,12 +23,9 @@ public class EndFollowPrizeRequest {
     /** The unique identifier of the follow prize to end. Required. */
     private Integer campaignId;
 
-    private EndFollowPrizeRequest(Builder b) {
-        this.campaignId = b.campaignId;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private EndFollowPrizeRequest(Integer campaignId) {
+        this.campaignId = campaignId;
+        validate();
     }
 
     /** Payload for the POST request. */
@@ -40,23 +39,6 @@ public class EndFollowPrizeRequest {
     public void validate() {
         if (campaignId == null) {
             throw new IllegalArgumentException("campaignId is required");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Integer campaignId;
-
-        public Builder campaignId(Integer campaignId) {
-            this.campaignId = campaignId;
-            return this;
-        }
-
-        public EndFollowPrizeRequest build() {
-            EndFollowPrizeRequest request = new EndFollowPrizeRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

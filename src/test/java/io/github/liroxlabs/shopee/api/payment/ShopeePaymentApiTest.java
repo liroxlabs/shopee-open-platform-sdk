@@ -1,67 +1,24 @@
 package io.github.liroxlabs.shopee.api.payment;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import com.sun.net.httpserver.HttpExchange;
+import com.sun.net.httpserver.HttpServer;
+import io.github.liroxlabs.shopee.api.payment.model.request.*;
+import io.github.liroxlabs.shopee.api.payment.model.response.*;
+import io.github.liroxlabs.shopee.core.ShopeeClient;
+import io.github.liroxlabs.shopee.core.ShopeeClientBuilder;
+import io.github.liroxlabs.shopee.core.response.ShopeeApiResponse;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
-import io.github.liroxlabs.shopee.api.payment.model.request.GetBillingTransactionInfoRequest;
-import io.github.liroxlabs.shopee.api.payment.model.request.GetEscrowDetailBatchRequest;
-import io.github.liroxlabs.shopee.api.payment.model.request.GetEscrowDetailRequest;
-import io.github.liroxlabs.shopee.api.payment.model.request.GetEscrowListRequest;
-import io.github.liroxlabs.shopee.api.payment.model.request.GetItemInstallmentStatusRequest;
-import io.github.liroxlabs.shopee.api.payment.model.request.GetIncomeDetailRequest;
-import io.github.liroxlabs.shopee.api.payment.model.request.GetIncomeOverviewRequest;
-import io.github.liroxlabs.shopee.api.payment.model.request.GetIncomeReportRequest;
-import io.github.liroxlabs.shopee.api.payment.model.request.GetIncomeStatementRequest;
-import io.github.liroxlabs.shopee.api.payment.model.request.GetPayoutDetailRequest;
-import io.github.liroxlabs.shopee.api.payment.model.request.GetPayoutInfoRequest;
-import io.github.liroxlabs.shopee.api.payment.model.request.GetWalletTransactionListRequest;
-import io.github.liroxlabs.shopee.api.payment.model.request.GenerateIncomeReportRequest;
-import io.github.liroxlabs.shopee.api.payment.model.request.GenerateIncomeStatementRequest;
-import io.github.liroxlabs.shopee.api.payment.model.request.SetItemInstallmentStatusRequest;
-import io.github.liroxlabs.shopee.api.payment.model.request.SetShopInstallmentStatusRequest;
-import io.github.liroxlabs.shopee.api.payment.model.response.EscrowBuyerPaymentInfoEntry;
-import io.github.liroxlabs.shopee.api.payment.model.response.EscrowItemEntry;
-import io.github.liroxlabs.shopee.api.payment.model.response.EscrowOrderIncomeEntry;
-import io.github.liroxlabs.shopee.api.payment.model.response.GetBillingTransactionInfoResult;
-import io.github.liroxlabs.shopee.api.payment.model.response.GetEscrowDetailBatchResult;
-import io.github.liroxlabs.shopee.api.payment.model.response.GetEscrowDetailResult;
-import io.github.liroxlabs.shopee.api.payment.model.response.GetEscrowListResult;
-import io.github.liroxlabs.shopee.api.payment.model.response.GetIncomeDetailResult;
-import io.github.liroxlabs.shopee.api.payment.model.response.GetIncomeOverviewResult;
-import io.github.liroxlabs.shopee.api.payment.model.response.GetPayoutDetailResult;
-import io.github.liroxlabs.shopee.api.payment.model.response.GetPayoutInfoResult;
-import io.github.liroxlabs.shopee.api.payment.model.response.GetShopInstallmentStatusResult;
-import io.github.liroxlabs.shopee.api.payment.model.response.GetWalletTransactionListResult;
-import io.github.liroxlabs.shopee.api.payment.model.response.IncomeDocumentResult;
-import io.github.liroxlabs.shopee.api.payment.model.response.IncomeFileIdResult;
-import io.github.liroxlabs.shopee.api.payment.model.response.ItemInstallmentResult;
-import io.github.liroxlabs.shopee.api.payment.model.response.PaymentMethodEntry;
-import io.github.liroxlabs.shopee.api.payment.model.response.SetShopInstallmentStatusResult;
-import io.github.liroxlabs.shopee.core.ShopeeClient;
-import io.github.liroxlabs.shopee.core.ShopeeClientBuilder;
-import io.github.liroxlabs.shopee.core.response.ShopeeApiResponse;
-import com.sun.net.httpserver.HttpExchange;
-import com.sun.net.httpserver.HttpServer;
-
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * End-to-end tests of the payment module against a local

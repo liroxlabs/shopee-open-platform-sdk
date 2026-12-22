@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.payment.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Request of {@code v2.payment.generate_income_statement}
  * ({@code GET /api/v2/payment/generate_income_statement}).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -33,14 +35,14 @@ public class GenerateIncomeStatementRequest {
      */
     private Integer statementType;
 
-    private GenerateIncomeStatementRequest(Builder b) {
-        this.releaseTimeFrom = b.releaseTimeFrom;
-        this.releaseTimeTo = b.releaseTimeTo;
-        this.statementType = b.statementType;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GenerateIncomeStatementRequest(
+            Long releaseTimeFrom,
+            Long releaseTimeTo,
+            Integer statementType) {
+        this.releaseTimeFrom = releaseTimeFrom;
+        this.releaseTimeTo = releaseTimeTo;
+        this.statementType = statementType;
+        validate();
     }
 
     /** Query parameters for the GET request. */
@@ -64,36 +66,6 @@ public class GenerateIncomeStatementRequest {
         }
         if (statementType == null) {
             throw new IllegalArgumentException("statementType is required (1=weekly, 2=monthly)");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Long releaseTimeFrom;
-        private Long releaseTimeTo;
-        private Integer statementType;
-
-        public Builder releaseTimeFrom(Long releaseTimeFrom) {
-            this.releaseTimeFrom = releaseTimeFrom;
-            return this;
-        }
-
-        public Builder releaseTimeTo(Long releaseTimeTo) {
-            this.releaseTimeTo = releaseTimeTo;
-            return this;
-        }
-
-        public Builder statementType(Integer statementType) {
-            this.statementType = statementType;
-            return this;
-        }
-
-        public GenerateIncomeStatementRequest build() {
-            GenerateIncomeStatementRequest request =
-                    new GenerateIncomeStatementRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

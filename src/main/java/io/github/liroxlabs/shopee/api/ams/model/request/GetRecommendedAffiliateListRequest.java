@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.ams.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Request of {@code v2.ams.get_recommended_affiliate_list}: list the
  * affiliates recommended for the shop.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -21,12 +23,9 @@ public class GetRecommendedAffiliateListRequest {
     /** Page size (required, positive). */
     private Integer pageSize;
 
-    private GetRecommendedAffiliateListRequest(Builder b) {
-        this.pageSize = b.pageSize;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetRecommendedAffiliateListRequest(Integer pageSize) {
+        this.pageSize = pageSize;
+        validate();
     }
 
     /** Query parameters for the GET request. */
@@ -40,24 +39,6 @@ public class GetRecommendedAffiliateListRequest {
     public void validate() {
         if (pageSize == null || pageSize <= 0) {
             throw new IllegalArgumentException("pageSize is required");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Integer pageSize;
-
-        public Builder pageSize(Integer pageSize) {
-            this.pageSize = pageSize;
-            return this;
-        }
-
-        public GetRecommendedAffiliateListRequest build() {
-            GetRecommendedAffiliateListRequest request =
-                    new GetRecommendedAffiliateListRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

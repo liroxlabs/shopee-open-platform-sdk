@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.product.model.request;
 
-import java.util.ArrayList;
-import java.util.List;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  * Request of {@code v2.product.get_item_content_diagnosis_result}
  * ({@code POST /api/v2/product/get_item_content_diagnosis_result}).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -21,12 +23,9 @@ public class GetItemContentDiagnosisResultRequest {
     /** Item ids; limit [1, 48]. */
     private List<Long> itemIdList;
 
-    private GetItemContentDiagnosisResultRequest(Builder b) {
-        this.itemIdList = b.itemIdList == null ? null : new ArrayList<Long>(b.itemIdList);
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetItemContentDiagnosisResultRequest(List<Long> itemIdList) {
+        this.itemIdList = itemIdList == null ? null : new ArrayList<Long>(itemIdList);
+        validate();
     }
 
     /** JSON payload of the request. */
@@ -45,24 +44,6 @@ public class GetItemContentDiagnosisResultRequest {
             if (id == null) {
                 throw new IllegalArgumentException("itemIdList must not contain null entries");
             }
-        }
-    }
-
-    public static final class Builder {
-
-        private List<Long> itemIdList;
-
-        /** Required: item ids, limit [1, 48]. */
-        public Builder itemIdList(List<Long> itemIdList) {
-            this.itemIdList = itemIdList;
-            return this;
-        }
-
-        public GetItemContentDiagnosisResultRequest build() {
-            GetItemContentDiagnosisResultRequest request =
-                    new GetItemContentDiagnosisResultRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

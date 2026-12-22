@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.ams.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Request of {@code v2.ams.get_affiliate_performance}: the AMS performance
  * summary of one affiliate over a date range.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -42,19 +44,24 @@ public class GetAffiliatePerformanceRequest {
     /** The affiliate id to query. */
     private Long affiliateId;
 
-    private GetAffiliatePerformanceRequest(Builder b) {
-        this.periodType = b.periodType;
-        this.startDate = b.startDate;
-        this.endDate = b.endDate;
-        this.pageNo = b.pageNo;
-        this.pageSize = b.pageSize;
-        this.orderType = b.orderType;
-        this.channel = b.channel;
-        this.affiliateId = b.affiliateId;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetAffiliatePerformanceRequest(
+            String periodType,
+            String startDate,
+            String endDate,
+            Integer pageNo,
+            Integer pageSize,
+            String orderType,
+            String channel,
+            Long affiliateId) {
+        this.periodType = periodType;
+        this.startDate = startDate;
+        this.endDate = endDate;
+        this.pageNo = pageNo;
+        this.pageSize = pageSize;
+        this.orderType = orderType;
+        this.channel = channel;
+        this.affiliateId = affiliateId;
+        validate();
     }
 
     /** Query parameters for the GET request. */
@@ -98,66 +105,6 @@ public class GetAffiliatePerformanceRequest {
         }
         if (affiliateId == null) {
             throw new IllegalArgumentException("affiliateId is required");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private String periodType;
-        private String startDate;
-        private String endDate;
-        private Integer pageNo;
-        private Integer pageSize;
-        private String orderType;
-        private String channel;
-        private Long affiliateId;
-
-        public Builder periodType(String periodType) {
-            this.periodType = periodType;
-            return this;
-        }
-
-        public Builder startDate(String startDate) {
-            this.startDate = startDate;
-            return this;
-        }
-
-        public Builder endDate(String endDate) {
-            this.endDate = endDate;
-            return this;
-        }
-
-        public Builder pageNo(Integer pageNo) {
-            this.pageNo = pageNo;
-            return this;
-        }
-
-        public Builder pageSize(Integer pageSize) {
-            this.pageSize = pageSize;
-            return this;
-        }
-
-        public Builder orderType(String orderType) {
-            this.orderType = orderType;
-            return this;
-        }
-
-        public Builder channel(String channel) {
-            this.channel = channel;
-            return this;
-        }
-
-        public Builder affiliateId(Long affiliateId) {
-            this.affiliateId = affiliateId;
-            return this;
-        }
-
-        public GetAffiliatePerformanceRequest build() {
-            GetAffiliatePerformanceRequest request =
-                    new GetAffiliatePerformanceRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

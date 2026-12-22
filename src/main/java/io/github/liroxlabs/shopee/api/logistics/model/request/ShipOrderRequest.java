@@ -1,5 +1,6 @@
 package io.github.liroxlabs.shopee.api.logistics.model.request;
 
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
@@ -13,6 +14,7 @@ import lombok.ToString;
  * to fill depends on the {@code info_needed} returned by
  * {@code v2.logistics.get_shipping_parameter} for the same order.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -37,16 +39,18 @@ public class ShipOrderRequest {
     /** Non-integrated channel info (manual tracking number). */
     private NonIntegratedShippingInfo nonIntegrated;
 
-    private ShipOrderRequest(Builder b) {
-        this.orderSn = b.orderSn;
-        this.packageNumber = b.packageNumber;
-        this.pickup = b.pickup;
-        this.dropoff = b.dropoff;
-        this.nonIntegrated = b.nonIntegrated;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private ShipOrderRequest(
+            String orderSn,
+            String packageNumber,
+            PickupShippingInfo pickup,
+            DropoffShippingInfo dropoff,
+            NonIntegratedShippingInfo nonIntegrated) {
+        this.orderSn = orderSn;
+        this.packageNumber = packageNumber;
+        this.pickup = pickup;
+        this.dropoff = dropoff;
+        this.nonIntegrated = nonIntegrated;
+        validate();
     }
 
     /** JSON payload of the request (null fields omitted). */
@@ -63,47 +67,6 @@ public class ShipOrderRequest {
         }
         if (packageNumber == null) {
             throw new IllegalArgumentException("packageNumber is required");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private String orderSn;
-        private String packageNumber;
-        private PickupShippingInfo pickup;
-        private DropoffShippingInfo dropoff;
-        private NonIntegratedShippingInfo nonIntegrated;
-
-        public Builder orderSn(String orderSn) {
-            this.orderSn = orderSn;
-            return this;
-        }
-
-        public Builder packageNumber(String packageNumber) {
-            this.packageNumber = packageNumber;
-            return this;
-        }
-
-        public Builder pickup(PickupShippingInfo pickup) {
-            this.pickup = pickup;
-            return this;
-        }
-
-        public Builder dropoff(DropoffShippingInfo dropoff) {
-            this.dropoff = dropoff;
-            return this;
-        }
-
-        public Builder nonIntegrated(NonIntegratedShippingInfo nonIntegrated) {
-            this.nonIntegrated = nonIntegrated;
-            return this;
-        }
-
-        public ShipOrderRequest build() {
-            ShipOrderRequest request = new ShipOrderRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

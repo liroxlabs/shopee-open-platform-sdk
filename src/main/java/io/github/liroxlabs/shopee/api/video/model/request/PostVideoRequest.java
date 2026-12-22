@@ -1,18 +1,20 @@
 package io.github.liroxlabs.shopee.api.video.model.request;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
 /**
  * Request of {@code v2.video.post_video}: posts uploaded videos (drafts)
  * to Shopee Video.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -28,12 +30,9 @@ public class PostVideoRequest {
      */
     private List<String> videoUploadIdList;
 
-    private PostVideoRequest(Builder b) {
-        this.videoUploadIdList = b.videoUploadIdList;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private PostVideoRequest(List<String> videoUploadIdList) {
+        this.videoUploadIdList = videoUploadIdList;
+        validate();
     }
 
     /** Payload for the POST request. */
@@ -57,23 +56,6 @@ public class PostVideoRequest {
                 throw new IllegalArgumentException(
                         "videoUploadIdList must not contain empty ids");
             }
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private List<String> videoUploadIdList;
-
-        public Builder videoUploadIdList(List<String> videoUploadIdList) {
-            this.videoUploadIdList = videoUploadIdList;
-            return this;
-        }
-
-        public PostVideoRequest build() {
-            PostVideoRequest request = new PostVideoRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

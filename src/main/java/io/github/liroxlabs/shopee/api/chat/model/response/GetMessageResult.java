@@ -1,11 +1,11 @@
 package io.github.liroxlabs.shopee.api.chat.model.response;
 
-import java.util.List;
-
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.List;
 
 /**
  * Result of {@code v2.sellerchat.get_message}.

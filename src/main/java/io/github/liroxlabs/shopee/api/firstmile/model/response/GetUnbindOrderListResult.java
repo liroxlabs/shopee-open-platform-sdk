@@ -1,16 +1,18 @@
 package io.github.liroxlabs.shopee.api.firstmile.model.response;
 
-import java.util.List;
-
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.List;
 
 /**
  * Response of {@code v2.first_mile.get_unbind_order_list}: the orders of a
  * shop not yet bound to a first-mile tracking number (paged by cursor).
  */
+@NoArgsConstructor
 @Getter
 @Setter
 @ToString
@@ -25,9 +27,6 @@ public class GetUnbindOrderListResult {
 
     /** The unbound orders of the current page. */
     private List<UnbindOrderEntry> orderList;
-
-    public GetUnbindOrderListResult() {
-    }
 
     /** One unbound order. */
     @Getter

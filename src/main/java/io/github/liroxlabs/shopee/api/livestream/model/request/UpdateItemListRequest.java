@@ -1,18 +1,20 @@
 package io.github.liroxlabs.shopee.api.livestream.model.request;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
 /**
  * Request of {@code v2.livestream.update_item_list}: updates the order of
  * the items in the shopping bag of a livestream session.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -25,13 +27,10 @@ public class UpdateItemListRequest {
     /** The list of items in the desired order. Required. */
     private List<LivestreamItemEntry> itemList;
 
-    private UpdateItemListRequest(Builder b) {
-        this.sessionId = b.sessionId;
-        this.itemList = b.itemList;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private UpdateItemListRequest(Long sessionId, List<LivestreamItemEntry> itemList) {
+        this.sessionId = sessionId;
+        this.itemList = itemList;
+        validate();
     }
 
     /** Payload for the POST request. */
@@ -48,28 +47,5 @@ public class UpdateItemListRequest {
             throw new IllegalArgumentException("sessionId is required");
         }
         LivestreamValidate.itemList("itemList", itemList);
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Long sessionId;
-        private List<LivestreamItemEntry> itemList;
-
-        public Builder sessionId(Long sessionId) {
-            this.sessionId = sessionId;
-            return this;
-        }
-
-        public Builder itemList(List<LivestreamItemEntry> itemList) {
-            this.itemList = itemList;
-            return this;
-        }
-
-        public UpdateItemListRequest build() {
-            UpdateItemListRequest request = new UpdateItemListRequest(this);
-            request.validate();
-            return request;
-        }
     }
 }

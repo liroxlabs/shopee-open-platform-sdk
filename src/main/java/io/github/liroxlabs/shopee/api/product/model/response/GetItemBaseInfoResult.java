@@ -1,19 +1,13 @@
 package io.github.liroxlabs.shopee.api.product.model.response;
 
-import java.util.List;
-
 import io.github.liroxlabs.shopee.api.product.enums.ItemStatus;
-
+import io.github.liroxlabs.shopee.api.product.model.common.*;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
-import io.github.liroxlabs.shopee.api.product.model.common.AdvanceStockEntry;
-import io.github.liroxlabs.shopee.api.product.model.common.AttributeValueEntry;
-import io.github.liroxlabs.shopee.api.product.model.common.DimensionEntry;
-import io.github.liroxlabs.shopee.api.product.model.common.PreOrderInfo;
-import io.github.liroxlabs.shopee.api.product.model.common.StockSummaryInfo;
-import io.github.liroxlabs.shopee.api.product.model.common.VehicleInfoEntry;
+
+import java.util.List;
 
 /**
  * Payload of {@code v2.product.get_item_base_info}.

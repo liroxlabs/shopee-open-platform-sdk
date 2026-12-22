@@ -1,15 +1,13 @@
 package io.github.liroxlabs.shopee.api.logistics.model.response;
 
-import java.util.List;
-
+import io.github.liroxlabs.shopee.api.logistics.model.common.SpecialOperatingHoursEntry;
+import io.github.liroxlabs.shopee.api.logistics.model.common.WeeklyOperatingHoursEntry;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
-import io.github.liroxlabs.shopee.api.logistics.model.common.DayOperatingHoursEntry;
-import io.github.liroxlabs.shopee.api.logistics.model.common.SpecialDayHoursEntry;
-import io.github.liroxlabs.shopee.api.logistics.model.common.SpecialOperatingHoursEntry;
-import io.github.liroxlabs.shopee.api.logistics.model.common.WeeklyOperatingHoursEntry;
+
+import java.util.List;
 
 /**
  * Result of {@code v2.logistics.get_operating_hours}

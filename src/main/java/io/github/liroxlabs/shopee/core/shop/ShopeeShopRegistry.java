@@ -1,15 +1,9 @@
 package io.github.liroxlabs.shopee.core.shop;
 
-import java.util.Collection;
-import java.util.Collections;
-import java.util.LinkedHashMap;
-import java.util.Map;
-import java.util.Properties;
-
 import io.github.liroxlabs.shopee.core.ShopTarget;
+import lombok.extern.slf4j.Slf4j;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import java.util.*;
 
 /**
  * Partner-level credentials plus all shops managed by this partner.
@@ -36,18 +30,17 @@ import org.slf4j.LoggerFactory;
  * shopee.shops[0].refresh-token=...
  * </pre>
  */
-public final class ShopRegistry {
-
-    private static final Logger log = LoggerFactory.getLogger(ShopRegistry.class);
+@Slf4j
+public final class ShopeeShopRegistry {
 
     private final long partnerId;
     private final String apiPartnerKey;
     private final boolean autoRefreshTokens;
-    private final Map<Long, ShopConfig> shopsById = new LinkedHashMap<Long, ShopConfig>();
-    private final Map<String, ShopConfig> shopsByName = new LinkedHashMap<String, ShopConfig>();
-    private volatile TokenUpdateListener tokenUpdateListener;
+    private final Map<Long, ShopeeShopConfig> shopsById = new LinkedHashMap<Long, ShopeeShopConfig>();
+    private final Map<String, ShopeeShopConfig> shopsByName = new LinkedHashMap<String, ShopeeShopConfig>();
+    private volatile ShopeeTokenUpdateListener shopeeTokenUpdateListener;
 
-    private ShopRegistry(long partnerId, String apiPartnerKey, boolean autoRefreshTokens) {
+    private ShopeeShopRegistry(long partnerId, String apiPartnerKey, boolean autoRefreshTokens) {
         this.partnerId = partnerId;
         this.apiPartnerKey = apiPartnerKey;
         this.autoRefreshTokens = autoRefreshTokens;
@@ -69,20 +62,20 @@ public final class ShopRegistry {
         return autoRefreshTokens;
     }
 
-    public Collection<ShopConfig> allShops() {
+    public Collection<ShopeeShopConfig> allShops() {
         return Collections.unmodifiableCollection(shopsById.values());
     }
 
-    public ShopConfig require(long scopeId) {
-        ShopConfig c = shopsById.get(scopeId);
+    public ShopeeShopConfig require(long scopeId) {
+        ShopeeShopConfig c = shopsById.get(scopeId);
         if (c == null) {
             throw new IllegalArgumentException("No shop configured for scopeId " + scopeId);
         }
         return c;
     }
 
-    public ShopConfig require(String name) {
-        ShopConfig c = shopsByName.get(name);
+    public ShopeeShopConfig require(String name) {
+        ShopeeShopConfig c = shopsByName.get(name);
         if (c == null) {
             throw new IllegalArgumentException("No shop configured with name '" + name + "'");
         }
@@ -99,26 +92,26 @@ public final class ShopRegistry {
 
     /** Execution target for the client: per-shop host + current tokens. */
     public ShopTarget target(long scopeId) {
-        ShopConfig c = require(scopeId);
+        ShopeeShopConfig c = require(scopeId);
         return new ShopTarget(c.getScopeId(), c.getHost(), c.getAccessToken(), c.getRefreshToken());
     }
 
     public ShopTarget target(String name) {
-        ShopConfig c = require(name);
+        ShopeeShopConfig c = require(name);
         return new ShopTarget(c.getScopeId(), c.getHost(), c.getAccessToken(), c.getRefreshToken());
     }
 
     /**
      * Registers the callback fired after {@link #updateTokens} (e.g. after
      * an automatic token refresh). May be null to disable. Also settable via
-     * {@link io.github.liroxlabs.shopee.core.ShopeeClientBuilder#tokenUpdateListener(TokenUpdateListener)}.
+     * {@link io.github.liroxlabs.shopee.core.ShopeeClientBuilder#tokenUpdateListener(ShopeeTokenUpdateListener)}.
      */
-    public void setTokenUpdateListener(TokenUpdateListener listener) {
-        this.tokenUpdateListener = listener;
+    public void setTokenUpdateListener(ShopeeTokenUpdateListener listener) {
+        this.shopeeTokenUpdateListener = listener;
     }
 
-    public TokenUpdateListener getTokenUpdateListener() {
-        return tokenUpdateListener;
+    public ShopeeTokenUpdateListener getTokenUpdateListener() {
+        return shopeeTokenUpdateListener;
     }
 
     public void updateTokens(long scopeId, String accessToken, String refreshToken) {
@@ -137,10 +130,10 @@ public final class ShopRegistry {
      */
     public void updateTokens(long scopeId, String accessToken, String refreshToken,
                              Long expireAtEpochSec) {
-        ShopConfig c = shopsById.get(scopeId);
+        ShopeeShopConfig c = shopsById.get(scopeId);
         if (c != null) {
             c.setTokens(accessToken, refreshToken);
-            TokenUpdateListener listener = tokenUpdateListener;
+            ShopeeTokenUpdateListener listener = shopeeTokenUpdateListener;
             if (listener != null) {
                 try {
                     listener.onTokensUpdated(scopeId, accessToken, refreshToken, expireAtEpochSec);
@@ -162,7 +155,7 @@ public final class ShopRegistry {
      * for a credential-only client use
      * {@link io.github.liroxlabs.shopee.core.ShopeeClientBuilder#fromProperties(Properties)}.
      */
-    public static ShopRegistry fromProperties(Properties props) {
+    public static ShopeeShopRegistry fromProperties(Properties props) {
         return ShopeeProperties.parse(props).buildRegistry();
     }
 
@@ -170,7 +163,7 @@ public final class ShopRegistry {
      * Builds a registry from the consuming application's properties under a
      * custom prefix, e.g. {@code myapp.shopee}.
      */
-    public static ShopRegistry fromProperties(Properties props, String prefix) {
+    public static ShopeeShopRegistry fromProperties(Properties props, String prefix) {
         return ShopeeProperties.parse(props, prefix).buildRegistry();
     }
 
@@ -206,8 +199,8 @@ public final class ShopRegistry {
         private long partnerId;
         private String apiPartnerKey;
         private boolean autoRefreshTokens = true;
-        private final Map<Long, ShopConfig> byId = new LinkedHashMap<Long, ShopConfig>();
-        private final Map<String, ShopConfig> byName = new LinkedHashMap<String, ShopConfig>();
+        private final Map<Long, ShopeeShopConfig> byId = new LinkedHashMap<Long, ShopeeShopConfig>();
+        private final Map<String, ShopeeShopConfig> byName = new LinkedHashMap<String, ShopeeShopConfig>();
 
         public Builder partnerId(long partnerId) {
             this.partnerId = partnerId;
@@ -224,7 +217,7 @@ public final class ShopRegistry {
             return this;
         }
 
-        public Builder shop(ShopConfig shop) {
+        public Builder shop(ShopeeShopConfig shop) {
             if (shop == null) {
                 throw new IllegalArgumentException("shop is required");
             }
@@ -235,7 +228,7 @@ public final class ShopRegistry {
             return this;
         }
 
-        public ShopRegistry build() {
+        public ShopeeShopRegistry build() {
             if (partnerId <= 0) {
                 throw new IllegalArgumentException("partnerId is required");
             }
@@ -245,8 +238,8 @@ public final class ShopRegistry {
             if (byId.isEmpty()) {
                 throw new IllegalArgumentException("At least one shop is required");
             }
-            ShopRegistry r = new ShopRegistry(partnerId, apiPartnerKey, autoRefreshTokens);
-            for (ShopConfig c : byId.values()) {
+            ShopeeShopRegistry r = new ShopeeShopRegistry(partnerId, apiPartnerKey, autoRefreshTokens);
+            for (ShopeeShopConfig c : byId.values()) {
                 r.shopsById.put(c.getScopeId(), c);
                 if (c.getName() != null) {
                     r.shopsByName.put(c.getName(), c);

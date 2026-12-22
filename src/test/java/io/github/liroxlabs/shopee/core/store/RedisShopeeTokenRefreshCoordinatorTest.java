@@ -1,28 +1,19 @@
 package io.github.liroxlabs.shopee.core.store;
 
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.anyString;
-import static org.mockito.ArgumentMatchers.eq;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.when;
-
-import org.junit.jupiter.api.Test;
-import org.mockito.ArgumentMatchers;
-
-import io.github.liroxlabs.shopee.core.store.RedisTokenRefreshCoordinator;
-
 import io.lettuce.core.ScriptOutputType;
 import io.lettuce.core.SetArgs;
 import io.lettuce.core.api.sync.RedisCommands;
+import org.junit.jupiter.api.Test;
+import org.mockito.ArgumentMatchers;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.ArgumentMatchers.*;
+import static org.mockito.Mockito.*;
 
 /**
  * SET NX + Lua compare-and-delete refresh mutual exclusion (mocked Lettuce).
  */
-class RedisTokenRefreshCoordinatorTest {
+class RedisShopeeTokenRefreshCoordinatorTest {
 
     @SuppressWarnings("unchecked")
     private static RedisCommands<String, String> mockCommands() {
@@ -35,8 +26,8 @@ class RedisTokenRefreshCoordinatorTest {
         when(commands.set(eq("shopee:token:lock:42"), eq("host-a"), any(SetArgs.class)))
                 .thenReturn("OK");
 
-        RedisTokenRefreshCoordinator coord =
-                new RedisTokenRefreshCoordinator(commands, "host-a");
+        RedisShopeeTokenRefreshCoordinator coord =
+                new RedisShopeeTokenRefreshCoordinator(commands, "host-a");
 
         assertTrue(coord.tryBeginRefresh(42L));
         verify(commands).set(eq("shopee:token:lock:42"), eq("host-a"), any(SetArgs.class));
@@ -47,8 +38,8 @@ class RedisTokenRefreshCoordinatorTest {
         RedisCommands<String, String> commands = mockCommands();
         when(commands.set(anyString(), anyString(), any(SetArgs.class))).thenReturn(null);
 
-        RedisTokenRefreshCoordinator coord =
-                new RedisTokenRefreshCoordinator(commands, "host-a");
+        RedisShopeeTokenRefreshCoordinator coord =
+                new RedisShopeeTokenRefreshCoordinator(commands, "host-a");
 
         assertFalse(coord.tryBeginRefresh(42L));
     }
@@ -56,8 +47,8 @@ class RedisTokenRefreshCoordinatorTest {
     @Test
     void releaseIsLuaCompareAndDel() {
         RedisCommands<String, String> commands = mockCommands();
-        RedisTokenRefreshCoordinator coord =
-                new RedisTokenRefreshCoordinator(commands, "host-a");
+        RedisShopeeTokenRefreshCoordinator coord =
+                new RedisShopeeTokenRefreshCoordinator(commands, "host-a");
 
         coord.endRefresh(42L);
 
@@ -75,8 +66,8 @@ class RedisTokenRefreshCoordinatorTest {
         when(commands.eval(anyString(), eq(ScriptOutputType.INTEGER), any(String[].class),
                 anyString()))
                 .thenThrow(new IllegalStateException("connection closed"));
-        RedisTokenRefreshCoordinator coord =
-                new RedisTokenRefreshCoordinator(commands, "host-a");
+        RedisShopeeTokenRefreshCoordinator coord =
+                new RedisShopeeTokenRefreshCoordinator(commands, "host-a");
 
         coord.endRefresh(42L); // must not throw: the TTL expires the lock anyway
     }
@@ -86,8 +77,8 @@ class RedisTokenRefreshCoordinatorTest {
         RedisCommands<String, String> commands = mockCommands();
         when(commands.set(eq("my:lock:7"), eq("pod-2"), any(SetArgs.class))).thenReturn("OK");
 
-        RedisTokenRefreshCoordinator coord =
-                new RedisTokenRefreshCoordinator(commands, "my:lock:", "pod-2");
+        RedisShopeeTokenRefreshCoordinator coord =
+                new RedisShopeeTokenRefreshCoordinator(commands, "my:lock:", "pod-2");
 
         assertTrue(coord.tryBeginRefresh(7L));
     }
@@ -96,10 +87,10 @@ class RedisTokenRefreshCoordinatorTest {
     void rejectsBlankArguments() {
         RedisCommands<String, String> commands = mockCommands();
         assertThrows(IllegalArgumentException.class,
-                () -> new RedisTokenRefreshCoordinator(null, "host-a"));
+                () -> new RedisShopeeTokenRefreshCoordinator(null, "host-a"));
         assertThrows(IllegalArgumentException.class,
-                () -> new RedisTokenRefreshCoordinator(commands, ""));
+                () -> new RedisShopeeTokenRefreshCoordinator(commands, ""));
         assertThrows(IllegalArgumentException.class,
-                () -> new RedisTokenRefreshCoordinator(commands, "   "));
+                () -> new RedisShopeeTokenRefreshCoordinator(commands, "   "));
     }
 }

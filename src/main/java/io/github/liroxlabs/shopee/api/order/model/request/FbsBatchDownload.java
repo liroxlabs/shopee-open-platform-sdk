@@ -1,12 +1,6 @@
 package io.github.liroxlabs.shopee.api.order.model.request;
 
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.EqualsAndHashCode;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
-import lombok.ToString;
+import lombok.*;
 
 /**
  * The {@code batch_download} object of {@code v2.order.generate_fbs_invoices}:

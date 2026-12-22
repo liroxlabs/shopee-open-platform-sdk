@@ -1,19 +1,21 @@
 package io.github.liroxlabs.shopee.api.ams.model.request;
 
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
 /**
  * Request of {@code v2.ams.get_targeted_campaign_list}: list the targeted
  * campaigns of the shop with optional filters.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -55,20 +57,26 @@ public class GetTargetedCampaignListRequest {
     /** Item name for query. */
     private String itemName;
 
-    private GetTargetedCampaignListRequest(Builder b) {
-        this.pageNo = b.pageNo;
-        this.pageSize = b.pageSize;
-        this.campaignIdList = b.campaignIdList;
-        this.campaignName = b.campaignName;
-        this.campaignStatus = b.campaignStatus;
-        this.periodStartTime = b.periodStartTime;
-        this.periodEndTime = b.periodEndTime;
-        this.itemId = b.itemId;
-        this.itemName = b.itemName;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetTargetedCampaignListRequest(
+            Integer pageNo,
+            Integer pageSize,
+            String campaignIdList,
+            String campaignName,
+            String campaignStatus,
+            Long periodStartTime,
+            Long periodEndTime,
+            Long itemId,
+            String itemName) {
+        this.pageNo = pageNo;
+        this.pageSize = pageSize;
+        this.campaignIdList = campaignIdList;
+        this.campaignName = campaignName;
+        this.campaignStatus = campaignStatus;
+        this.periodStartTime = periodStartTime;
+        this.periodEndTime = periodEndTime;
+        this.itemId = itemId;
+        this.itemName = itemName;
+        validate();
     }
 
     /** Query parameters for the GET request. */
@@ -125,72 +133,6 @@ public class GetTargetedCampaignListRequest {
             throw new IllegalArgumentException(
                     "campaignStatus must be one of " + CAMPAIGN_STATUSES
                             + ": " + campaignStatus);
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Integer pageNo;
-        private Integer pageSize;
-        private String campaignIdList;
-        private String campaignName;
-        private String campaignStatus;
-        private Long periodStartTime;
-        private Long periodEndTime;
-        private Long itemId;
-        private String itemName;
-
-        public Builder pageNo(Integer pageNo) {
-            this.pageNo = pageNo;
-            return this;
-        }
-
-        public Builder pageSize(Integer pageSize) {
-            this.pageSize = pageSize;
-            return this;
-        }
-
-        public Builder campaignIdList(String campaignIdList) {
-            this.campaignIdList = campaignIdList;
-            return this;
-        }
-
-        public Builder campaignName(String campaignName) {
-            this.campaignName = campaignName;
-            return this;
-        }
-
-        public Builder campaignStatus(String campaignStatus) {
-            this.campaignStatus = campaignStatus;
-            return this;
-        }
-
-        public Builder periodStartTime(Long periodStartTime) {
-            this.periodStartTime = periodStartTime;
-            return this;
-        }
-
-        public Builder periodEndTime(Long periodEndTime) {
-            this.periodEndTime = periodEndTime;
-            return this;
-        }
-
-        public Builder itemId(Long itemId) {
-            this.itemId = itemId;
-            return this;
-        }
-
-        public Builder itemName(String itemName) {
-            this.itemName = itemName;
-            return this;
-        }
-
-        public GetTargetedCampaignListRequest build() {
-            GetTargetedCampaignListRequest request =
-                    new GetTargetedCampaignListRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

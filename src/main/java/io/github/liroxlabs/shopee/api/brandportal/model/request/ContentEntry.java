@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.brandportal.model.request;
 
-import java.util.List;
-
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.List;
 
 /**
  * One entry of the {@code content_list} request parameter of
  * {@code v2.principal.get_content_affiliate_performance}: a shop and the
  * affiliate content ids to query under it.
  */
+@NoArgsConstructor
 @Getter
 @Setter
 @ToString
@@ -29,9 +31,6 @@ public class ContentEntry {
      * when omitted.
      */
     private String currency;
-
-    public ContentEntry() {
-    }
 
     public ContentEntry(Long shopId, List<Long> contentIds, String currency) {
         this.shopId = shopId;

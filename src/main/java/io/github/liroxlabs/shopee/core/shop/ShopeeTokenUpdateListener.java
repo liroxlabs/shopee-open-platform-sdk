@@ -9,7 +9,7 @@ package io.github.liroxlabs.shopee.core.shop;
  * tokens only live ~4 hours), so a static configuration file cannot be the
  * long-term source of truth. Implement this listener to persist the fresh
  * tokens (e.g. into your database) and, at application startup, build the
- * {@link ShopRegistry} from your store instead of the original file values.
+ * {@link ShopeeShopRegistry} from your store instead of the original file values.
  *
  * <p>Implementation notes:
  * <ul>
@@ -19,7 +19,7 @@ package io.github.liroxlabs.shopee.core.shop;
  *       break the API call that triggered the refresh</li>
  * </ul>
  */
-public interface TokenUpdateListener {
+public interface ShopeeTokenUpdateListener {
 
     /**
      * @param shopId       the shop (or merchant) whose tokens were updated

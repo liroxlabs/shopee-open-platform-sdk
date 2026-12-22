@@ -1,18 +1,20 @@
 package io.github.liroxlabs.shopee.api.globalproduct.model.request;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
 /**
  * Request of {@code v2.global_product.set_sync_field}: set which fields
  * sync from the global item to published shops (1..50 per call).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -25,12 +27,9 @@ public class SetSyncFieldRequest {
     /** Shop sync settings (required, 1..50). */
     private List<ShopSyncEntry> shopSyncList;
 
-    private SetSyncFieldRequest(Builder b) {
-        this.shopSyncList = b.shopSyncList;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private SetSyncFieldRequest(List<ShopSyncEntry> shopSyncList) {
+        this.shopSyncList = shopSyncList;
+        validate();
     }
 
     /** JSON payload of the POST request. */
@@ -90,23 +89,6 @@ public class SetSyncFieldRequest {
         private Boolean daysToShip;
 
         public ShopSyncEntry() {
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private List<ShopSyncEntry> shopSyncList;
-
-        public Builder shopSyncList(List<ShopSyncEntry> shopSyncList) {
-            this.shopSyncList = shopSyncList;
-            return this;
-        }
-
-        public SetSyncFieldRequest build() {
-            SetSyncFieldRequest request = new SetSyncFieldRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

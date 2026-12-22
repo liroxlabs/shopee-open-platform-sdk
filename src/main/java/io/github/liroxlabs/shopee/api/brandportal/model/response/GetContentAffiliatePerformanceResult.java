@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.brandportal.model.response;
 
-import java.util.List;
-
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.List;
 
 /**
  * Response of {@code v2.principal.get_content_affiliate_performance}:
  * the summary and per-content affiliate performance, with cursor-based
  * pagination of the details.
  */
+@NoArgsConstructor
 @Getter
 @Setter
 @ToString
@@ -26,9 +28,6 @@ public class GetContentAffiliatePerformanceResult {
 
     /** The offset for fetching the next page of details (when present). */
     private Long nextCursor;
-
-    public GetContentAffiliatePerformanceResult() {
-    }
 
     /** Aggregated affiliate summary metrics. */
     @Getter

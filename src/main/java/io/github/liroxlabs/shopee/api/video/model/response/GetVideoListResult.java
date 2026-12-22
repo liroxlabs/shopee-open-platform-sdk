@@ -1,11 +1,12 @@
 package io.github.liroxlabs.shopee.api.video.model.response;
 
-import java.util.List;
-
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.List;
 
 /**
  * Response of {@code v2.video.get_video_list}: the list of uploaded videos
@@ -15,6 +16,7 @@ import lombok.ToString;
  * {@code item_list}) as a single object instead of an array; the SDK
  * mapper accepts both shapes.
  */
+@NoArgsConstructor
 @Getter
 @Setter
 @ToString
@@ -29,9 +31,6 @@ public class GetVideoListResult {
 
     /** The videos of the current page. */
     private List<VideoEntry> list;
-
-    public GetVideoListResult() {
-    }
 
     /** One uploaded video (draft or posted). */
     @Getter

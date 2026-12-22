@@ -2,6 +2,7 @@ package io.github.liroxlabs.shopee.api.push.inbound.payload;
 
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 
@@ -17,14 +18,12 @@ import java.util.List;
  * The envelope carries no {@code shop_id}. Fields follow the Push Parameters
  * table (test fixtures are synthetic).
  */
+@NoArgsConstructor
 @Getter
 @Setter
 @ToString
 @EqualsAndHashCode
 public class OpenApiAuthorizationExpiryPushData {
-
-    public OpenApiAuthorizationExpiryPushData() {
-    }
 
     /** Merchant ids expiring soon. */
     private List<Long> merchantExpireSoon;

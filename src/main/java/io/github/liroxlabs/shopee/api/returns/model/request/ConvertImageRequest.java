@@ -1,17 +1,17 @@
 package io.github.liroxlabs.shopee.api.returns.model.request;
 
-import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Paths;
-import java.util.Locale;
-
 import io.github.liroxlabs.shopee.core.ShopeeApiException;
 import io.github.liroxlabs.shopee.core.request.MultipartForm;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.util.Locale;
 
 /**
  * Request of {@code v2.returns.convert_image}
@@ -20,6 +20,7 @@ import lombok.ToString;
  * <p>The proof picture must be a .jpg / .jpeg / .png file of at most 10 MB;
  * only one picture is allowed.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString(exclude = "fileBytes")
@@ -44,16 +45,18 @@ public class ConvertImageRequest {
     /** Max upload size: 10 MB. */
     public static final long MAX_FILE_SIZE = 10L * 1024 * 1024;
 
-    private ConvertImageRequest(Builder b) {
-        this.returnSn = b.returnSn;
-        this.filePath = b.filePath;
-        this.fileName = b.fileName;
-        this.fileBytes = b.fileBytes;
-        this.fileContentType = b.fileContentType;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private ConvertImageRequest(
+            String returnSn,
+            String filePath,
+            String fileName,
+            byte[] fileBytes,
+            String fileContentType) {
+        this.returnSn = returnSn;
+        this.filePath = filePath;
+        this.fileName = fileName;
+        this.fileBytes = fileBytes;
+        this.fileContentType = fileContentType;
+        build();
     }
 
     /**
@@ -121,46 +124,5 @@ public class ConvertImageRequest {
                 .file("file", fileName != null && !fileName.isEmpty()
                         ? fileName : filePath, fileBytes, contentType)
                 .build();
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()} and reads the file. */
-    public static final class Builder {
-
-        private String returnSn;
-        private String filePath;
-        private String fileName;
-        private byte[] fileBytes;
-        private String fileContentType;
-
-        public Builder returnSn(String returnSn) {
-            this.returnSn = returnSn;
-            return this;
-        }
-
-        public Builder filePath(String filePath) {
-            this.filePath = filePath;
-            return this;
-        }
-
-        public Builder fileName(String fileName) {
-            this.fileName = fileName;
-            return this;
-        }
-
-        public Builder fileBytes(byte[] fileBytes) {
-            this.fileBytes = fileBytes;
-            return this;
-        }
-
-        public Builder fileContentType(String fileContentType) {
-            this.fileContentType = fileContentType;
-            return this;
-        }
-
-        public ConvertImageRequest build() {
-            ConvertImageRequest request = new ConvertImageRequest(this);
-            request.build();
-            return request;
-        }
     }
 }

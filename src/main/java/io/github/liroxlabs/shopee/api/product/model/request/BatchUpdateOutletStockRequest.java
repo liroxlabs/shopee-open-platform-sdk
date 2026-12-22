@@ -1,20 +1,16 @@
 package io.github.liroxlabs.shopee.api.product.model.request;
 
+import lombok.*;
+
 import java.util.ArrayList;
 import java.util.List;
-
-import lombok.AllArgsConstructor;
 import lombok.Builder;
-import lombok.EqualsAndHashCode;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
-import lombok.ToString;
 
 /**
  * Request of {@code v2.product.batch_update_outlet_stock}
  * ({@code POST /api/v2/product/batch_update_outlet_stock}).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -24,13 +20,10 @@ public class BatchUpdateOutletStockRequest {
     /** Items to update; size between 1 and 100. */
     private List<BatchUpdateOutletStockItemEntry> itemList;
 
-    private BatchUpdateOutletStockRequest(Builder b) {
-        this.itemList = b.itemList == null
-                ? null : new ArrayList<BatchUpdateOutletStockItemEntry>(b.itemList);
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private BatchUpdateOutletStockRequest(List<BatchUpdateOutletStockItemEntry> itemList) {
+        this.itemList = itemList == null
+                ? null : new ArrayList<BatchUpdateOutletStockItemEntry>(itemList);
+        validate();
     }
 
     /** JSON payload of the request. */
@@ -116,23 +109,6 @@ public class BatchUpdateOutletStockRequest {
                 }
                 entry.validate();
             }
-        }
-    }
-
-    public static final class Builder {
-
-        private List<BatchUpdateOutletStockItemEntry> itemList;
-
-        /** Required: items to update, at most 100. */
-        public Builder itemList(List<BatchUpdateOutletStockItemEntry> itemList) {
-            this.itemList = itemList;
-            return this;
-        }
-
-        public BatchUpdateOutletStockRequest build() {
-            BatchUpdateOutletStockRequest request = new BatchUpdateOutletStockRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

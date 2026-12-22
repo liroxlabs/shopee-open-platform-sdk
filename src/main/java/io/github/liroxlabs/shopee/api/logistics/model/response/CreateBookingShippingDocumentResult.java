@@ -1,11 +1,11 @@
 package io.github.liroxlabs.shopee.api.logistics.model.response;
 
-import java.util.List;
-
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.List;
 
 /**
  * Result of {@code v2.logistics.create_booking_shipping_document}

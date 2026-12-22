@@ -1,19 +1,21 @@
 package io.github.liroxlabs.shopee.api.firstmile.model.request;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 /**
  * Request of {@code v2.first_mile.get_waybill}: downloads the waybill
  * file of the given first-mile tracking numbers (binary response, up to
  * 50 tracking numbers per call).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -26,12 +28,9 @@ public class GetWaybillRequest {
     /** The first-mile tracking numbers to print waybills for. Required. */
     private List<String> firstMileTrackingNumberList;
 
-    private GetWaybillRequest(Builder b) {
-        this.firstMileTrackingNumberList = b.firstMileTrackingNumberList;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetWaybillRequest(List<String> firstMileTrackingNumberList) {
+        this.firstMileTrackingNumberList = firstMileTrackingNumberList;
+        validate();
     }
 
     /** Payload for the POST request. */
@@ -45,22 +44,5 @@ public class GetWaybillRequest {
     public void validate() {
         FirstMileValidate.idList("firstMileTrackingNumberList",
                 firstMileTrackingNumberList, MAX_ENTRIES);
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private List<String> firstMileTrackingNumberList;
-
-        public Builder firstMileTrackingNumberList(List<String> firstMileTrackingNumberList) {
-            this.firstMileTrackingNumberList = firstMileTrackingNumberList;
-            return this;
-        }
-
-        public GetWaybillRequest build() {
-            GetWaybillRequest request = new GetWaybillRequest(this);
-            request.validate();
-            return request;
-        }
     }
 }

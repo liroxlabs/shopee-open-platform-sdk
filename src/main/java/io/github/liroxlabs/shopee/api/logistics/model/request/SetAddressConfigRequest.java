@@ -1,16 +1,18 @@
 package io.github.liroxlabs.shopee.api.logistics.model.request;
 
-import java.util.List;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.List;
+
 /**
  * Request of {@code v2.logistics.set_address_config}
  * ({@code POST /api/v2/logistics/set_address_config}).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -23,13 +25,10 @@ public class SetAddressConfigRequest {
     /** The address type configuration of the shop. */
     private AddressTypeConfig addressTypeConfig;
 
-    private SetAddressConfigRequest(Builder b) {
-        this.showPickupAddress = b.showPickupAddress;
-        this.addressTypeConfig = b.addressTypeConfig;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private SetAddressConfigRequest(Boolean showPickupAddress, AddressTypeConfig addressTypeConfig) {
+        this.showPickupAddress = showPickupAddress;
+        this.addressTypeConfig = addressTypeConfig;
+        validate();
     }
 
     /** JSON payload of the request. */
@@ -68,28 +67,5 @@ public class SetAddressConfigRequest {
          * INBOUND_PICKUP_ADDRESS.
          */
         private List<String> addressType;
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Boolean showPickupAddress;
-        private AddressTypeConfig addressTypeConfig;
-
-        public Builder showPickupAddress(Boolean showPickupAddress) {
-            this.showPickupAddress = showPickupAddress;
-            return this;
-        }
-
-        public Builder addressTypeConfig(AddressTypeConfig addressTypeConfig) {
-            this.addressTypeConfig = addressTypeConfig;
-            return this;
-        }
-
-        public SetAddressConfigRequest build() {
-            SetAddressConfigRequest request = new SetAddressConfigRequest(this);
-            request.validate();
-            return request;
-        }
     }
 }

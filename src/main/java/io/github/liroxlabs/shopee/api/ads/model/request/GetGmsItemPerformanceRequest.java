@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.ads.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Request of {@code v2.ads.get_gms_item_performance}: the per-item
  * performance report of a GMS campaign over a date range.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -36,16 +38,18 @@ public class GetGmsItemPerformanceRequest {
     /** Maximum number of records to return. Default 50, max 100. */
     private Integer limit;
 
-    private GetGmsItemPerformanceRequest(Builder b) {
-        this.campaignId = b.campaignId;
-        this.startDate = b.startDate;
-        this.endDate = b.endDate;
-        this.offset = b.offset;
-        this.limit = b.limit;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetGmsItemPerformanceRequest(
+            Long campaignId,
+            String startDate,
+            String endDate,
+            Integer offset,
+            Integer limit) {
+        this.campaignId = campaignId;
+        this.startDate = startDate;
+        this.endDate = endDate;
+        this.offset = offset;
+        this.limit = limit;
+        validate();
     }
 
     /** Payload for the POST request. */
@@ -75,48 +79,6 @@ public class GetGmsItemPerformanceRequest {
         if (limit != null && (limit <= 0 || limit > MAX_LIMIT)) {
             throw new IllegalArgumentException("limit must be 1-"
                     + MAX_LIMIT + ": " + limit);
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Long campaignId;
-        private String startDate;
-        private String endDate;
-        private Integer offset;
-        private Integer limit;
-
-        public Builder campaignId(Long campaignId) {
-            this.campaignId = campaignId;
-            return this;
-        }
-
-        public Builder startDate(String startDate) {
-            this.startDate = startDate;
-            return this;
-        }
-
-        public Builder endDate(String endDate) {
-            this.endDate = endDate;
-            return this;
-        }
-
-        public Builder offset(Integer offset) {
-            this.offset = offset;
-            return this;
-        }
-
-        public Builder limit(Integer limit) {
-            this.limit = limit;
-            return this;
-        }
-
-        public GetGmsItemPerformanceRequest build() {
-            GetGmsItemPerformanceRequest request =
-                    new GetGmsItemPerformanceRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

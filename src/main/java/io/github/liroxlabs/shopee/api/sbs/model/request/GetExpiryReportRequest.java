@@ -1,12 +1,13 @@
 package io.github.liroxlabs.shopee.api.sbs.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * Request of {@code v2.sbs.get_expiry_report}: queries the stock expiry
@@ -14,6 +15,7 @@ import lombok.ToString;
  *
  * <p>Only {@code whsRegion} is required.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -56,21 +58,28 @@ public class GetExpiryReportRequest {
     /** The item name filter. */
     private String itemName;
 
-    private GetExpiryReportRequest(Builder b) {
-        this.whsRegion = b.whsRegion;
-        this.pageNo = b.pageNo;
-        this.pageSize = b.pageSize;
-        this.whsIds = b.whsIds;
-        this.expiryStatus = b.expiryStatus;
-        this.categoryIdL1 = b.categoryIdL1;
-        this.skuId = b.skuId;
-        this.itemId = b.itemId;
-        this.variation = b.variation;
-        this.itemName = b.itemName;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetExpiryReportRequest(
+            String whsRegion,
+            Integer pageNo,
+            Integer pageSize,
+            String whsIds,
+            String expiryStatus,
+            Long categoryIdL1,
+            String skuId,
+            String itemId,
+            String variation,
+            String itemName) {
+        this.whsRegion = whsRegion;
+        this.pageNo = pageNo;
+        this.pageSize = pageSize;
+        this.whsIds = whsIds;
+        this.expiryStatus = expiryStatus;
+        this.categoryIdL1 = categoryIdL1;
+        this.skuId = skuId;
+        this.itemId = itemId;
+        this.variation = variation;
+        this.itemName = itemName;
+        validate();
     }
 
     /** Query parameters for the GET request. */
@@ -120,77 +129,6 @@ public class GetExpiryReportRequest {
         }
         if (pageSize != null && (pageSize < 1 || pageSize > 100)) {
             throw new IllegalArgumentException("pageSize must be between 1 and 100: " + pageSize);
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private String whsRegion;
-        private Integer pageNo;
-        private Integer pageSize;
-        private String whsIds;
-        private String expiryStatus;
-        private Long categoryIdL1;
-        private String skuId;
-        private String itemId;
-        private String variation;
-        private String itemName;
-
-        public Builder whsRegion(String whsRegion) {
-            this.whsRegion = whsRegion;
-            return this;
-        }
-
-        public Builder pageNo(Integer pageNo) {
-            this.pageNo = pageNo;
-            return this;
-        }
-
-        public Builder pageSize(Integer pageSize) {
-            this.pageSize = pageSize;
-            return this;
-        }
-
-        public Builder whsIds(String whsIds) {
-            this.whsIds = whsIds;
-            return this;
-        }
-
-        public Builder expiryStatus(String expiryStatus) {
-            this.expiryStatus = expiryStatus;
-            return this;
-        }
-
-        public Builder categoryIdL1(Long categoryIdL1) {
-            this.categoryIdL1 = categoryIdL1;
-            return this;
-        }
-
-        public Builder skuId(String skuId) {
-            this.skuId = skuId;
-            return this;
-        }
-
-        public Builder itemId(String itemId) {
-            this.itemId = itemId;
-            return this;
-        }
-
-        public Builder variation(String variation) {
-            this.variation = variation;
-            return this;
-        }
-
-        public Builder itemName(String itemName) {
-            this.itemName = itemName;
-            return this;
-        }
-
-        public GetExpiryReportRequest build() {
-            GetExpiryReportRequest request = new GetExpiryReportRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

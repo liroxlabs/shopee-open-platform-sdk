@@ -1,18 +1,20 @@
 package io.github.liroxlabs.shopee.api.globalproduct.model.request;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
 /**
  * Request of {@code v2.global_product.get_global_item_info}: get the
  * details of up to 20 global items.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -25,12 +27,9 @@ public class GetGlobalItemInfoRequest {
     /** Global item id list (required, 1..20). */
     private List<Long> globalItemIdList;
 
-    private GetGlobalItemInfoRequest(Builder b) {
-        this.globalItemIdList = b.globalItemIdList;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetGlobalItemInfoRequest(List<Long> globalItemIdList) {
+        this.globalItemIdList = globalItemIdList;
+        validate();
     }
 
     /** Query parameters of the GET request. */
@@ -51,24 +50,6 @@ public class GetGlobalItemInfoRequest {
             throw new IllegalArgumentException(
                     "globalItemIdList accepts at most " + MAX_ITEM_IDS
                             + " ids");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private List<Long> globalItemIdList;
-
-        public Builder globalItemIdList(List<Long> globalItemIdList) {
-            this.globalItemIdList = globalItemIdList;
-            return this;
-        }
-
-        public GetGlobalItemInfoRequest build() {
-            GetGlobalItemInfoRequest request =
-                    new GetGlobalItemInfoRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

@@ -1,7 +1,6 @@
 package io.github.liroxlabs.shopee.core.store;
 
 import io.github.liroxlabs.shopee.core.ShopeeApiException;
-
 import io.lettuce.core.RedisClient;
 import io.lettuce.core.RedisURI;
 import io.lettuce.core.api.StatefulRedisConnection;
@@ -14,15 +13,15 @@ import java.time.Duration;
  *
  * <p>Lettuce is an <b>optional</b> dependency of this SDK - add
  * {@code io.lettuce:lettuce-core} to your project (it is not pulled in
- * transitively). {@link #create(TokenStoreSpec)} fails fast with a clear
+ * transitively). {@link #create(ShopeeTokenStoreSpec)} fails fast with a clear
  * error when Lettuce is not on the classpath.
  *
  * <p>A config-driven store always uses the built-in
- * {@link DefaultRedisTokenCodec} (two plain-value keys
+ * {@link ShopeeDefaultRedisTokenCodec} (two plain-value keys
  * {@code <prefix><shopId>:access} / {@code <prefix><shopId>:refresh}).
  * An existing token cache in another key/value layout is wired in code via
- * a custom {@link RedisTokenCodec} (see
- * {@link #of(io.lettuce.core.api.StatefulRedisConnection, RedisTokenCodec)}).
+ * a custom {@link ShopeeRedisTokenCodec} (see
+ * {@link #of(io.lettuce.core.api.StatefulRedisConnection, ShopeeRedisTokenCodec)}).
  *
  * <p>Connection model: a single multiplexed, thread-safe Netty connection
  * (Lettuce's default model). Both the {@link StatefulRedisConnection} and
@@ -31,16 +30,16 @@ import java.time.Duration;
  * implementation). {@code redis.timeout-ms} maps to Lettuce's command
  * timeout.
  */
-public final class RedisTokenStore implements TokenStore {
+public final class ShopeeRedisTokenStore implements ShopeeTokenStore {
 
     private final StatefulRedisConnection<String, String> connection;
     private final RedisCommands<String, String> commands;
-    private final RedisTokenCodec codec;
-    /** The client we created ourselves; non-null only for {@link #create(TokenStoreSpec)}. */
+    private final ShopeeRedisTokenCodec codec;
+    /** The client we created ourselves; non-null only for {@link #create(ShopeeTokenStoreSpec)}. */
     private final RedisClient ownedClient;
 
-    private RedisTokenStore(StatefulRedisConnection<String, String> connection,
-                            RedisTokenCodec codec, RedisClient ownedClient) {
+    private ShopeeRedisTokenStore(StatefulRedisConnection<String, String> connection,
+                                  ShopeeRedisTokenCodec codec, RedisClient ownedClient) {
         this.connection = connection;
         this.commands = connection.sync();
         this.codec = codec;
@@ -48,7 +47,7 @@ public final class RedisTokenStore implements TokenStore {
     }
 
     /** Builds a store from the parsed {@code shopee.token-store.redis.*} configuration. */
-    public static RedisTokenStore create(TokenStoreSpec spec) {
+    public static ShopeeRedisTokenStore create(ShopeeTokenStoreSpec spec) {
         try {
             Class.forName("io.lettuce.core.RedisClient");
         } catch (ClassNotFoundException e) {
@@ -68,8 +67,8 @@ public final class RedisTokenStore implements TokenStore {
         }
         RedisClient client = RedisClient.create(uri.build());
         StatefulRedisConnection<String, String> connection = client.connect();
-        return new RedisTokenStore(
-                connection, new DefaultRedisTokenCodec(spec.getRedisKeyPrefix()), client);
+        return new ShopeeRedisTokenStore(
+                connection, new ShopeeDefaultRedisTokenCodec(spec.getRedisKeyPrefix()), client);
     }
 
     /**
@@ -79,33 +78,33 @@ public final class RedisTokenStore implements TokenStore {
      * {@link #close()} on this store does NOT close a caller-provided
      * connection.
      */
-    public static RedisTokenStore of(StatefulRedisConnection<String, String> connection,
-                                     String keyPrefix) {
-        return of(connection, new DefaultRedisTokenCodec(keyPrefix));
+    public static ShopeeRedisTokenStore of(StatefulRedisConnection<String, String> connection,
+                                           String keyPrefix) {
+        return of(connection, new ShopeeDefaultRedisTokenCodec(keyPrefix));
     }
 
     /**
      * Creates a store around an existing connection with a custom
-     * {@link RedisTokenCodec} - e.g. to read from / write to an existing
+     * {@link ShopeeRedisTokenCodec} - e.g. to read from / write to an existing
      * token cache in any key/value layout. The caller owns the connection's
      * lifecycle - {@link #close()} on this store does NOT close a
      * caller-provided connection.
      */
-    public static RedisTokenStore of(StatefulRedisConnection<String, String> connection,
-                                     RedisTokenCodec codec) {
+    public static ShopeeRedisTokenStore of(StatefulRedisConnection<String, String> connection,
+                                           ShopeeRedisTokenCodec codec) {
         if (codec == null) {
             throw new IllegalArgumentException("codec is required");
         }
-        return new RedisTokenStore(connection, codec, null);
+        return new ShopeeRedisTokenStore(connection, codec, null);
     }
 
     /** @return the codec in use (introspection / tests). */
-    public RedisTokenCodec getCodec() {
+    public ShopeeRedisTokenCodec getCodec() {
         return codec;
     }
 
     @Override
-    public TokenPair load(long shopId) {
+    public ShopeeTokenPair load(long shopId) {
         return codec.load(commands, shopId);
     }
 
@@ -121,9 +120,9 @@ public final class RedisTokenStore implements TokenStore {
 
     /**
      * Closes the connection. Only closes resources this store created itself
-     * ({@link #create(TokenStoreSpec)}); a caller-provided connection
+     * ({@link #create(ShopeeTokenStoreSpec)}); a caller-provided connection
      * ({@link #of(StatefulRedisConnection, String)} /
-     * {@link #of(StatefulRedisConnection, RedisTokenCodec)}) is left open.
+     * {@link #of(StatefulRedisConnection, ShopeeRedisTokenCodec)}) is left open.
      */
     public void close() {
         if (ownedClient != null) {

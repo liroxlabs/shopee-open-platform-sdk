@@ -1,5 +1,7 @@
 package io.github.liroxlabs.shopee.core;
 
+import lombok.Getter;
+
 /**
  * Exception thrown by the SDK for:
  * <ul>
@@ -13,6 +15,7 @@ package io.github.liroxlabs.shopee.core;
  *       {@code json_serialize_error}, {@code config_parse_error}, ...)</li>
  * </ul>
  */
+@Getter
 public class ShopeeApiException extends RuntimeException {
 
     private static final long serialVersionUID = 1L;
@@ -64,17 +67,5 @@ public class ShopeeApiException extends RuntimeException {
             sb.append(" (requestId=").append(requestId).append(')');
         }
         return sb.toString();
-    }
-
-    public String getErrorCode() {
-        return errorCode;
-    }
-
-    public String getRequestId() {
-        return requestId;
-    }
-
-    public int getHttpStatus() {
-        return httpStatus;
     }
 }

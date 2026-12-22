@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.livestream.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Request of {@code v2.livestream.post_comment}: posts a comment to a
  * livestream session.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -27,13 +29,10 @@ public class PostCommentRequest {
     /** The content of the comment (max 150 characters). Required. */
     private String content;
 
-    private PostCommentRequest(Builder b) {
-        this.sessionId = b.sessionId;
-        this.content = b.content;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private PostCommentRequest(Long sessionId, String content) {
+        this.sessionId = sessionId;
+        this.content = content;
+        validate();
     }
 
     /** Payload for the POST request. */
@@ -54,29 +53,6 @@ public class PostCommentRequest {
             throw new IllegalArgumentException("content is required (max "
                     + MAX_CONTENT_LENGTH + " characters): "
                     + (content == null ? null : content.length()));
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Long sessionId;
-        private String content;
-
-        public Builder sessionId(Long sessionId) {
-            this.sessionId = sessionId;
-            return this;
-        }
-
-        public Builder content(String content) {
-            this.content = content;
-            return this;
-        }
-
-        public PostCommentRequest build() {
-            PostCommentRequest request = new PostCommentRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

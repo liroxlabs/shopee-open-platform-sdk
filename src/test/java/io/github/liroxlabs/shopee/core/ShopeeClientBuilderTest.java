@@ -1,15 +1,12 @@
 package io.github.liroxlabs.shopee.core;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-
+import io.github.liroxlabs.shopee.core.constants.HostConstants;
+import io.github.liroxlabs.shopee.core.shop.ShopeeShopConfig;
+import io.github.liroxlabs.shopee.core.shop.ShopeeShopRegistry;
+import io.github.liroxlabs.shopee.core.shop.ShopeeSiteEnum;
 import org.junit.jupiter.api.Test;
 
-import io.github.liroxlabs.shopee.core.constants.HostConstants;
-import io.github.liroxlabs.shopee.core.shop.ShopConfig;
-import io.github.liroxlabs.shopee.core.shop.ShopRegistry;
-import io.github.liroxlabs.shopee.core.shop.SiteEnum;
+import static org.junit.jupiter.api.Assertions.*;
 
 class ShopeeClientBuilderTest {
 
@@ -18,10 +15,10 @@ class ShopeeClientBuilderTest {
         ShopeeClient client = new ShopeeClientBuilder()
                 .partnerId(80001L)
                 .apiPartnerKey("k")
-                .addShop("sg", 1001094L, SiteEnum.INTERNATIONAL, "at1", "rt1")
+                .addShop("sg", 1001094L, ShopeeSiteEnum.INTERNATIONAL, "at1", "rt1")
                 .addShop("cn", 209920L, HostConstants.CHINA, "at2", null)
                 .build();
-        ShopRegistry r = client.registry();
+        ShopeeShopRegistry r = client.registry();
         assertTrue(r.hasShop("sg"));
         assertTrue(r.hasShop(209920L));
         assertEquals(HostConstants.CHINA, r.target(209920L).getHost());
@@ -56,7 +53,7 @@ class ShopeeClientBuilderTest {
     void manualAddShopAcceptsShopConfigInstance() {
         ShopeeClient client = new ShopeeClientBuilder()
                 .partnerId(1L).apiPartnerKey("k")
-                .addShop(ShopConfig.of("s", SiteEnum.AMERICAS, 5L, "at", "rt"))
+                .addShop(ShopeeShopConfig.of("s", ShopeeSiteEnum.AMERICAS, 5L, "at", "rt"))
                 .build();
         assertEquals(HostConstants.AMERICAS, client.registry().target(5L).getHost());
         assertEquals("rt", client.registry().target(5L).getRefreshToken());
@@ -67,24 +64,24 @@ class ShopeeClientBuilderTest {
         assertThrows(IllegalArgumentException.class,
                 () -> new ShopeeClientBuilder()
                         .apiPartnerKey("k")
-                        .addShop("a", 1L, SiteEnum.INTERNATIONAL, "t", null).build());
+                        .addShop("a", 1L, ShopeeSiteEnum.INTERNATIONAL, "t", null).build());
         assertThrows(IllegalArgumentException.class,
                 () -> new ShopeeClientBuilder()
                         .partnerId(1L)
-                        .addShop("a", 1L, SiteEnum.INTERNATIONAL, "t", null).build());
+                        .addShop("a", 1L, ShopeeSiteEnum.INTERNATIONAL, "t", null).build());
     }
 
     @Test
     void mixingRegistryAndAddShopRejected() {
-        ShopRegistry r = ShopRegistry.builder()
+        ShopeeShopRegistry r = ShopeeShopRegistry.builder()
                 .partnerId(1L).apiPartnerKey("k")
-                .shop(ShopConfig.of("x", SiteEnum.INTERNATIONAL, 9L, "t"))
+                .shop(ShopeeShopConfig.of("x", ShopeeSiteEnum.INTERNATIONAL, 9L, "t"))
                 .build();
         assertThrows(IllegalArgumentException.class,
                 () -> new ShopeeClientBuilder()
                         .partnerId(1L).apiPartnerKey("k")
                         .registry(r)
-                        .addShop("y", 2L, SiteEnum.INTERNATIONAL, "t", null).build());
+                        .addShop("y", 2L, ShopeeSiteEnum.INTERNATIONAL, "t", null).build());
     }
 
     @Test

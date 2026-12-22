@@ -1,18 +1,20 @@
 package io.github.liroxlabs.shopee.api.ams.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * Request of
  * {@code v2.ams.get_campaign_key_metrics_performance}: the key metrics of
  * open and targeted campaigns over a date range.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -28,14 +30,11 @@ public class GetCampaignKeyMetricsPerformanceRequest {
     /** End date in YYYYMMDD. */
     private String endDate;
 
-    private GetCampaignKeyMetricsPerformanceRequest(Builder b) {
-        this.periodType = b.periodType;
-        this.startDate = b.startDate;
-        this.endDate = b.endDate;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetCampaignKeyMetricsPerformanceRequest(String periodType, String startDate, String endDate) {
+        this.periodType = periodType;
+        this.startDate = startDate;
+        this.endDate = endDate;
+        validate();
     }
 
     /** Query parameters for the GET request. */
@@ -56,35 +55,5 @@ public class GetCampaignKeyMetricsPerformanceRequest {
         }
         GetShopPerformanceRequest.validateDate("startDate", startDate);
         GetShopPerformanceRequest.validateDate("endDate", endDate);
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private String periodType;
-        private String startDate;
-        private String endDate;
-
-        public Builder periodType(String periodType) {
-            this.periodType = periodType;
-            return this;
-        }
-
-        public Builder startDate(String startDate) {
-            this.startDate = startDate;
-            return this;
-        }
-
-        public Builder endDate(String endDate) {
-            this.endDate = endDate;
-            return this;
-        }
-
-        public GetCampaignKeyMetricsPerformanceRequest build() {
-            GetCampaignKeyMetricsPerformanceRequest request =
-                    new GetCampaignKeyMetricsPerformanceRequest(this);
-            request.validate();
-            return request;
-        }
     }
 }

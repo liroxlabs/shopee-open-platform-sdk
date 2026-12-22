@@ -1,15 +1,13 @@
 package io.github.liroxlabs.shopee.api.order.model.request;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-
-import java.util.Map;
-
-import org.junit.jupiter.api.Test;
 import io.github.liroxlabs.shopee.api.common.ResponseOptionalFields;
 import io.github.liroxlabs.shopee.api.common.TimeRangeField;
 import io.github.liroxlabs.shopee.api.order.enums.OrderStatus;
+import org.junit.jupiter.api.Test;
+
+import java.util.Map;
+
+import static org.junit.jupiter.api.Assertions.*;
 
 class GetOrderListRequestTest {
 

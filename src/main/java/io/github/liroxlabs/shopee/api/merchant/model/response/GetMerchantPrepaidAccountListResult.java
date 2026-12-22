@@ -1,11 +1,11 @@
 package io.github.liroxlabs.shopee.api.merchant.model.response;
 
-import java.util.List;
-
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.List;
 
 /**
  * Response of {@code v2.merchant.get_merchant_prepaid_account_list}

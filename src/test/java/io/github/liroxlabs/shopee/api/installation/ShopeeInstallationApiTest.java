@@ -1,10 +1,15 @@
 package io.github.liroxlabs.shopee.api.installation;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import com.sun.net.httpserver.HttpExchange;
+import com.sun.net.httpserver.HttpServer;
+import io.github.liroxlabs.shopee.api.installation.model.request.ReceiveInstallationOrderRequest;
+import io.github.liroxlabs.shopee.api.installation.model.request.ValidateInstallationOtpCodeRequest;
+import io.github.liroxlabs.shopee.core.ShopeeClient;
+import io.github.liroxlabs.shopee.core.ShopeeClientBuilder;
+import io.github.liroxlabs.shopee.core.response.ShopeeApiResponse;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -12,23 +17,9 @@ import java.io.OutputStream;
 import java.net.InetSocketAddress;
 import java.net.URLDecoder;
 import java.nio.charset.Charset;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
-import io.github.liroxlabs.shopee.api.installation.model.request.ReceiveInstallationOrderRequest;
-import io.github.liroxlabs.shopee.api.installation.model.request.ValidateInstallationOtpCodeRequest;
-import io.github.liroxlabs.shopee.core.ShopeeClient;
-import io.github.liroxlabs.shopee.core.ShopeeClientBuilder;
-import io.github.liroxlabs.shopee.core.response.ShopeeApiResponse;
-import com.sun.net.httpserver.HttpExchange;
-import com.sun.net.httpserver.HttpServer;
-
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * End-to-end tests of the Installation (v2.installation.*) module

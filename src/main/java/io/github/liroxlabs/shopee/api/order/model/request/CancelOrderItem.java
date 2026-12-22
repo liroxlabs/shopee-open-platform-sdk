@@ -1,12 +1,6 @@
 package io.github.liroxlabs.shopee.api.order.model.request;
 
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.EqualsAndHashCode;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
-import lombok.ToString;
+import lombok.*;
 
 /**
  * One item of the {@code item_list} of {@code v2.order.cancel_order}.

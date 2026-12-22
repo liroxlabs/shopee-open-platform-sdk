@@ -2,6 +2,7 @@ package io.github.liroxlabs.shopee.api.push.inbound.payload;
 
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 
@@ -20,14 +21,12 @@ import java.util.List;
  * <p>{@code event_type} values follow the platform's
  * {@code SSP_UPDATE_EVENT_TYPE_*} enum (0..10).
  */
+@NoArgsConstructor
 @Getter
 @Setter
 @ToString
 @EqualsAndHashCode
 public class V2SspUpdatePushData {
-
-    public V2SspUpdatePushData() {
-    }
 
     /** Update event type (SSP_UPDATE_EVENT_TYPE_* enum value 0..10). */
     private Integer eventType;

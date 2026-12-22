@@ -1,42 +1,28 @@
 package io.github.liroxlabs.shopee.api.merchant;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import com.sun.net.httpserver.HttpExchange;
+import com.sun.net.httpserver.HttpServer;
+import io.github.liroxlabs.shopee.api.merchant.model.DoubleSidedCursor;
+import io.github.liroxlabs.shopee.api.merchant.model.request.GetMerchantPrepaidAccountListRequest;
+import io.github.liroxlabs.shopee.api.merchant.model.request.GetMerchantWarehouseListRequest;
+import io.github.liroxlabs.shopee.api.merchant.model.request.GetShopListByMerchantRequest;
+import io.github.liroxlabs.shopee.api.merchant.model.request.GetWarehouseEligibleShopListRequest;
+import io.github.liroxlabs.shopee.api.merchant.model.response.*;
+import io.github.liroxlabs.shopee.core.ShopeeClient;
+import io.github.liroxlabs.shopee.core.ShopeeClientBuilder;
+import io.github.liroxlabs.shopee.core.response.ShopeeApiResponse;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
-import io.github.liroxlabs.shopee.api.merchant.model.DoubleSidedCursor;
-import io.github.liroxlabs.shopee.api.merchant.model.request.GetMerchantPrepaidAccountListRequest;
-import io.github.liroxlabs.shopee.api.merchant.model.request.GetMerchantWarehouseListRequest;
-import io.github.liroxlabs.shopee.api.merchant.model.request.GetShopListByMerchantRequest;
-import io.github.liroxlabs.shopee.api.merchant.model.request.GetWarehouseEligibleShopListRequest;
-import io.github.liroxlabs.shopee.api.merchant.model.response.GetMerchantInfoResult;
-import io.github.liroxlabs.shopee.api.merchant.model.response.GetMerchantPrepaidAccountListResult;
-import io.github.liroxlabs.shopee.api.merchant.model.response.GetMerchantWarehouseListResult;
-import io.github.liroxlabs.shopee.api.merchant.model.response.GetShopListByMerchantResult;
-import io.github.liroxlabs.shopee.api.merchant.model.response.GetWarehouseEligibleShopListResult;
-import io.github.liroxlabs.shopee.api.merchant.model.response.WarehouseLocationEntry;
-import io.github.liroxlabs.shopee.core.ShopeeClient;
-import io.github.liroxlabs.shopee.core.ShopeeClientBuilder;
-import io.github.liroxlabs.shopee.core.response.ShopeeApiResponse;
-import com.sun.net.httpserver.HttpExchange;
-import com.sun.net.httpserver.HttpServer;
-
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * End-to-end tests of the merchant module against a local

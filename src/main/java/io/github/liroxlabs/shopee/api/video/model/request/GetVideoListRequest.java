@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.video.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Request of {@code v2.video.get_video_list}: the list of uploaded videos
  * in draft or posted status (paged).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -33,14 +35,11 @@ public class GetVideoListRequest {
     /** The list type (1 = draft, 2 = post). Required. */
     private Integer listType;
 
-    private GetVideoListRequest(Builder b) {
-        this.pageNo = b.pageNo;
-        this.pageSize = b.pageSize;
-        this.listType = b.listType;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetVideoListRequest(Integer pageNo, Integer pageSize, Integer listType) {
+        this.pageNo = pageNo;
+        this.pageSize = pageSize;
+        this.listType = listType;
+        validate();
     }
 
     /** Query parameters for the GET request. */
@@ -59,35 +58,6 @@ public class GetVideoListRequest {
                 && listType != LIST_TYPE_POST)) {
             throw new IllegalArgumentException("listType must be 1 (draft) or 2 (post): "
                     + listType);
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Integer pageNo;
-        private Integer pageSize;
-        private Integer listType;
-
-        public Builder pageNo(Integer pageNo) {
-            this.pageNo = pageNo;
-            return this;
-        }
-
-        public Builder pageSize(Integer pageSize) {
-            this.pageSize = pageSize;
-            return this;
-        }
-
-        public Builder listType(Integer listType) {
-            this.listType = listType;
-            return this;
-        }
-
-        public GetVideoListRequest build() {
-            GetVideoListRequest request = new GetVideoListRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

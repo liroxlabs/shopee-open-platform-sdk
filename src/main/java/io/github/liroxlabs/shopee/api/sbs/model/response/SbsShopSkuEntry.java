@@ -2,6 +2,7 @@ package io.github.liroxlabs.shopee.api.sbs.model.response;
 
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 
@@ -9,6 +10,7 @@ import lombok.ToString;
  * A shop-level SKU mapped to a warehouse SKU. Shared by the SBS report
  * responses (key shape: shop_sku_id / shop_item_id / shop_model_id).
  */
+@NoArgsConstructor
 @Getter
 @Setter
 @ToString
@@ -24,6 +26,4 @@ public class SbsShopSkuEntry {
     /** The shop item-level model id. */
     private String shopModelId;
 
-    public SbsShopSkuEntry() {
-    }
 }

@@ -1,11 +1,11 @@
 package io.github.liroxlabs.shopee.api.payment.model.response;
 
-import java.util.List;
-
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.List;
 
 /**
  * Shared response of {@code v2.payment.set_item_installment_status} and

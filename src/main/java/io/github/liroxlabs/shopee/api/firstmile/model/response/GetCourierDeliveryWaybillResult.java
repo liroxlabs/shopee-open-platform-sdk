@@ -1,16 +1,18 @@
 package io.github.liroxlabs.shopee.api.firstmile.model.response;
 
-import java.util.List;
-
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.List;
 
 /**
  * Response of {@code v2.first_mile.get_courier_delivery_waybill}: the
  * waybills (shipping label urls) of the given binding ids.
  */
+@NoArgsConstructor
 @Getter
 @Setter
 @ToString
@@ -19,9 +21,6 @@ public class GetCourierDeliveryWaybillResult {
 
     /** The waybill of each binding id. */
     private List<WaybillEntry> waybillList;
-
-    public GetCourierDeliveryWaybillResult() {
-    }
 
     /** The waybill of one binding id. */
     @Getter

@@ -1,11 +1,18 @@
 package io.github.liroxlabs.shopee.api.globalproduct;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import com.sun.net.httpserver.HttpExchange;
+import com.sun.net.httpserver.HttpServer;
+import io.github.liroxlabs.shopee.api.globalproduct.model.common.PreOrderEntry;
+import io.github.liroxlabs.shopee.api.globalproduct.model.request.*;
+import io.github.liroxlabs.shopee.api.globalproduct.model.response.*;
+import io.github.liroxlabs.shopee.core.ShopeeClient;
+import io.github.liroxlabs.shopee.core.ShopeeClientBuilder;
+import io.github.liroxlabs.shopee.core.response.ShopeeApiResponse;
+import io.github.liroxlabs.shopee.core.shop.ShopeeShopConfig;
+import io.github.liroxlabs.shopee.core.shop.ShopeeShopRegistry;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -13,86 +20,9 @@ import java.io.OutputStream;
 import java.net.InetSocketAddress;
 import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
-import io.github.liroxlabs.shopee.api.globalproduct.model.request.AddGlobalItemRequest;
-import io.github.liroxlabs.shopee.api.globalproduct.model.request.AddGlobalModelRequest;
-import io.github.liroxlabs.shopee.api.globalproduct.model.request.CategoryRecommendRequest;
-import io.github.liroxlabs.shopee.api.globalproduct.model.request.CreatePublishTaskRequest;
-import io.github.liroxlabs.shopee.api.globalproduct.model.request.DeleteGlobalItemRequest;
-import io.github.liroxlabs.shopee.api.globalproduct.model.request.DeleteGlobalModelRequest;
-import io.github.liroxlabs.shopee.api.globalproduct.model.request.GetAttributeTreeRequest;
-import io.github.liroxlabs.shopee.api.globalproduct.model.request.GetBrandListRequest;
-import io.github.liroxlabs.shopee.api.globalproduct.model.request.GetCategoryRequest;
-import io.github.liroxlabs.shopee.api.globalproduct.model.request.GetGlobalItemIdRequest;
-import io.github.liroxlabs.shopee.api.globalproduct.model.request.GetGlobalItemInfoRequest;
-import io.github.liroxlabs.shopee.api.globalproduct.model.request.GetGlobalItemLimitRequest;
-import io.github.liroxlabs.shopee.api.globalproduct.model.request.GetGlobalItemListRequest;
-import io.github.liroxlabs.shopee.api.globalproduct.model.request.GetGlobalModelListRequest;
-import io.github.liroxlabs.shopee.api.globalproduct.model.request.GetLocalAdjustmentRateRequest;
-import io.github.liroxlabs.shopee.api.globalproduct.model.request.GetPublishableShopRequest;
-import io.github.liroxlabs.shopee.api.globalproduct.model.request.GetPublishTaskResultRequest;
-import io.github.liroxlabs.shopee.api.globalproduct.model.request.GetPublishedListRequest;
-import io.github.liroxlabs.shopee.api.globalproduct.model.request.GetRecommendAttributeRequest;
-import io.github.liroxlabs.shopee.api.globalproduct.model.request.GetShopPublishableStatusRequest;
-import io.github.liroxlabs.shopee.api.globalproduct.model.request.GetSizeChartDetailRequest;
-import io.github.liroxlabs.shopee.api.globalproduct.model.request.GetSizeChartListRequest;
-import io.github.liroxlabs.shopee.api.globalproduct.model.request.GetVariationsRequest;
-import io.github.liroxlabs.shopee.api.globalproduct.model.request.GlobalModelEntry;
-import io.github.liroxlabs.shopee.api.globalproduct.model.request.InitTierVariationRequest;
-import io.github.liroxlabs.shopee.api.globalproduct.model.common.PreOrderEntry;
-import io.github.liroxlabs.shopee.api.globalproduct.model.request.SellerStockEntry;
-import io.github.liroxlabs.shopee.api.globalproduct.model.request.SearchGlobalAttributeValueListRequest;
-import io.github.liroxlabs.shopee.api.globalproduct.model.request.SetSyncFieldRequest;
-import io.github.liroxlabs.shopee.api.globalproduct.model.request.SupportSizeChartRequest;
-import io.github.liroxlabs.shopee.api.globalproduct.model.request.UpdateGlobalItemRequest;
-import io.github.liroxlabs.shopee.api.globalproduct.model.request.UpdateGlobalModelRequest;
-import io.github.liroxlabs.shopee.api.globalproduct.model.request.UpdatePriceRequest;
-import io.github.liroxlabs.shopee.api.globalproduct.model.request.UpdateSizeChartRequest;
-import io.github.liroxlabs.shopee.api.globalproduct.model.request.UpdateStockRequest;
-import io.github.liroxlabs.shopee.api.globalproduct.model.request.UpdateTierVariationRequest;
-import io.github.liroxlabs.shopee.api.globalproduct.model.response.AddGlobalItemResult;
-import io.github.liroxlabs.shopee.api.globalproduct.model.response.CategoryRecommendResult;
-import io.github.liroxlabs.shopee.api.globalproduct.model.response.CreatePublishTaskResult;
-import io.github.liroxlabs.shopee.api.globalproduct.model.response.DeleteGlobalItemResult;
-import io.github.liroxlabs.shopee.api.globalproduct.model.response.DeleteGlobalModelResult;
-import io.github.liroxlabs.shopee.api.globalproduct.model.response.GetAttributeTreeResult;
-import io.github.liroxlabs.shopee.api.globalproduct.model.response.GetBrandListResult;
-import io.github.liroxlabs.shopee.api.globalproduct.model.response.GetCategoryResult;
-import io.github.liroxlabs.shopee.api.globalproduct.model.response.GetGlobalItemIdResult;
-import io.github.liroxlabs.shopee.api.globalproduct.model.response.GetGlobalItemInfoResult;
-import io.github.liroxlabs.shopee.api.globalproduct.model.response.GetGlobalItemLimitResult;
-import io.github.liroxlabs.shopee.api.globalproduct.model.response.GetGlobalItemListResult;
-import io.github.liroxlabs.shopee.api.globalproduct.model.response.GetGlobalModelListResult;
-import io.github.liroxlabs.shopee.api.globalproduct.model.response.GetLocalAdjustmentRateResult;
-import io.github.liroxlabs.shopee.api.globalproduct.model.response.GetPublishableShopResult;
-import io.github.liroxlabs.shopee.api.globalproduct.model.response.GetPublishTaskResultResult;
-import io.github.liroxlabs.shopee.api.globalproduct.model.response.GetPublishedListResult;
-import io.github.liroxlabs.shopee.api.globalproduct.model.response.GetRecommendAttributeResult;
-import io.github.liroxlabs.shopee.api.globalproduct.model.response.GetShopPublishableStatusResult;
-import io.github.liroxlabs.shopee.api.globalproduct.model.response.GetSizeChartDetailResult;
-import io.github.liroxlabs.shopee.api.globalproduct.model.response.GetSizeChartListResult;
-import io.github.liroxlabs.shopee.api.globalproduct.model.response.GetVariationsResult;
-import io.github.liroxlabs.shopee.api.globalproduct.model.response.SearchGlobalAttributeValueListResult;
-import io.github.liroxlabs.shopee.api.globalproduct.model.response.SupportSizeChartResult;
-import io.github.liroxlabs.shopee.api.globalproduct.model.response.UpdateGlobalItemResult;
-import io.github.liroxlabs.shopee.core.ShopeeClient;
-import io.github.liroxlabs.shopee.core.ShopeeClientBuilder;
-import io.github.liroxlabs.shopee.core.response.ShopeeApiResponse;
-import io.github.liroxlabs.shopee.core.shop.ShopConfig;
-import io.github.liroxlabs.shopee.core.shop.ShopRegistry;
-import com.sun.net.httpserver.HttpExchange;
-import com.sun.net.httpserver.HttpServer;
-
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * End-to-end tests of the GlobalProduct (v2.global_product.*) module
@@ -249,10 +179,10 @@ class ShopeeGlobalProductApiTest {
     }
 
     private ShopeeGlobalProductApi registryApi() {
-        ShopRegistry registry = ShopRegistry.builder()
+        ShopeeShopRegistry registry = ShopeeShopRegistry.builder()
                 .partnerId(PARTNER_ID)
                 .apiPartnerKey(PARTNER_KEY)
-                .shop(ShopConfig.of("merchant-main", host, MERCHANT_ID,
+                .shop(ShopeeShopConfig.of("merchant-main", host, MERCHANT_ID,
                         MERCHANT_TOKEN))
                 .build();
         ShopeeClient client = new ShopeeClientBuilder()

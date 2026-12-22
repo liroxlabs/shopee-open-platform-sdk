@@ -1,16 +1,18 @@
 package io.github.liroxlabs.shopee.api.logistics.model.request;
 
-import java.util.List;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.List;
+
 /**
  * Request of {@code v2.logistics.batch_update_tpf_warehouse_tracking_status}
  * ({@code POST /api/v2/logistics/batch_update_tpf_warehouse_tracking_status}).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -29,14 +31,14 @@ public class BatchUpdateTpfWarehouseTrackingStatusRequest {
     /** The packages to update. */
     private List<TpfPackageStatusEntry> packageList;
 
-    private BatchUpdateTpfWarehouseTrackingStatusRequest(Builder b) {
-        this.tpfName = b.tpfName;
-        this.tpfTrackingStatus = b.tpfTrackingStatus;
-        this.packageList = b.packageList;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private BatchUpdateTpfWarehouseTrackingStatusRequest(
+            String tpfName,
+            String tpfTrackingStatus,
+            List<TpfPackageStatusEntry> packageList) {
+        this.tpfName = tpfName;
+        this.tpfTrackingStatus = tpfTrackingStatus;
+        this.packageList = packageList;
+        validate();
     }
 
     /** JSON payload of the request. */
@@ -85,35 +87,5 @@ public class BatchUpdateTpfWarehouseTrackingStatusRequest {
          * order creation and the 3PL pickup).
          */
         private Long updateTime;
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private String tpfName;
-        private String tpfTrackingStatus;
-        private List<TpfPackageStatusEntry> packageList;
-
-        public Builder tpfName(String tpfName) {
-            this.tpfName = tpfName;
-            return this;
-        }
-
-        public Builder tpfTrackingStatus(String tpfTrackingStatus) {
-            this.tpfTrackingStatus = tpfTrackingStatus;
-            return this;
-        }
-
-        public Builder packageList(List<TpfPackageStatusEntry> packageList) {
-            this.packageList = packageList;
-            return this;
-        }
-
-        public BatchUpdateTpfWarehouseTrackingStatusRequest build() {
-            BatchUpdateTpfWarehouseTrackingStatusRequest request =
-                    new BatchUpdateTpfWarehouseTrackingStatusRequest(this);
-            request.validate();
-            return request;
-        }
     }
 }

@@ -1,5 +1,6 @@
 package io.github.liroxlabs.shopee.api.order.model.request;
 
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.ToString;
@@ -26,6 +27,7 @@ import lombok.ToString;
  *   <li>{@code end} &gt;= {@code start}</li>
  * </ul>
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @ToString
 @EqualsAndHashCode
@@ -33,12 +35,9 @@ public final class GenerateFbsInvoicesRequest {
 
     private final FbsBatchDownload batchDownload;
 
-    private GenerateFbsInvoicesRequest(Builder b) {
-        this.batchDownload = b.batchDownload;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GenerateFbsInvoicesRequest(final FbsBatchDownload batchDownload) {
+        this.batchDownload = batchDownload;
+        validate();
     }
 
     /** The request as its JSON payload. */
@@ -73,23 +72,6 @@ public final class GenerateFbsInvoicesRequest {
         }
         if (bd.getCnpj() == null || bd.getCnpj().trim().isEmpty()) {
             throw new IllegalArgumentException("batchDownload.cnpj is required");
-        }
-    }
-
-    public static final class Builder {
-
-        private FbsBatchDownload batchDownload;
-
-        /** Required: the tax document download task parameters. */
-        public Builder batchDownload(FbsBatchDownload batchDownload) {
-            this.batchDownload = batchDownload;
-            return this;
-        }
-
-        public GenerateFbsInvoicesRequest build() {
-            GenerateFbsInvoicesRequest request = new GenerateFbsInvoicesRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

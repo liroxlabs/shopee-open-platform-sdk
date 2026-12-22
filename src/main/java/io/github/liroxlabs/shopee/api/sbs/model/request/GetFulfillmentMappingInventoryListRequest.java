@@ -1,13 +1,14 @@
 package io.github.liroxlabs.shopee.api.sbs.model.request;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 /**
  * Request of {@code v2.sbs.get_fulfillment_mapping_inventory_list}: lists
@@ -17,6 +18,7 @@ import lombok.ToString;
  * <p>No parameter is strictly required: without {@code mtskuIds} the query
  * starts from the first page with a page size of 100.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -41,14 +43,14 @@ public class GetFulfillmentMappingInventoryListRequest {
      */
     private String nextCursor;
 
-    private GetFulfillmentMappingInventoryListRequest(Builder b) {
-        this.mtskuIds = b.mtskuIds;
-        this.pageSize = b.pageSize;
-        this.nextCursor = b.nextCursor;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetFulfillmentMappingInventoryListRequest(
+            List<String> mtskuIds,
+            Long pageSize,
+            String nextCursor) {
+        this.mtskuIds = mtskuIds;
+        this.pageSize = pageSize;
+        this.nextCursor = nextCursor;
+        validate();
     }
 
     /** Query parameters for the GET request. */
@@ -82,36 +84,6 @@ public class GetFulfillmentMappingInventoryListRequest {
         }
         if (pageSize != null && (pageSize < 1 || pageSize > 100)) {
             throw new IllegalArgumentException("pageSize must be between 1 and 100: " + pageSize);
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private List<String> mtskuIds;
-        private Long pageSize;
-        private String nextCursor;
-
-        public Builder mtskuIds(List<String> mtskuIds) {
-            this.mtskuIds = mtskuIds;
-            return this;
-        }
-
-        public Builder pageSize(Long pageSize) {
-            this.pageSize = pageSize;
-            return this;
-        }
-
-        public Builder nextCursor(String nextCursor) {
-            this.nextCursor = nextCursor;
-            return this;
-        }
-
-        public GetFulfillmentMappingInventoryListRequest build() {
-            GetFulfillmentMappingInventoryListRequest request =
-                    new GetFulfillmentMappingInventoryListRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

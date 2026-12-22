@@ -1,5 +1,6 @@
 package io.github.liroxlabs.shopee.api.logistics.model.request;
 
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
@@ -13,6 +14,7 @@ import lombok.ToString;
  * get_booking_shipping_parameter returns the matching type under
  * {@code info_needed}; the fields should still be included in the call.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -28,14 +30,11 @@ public class ShipBookingRequest {
     /** The dropoff info (only for dropoff bookings). */
     private DropoffShippingInfo dropoff;
 
-    private ShipBookingRequest(Builder b) {
-        this.bookingSn = b.bookingSn;
-        this.pickup = b.pickup;
-        this.dropoff = b.dropoff;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private ShipBookingRequest(String bookingSn, PickupShippingInfo pickup, DropoffShippingInfo dropoff) {
+        this.bookingSn = bookingSn;
+        this.pickup = pickup;
+        this.dropoff = dropoff;
+        validate();
     }
 
     /** JSON payload of the request. */
@@ -49,35 +48,6 @@ public class ShipBookingRequest {
     public void validate() {
         if (bookingSn == null || bookingSn.isEmpty()) {
             throw new IllegalArgumentException("bookingSn is required");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private String bookingSn;
-        private PickupShippingInfo pickup;
-        private DropoffShippingInfo dropoff;
-
-        public Builder bookingSn(String bookingSn) {
-            this.bookingSn = bookingSn;
-            return this;
-        }
-
-        public Builder pickup(PickupShippingInfo pickup) {
-            this.pickup = pickup;
-            return this;
-        }
-
-        public Builder dropoff(DropoffShippingInfo dropoff) {
-            this.dropoff = dropoff;
-            return this;
-        }
-
-        public ShipBookingRequest build() {
-            ShipBookingRequest request = new ShipBookingRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

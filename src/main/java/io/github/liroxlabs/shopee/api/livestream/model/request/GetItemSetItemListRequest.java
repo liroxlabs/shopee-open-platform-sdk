@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.livestream.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Request of {@code v2.livestream.get_item_set_item_list}: the items of
  * one item set (paged).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -27,14 +29,11 @@ public class GetItemSetItemListRequest {
     /** Page size (1-100). Required. */
     private Integer pageSize;
 
-    private GetItemSetItemListRequest(Builder b) {
-        this.itemSetId = b.itemSetId;
-        this.offset = b.offset;
-        this.pageSize = b.pageSize;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetItemSetItemListRequest(Long itemSetId, Integer offset, Integer pageSize) {
+        this.itemSetId = itemSetId;
+        this.offset = offset;
+        this.pageSize = pageSize;
+        validate();
     }
 
     /** Query parameters for the GET request. */
@@ -53,34 +52,5 @@ public class GetItemSetItemListRequest {
         }
         LivestreamValidate.offset("offset", offset);
         LivestreamValidate.pageSize("pageSize", pageSize);
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Long itemSetId;
-        private Integer offset;
-        private Integer pageSize;
-
-        public Builder itemSetId(Long itemSetId) {
-            this.itemSetId = itemSetId;
-            return this;
-        }
-
-        public Builder offset(Integer offset) {
-            this.offset = offset;
-            return this;
-        }
-
-        public Builder pageSize(Integer pageSize) {
-            this.pageSize = pageSize;
-            return this;
-        }
-
-        public GetItemSetItemListRequest build() {
-            GetItemSetItemListRequest request = new GetItemSetItemListRequest(this);
-            request.validate();
-            return request;
-        }
     }
 }

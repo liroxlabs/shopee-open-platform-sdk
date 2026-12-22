@@ -1,16 +1,18 @@
 package io.github.liroxlabs.shopee.api.sbs.model.response;
 
-import java.util.List;
-
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.List;
 
 /**
  * Response of {@code v2.sbs.get_bound_whs_info}: the warehouses bound to
  * the shop.
  */
+@NoArgsConstructor
 @Getter
 @Setter
 @ToString
@@ -19,9 +21,6 @@ public class GetBoundWhsInfoResult {
 
     /** The bound warehouses per shop. */
     private List<ShopWhsEntry> list;
-
-    public GetBoundWhsInfoResult() {
-    }
 
     /** One shop with its bound warehouses. */
     @Getter

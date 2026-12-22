@@ -1,10 +1,12 @@
 package io.github.liroxlabs.shopee.api.product.model.common;
 
-import java.util.List;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.List;
 
 /*
  * Shared entity of the product module.
@@ -13,6 +15,7 @@ import lombok.ToString;
  * The original nested classes were removed so that request and response
  * models share this single type.
  */
+@NoArgsConstructor
 @Getter
 @Setter
 @ToString
@@ -25,6 +28,4 @@ public class ImagesEntry {
     /** List of image URLs. */
     private List<String> imageUrlList;
 
-    public ImagesEntry() {
-    }
 }

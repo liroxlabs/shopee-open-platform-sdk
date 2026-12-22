@@ -1,21 +1,23 @@
 package io.github.liroxlabs.shopee.api.globalproduct.model.request;
 
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
+import io.github.liroxlabs.shopee.api.globalproduct.model.common.PreOrderEntry;
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
-import io.github.liroxlabs.shopee.api.globalproduct.model.common.PreOrderEntry;
+
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 /**
  * Request of {@code v2.global_product.update_global_item}: update a
  * global item. Only {@code global_item_id} is required per the official
  * spec; the remaining fields update the fields they are present for.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -74,27 +76,40 @@ public class UpdateGlobalItemRequest {
     /** Size chart information. */
     private SizeChartInfoEntry sizeChartInfo;
 
-    private UpdateGlobalItemRequest(Builder b) {
-        this.globalItemId = b.globalItemId;
-        this.categoryId = b.categoryId;
-        this.globalItemName = b.globalItemName;
-        this.description = b.description;
-        this.globalItemSku = b.globalItemSku;
-        this.weight = b.weight;
-        this.dimension = b.dimension;
-        this.preOrder = b.preOrder;
-        this.condition = b.condition;
-        this.image = b.image;
-        this.videoUploadId = b.videoUploadId;
-        this.brand = b.brand;
-        this.attributeList = b.attributeList;
-        this.descriptionInfo = b.descriptionInfo;
-        this.descriptionType = b.descriptionType;
-        this.sizeChartInfo = b.sizeChartInfo;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private UpdateGlobalItemRequest(
+            Long globalItemId,
+            Long categoryId,
+            String globalItemName,
+            String description,
+            String globalItemSku,
+            Float weight,
+            DimensionEntry dimension,
+            PreOrderEntry preOrder,
+            String condition,
+            ImageInfoEntry image,
+            List<String> videoUploadId,
+            BrandEntry brand,
+            List<AttributeEntry> attributeList,
+            DescriptionInfoEntry descriptionInfo,
+            String descriptionType,
+            SizeChartInfoEntry sizeChartInfo) {
+        this.globalItemId = globalItemId;
+        this.categoryId = categoryId;
+        this.globalItemName = globalItemName;
+        this.description = description;
+        this.globalItemSku = globalItemSku;
+        this.weight = weight;
+        this.dimension = dimension;
+        this.preOrder = preOrder;
+        this.condition = condition;
+        this.image = image;
+        this.videoUploadId = videoUploadId;
+        this.brand = brand;
+        this.attributeList = attributeList;
+        this.descriptionInfo = descriptionInfo;
+        this.descriptionType = descriptionType;
+        this.sizeChartInfo = sizeChartInfo;
+        validate();
     }
 
     /** JSON payload of the POST request. */
@@ -158,114 +173,6 @@ public class UpdateGlobalItemRequest {
                 && !DESCRIPTION_TYPES.contains(descriptionType)) {
             throw new IllegalArgumentException(
                     "descriptionType must be one of " + DESCRIPTION_TYPES);
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Long globalItemId;
-        private Long categoryId;
-        private String globalItemName;
-        private String description;
-        private String globalItemSku;
-        private Float weight;
-        private DimensionEntry dimension;
-        private PreOrderEntry preOrder;
-        private String condition;
-        private ImageInfoEntry image;
-        private List<String> videoUploadId;
-        private BrandEntry brand;
-        private List<AttributeEntry> attributeList;
-        private DescriptionInfoEntry descriptionInfo;
-        private String descriptionType;
-        private SizeChartInfoEntry sizeChartInfo;
-
-        public Builder globalItemId(Long globalItemId) {
-            this.globalItemId = globalItemId;
-            return this;
-        }
-
-        public Builder categoryId(Long categoryId) {
-            this.categoryId = categoryId;
-            return this;
-        }
-
-        public Builder globalItemName(String globalItemName) {
-            this.globalItemName = globalItemName;
-            return this;
-        }
-
-        public Builder description(String description) {
-            this.description = description;
-            return this;
-        }
-
-        public Builder globalItemSku(String globalItemSku) {
-            this.globalItemSku = globalItemSku;
-            return this;
-        }
-
-        public Builder weight(Float weight) {
-            this.weight = weight;
-            return this;
-        }
-
-        public Builder dimension(DimensionEntry dimension) {
-            this.dimension = dimension;
-            return this;
-        }
-
-        public Builder preOrder(PreOrderEntry preOrder) {
-            this.preOrder = preOrder;
-            return this;
-        }
-
-        public Builder condition(String condition) {
-            this.condition = condition;
-            return this;
-        }
-
-        public Builder image(ImageInfoEntry image) {
-            this.image = image;
-            return this;
-        }
-
-        public Builder videoUploadId(List<String> videoUploadId) {
-            this.videoUploadId = videoUploadId;
-            return this;
-        }
-
-        public Builder brand(BrandEntry brand) {
-            this.brand = brand;
-            return this;
-        }
-
-        public Builder attributeList(List<AttributeEntry> attributeList) {
-            this.attributeList = attributeList;
-            return this;
-        }
-
-        public Builder descriptionInfo(DescriptionInfoEntry descriptionInfo) {
-            this.descriptionInfo = descriptionInfo;
-            return this;
-        }
-
-        public Builder descriptionType(String descriptionType) {
-            this.descriptionType = descriptionType;
-            return this;
-        }
-
-        public Builder sizeChartInfo(SizeChartInfoEntry sizeChartInfo) {
-            this.sizeChartInfo = sizeChartInfo;
-            return this;
-        }
-
-        public UpdateGlobalItemRequest build() {
-            UpdateGlobalItemRequest request =
-                    new UpdateGlobalItemRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

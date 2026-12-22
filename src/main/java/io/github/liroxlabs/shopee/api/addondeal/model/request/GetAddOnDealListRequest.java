@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.addondeal.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Request of {@code v2.add_on_deal.get_add_on_deal_list}
  * ({@code GET /api/v2/add_on_deal/get_add_on_deal_list}).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -31,14 +33,11 @@ public class GetAddOnDealListRequest {
 
     private Integer pageSize;
 
-    private GetAddOnDealListRequest(Builder b) {
-        this.promotionStatus = b.promotionStatus;
-        this.pageNo = b.pageNo;
-        this.pageSize = b.pageSize;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetAddOnDealListRequest(String promotionStatus, Integer pageNo, Integer pageSize) {
+        this.promotionStatus = promotionStatus;
+        this.pageNo = pageNo;
+        this.pageSize = pageSize;
+        validate();
     }
 
     /** Query parameters for the GET request. */
@@ -64,35 +63,6 @@ public class GetAddOnDealListRequest {
         if (pageSize == null || pageSize < 1 || pageSize > MAX_PAGE_SIZE) {
             throw new IllegalArgumentException(
                     "pageSize is required (1.." + MAX_PAGE_SIZE + ")");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private String promotionStatus;
-        private Integer pageNo;
-        private Integer pageSize;
-
-        public Builder promotionStatus(String promotionStatus) {
-            this.promotionStatus = promotionStatus;
-            return this;
-        }
-
-        public Builder pageNo(Integer pageNo) {
-            this.pageNo = pageNo;
-            return this;
-        }
-
-        public Builder pageSize(Integer pageSize) {
-            this.pageSize = pageSize;
-            return this;
-        }
-
-        public GetAddOnDealListRequest build() {
-            GetAddOnDealListRequest request = new GetAddOnDealListRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

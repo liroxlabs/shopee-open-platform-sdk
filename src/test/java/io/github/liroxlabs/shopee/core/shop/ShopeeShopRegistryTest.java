@@ -1,25 +1,22 @@
 package io.github.liroxlabs.shopee.core.shop;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertThrows;
+import io.github.liroxlabs.shopee.core.ShopTarget;
+import io.github.liroxlabs.shopee.core.ShopeeApiException;
+import io.github.liroxlabs.shopee.core.constants.HostConstants;
+import org.junit.jupiter.api.Test;
 
 import java.util.Properties;
 
-import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
 
-import io.github.liroxlabs.shopee.core.constants.HostConstants;
-import io.github.liroxlabs.shopee.core.ShopeeApiException;
-import io.github.liroxlabs.shopee.core.ShopTarget;
-
-class ShopRegistryTest {
+class ShopeeShopRegistryTest {
 
     @Test
     void lookupByShopIdAndAlias() {
-        ShopConfig sg = ShopConfig.of("sg-main-shop", SiteEnum.INTERNATIONAL,
+        ShopeeShopConfig sg = ShopeeShopConfig.of("sg-main-shop", ShopeeSiteEnum.INTERNATIONAL,
                 1001094L, "token-1", "refresh-1");
-        ShopConfig my = ShopConfig.of("my-shop-1", SiteEnum.CHINA, 209920L, "token-2");
-        ShopRegistry reg = ShopRegistry.builder()
+        ShopeeShopConfig my = ShopeeShopConfig.of("my-shop-1", ShopeeSiteEnum.CHINA, 209920L, "token-2");
+        ShopeeShopRegistry reg = ShopeeShopRegistry.builder()
                 .partnerId(80801L)
                 .apiPartnerKey("key")
                 .shop(sg)
@@ -41,8 +38,8 @@ class ShopRegistryTest {
 
     @Test
     void updateTokensInPlace() {
-        ShopConfig sg = ShopConfig.of("sg", SiteEnum.SANDBOX, 1L, "old", "old-r");
-        ShopRegistry reg = ShopRegistry.builder()
+        ShopeeShopConfig sg = ShopeeShopConfig.of("sg", ShopeeSiteEnum.SANDBOX, 1L, "old", "old-r");
+        ShopeeShopRegistry reg = ShopeeShopRegistry.builder()
                 .partnerId(1L)
                 .apiPartnerKey("k")
                 .shop(sg)
@@ -54,15 +51,15 @@ class ShopRegistryTest {
 
     @Test
     void updateTokensNotifiesListenerWithExpireAt() {
-        ShopConfig sg = ShopConfig.of("sg", SiteEnum.SANDBOX, 1L, "old", "old-r");
-        ShopRegistry reg = ShopRegistry.builder()
+        ShopeeShopConfig sg = ShopeeShopConfig.of("sg", ShopeeSiteEnum.SANDBOX, 1L, "old", "old-r");
+        ShopeeShopRegistry reg = ShopeeShopRegistry.builder()
                 .partnerId(1L)
                 .apiPartnerKey("k")
                 .shop(sg)
                 .build();
         final Long[] expireSeen = new Long[1];
         final int[] threeArgCalls = new int[1];
-        reg.setTokenUpdateListener(new TokenUpdateListener() {
+        reg.setTokenUpdateListener(new ShopeeTokenUpdateListener() {
             @Override
             public void onTokensUpdated(long shopId, String accessToken, String refreshToken) {
                 threeArgCalls[0]++;
@@ -87,8 +84,8 @@ class ShopRegistryTest {
 
     @Test
     void updateTokensWithExpireReachesThreeArgListenerViaDefaultMethod() {
-        ShopConfig sg = ShopConfig.of("sg", SiteEnum.SANDBOX, 1L, "old", "old-r");
-        ShopRegistry reg = ShopRegistry.builder()
+        ShopeeShopConfig sg = ShopeeShopConfig.of("sg", ShopeeSiteEnum.SANDBOX, 1L, "old", "old-r");
+        ShopeeShopRegistry reg = ShopeeShopRegistry.builder()
                 .partnerId(1L)
                 .apiPartnerKey("k")
                 .shop(sg)
@@ -122,7 +119,7 @@ class ShopRegistryTest {
         // an unrelated key must be ignored
         p.setProperty("other.partner-id", "1");
 
-        ShopRegistry reg = ShopRegistry.fromProperties(p);
+        ShopeeShopRegistry reg = ShopeeShopRegistry.fromProperties(p);
         assertEquals(777001L, reg.partnerId());
         assertEquals("key123", reg.apiPartnerKey());
         assertEquals(false, reg.isAutoRefreshTokens());
@@ -146,7 +143,7 @@ class ShopRegistryTest {
         p.setProperty("myapp.shopee.shops.0.site", "sandbox");
         p.setProperty("myapp.shopee.shops.0.access-token", "t");
 
-        ShopRegistry reg = ShopRegistry.fromProperties(p, "myapp.shopee");
+        ShopeeShopRegistry reg = ShopeeShopRegistry.fromProperties(p, "myapp.shopee");
         assertEquals(9L, reg.partnerId());
         assertEquals("k", reg.apiPartnerKey());
         assertEquals(HostConstants.SANDBOX, reg.require("s").getHost());
@@ -159,19 +156,19 @@ class ShopRegistryTest {
     void fromPropertiesValidates() {
         Properties missingKey = new Properties();
         missingKey.setProperty("shopee.partner-id", "1");
-        assertThrows(ShopeeApiException.class, () -> ShopRegistry.fromProperties(missingKey));
+        assertThrows(ShopeeApiException.class, () -> ShopeeShopRegistry.fromProperties(missingKey));
 
         Properties noShops = new Properties();
         noShops.setProperty("shopee.partner-id", "1");
         noShops.setProperty("shopee.api-partner-key", "k");
-        assertThrows(ShopeeApiException.class, () -> ShopRegistry.fromProperties(noShops));
+        assertThrows(ShopeeApiException.class, () -> ShopeeShopRegistry.fromProperties(noShops));
 
         Properties badShopId = new Properties();
         badShopId.setProperty("shopee.partner-id", "1");
         badShopId.setProperty("shopee.api-partner-key", "k");
         badShopId.setProperty("shopee.shops[0].name", "x");
         badShopId.setProperty("shopee.shops[0].site", "international");
-        assertThrows(ShopeeApiException.class, () -> ShopRegistry.fromProperties(badShopId));
+        assertThrows(ShopeeApiException.class, () -> ShopeeShopRegistry.fromProperties(badShopId));
 
         Properties badPartnerId = new Properties();
         badPartnerId.setProperty("shopee.partner-id", "abc");
@@ -179,36 +176,36 @@ class ShopRegistryTest {
         badPartnerId.setProperty("shopee.shops[0].name", "x");
         badPartnerId.setProperty("shopee.shops[0].shop-id", "1");
         badPartnerId.setProperty("shopee.shops[0].site", "international");
-        assertThrows(ShopeeApiException.class, () -> ShopRegistry.fromProperties(badPartnerId));
+        assertThrows(ShopeeApiException.class, () -> ShopeeShopRegistry.fromProperties(badPartnerId));
     }
 
     @Test
     void placeholderSubstitution() {
-        assertEquals("plain", ShopRegistry.placeholder("plain"));
-        assertEquals("", ShopRegistry.placeholder("${SHOPEE_SDK_UNSET_VAR_XYZ}"));
-        assertEquals("x-", ShopRegistry.placeholder("x-${SHOPEE_SDK_UNSET_VAR_XYZ}"));
-        assertNull(ShopRegistry.placeholder(null));
+        assertEquals("plain", ShopeeShopRegistry.placeholder("plain"));
+        assertEquals("", ShopeeShopRegistry.placeholder("${SHOPEE_SDK_UNSET_VAR_XYZ}"));
+        assertEquals("x-", ShopeeShopRegistry.placeholder("x-${SHOPEE_SDK_UNSET_VAR_XYZ}"));
+        assertNull(ShopeeShopRegistry.placeholder(null));
     }
 
     @Test
     void builderRequiresPartnerAndShops() {
         assertThrows(IllegalArgumentException.class,
-                () -> ShopRegistry.builder().apiPartnerKey("k").build());
+                () -> ShopeeShopRegistry.builder().apiPartnerKey("k").build());
         assertThrows(IllegalArgumentException.class,
-                () -> ShopRegistry.builder().partnerId(1L).apiPartnerKey("k").build());
+                () -> ShopeeShopRegistry.builder().partnerId(1L).apiPartnerKey("k").build());
     }
 
     @Test
     void siteEnumResolvesNamesAndFullUrls() {
-        assertEquals(HostConstants.INTERNATIONAL, SiteEnum.resolveHost("international"));
-        assertEquals(HostConstants.CHINA, SiteEnum.resolveHost("CHINA"));
-        assertEquals(HostConstants.AMERICAS, SiteEnum.resolveHost("americas"));
-        assertEquals(HostConstants.SANDBOX, SiteEnum.resolveHost("sandbox"));
-        assertEquals(HostConstants.SANDBOX_CHINA, SiteEnum.resolveHost("sandbox-china"));
+        assertEquals(HostConstants.INTERNATIONAL, ShopeeSiteEnum.resolveHost("international"));
+        assertEquals(HostConstants.CHINA, ShopeeSiteEnum.resolveHost("CHINA"));
+        assertEquals(HostConstants.AMERICAS, ShopeeSiteEnum.resolveHost("americas"));
+        assertEquals(HostConstants.SANDBOX, ShopeeSiteEnum.resolveHost("sandbox"));
+        assertEquals(HostConstants.SANDBOX_CHINA, ShopeeSiteEnum.resolveHost("sandbox-china"));
         assertEquals("https://my.custom.gateway.com",
-                SiteEnum.resolveHost("https://my.custom.gateway.com"));
-        assertEquals(null, SiteEnum.resolveHost(null));
-        assertThrows(IllegalArgumentException.class, () -> SiteEnum.resolveHost("nowhere"));
+                ShopeeSiteEnum.resolveHost("https://my.custom.gateway.com"));
+        assertEquals(null, ShopeeSiteEnum.resolveHost(null));
+        assertThrows(IllegalArgumentException.class, () -> ShopeeSiteEnum.resolveHost("nowhere"));
     }
 
     @Test
@@ -223,12 +220,12 @@ class ShopRegistryTest {
         p.setProperty("shopee.shops[0].site", "sandbox-china");
         p.setProperty("shopee.shops[0].access-token", "t");
 
-        ShopRegistry reg = ShopRegistry.fromProperties(p);
+        ShopeeShopRegistry reg = ShopeeShopRegistry.fromProperties(p);
         assertEquals(HostConstants.SANDBOX_CHINA, reg.require("s").getHost());
         assertEquals(HostConstants.CHINA, ShopeeProperties.parse(p).host());
 
         // an unknown site name is a config parse error
         p.setProperty("shopee.host", "moonbase");
-        assertThrows(ShopeeApiException.class, () -> ShopRegistry.fromProperties(p));
+        assertThrows(ShopeeApiException.class, () -> ShopeeShopRegistry.fromProperties(p));
     }
 }

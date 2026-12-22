@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.discount.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Request of {@code v2.discount.delete_sip_discount}
  * ({@code POST /api/v2/discount/delete_sip_discount}).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -21,12 +23,9 @@ public class DeleteSipDiscountRequest {
     /** The region of the SIP affiliate shop whose discount is deleted. */
     private String region;
 
-    private DeleteSipDiscountRequest(Builder b) {
-        this.region = b.region;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private DeleteSipDiscountRequest(String region) {
+        this.region = region;
+        validate();
     }
 
     /** JSON payload for the POST request. */
@@ -40,23 +39,6 @@ public class DeleteSipDiscountRequest {
     public void validate() {
         if (region == null || region.trim().isEmpty()) {
             throw new IllegalArgumentException("region is required");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private String region;
-
-        public Builder region(String region) {
-            this.region = region;
-            return this;
-        }
-
-        public DeleteSipDiscountRequest build() {
-            DeleteSipDiscountRequest request = new DeleteSipDiscountRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

@@ -2,19 +2,17 @@ package io.github.liroxlabs.shopee.api.push.inbound;
 
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
- * Tests for {@link PushVerifier}.
+ * Tests for {@link ShopeePushVerifier}.
  *
  * <p>The golden vectors were generated independently with Node.js
  * {@code crypto.createHmac('sha256', key)} (see
  * {@code docs/api-docs/push/hmac-golden.cjs}) using the fake partner key from
  * the project's test credentials — no production values are involved.
  */
-class PushVerifierTest {
+class ShopeePushVerifierTest {
 
     private static final String PARTNER_KEY = "57615053704d6470644f554a78656d50484143644964436a5568777544524579";
     private static final String CALLBACK_URL = "https://example.com/push/callback";
@@ -34,46 +32,46 @@ class PushVerifierTest {
 
     @Test
     void signMatchesNodeGoldenVector() {
-        assertEquals(GOLDEN_SIG, PushVerifier.sign(CALLBACK_URL, BODY, PARTNER_KEY));
+        assertEquals(GOLDEN_SIG, ShopeePushVerifier.sign(CALLBACK_URL, BODY, PARTNER_KEY));
     }
 
     @Test
     void verifyAcceptsValidSignature() {
-        String sig = PushVerifier.sign(CALLBACK_URL, BODY, PARTNER_KEY);
-        assertTrue(PushVerifier.verify(CALLBACK_URL, BODY, PARTNER_KEY, sig));
+        String sig = ShopeePushVerifier.sign(CALLBACK_URL, BODY, PARTNER_KEY);
+        assertTrue(ShopeePushVerifier.verify(CALLBACK_URL, BODY, PARTNER_KEY, sig));
     }
 
     @Test
     void verifyRejectsTamperedBody() {
         // Signature is correct for the TAMPERED body, not for the one we verify against.
-        assertFalse(PushVerifier.verify(CALLBACK_URL, BODY, PARTNER_KEY, SIG_TAMPERED_BODY_RIGHT_KEY));
+        assertFalse(ShopeePushVerifier.verify(CALLBACK_URL, BODY, PARTNER_KEY, SIG_TAMPERED_BODY_RIGHT_KEY));
         // Sanity: it IS correct for the tampered body.
-        assertTrue(PushVerifier.verify(CALLBACK_URL, BODY_TAMPERED, PARTNER_KEY, SIG_TAMPERED_BODY_RIGHT_KEY));
+        assertTrue(ShopeePushVerifier.verify(CALLBACK_URL, BODY_TAMPERED, PARTNER_KEY, SIG_TAMPERED_BODY_RIGHT_KEY));
     }
 
     @Test
     void verifyRejectsWrongKey() {
-        assertFalse(PushVerifier.verify(CALLBACK_URL, BODY, PARTNER_KEY, SIG_WRONG_KEY));
+        assertFalse(ShopeePushVerifier.verify(CALLBACK_URL, BODY, PARTNER_KEY, SIG_WRONG_KEY));
     }
 
     @Test
     void verifyRejectsMissingAuthorization() {
-        assertFalse(PushVerifier.verify(CALLBACK_URL, BODY, PARTNER_KEY, null));
-        assertFalse(PushVerifier.verify(CALLBACK_URL, BODY, PARTNER_KEY, ""));
-        assertFalse(PushVerifier.verify(CALLBACK_URL, BODY, PARTNER_KEY, "   "));
+        assertFalse(ShopeePushVerifier.verify(CALLBACK_URL, BODY, PARTNER_KEY, null));
+        assertFalse(ShopeePushVerifier.verify(CALLBACK_URL, BODY, PARTNER_KEY, ""));
+        assertFalse(ShopeePushVerifier.verify(CALLBACK_URL, BODY, PARTNER_KEY, "   "));
     }
 
     @Test
     void signIsSafeWithNullParts() {
         // nulls are treated as empty strings — the method must not throw
-        String sig = PushVerifier.sign(null, null, PARTNER_KEY);
+        String sig = ShopeePushVerifier.sign(null, null, PARTNER_KEY);
         assertEquals(64, sig.length());
         assertTrue(sig.matches("[0-9a-f]{64}"));
     }
 
     @Test
     void verifyToleratesWhitespaceAroundAuthorization() {
-        String sig = PushVerifier.sign(CALLBACK_URL, BODY, PARTNER_KEY);
-        assertTrue(PushVerifier.verify(CALLBACK_URL, BODY, PARTNER_KEY, "  " + sig + "  "));
+        String sig = ShopeePushVerifier.sign(CALLBACK_URL, BODY, PARTNER_KEY);
+        assertTrue(ShopeePushVerifier.verify(CALLBACK_URL, BODY, PARTNER_KEY, "  " + sig + "  "));
     }
 }

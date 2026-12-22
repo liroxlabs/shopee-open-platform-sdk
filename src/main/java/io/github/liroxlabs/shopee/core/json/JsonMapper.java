@@ -1,13 +1,13 @@
 package io.github.liroxlabs.shopee.core.json;
 
-import java.io.IOException;
-
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.PropertyNamingStrategies;
 import io.github.liroxlabs.shopee.core.ShopeeApiException;
+
+import java.io.IOException;
 
 /**
  * Jackson wrapper tuned for the Shopee Open Platform:

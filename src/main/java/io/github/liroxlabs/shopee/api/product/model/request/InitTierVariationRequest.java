@@ -1,10 +1,11 @@
 package io.github.liroxlabs.shopee.api.product.model.request;
 
-import java.util.List;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.ToString;
+
+import java.util.List;
 
 /**
  * Request of {@code v2.product.init_tier_variation}
@@ -15,6 +16,7 @@ import lombok.ToString;
  * {@code standardise_tier_variation} together; at least one of them is
  * needed - both are optional fields here and validated loosely (samples-win).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @ToString
 @EqualsAndHashCode
@@ -25,15 +27,16 @@ public final class InitTierVariationRequest {
     private final List<TierVariationEntry> tierVariation;
     private final List<StandardiseTierVariationEntry> standardiseTierVariation;
 
-    private InitTierVariationRequest(Builder b) {
-        this.itemId = b.itemId;
-        this.model = b.model;
-        this.tierVariation = b.tierVariation;
-        this.standardiseTierVariation = b.standardiseTierVariation;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private InitTierVariationRequest(
+            final long itemId,
+            final List<AddModelEntry> model,
+            final List<TierVariationEntry> tierVariation,
+            final List<StandardiseTierVariationEntry> standardiseTierVariation) {
+        this.itemId = itemId;
+        this.model = model;
+        this.tierVariation = tierVariation;
+        this.standardiseTierVariation = standardiseTierVariation;
+        validate();
     }
 
     /** The request as its JSON payload (null fields are omitted by the mapper). */
@@ -57,45 +60,6 @@ public final class InitTierVariationRequest {
         if (tierVariation == null && standardiseTierVariation == null) {
             throw new IllegalArgumentException(
                     "at least one of tierVariation / standardiseTierVariation is required");
-        }
-    }
-
-    public static final class Builder {
-
-        private long itemId;
-        private List<AddModelEntry> model;
-        private List<TierVariationEntry> tierVariation;
-        private List<StandardiseTierVariationEntry> standardiseTierVariation;
-
-        /** Required: id of the item. */
-        public Builder itemId(long itemId) {
-            this.itemId = itemId;
-            return this;
-        }
-
-        /** Required: 1-50 models of the item. */
-        public Builder model(List<AddModelEntry> model) {
-            this.model = model;
-            return this;
-        }
-
-        /** Tier variation config. */
-        public Builder tierVariation(List<TierVariationEntry> tierVariation) {
-            this.tierVariation = tierVariation;
-            return this;
-        }
-
-        /** Standardised tier variation config. */
-        public Builder standardiseTierVariation(
-                List<StandardiseTierVariationEntry> standardiseTierVariation) {
-            this.standardiseTierVariation = standardiseTierVariation;
-            return this;
-        }
-
-        public InitTierVariationRequest build() {
-            InitTierVariationRequest request = new InitTierVariationRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

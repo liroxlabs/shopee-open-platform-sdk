@@ -1,16 +1,18 @@
 package io.github.liroxlabs.shopee.api.brandportal.model.response;
 
-import java.util.List;
-
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.List;
 
 /**
  * Response of {@code v2.principal.get_principal_livestream_performance}:
  * the summary and per-region livestream performance of a principal.
  */
+@NoArgsConstructor
 @Getter
 @Setter
 @ToString
@@ -22,9 +24,6 @@ public class GetPrincipalLivestreamPerformanceResult {
 
     /** The per-region detail records. */
     private List<RegionDetailEntry> details;
-
-    public GetPrincipalLivestreamPerformanceResult() {
-    }
 
     /** Aggregated livestream summary metrics. */
     @Getter

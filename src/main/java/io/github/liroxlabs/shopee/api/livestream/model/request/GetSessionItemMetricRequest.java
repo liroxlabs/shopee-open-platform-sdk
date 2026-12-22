@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.livestream.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Request of {@code v2.livestream.get_session_item_metric}: the per-item
  * metrics of a livestream session (paged).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -27,14 +29,11 @@ public class GetSessionItemMetricRequest {
     /** Page size (1-100). Required. */
     private Integer pageSize;
 
-    private GetSessionItemMetricRequest(Builder b) {
-        this.sessionId = b.sessionId;
-        this.offset = b.offset;
-        this.pageSize = b.pageSize;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetSessionItemMetricRequest(Long sessionId, Integer offset, Integer pageSize) {
+        this.sessionId = sessionId;
+        this.offset = offset;
+        this.pageSize = pageSize;
+        validate();
     }
 
     /** Query parameters for the GET request. */
@@ -53,34 +52,5 @@ public class GetSessionItemMetricRequest {
         }
         LivestreamValidate.offset("offset", offset);
         LivestreamValidate.pageSize("pageSize", pageSize);
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Long sessionId;
-        private Integer offset;
-        private Integer pageSize;
-
-        public Builder sessionId(Long sessionId) {
-            this.sessionId = sessionId;
-            return this;
-        }
-
-        public Builder offset(Integer offset) {
-            this.offset = offset;
-            return this;
-        }
-
-        public Builder pageSize(Integer pageSize) {
-            this.pageSize = pageSize;
-            return this;
-        }
-
-        public GetSessionItemMetricRequest build() {
-            GetSessionItemMetricRequest request = new GetSessionItemMetricRequest(this);
-            request.validate();
-            return request;
-        }
     }
 }

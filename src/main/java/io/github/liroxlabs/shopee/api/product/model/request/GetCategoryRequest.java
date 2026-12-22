@@ -1,16 +1,18 @@
 package io.github.liroxlabs.shopee.api.product.model.request;
 
-import java.util.LinkedHashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.ToString;
+
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 /**
  * Request of {@code v2.product.get_category}
  * ({@code GET /api/v2/product/get_category}).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @ToString
 @EqualsAndHashCode
@@ -18,12 +20,9 @@ public final class GetCategoryRequest {
 
     private final String language;
 
-    private GetCategoryRequest(Builder b) {
-        this.language = b.language;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetCategoryRequest(final String language) {
+        this.language = language;
+        validate();
     }
 
     /** Business query parameters (null fields omitted). */
@@ -36,23 +35,6 @@ public final class GetCategoryRequest {
     public void validate() {
         if (language == null || language.trim().isEmpty()) {
             throw new IllegalArgumentException("language is required");
-        }
-    }
-
-    public static final class Builder {
-
-        private String language;
-
-        /** Required, e.g. {@code zh-hans}; defaults to {@code en} per market if omitted server-side. */
-        public Builder language(String language) {
-            this.language = language;
-            return this;
-        }
-
-        public GetCategoryRequest build() {
-            GetCategoryRequest request = new GetCategoryRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

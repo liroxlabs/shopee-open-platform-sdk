@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.ads.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Request of {@code v2.ads.get_product_campaign_daily_performance}: the
  * daily performance of a set of product campaigns.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -30,14 +32,14 @@ public class GetProductCampaignDailyPerformanceRequest {
     /** Campaign ids, comma separated (max 100), e.g. "11111,22222". Required. */
     private String campaignIdList;
 
-    private GetProductCampaignDailyPerformanceRequest(Builder b) {
-        this.startDate = b.startDate;
-        this.endDate = b.endDate;
-        this.campaignIdList = b.campaignIdList;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetProductCampaignDailyPerformanceRequest(
+            String startDate,
+            String endDate,
+            String campaignIdList) {
+        this.startDate = startDate;
+        this.endDate = endDate;
+        this.campaignIdList = campaignIdList;
+        validate();
     }
 
     /** Query parameters for the GET request. */
@@ -55,35 +57,5 @@ public class GetProductCampaignDailyPerformanceRequest {
         AdsDateUtils.validate("endDate", endDate);
         AdsIdListUtils.validate("campaignIdList", campaignIdList,
                 MAX_CAMPAIGN_IDS);
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private String startDate;
-        private String endDate;
-        private String campaignIdList;
-
-        public Builder startDate(String startDate) {
-            this.startDate = startDate;
-            return this;
-        }
-
-        public Builder endDate(String endDate) {
-            this.endDate = endDate;
-            return this;
-        }
-
-        public Builder campaignIdList(String campaignIdList) {
-            this.campaignIdList = campaignIdList;
-            return this;
-        }
-
-        public GetProductCampaignDailyPerformanceRequest build() {
-            GetProductCampaignDailyPerformanceRequest request =
-                    new GetProductCampaignDailyPerformanceRequest(this);
-            request.validate();
-            return request;
-        }
     }
 }

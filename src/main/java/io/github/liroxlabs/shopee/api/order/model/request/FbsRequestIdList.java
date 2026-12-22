@@ -1,12 +1,12 @@
 package io.github.liroxlabs.shopee.api.order.model.request;
 
-import java.util.Collections;
-import java.util.List;
-
 import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.ToString;
+
+import java.util.Collections;
+import java.util.List;
 
 /**
  * The {@code request_id_list} wrapper of the FBS invoice APIs

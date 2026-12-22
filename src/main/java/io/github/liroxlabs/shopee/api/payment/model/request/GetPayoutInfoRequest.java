@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.payment.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Request of {@code v2.payment.get_payout_info}
  * ({@code GET /api/v2/payment/get_payout_info}).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -36,15 +38,12 @@ public class GetPayoutInfoRequest {
      */
     private String cursor;
 
-    private GetPayoutInfoRequest(Builder b) {
-        this.payoutTimeFrom = b.payoutTimeFrom;
-        this.payoutTimeTo = b.payoutTimeTo;
-        this.pageSize = b.pageSize;
-        this.cursor = b.cursor;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetPayoutInfoRequest(Long payoutTimeFrom, Long payoutTimeTo, Long pageSize, String cursor) {
+        this.payoutTimeFrom = payoutTimeFrom;
+        this.payoutTimeTo = payoutTimeTo;
+        this.pageSize = pageSize;
+        this.cursor = cursor;
+        validate();
     }
 
     /** Query parameters for the GET request. */
@@ -73,41 +72,6 @@ public class GetPayoutInfoRequest {
         }
         if (cursor == null) {
             throw new IllegalArgumentException("cursor is required (use \"\" for the first call)");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Long payoutTimeFrom;
-        private Long payoutTimeTo;
-        private Long pageSize;
-        private String cursor;
-
-        public Builder payoutTimeFrom(Long payoutTimeFrom) {
-            this.payoutTimeFrom = payoutTimeFrom;
-            return this;
-        }
-
-        public Builder payoutTimeTo(Long payoutTimeTo) {
-            this.payoutTimeTo = payoutTimeTo;
-            return this;
-        }
-
-        public Builder pageSize(Long pageSize) {
-            this.pageSize = pageSize;
-            return this;
-        }
-
-        public Builder cursor(String cursor) {
-            this.cursor = cursor;
-            return this;
-        }
-
-        public GetPayoutInfoRequest build() {
-            GetPayoutInfoRequest request = new GetPayoutInfoRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

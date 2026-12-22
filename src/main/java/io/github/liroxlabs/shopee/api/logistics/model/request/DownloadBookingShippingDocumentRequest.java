@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.logistics.model.request;
 
-import java.util.List;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.List;
 
 /**
  * Request of {@code v2.logistics.download_booking_shipping_document}
  * ({@code POST /api/v2/logistics/download_booking_shipping_document}),
  * a binary waybill download.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -26,13 +28,12 @@ public class DownloadBookingShippingDocumentRequest {
     /** The bookings to download the waybill for (1-50). */
     private List<BookingEntry> bookingList;
 
-    private DownloadBookingShippingDocumentRequest(Builder b) {
-        this.shippingDocumentType = b.shippingDocumentType;
-        this.bookingList = b.bookingList;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private DownloadBookingShippingDocumentRequest(
+            String shippingDocumentType,
+            List<BookingEntry> bookingList) {
+        this.shippingDocumentType = shippingDocumentType;
+        this.bookingList = bookingList;
+        validate();
     }
 
     /** JSON payload of the request. */
@@ -55,30 +56,6 @@ public class DownloadBookingShippingDocumentRequest {
             if (e == null || e.getBookingSn() == null || e.getBookingSn().isEmpty()) {
                 throw new IllegalArgumentException("bookingList[].bookingSn is required");
             }
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private String shippingDocumentType;
-        private List<BookingEntry> bookingList;
-
-        public Builder shippingDocumentType(String shippingDocumentType) {
-            this.shippingDocumentType = shippingDocumentType;
-            return this;
-        }
-
-        public Builder bookingList(List<BookingEntry> bookingList) {
-            this.bookingList = bookingList;
-            return this;
-        }
-
-        public DownloadBookingShippingDocumentRequest build() {
-            DownloadBookingShippingDocumentRequest request =
-                    new DownloadBookingShippingDocumentRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

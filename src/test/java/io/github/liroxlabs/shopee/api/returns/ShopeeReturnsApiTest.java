@@ -1,11 +1,16 @@
 package io.github.liroxlabs.shopee.api.returns;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import com.sun.net.httpserver.HttpExchange;
+import com.sun.net.httpserver.HttpServer;
+import io.github.liroxlabs.shopee.api.returns.model.request.*;
+import io.github.liroxlabs.shopee.api.returns.model.response.*;
+import io.github.liroxlabs.shopee.core.ShopeeApiException;
+import io.github.liroxlabs.shopee.core.ShopeeClient;
+import io.github.liroxlabs.shopee.core.ShopeeClientBuilder;
+import io.github.liroxlabs.shopee.core.response.ShopeeApiResponse;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -14,49 +19,9 @@ import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
-import io.github.liroxlabs.shopee.api.returns.model.request.AcceptOfferRequest;
-import io.github.liroxlabs.shopee.api.returns.model.request.CancelDisputeRequest;
-import io.github.liroxlabs.shopee.api.returns.model.request.ConfirmRequest;
-import io.github.liroxlabs.shopee.api.returns.model.request.ConvertImageRequest;
-import io.github.liroxlabs.shopee.api.returns.model.request.DisputeRequest;
-import io.github.liroxlabs.shopee.api.returns.model.request.GetAvailableSolutionsRequest;
-import io.github.liroxlabs.shopee.api.returns.model.request.GetReturnDetailRequest;
-import io.github.liroxlabs.shopee.api.returns.model.request.GetReturnDisputeReasonRequest;
-import io.github.liroxlabs.shopee.api.returns.model.request.GetReturnListRequest;
-import io.github.liroxlabs.shopee.api.returns.model.request.GetReverseTrackingInfoRequest;
-import io.github.liroxlabs.shopee.api.returns.model.request.GetShippingCarrierRequest;
-import io.github.liroxlabs.shopee.api.returns.model.request.OfferRequest;
-import io.github.liroxlabs.shopee.api.returns.model.request.QueryProofRequest;
-import io.github.liroxlabs.shopee.api.returns.model.request.UploadProofRequest;
-import io.github.liroxlabs.shopee.api.returns.model.request.UploadShippingProofRequest;
-import io.github.liroxlabs.shopee.api.returns.model.response.CancelDisputeResult;
-import io.github.liroxlabs.shopee.api.returns.model.response.ConvertImageResult;
-import io.github.liroxlabs.shopee.api.returns.model.response.DisputeResult;
-import io.github.liroxlabs.shopee.api.returns.model.response.GetAvailableSolutionsResult;
-import io.github.liroxlabs.shopee.api.returns.model.response.GetReturnDetailResult;
-import io.github.liroxlabs.shopee.api.returns.model.response.GetReturnDisputeReasonResult;
-import io.github.liroxlabs.shopee.api.returns.model.response.GetReturnListResult;
-import io.github.liroxlabs.shopee.api.returns.model.response.GetReverseTrackingInfoResult;
-import io.github.liroxlabs.shopee.api.returns.model.response.GetShippingCarrierResult;
-import io.github.liroxlabs.shopee.api.returns.model.response.QueryProofResult;
-import io.github.liroxlabs.shopee.api.returns.model.response.ReturnSnResult;
-import io.github.liroxlabs.shopee.core.ShopeeApiException;
-import io.github.liroxlabs.shopee.core.ShopeeClient;
-import io.github.liroxlabs.shopee.core.ShopeeClientBuilder;
-import io.github.liroxlabs.shopee.core.response.ShopeeApiResponse;
-import com.sun.net.httpserver.HttpExchange;
-import com.sun.net.httpserver.HttpServer;
-
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * End-to-end tests of the returns module against a local

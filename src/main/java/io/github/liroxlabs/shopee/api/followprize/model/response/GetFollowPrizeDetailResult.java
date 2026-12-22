@@ -2,6 +2,7 @@ package io.github.liroxlabs.shopee.api.followprize.model.response;
 
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 
@@ -9,6 +10,7 @@ import lombok.ToString;
  * Response of {@code v2.follow_prize.get_follow_prize_detail}: one follow
  * prize campaign.
  */
+@NoArgsConstructor
 @Getter
 @Setter
 @ToString
@@ -48,6 +50,4 @@ public class GetFollowPrizeDetailResult {
     /** The max discount a user can enjoy (reward type 2). */
     private Double maxPrice;
 
-    public GetFollowPrizeDetailResult() {
-    }
 }

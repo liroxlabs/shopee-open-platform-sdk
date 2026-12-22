@@ -1,11 +1,12 @@
 package io.github.liroxlabs.shopee.api.logistics.model.request;
 
-import java.util.List;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.List;
 
 /**
  * Request of {@code v2.logistics.download_shipping_document}
@@ -14,6 +15,7 @@ import lombok.ToString;
  *
  * <p>Orders must be from the same courier; 1-50 per request.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -28,13 +30,12 @@ public class DownloadShippingDocumentRequest {
     /** The orders to download the waybill for (1-50). */
     private List<ShippingDocumentOrderEntry> orderList;
 
-    private DownloadShippingDocumentRequest(Builder b) {
-        this.shippingDocumentType = b.shippingDocumentType;
-        this.orderList = b.orderList;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private DownloadShippingDocumentRequest(
+            String shippingDocumentType,
+            List<ShippingDocumentOrderEntry> orderList) {
+        this.shippingDocumentType = shippingDocumentType;
+        this.orderList = orderList;
+        validate();
     }
 
     /** JSON payload of the request. */
@@ -57,29 +58,6 @@ public class DownloadShippingDocumentRequest {
                     || e.getPackageNumber() == null) {
                 throw new IllegalArgumentException("orderList[].orderSn and packageNumber are required");
             }
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private String shippingDocumentType;
-        private List<ShippingDocumentOrderEntry> orderList;
-
-        public Builder shippingDocumentType(String shippingDocumentType) {
-            this.shippingDocumentType = shippingDocumentType;
-            return this;
-        }
-
-        public Builder orderList(List<ShippingDocumentOrderEntry> orderList) {
-            this.orderList = orderList;
-            return this;
-        }
-
-        public DownloadShippingDocumentRequest build() {
-            DownloadShippingDocumentRequest request = new DownloadShippingDocumentRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

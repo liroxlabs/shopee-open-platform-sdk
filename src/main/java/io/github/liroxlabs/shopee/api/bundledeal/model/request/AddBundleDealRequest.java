@@ -1,13 +1,14 @@
 package io.github.liroxlabs.shopee.api.bundledeal.model.request;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 /**
  * Request of {@code v2.bundle_deal.add_bundle_deal}
@@ -17,6 +18,7 @@ import lombok.ToString;
  * {@code DISCOUNT_VALUE = 3}. Only the rule-specific price field is
  * required; the rest may stay {@code null}.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -59,21 +61,28 @@ public class AddBundleDealRequest {
     /** Tiered discounts (max 2). */
     private List<AdditionalTierEntry> additionalTiers;
 
-    private AddBundleDealRequest(Builder b) {
-        this.ruleType = b.ruleType;
-        this.discountValue = b.discountValue;
-        this.fixPrice = b.fixPrice;
-        this.discountPercentage = b.discountPercentage;
-        this.minAmount = b.minAmount;
-        this.startTime = b.startTime;
-        this.endTime = b.endTime;
-        this.name = b.name;
-        this.purchaseLimit = b.purchaseLimit;
-        this.additionalTiers = b.additionalTiers;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private AddBundleDealRequest(
+            Integer ruleType,
+            Double discountValue,
+            Double fixPrice,
+            Integer discountPercentage,
+            Integer minAmount,
+            Long startTime,
+            Long endTime,
+            String name,
+            Integer purchaseLimit,
+            List<AdditionalTierEntry> additionalTiers) {
+        this.ruleType = ruleType;
+        this.discountValue = discountValue;
+        this.fixPrice = fixPrice;
+        this.discountPercentage = discountPercentage;
+        this.minAmount = minAmount;
+        this.startTime = startTime;
+        this.endTime = endTime;
+        this.name = name;
+        this.purchaseLimit = purchaseLimit;
+        this.additionalTiers = additionalTiers;
+        validate();
     }
 
     /** JSON payload for the POST request. */
@@ -192,76 +201,5 @@ public class AddBundleDealRequest {
         private Double discountValue;
 
         private Integer discountPercentage;
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Integer ruleType;
-        private Double discountValue;
-        private Double fixPrice;
-        private Integer discountPercentage;
-        private Integer minAmount;
-        private Long startTime;
-        private Long endTime;
-        private String name;
-        private Integer purchaseLimit;
-        private List<AdditionalTierEntry> additionalTiers;
-
-        public Builder ruleType(Integer ruleType) {
-            this.ruleType = ruleType;
-            return this;
-        }
-
-        public Builder discountValue(Double discountValue) {
-            this.discountValue = discountValue;
-            return this;
-        }
-
-        public Builder fixPrice(Double fixPrice) {
-            this.fixPrice = fixPrice;
-            return this;
-        }
-
-        public Builder discountPercentage(Integer discountPercentage) {
-            this.discountPercentage = discountPercentage;
-            return this;
-        }
-
-        public Builder minAmount(Integer minAmount) {
-            this.minAmount = minAmount;
-            return this;
-        }
-
-        public Builder startTime(Long startTime) {
-            this.startTime = startTime;
-            return this;
-        }
-
-        public Builder endTime(Long endTime) {
-            this.endTime = endTime;
-            return this;
-        }
-
-        public Builder name(String name) {
-            this.name = name;
-            return this;
-        }
-
-        public Builder purchaseLimit(Integer purchaseLimit) {
-            this.purchaseLimit = purchaseLimit;
-            return this;
-        }
-
-        public Builder additionalTiers(List<AdditionalTierEntry> additionalTiers) {
-            this.additionalTiers = additionalTiers;
-            return this;
-        }
-
-        public AddBundleDealRequest build() {
-            AddBundleDealRequest request = new AddBundleDealRequest(this);
-            request.validate();
-            return request;
-        }
     }
 }

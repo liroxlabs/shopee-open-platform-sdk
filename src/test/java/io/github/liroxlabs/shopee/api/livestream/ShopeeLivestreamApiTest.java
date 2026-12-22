@@ -1,11 +1,17 @@
 package io.github.liroxlabs.shopee.api.livestream;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import com.sun.net.httpserver.HttpExchange;
+import com.sun.net.httpserver.HttpServer;
+import io.github.liroxlabs.shopee.api.livestream.model.request.*;
+import io.github.liroxlabs.shopee.api.livestream.model.response.*;
+import io.github.liroxlabs.shopee.core.ShopeeClient;
+import io.github.liroxlabs.shopee.core.ShopeeClientBuilder;
+import io.github.liroxlabs.shopee.core.response.ShopeeApiResponse;
+import io.github.liroxlabs.shopee.core.shop.ShopeeShopConfig;
+import io.github.liroxlabs.shopee.core.shop.ShopeeShopRegistry;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -13,66 +19,9 @@ import java.io.OutputStream;
 import java.net.InetSocketAddress;
 import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
-import io.github.liroxlabs.shopee.api.livestream.model.request.AddItemListRequest;
-import io.github.liroxlabs.shopee.api.livestream.model.request.ApplyItemSetRequest;
-import io.github.liroxlabs.shopee.api.livestream.model.request.BanUserCommentRequest;
-import io.github.liroxlabs.shopee.api.livestream.model.request.CreateSessionRequest;
-import io.github.liroxlabs.shopee.api.livestream.model.request.DeleteItemListRequest;
-import io.github.liroxlabs.shopee.api.livestream.model.request.DeleteShowItemRequest;
-import io.github.liroxlabs.shopee.api.livestream.model.request.EndSessionRequest;
-import io.github.liroxlabs.shopee.api.livestream.model.request.GetItemCountRequest;
-import io.github.liroxlabs.shopee.api.livestream.model.request.GetItemSetItemListRequest;
-import io.github.liroxlabs.shopee.api.livestream.model.request.GetItemSetListRequest;
-import io.github.liroxlabs.shopee.api.livestream.model.request.GetItemListRequest;
-import io.github.liroxlabs.shopee.api.livestream.model.request.GetLatestCommentListRequest;
-import io.github.liroxlabs.shopee.api.livestream.model.request.GetLikeItemListRequest;
-import io.github.liroxlabs.shopee.api.livestream.model.request.GetRecentItemListRequest;
-import io.github.liroxlabs.shopee.api.livestream.model.request.GetSessionDetailRequest;
-import io.github.liroxlabs.shopee.api.livestream.model.request.GetSessionItemMetricRequest;
-import io.github.liroxlabs.shopee.api.livestream.model.request.GetSessionMetricRequest;
-import io.github.liroxlabs.shopee.api.livestream.model.request.GetShowItemRequest;
-import io.github.liroxlabs.shopee.api.livestream.model.request.LivestreamItemEntry;
-import io.github.liroxlabs.shopee.api.livestream.model.request.PostCommentRequest;
-import io.github.liroxlabs.shopee.api.livestream.model.request.StartSessionRequest;
-import io.github.liroxlabs.shopee.api.livestream.model.request.UnbanUserCommentRequest;
-import io.github.liroxlabs.shopee.api.livestream.model.request.UpdateItemListRequest;
-import io.github.liroxlabs.shopee.api.livestream.model.request.UpdateSessionRequest;
-import io.github.liroxlabs.shopee.api.livestream.model.request.UpdateShowItemRequest;
-import io.github.liroxlabs.shopee.api.livestream.model.request.UploadImageRequest;
-import io.github.liroxlabs.shopee.api.livestream.model.response.CreateSessionResult;
-import io.github.liroxlabs.shopee.api.livestream.model.response.GetItemCountResult;
-import io.github.liroxlabs.shopee.api.livestream.model.response.GetItemSetItemListResult;
-import io.github.liroxlabs.shopee.api.livestream.model.response.GetItemSetListResult;
-import io.github.liroxlabs.shopee.api.livestream.model.response.GetItemListResult;
-import io.github.liroxlabs.shopee.api.livestream.model.response.GetLatestCommentListResult;
-import io.github.liroxlabs.shopee.api.livestream.model.response.GetLikeItemListResult;
-import io.github.liroxlabs.shopee.api.livestream.model.response.GetRecentItemListResult;
-import io.github.liroxlabs.shopee.api.livestream.model.response.GetSessionDetailResult;
-import io.github.liroxlabs.shopee.api.livestream.model.response.GetSessionItemMetricResult;
-import io.github.liroxlabs.shopee.api.livestream.model.response.GetSessionMetricResult;
-import io.github.liroxlabs.shopee.api.livestream.model.response.GetShowItemResult;
-import io.github.liroxlabs.shopee.api.livestream.model.response.LivestreamListItemEntry;
-import io.github.liroxlabs.shopee.api.livestream.model.response.PostCommentResult;
-import io.github.liroxlabs.shopee.api.livestream.model.response.UploadImageResult;
-import io.github.liroxlabs.shopee.core.ShopeeClient;
-import io.github.liroxlabs.shopee.core.ShopeeClientBuilder;
-import io.github.liroxlabs.shopee.core.response.ShopeeApiResponse;
-import io.github.liroxlabs.shopee.core.shop.ShopConfig;
-import io.github.liroxlabs.shopee.core.shop.ShopRegistry;
-import com.sun.net.httpserver.HttpExchange;
-import com.sun.net.httpserver.HttpServer;
-
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * End-to-end tests of the Livestream (v2.livestream.*) module against a
@@ -213,10 +162,10 @@ class ShopeeLivestreamApiTest {
     }
 
     private ShopeeLivestreamApi registryApi() {
-        ShopRegistry registry = ShopRegistry.builder()
+        ShopeeShopRegistry registry = ShopeeShopRegistry.builder()
                 .partnerId(PARTNER_ID)
                 .apiPartnerKey(PARTNER_KEY)
-                .shop(ShopConfig.of("user-main", host, USER_ID, USER_TOKEN))
+                .shop(ShopeeShopConfig.of("user-main", host, USER_ID, USER_TOKEN))
                 .build();
         ShopeeClient client = new ShopeeClientBuilder()
                 .partnerId(PARTNER_ID)

@@ -1,12 +1,12 @@
 package io.github.liroxlabs.shopee.api.order.model.response;
 
-import java.util.List;
-
+import io.github.liroxlabs.shopee.api.order.enums.BookingStatus;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
-import io.github.liroxlabs.shopee.api.order.enums.BookingStatus;
+
+import java.util.List;
 
 /**
  * Payload of {@code v2.order.get_booking_list} (the {@code response} object).

@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.bundledeal.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Request of {@code v2.bundle_deal.get_bundle_deal_list}
  * ({@code GET /api/v2/bundle_deal/get_bundle_deal_list}).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -38,14 +40,11 @@ public class GetBundleDealListRequest {
     /** 1..1000, default 20 on the server side. */
     private Integer pageSize;
 
-    private GetBundleDealListRequest(Builder b) {
-        this.timeStatus = b.timeStatus;
-        this.pageNo = b.pageNo;
-        this.pageSize = b.pageSize;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetBundleDealListRequest(Integer timeStatus, Integer pageNo, Integer pageSize) {
+        this.timeStatus = timeStatus;
+        this.pageNo = pageNo;
+        this.pageSize = pageSize;
+        validate();
     }
 
     /** Query parameters for the GET request. */
@@ -72,35 +71,6 @@ public class GetBundleDealListRequest {
         if (pageSize == null || pageSize < 1 || pageSize > MAX_PAGE_SIZE) {
             throw new IllegalArgumentException(
                     "pageSize is required (1.." + MAX_PAGE_SIZE + ")");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Integer timeStatus;
-        private Integer pageNo;
-        private Integer pageSize;
-
-        public Builder timeStatus(Integer timeStatus) {
-            this.timeStatus = timeStatus;
-            return this;
-        }
-
-        public Builder pageNo(Integer pageNo) {
-            this.pageNo = pageNo;
-            return this;
-        }
-
-        public Builder pageSize(Integer pageSize) {
-            this.pageSize = pageSize;
-            return this;
-        }
-
-        public GetBundleDealListRequest build() {
-            GetBundleDealListRequest request = new GetBundleDealListRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

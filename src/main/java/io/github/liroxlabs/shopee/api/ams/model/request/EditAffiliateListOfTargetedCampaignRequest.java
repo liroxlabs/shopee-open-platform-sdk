@@ -1,21 +1,23 @@
 package io.github.liroxlabs.shopee.api.ams.model.request;
 
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
 import io.github.liroxlabs.shopee.api.ams.model.request.CreateNewTargetedCampaignRequest.AffiliateIdEntry;
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 /**
  * Request of
  * {@code v2.ams.edit_affiliate_list_of_targeted_campaign}: add or delete
  * the affiliates of a targeted campaign.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -35,14 +37,14 @@ public class EditAffiliateListOfTargetedCampaignRequest {
     /** The affiliates to modify (required, non-empty). */
     private List<AffiliateIdEntry> affiliateList;
 
-    private EditAffiliateListOfTargetedCampaignRequest(Builder b) {
-        this.campaignId = b.campaignId;
-        this.editType = b.editType;
-        this.affiliateList = b.affiliateList;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private EditAffiliateListOfTargetedCampaignRequest(
+            Long campaignId,
+            String editType,
+            List<AffiliateIdEntry> affiliateList) {
+        this.campaignId = campaignId;
+        this.editType = editType;
+        this.affiliateList = affiliateList;
+        validate();
     }
 
     /** JSON payload for the POST request. */
@@ -70,36 +72,6 @@ public class EditAffiliateListOfTargetedCampaignRequest {
             if (entry.getAffiliateId() == null) {
                 throw new IllegalArgumentException("affiliateList[].affiliateId is required");
             }
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Long campaignId;
-        private String editType;
-        private List<AffiliateIdEntry> affiliateList;
-
-        public Builder campaignId(Long campaignId) {
-            this.campaignId = campaignId;
-            return this;
-        }
-
-        public Builder editType(String editType) {
-            this.editType = editType;
-            return this;
-        }
-
-        public Builder affiliateList(List<AffiliateIdEntry> affiliateList) {
-            this.affiliateList = affiliateList;
-            return this;
-        }
-
-        public EditAffiliateListOfTargetedCampaignRequest build() {
-            EditAffiliateListOfTargetedCampaignRequest request =
-                    new EditAffiliateListOfTargetedCampaignRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

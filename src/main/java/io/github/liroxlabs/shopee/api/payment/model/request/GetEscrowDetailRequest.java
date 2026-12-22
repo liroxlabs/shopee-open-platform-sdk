@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.payment.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Request of {@code v2.payment.get_escrow_detail}
  * ({@code GET /api/v2/payment/get_escrow_detail}).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -21,12 +23,9 @@ public class GetEscrowDetailRequest {
     /** Shopee's unique identifier for an order. */
     private String orderSn;
 
-    private GetEscrowDetailRequest(Builder b) {
-        this.orderSn = b.orderSn;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetEscrowDetailRequest(String orderSn) {
+        this.orderSn = orderSn;
+        validate();
     }
 
     /** Query parameters for the GET request. */
@@ -42,23 +41,6 @@ public class GetEscrowDetailRequest {
     public void validate() {
         if (orderSn == null || orderSn.isEmpty()) {
             throw new IllegalArgumentException("orderSn is required");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private String orderSn;
-
-        public Builder orderSn(String orderSn) {
-            this.orderSn = orderSn;
-            return this;
-        }
-
-        public GetEscrowDetailRequest build() {
-            GetEscrowDetailRequest request = new GetEscrowDetailRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

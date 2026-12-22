@@ -1,5 +1,6 @@
 package io.github.liroxlabs.shopee.api.logistics.model.request;
 
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
@@ -9,6 +10,7 @@ import lombok.ToString;
  * Request of {@code v2.logistics.update_channel}
  * ({@code POST /api/v2/logistics/update_channel}).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -30,15 +32,16 @@ public class UpdateChannelRequest {
     /** The Auto Call Driver setting. */
     private AutoCallDriverSettingEntry autoCallDriverSetting;
 
-    private UpdateChannelRequest(Builder b) {
-        this.logisticsChannelId = b.logisticsChannelId;
-        this.enabled = b.enabled;
-        this.codEnabled = b.codEnabled;
-        this.autoCallDriverSetting = b.autoCallDriverSetting;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private UpdateChannelRequest(
+            Long logisticsChannelId,
+            Boolean enabled,
+            Boolean codEnabled,
+            AutoCallDriverSettingEntry autoCallDriverSetting) {
+        this.logisticsChannelId = logisticsChannelId;
+        this.enabled = enabled;
+        this.codEnabled = codEnabled;
+        this.autoCallDriverSetting = autoCallDriverSetting;
+        validate();
     }
 
     /** JSON payload of the request. */
@@ -88,41 +91,6 @@ public class UpdateChannelRequest {
             if (autoCallDriverEnabled == null) {
                 throw new IllegalArgumentException("autoCallDriverSetting.autoCallDriverEnabled is required");
             }
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Long logisticsChannelId;
-        private Boolean enabled;
-        private Boolean codEnabled;
-        private AutoCallDriverSettingEntry autoCallDriverSetting;
-
-        public Builder logisticsChannelId(Long logisticsChannelId) {
-            this.logisticsChannelId = logisticsChannelId;
-            return this;
-        }
-
-        public Builder enabled(Boolean enabled) {
-            this.enabled = enabled;
-            return this;
-        }
-
-        public Builder codEnabled(Boolean codEnabled) {
-            this.codEnabled = codEnabled;
-            return this;
-        }
-
-        public Builder autoCallDriverSetting(AutoCallDriverSettingEntry autoCallDriverSetting) {
-            this.autoCallDriverSetting = autoCallDriverSetting;
-            return this;
-        }
-
-        public UpdateChannelRequest build() {
-            UpdateChannelRequest request = new UpdateChannelRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

@@ -1,16 +1,18 @@
 package io.github.liroxlabs.shopee.api.globalproduct.model.request;
 
-import java.util.List;
-
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.List;
 
 /**
  * One item attribute ({@code attribute_list} element) shared by
  * {@code add_global_item} and {@code update_global_item}.
  */
+@NoArgsConstructor
 @Getter
 @Setter
 @ToString
@@ -22,9 +24,6 @@ public class AttributeEntry {
 
     /** Value list of this attribute. */
     private List<AttributeValueEntry> attributeValueList;
-
-    public AttributeEntry() {
-    }
 
     public AttributeEntry(Long attributeId, List<AttributeValueEntry> attributeValueList) {
         this.attributeId = attributeId;

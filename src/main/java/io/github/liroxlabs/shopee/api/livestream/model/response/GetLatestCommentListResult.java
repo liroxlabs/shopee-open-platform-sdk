@@ -1,16 +1,18 @@
 package io.github.liroxlabs.shopee.api.livestream.model.response;
 
-import java.util.List;
-
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.List;
 
 /**
  * Response of {@code v2.livestream.get_latest_comment_list}: the latest
  * comments of a session.
  */
+@NoArgsConstructor
 @Getter
 @Setter
 @ToString
@@ -22,9 +24,6 @@ public class GetLatestCommentListResult {
 
     /** The comments of the current page. */
     private List<CommentEntry> list;
-
-    public GetLatestCommentListResult() {
-    }
 
     /** One comment. */
     @Getter

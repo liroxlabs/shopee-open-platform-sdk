@@ -1,6 +1,7 @@
 package io.github.liroxlabs.shopee.core.store;
 
 import lombok.Getter;
+import lombok.Setter;
 import lombok.ToString;
 
 /**
@@ -21,14 +22,15 @@ import lombok.ToString;
  * <p>{@code toString()} intentionally omits the redis password.
  *
  * <p>A config-driven redis store always uses the built-in
- * {@link DefaultRedisTokenCodec} (two plain-value keys). An existing token
+ * {@link ShopeeDefaultRedisTokenCodec} (two plain-value keys). An existing token
  * cache in another key/value layout is wired in code via
- * {@link RedisTokenStore#of(io.lettuce.core.api.StatefulRedisConnection, RedisTokenCodec)}
+ * {@link ShopeeRedisTokenStore#of(io.lettuce.core.api.StatefulRedisConnection, ShopeeRedisTokenCodec)}
  * + {@code ShopeeClientBuilder.tokenStore(...)}.
  */
+@Setter
 @Getter
 @ToString(exclude = "redisPassword")
-public final class TokenStoreSpec {
+public final class ShopeeTokenStoreSpec {
 
     public static final String TYPE_DATABASE = "database";
     public static final String TYPE_REDIS = "redis";
@@ -46,35 +48,4 @@ public final class TokenStoreSpec {
     private String redisKeyPrefix = DEFAULT_REDIS_KEY_PREFIX;
     private int redisTimeoutMs = 2000;
 
-    public void setType(String type) {
-        this.type = type;
-    }
-
-    public void setDbTable(String dbTable) {
-        this.dbTable = dbTable;
-    }
-
-    public void setRedisHost(String redisHost) {
-        this.redisHost = redisHost;
-    }
-
-    public void setRedisPort(int redisPort) {
-        this.redisPort = redisPort;
-    }
-
-    public void setRedisPassword(String redisPassword) {
-        this.redisPassword = redisPassword;
-    }
-
-    public void setRedisDatabase(int redisDatabase) {
-        this.redisDatabase = redisDatabase;
-    }
-
-    public void setRedisKeyPrefix(String redisKeyPrefix) {
-        this.redisKeyPrefix = redisKeyPrefix;
-    }
-
-    public void setRedisTimeoutMs(int redisTimeoutMs) {
-        this.redisTimeoutMs = redisTimeoutMs;
-    }
 }

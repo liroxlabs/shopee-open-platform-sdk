@@ -2,6 +2,7 @@ package io.github.liroxlabs.shopee.api.globalproduct.model.request;
 
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 
@@ -11,6 +12,7 @@ import lombok.ToString;
  * {@code create_publish_task}. Only whitelist sellers can use it; pair it
  * with {@code description_type=extended}.
  */
+@NoArgsConstructor
 @Getter
 @Setter
 @ToString
@@ -19,9 +21,6 @@ public class DescriptionInfoEntry {
 
     /** Extended description content. */
     private ExtendedDescriptionEntry extendedDescription;
-
-    public DescriptionInfoEntry() {
-    }
 
     public DescriptionInfoEntry(ExtendedDescriptionEntry extendedDescription) {
         this.extendedDescription = extendedDescription;

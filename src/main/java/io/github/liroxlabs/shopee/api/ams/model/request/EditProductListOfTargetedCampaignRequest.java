@@ -1,21 +1,23 @@
 package io.github.liroxlabs.shopee.api.ams.model.request;
 
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
 import io.github.liroxlabs.shopee.api.ams.model.request.CreateNewTargetedCampaignRequest.ItemRateEntry;
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 /**
  * Request of
  * {@code v2.ams.edit_product_list_of_targeted_campaign}: add, delete or
  * update the items of a targeted campaign.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -35,14 +37,14 @@ public class EditProductListOfTargetedCampaignRequest {
     /** The items to modify (required, non-empty). */
     private List<ItemRateEntry> itemList;
 
-    private EditProductListOfTargetedCampaignRequest(Builder b) {
-        this.campaignId = b.campaignId;
-        this.editType = b.editType;
-        this.itemList = b.itemList;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private EditProductListOfTargetedCampaignRequest(
+            Long campaignId,
+            String editType,
+            List<ItemRateEntry> itemList) {
+        this.campaignId = campaignId;
+        this.editType = editType;
+        this.itemList = itemList;
+        validate();
     }
 
     /** JSON payload for the POST request. */
@@ -74,36 +76,6 @@ public class EditProductListOfTargetedCampaignRequest {
                 throw new IllegalArgumentException(
                         "itemList[].rate is required and must be positive");
             }
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Long campaignId;
-        private String editType;
-        private List<ItemRateEntry> itemList;
-
-        public Builder campaignId(Long campaignId) {
-            this.campaignId = campaignId;
-            return this;
-        }
-
-        public Builder editType(String editType) {
-            this.editType = editType;
-            return this;
-        }
-
-        public Builder itemList(List<ItemRateEntry> itemList) {
-            this.itemList = itemList;
-            return this;
-        }
-
-        public EditProductListOfTargetedCampaignRequest build() {
-            EditProductListOfTargetedCampaignRequest request =
-                    new EditProductListOfTargetedCampaignRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

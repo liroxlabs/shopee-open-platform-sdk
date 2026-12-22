@@ -1,50 +1,14 @@
 package io.github.liroxlabs.shopee.api.livestream;
 
-import io.github.liroxlabs.shopee.api.livestream.model.request.AddItemListRequest;
-import io.github.liroxlabs.shopee.api.livestream.model.request.ApplyItemSetRequest;
-import io.github.liroxlabs.shopee.api.livestream.model.request.BanUserCommentRequest;
-import io.github.liroxlabs.shopee.api.livestream.model.request.CreateSessionRequest;
-import io.github.liroxlabs.shopee.api.livestream.model.request.DeleteItemListRequest;
-import io.github.liroxlabs.shopee.api.livestream.model.request.DeleteShowItemRequest;
-import io.github.liroxlabs.shopee.api.livestream.model.request.EndSessionRequest;
-import io.github.liroxlabs.shopee.api.livestream.model.request.GetItemCountRequest;
-import io.github.liroxlabs.shopee.api.livestream.model.request.GetItemSetItemListRequest;
-import io.github.liroxlabs.shopee.api.livestream.model.request.GetItemSetListRequest;
-import io.github.liroxlabs.shopee.api.livestream.model.request.GetItemListRequest;
-import io.github.liroxlabs.shopee.api.livestream.model.request.GetLatestCommentListRequest;
-import io.github.liroxlabs.shopee.api.livestream.model.request.GetLikeItemListRequest;
-import io.github.liroxlabs.shopee.api.livestream.model.request.GetRecentItemListRequest;
-import io.github.liroxlabs.shopee.api.livestream.model.request.GetSessionDetailRequest;
-import io.github.liroxlabs.shopee.api.livestream.model.request.GetSessionItemMetricRequest;
-import io.github.liroxlabs.shopee.api.livestream.model.request.GetSessionMetricRequest;
-import io.github.liroxlabs.shopee.api.livestream.model.request.GetShowItemRequest;
-import io.github.liroxlabs.shopee.api.livestream.model.request.PostCommentRequest;
-import io.github.liroxlabs.shopee.api.livestream.model.request.StartSessionRequest;
-import io.github.liroxlabs.shopee.api.livestream.model.request.UnbanUserCommentRequest;
-import io.github.liroxlabs.shopee.api.livestream.model.request.UpdateItemListRequest;
-import io.github.liroxlabs.shopee.api.livestream.model.request.UpdateSessionRequest;
-import io.github.liroxlabs.shopee.api.livestream.model.request.UpdateShowItemRequest;
-import io.github.liroxlabs.shopee.api.livestream.model.request.UploadImageRequest;
-import io.github.liroxlabs.shopee.api.livestream.model.response.CreateSessionResult;
-import io.github.liroxlabs.shopee.api.livestream.model.response.GetItemCountResult;
-import io.github.liroxlabs.shopee.api.livestream.model.response.GetItemSetItemListResult;
-import io.github.liroxlabs.shopee.api.livestream.model.response.GetItemSetListResult;
-import io.github.liroxlabs.shopee.api.livestream.model.response.GetItemListResult;
-import io.github.liroxlabs.shopee.api.livestream.model.response.GetLatestCommentListResult;
-import io.github.liroxlabs.shopee.api.livestream.model.response.GetLikeItemListResult;
-import io.github.liroxlabs.shopee.api.livestream.model.response.GetRecentItemListResult;
-import io.github.liroxlabs.shopee.api.livestream.model.response.GetSessionDetailResult;
-import io.github.liroxlabs.shopee.api.livestream.model.response.GetSessionItemMetricResult;
-import io.github.liroxlabs.shopee.api.livestream.model.response.GetSessionMetricResult;
-import io.github.liroxlabs.shopee.api.livestream.model.response.GetShowItemResult;
-import io.github.liroxlabs.shopee.api.livestream.model.response.PostCommentResult;
-import io.github.liroxlabs.shopee.api.livestream.model.response.UploadImageResult;
-import io.github.liroxlabs.shopee.core.ShopeeClient;
+import io.github.liroxlabs.shopee.api.livestream.model.request.*;
+import io.github.liroxlabs.shopee.api.livestream.model.response.*;
 import io.github.liroxlabs.shopee.core.ShopTarget;
+import io.github.liroxlabs.shopee.core.ShopeeClient;
 import io.github.liroxlabs.shopee.core.request.ApiType;
 import io.github.liroxlabs.shopee.core.request.HttpMethod;
 import io.github.liroxlabs.shopee.core.request.ShopeeApiRequest;
 import io.github.liroxlabs.shopee.core.response.ShopeeApiResponse;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Facade for the {@code v2.livestream.*} (Livestream) endpoints of the
@@ -91,6 +55,7 @@ import io.github.liroxlabs.shopee.core.response.ShopeeApiResponse;
  *   <li>{@code v2.livestream.upload_image}</li>
  * </ul>
  */
+@RequiredArgsConstructor
 public class ShopeeLivestreamApi {
 
     private static final String PATH_ADD_ITEM_LIST =
@@ -145,10 +110,6 @@ public class ShopeeLivestreamApi {
             "/api/v2/livestream/upload_image";
 
     private final ShopeeClient client;
-
-    public ShopeeLivestreamApi(ShopeeClient client) {
-        this.client = client;
-    }
 
     // ------------------------------------------------------------------
     // v2.livestream.create_session

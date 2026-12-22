@@ -1,19 +1,21 @@
 package io.github.liroxlabs.shopee.api.ams.model.request;
 
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
 /**
  * Request of {@code v2.ams.get_performance_data_update_time}: query the
  * latest update date of the AMS dashboard metrics.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -30,12 +32,9 @@ public class GetPerformanceDataUpdateTimeRequest {
      */
     private String markerType;
 
-    private GetPerformanceDataUpdateTimeRequest(Builder b) {
-        this.markerType = b.markerType;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetPerformanceDataUpdateTimeRequest(String markerType) {
+        this.markerType = markerType;
+        validate();
     }
 
     /** Query parameters for the GET request. */
@@ -51,24 +50,6 @@ public class GetPerformanceDataUpdateTimeRequest {
             throw new IllegalArgumentException(
                     "markerType must be one of " + MARKER_TYPES
                             + ": " + markerType);
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private String markerType;
-
-        public Builder markerType(String markerType) {
-            this.markerType = markerType;
-            return this;
-        }
-
-        public GetPerformanceDataUpdateTimeRequest build() {
-            GetPerformanceDataUpdateTimeRequest request =
-                    new GetPerformanceDataUpdateTimeRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

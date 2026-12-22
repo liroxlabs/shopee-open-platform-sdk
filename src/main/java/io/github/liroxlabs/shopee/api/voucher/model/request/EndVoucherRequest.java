@@ -1,5 +1,6 @@
 package io.github.liroxlabs.shopee.api.voucher.model.request;
 
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
@@ -9,6 +10,7 @@ import lombok.ToString;
  * Request of {@code v2.voucher.end_voucher}
  * ({@code POST /api/v2/voucher/end_voucher}).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -18,12 +20,9 @@ public class EndVoucherRequest {
     /** The unique identifier of the voucher to end now. */
     private Long voucherId;
 
-    private EndVoucherRequest(Builder b) {
-        this.voucherId = b.voucherId;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private EndVoucherRequest(Long voucherId) {
+        this.voucherId = voucherId;
+        validate();
     }
 
     /** JSON payload of the request. */
@@ -37,23 +36,6 @@ public class EndVoucherRequest {
     public void validate() {
         if (voucherId == null) {
             throw new IllegalArgumentException("voucherId is required");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Long voucherId;
-
-        public Builder voucherId(Long voucherId) {
-            this.voucherId = voucherId;
-            return this;
-        }
-
-        public EndVoucherRequest build() {
-            EndVoucherRequest request = new EndVoucherRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

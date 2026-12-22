@@ -1,10 +1,11 @@
 package io.github.liroxlabs.shopee.api.order.model.request;
 
-import java.util.List;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.ToString;
+
+import java.util.List;
 
 /**
  * Request of {@code v2.order.get_estimate_cancel_value}
@@ -20,6 +21,7 @@ import lombok.ToString;
  *   <li>{@code partial_cancel_item_list} required, non-empty</li>
  * </ul>
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @ToString
 @EqualsAndHashCode
@@ -28,13 +30,12 @@ public final class GetEstimateCancelValueRequest {
     private final String orderSn;
     private final List<PartialCancelItem> partialCancelItemList;
 
-    private GetEstimateCancelValueRequest(Builder b) {
-        this.orderSn = b.orderSn;
-        this.partialCancelItemList = b.partialCancelItemList;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetEstimateCancelValueRequest(
+            final String orderSn,
+            final List<PartialCancelItem> partialCancelItemList) {
+        this.orderSn = orderSn;
+        this.partialCancelItemList = partialCancelItemList;
+        validate();
     }
 
     /** The request as its JSON payload. */
@@ -55,30 +56,6 @@ public final class GetEstimateCancelValueRequest {
                 throw new IllegalArgumentException("partialCancelItemList must not contain null entries");
             }
             item.validate();
-        }
-    }
-
-    public static final class Builder {
-
-        private String orderSn;
-        private List<PartialCancelItem> partialCancelItemList;
-
-        /** Required: Shopee's unique identifier for an order. */
-        public Builder orderSn(String orderSn) {
-            this.orderSn = orderSn;
-            return this;
-        }
-
-        /** Required: the item models + quantities to estimate. */
-        public Builder partialCancelItemList(List<PartialCancelItem> partialCancelItemList) {
-            this.partialCancelItemList = partialCancelItemList;
-            return this;
-        }
-
-        public GetEstimateCancelValueRequest build() {
-            GetEstimateCancelValueRequest request = new GetEstimateCancelValueRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

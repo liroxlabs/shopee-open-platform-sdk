@@ -1,19 +1,21 @@
 package io.github.liroxlabs.shopee.api.ads.model.request;
 
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
 /**
  * Request of {@code v2.ads.edit_manual_product_ads}: changes the state or
  * settings of an existing product ad.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -72,21 +74,28 @@ public class EditManualProductAdsRequest {
     /** Smart creative mode: "", default, on or off. */
     private String smartCreativeSetting;
 
-    private EditManualProductAdsRequest(Builder b) {
-        this.referenceId = b.referenceId;
-        this.campaignId = b.campaignId;
-        this.editAction = b.editAction;
-        this.budget = b.budget;
-        this.startDate = b.startDate;
-        this.endDate = b.endDate;
-        this.roasTarget = b.roasTarget;
-        this.discoveryAdsLocations = b.discoveryAdsLocations;
-        this.enhancedCpc = b.enhancedCpc;
-        this.smartCreativeSetting = b.smartCreativeSetting;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private EditManualProductAdsRequest(
+            String referenceId,
+            Long campaignId,
+            String editAction,
+            Double budget,
+            String startDate,
+            String endDate,
+            Double roasTarget,
+            List<LocationStatusEntry> discoveryAdsLocations,
+            Boolean enhancedCpc,
+            String smartCreativeSetting) {
+        this.referenceId = referenceId;
+        this.campaignId = campaignId;
+        this.editAction = editAction;
+        this.budget = budget;
+        this.startDate = startDate;
+        this.endDate = endDate;
+        this.roasTarget = roasTarget;
+        this.discoveryAdsLocations = discoveryAdsLocations;
+        this.enhancedCpc = enhancedCpc;
+        this.smartCreativeSetting = smartCreativeSetting;
+        validate();
     }
 
     /** Payload for the POST request. */
@@ -175,79 +184,6 @@ public class EditManualProductAdsRequest {
                     "smartCreativeSetting must be one of "
                             + SMART_CREATIVE_SETTINGS + ": "
                             + smartCreativeSetting);
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private String referenceId;
-        private Long campaignId;
-        private String editAction;
-        private Double budget;
-        private String startDate;
-        private String endDate;
-        private Double roasTarget;
-        private List<LocationStatusEntry> discoveryAdsLocations;
-        private Boolean enhancedCpc;
-        private String smartCreativeSetting;
-
-        public Builder referenceId(String referenceId) {
-            this.referenceId = referenceId;
-            return this;
-        }
-
-        public Builder campaignId(Long campaignId) {
-            this.campaignId = campaignId;
-            return this;
-        }
-
-        public Builder editAction(String editAction) {
-            this.editAction = editAction;
-            return this;
-        }
-
-        public Builder budget(Double budget) {
-            this.budget = budget;
-            return this;
-        }
-
-        public Builder startDate(String startDate) {
-            this.startDate = startDate;
-            return this;
-        }
-
-        public Builder endDate(String endDate) {
-            this.endDate = endDate;
-            return this;
-        }
-
-        public Builder roasTarget(Double roasTarget) {
-            this.roasTarget = roasTarget;
-            return this;
-        }
-
-        public Builder discoveryAdsLocations(
-                List<LocationStatusEntry> discoveryAdsLocations) {
-            this.discoveryAdsLocations = discoveryAdsLocations;
-            return this;
-        }
-
-        public Builder enhancedCpc(Boolean enhancedCpc) {
-            this.enhancedCpc = enhancedCpc;
-            return this;
-        }
-
-        public Builder smartCreativeSetting(String smartCreativeSetting) {
-            this.smartCreativeSetting = smartCreativeSetting;
-            return this;
-        }
-
-        public EditManualProductAdsRequest build() {
-            EditManualProductAdsRequest request =
-                    new EditManualProductAdsRequest(this);
-            request.validate();
-            return request;
         }
     }
 

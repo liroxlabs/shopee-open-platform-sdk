@@ -1,16 +1,18 @@
 package io.github.liroxlabs.shopee.api.sbs.model.response;
 
-import java.util.List;
-
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.List;
 
 /**
  * Response of {@code v2.sbs.get_stock_aging}: the stock aging report of
  * the shop.
  */
+@NoArgsConstructor
 @Getter
 @Setter
 @ToString
@@ -19,9 +21,6 @@ public class GetStockAgingResult {
 
     /** The item list. */
     private List<ItemEntry> itemList;
-
-    public GetStockAgingResult() {
-    }
 
     /** One item with its warehouse SKUs. */
     @Getter

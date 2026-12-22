@@ -1,10 +1,11 @@
 package io.github.liroxlabs.shopee.api.order.model.request;
 
-import java.util.List;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.ToString;
+
+import java.util.List;
 
 /**
  * Request of {@code v2.order.split_order}
@@ -21,6 +22,7 @@ import lombok.ToString;
  *   <li>{@code package_list} required, non-empty, at most 30 packages</li>
  * </ul>
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @ToString
 @EqualsAndHashCode
@@ -31,13 +33,10 @@ public final class SplitOrderRequest {
     private final String orderSn;
     private final List<SplitOrderPackage> packageList;
 
-    private SplitOrderRequest(Builder b) {
-        this.orderSn = b.orderSn;
-        this.packageList = b.packageList;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private SplitOrderRequest(final String orderSn, final List<SplitOrderPackage> packageList) {
+        this.orderSn = orderSn;
+        this.packageList = packageList;
+        validate();
     }
 
     /** The request as its JSON payload (null fields are omitted by the mapper). */
@@ -62,30 +61,6 @@ public final class SplitOrderRequest {
                 throw new IllegalArgumentException("packageList must not contain null packages");
             }
             packageItem.validate();
-        }
-    }
-
-    public static final class Builder {
-
-        private String orderSn;
-        private List<SplitOrderPackage> packageList;
-
-        /** Required: Shopee's unique identifier for an order. */
-        public Builder orderSn(String orderSn) {
-            this.orderSn = orderSn;
-            return this;
-        }
-
-        /** Required: the packages the order is split into (must cover all order items). */
-        public Builder packageList(List<SplitOrderPackage> packageList) {
-            this.packageList = packageList;
-            return this;
-        }
-
-        public SplitOrderRequest build() {
-            SplitOrderRequest request = new SplitOrderRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

@@ -1,12 +1,12 @@
 package io.github.liroxlabs.shopee.api.product.model.request;
 
-import static org.junit.jupiter.api.Assertions.assertThrows;
+import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class GetItemContentDiagnosisResultRequestTest {
 

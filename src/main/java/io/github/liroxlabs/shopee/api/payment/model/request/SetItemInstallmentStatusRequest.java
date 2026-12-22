@@ -1,16 +1,18 @@
 package io.github.liroxlabs.shopee.api.payment.model.request;
 
-import java.util.List;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.List;
+
 /**
  * Request of {@code v2.payment.set_item_installment_status}
  * ({@code POST /api/v2/payment/set_item_installment_status}).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -33,14 +35,14 @@ public class SetItemInstallmentStatusRequest {
     /** Only applicable and required for local AR sellers. */
     private Boolean participatePlanAhora;
 
-    private SetItemInstallmentStatusRequest(Builder b) {
-        this.itemIdList = b.itemIdList;
-        this.tenureList = b.tenureList;
-        this.participatePlanAhora = b.participatePlanAhora;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private SetItemInstallmentStatusRequest(
+            List<Long> itemIdList,
+            List<Integer> tenureList,
+            Boolean participatePlanAhora) {
+        this.itemIdList = itemIdList;
+        this.tenureList = tenureList;
+        this.participatePlanAhora = participatePlanAhora;
+        validate();
     }
 
     /** JSON payload of the request. */
@@ -64,36 +66,6 @@ public class SetItemInstallmentStatusRequest {
         }
         if (participatePlanAhora == null) {
             throw new IllegalArgumentException("participatePlanAhora is required");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private List<Long> itemIdList;
-        private List<Integer> tenureList;
-        private Boolean participatePlanAhora;
-
-        public Builder itemIdList(List<Long> itemIdList) {
-            this.itemIdList = itemIdList;
-            return this;
-        }
-
-        public Builder tenureList(List<Integer> tenureList) {
-            this.tenureList = tenureList;
-            return this;
-        }
-
-        public Builder participatePlanAhora(Boolean participatePlanAhora) {
-            this.participatePlanAhora = participatePlanAhora;
-            return this;
-        }
-
-        public SetItemInstallmentStatusRequest build() {
-            SetItemInstallmentStatusRequest request =
-                    new SetItemInstallmentStatusRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

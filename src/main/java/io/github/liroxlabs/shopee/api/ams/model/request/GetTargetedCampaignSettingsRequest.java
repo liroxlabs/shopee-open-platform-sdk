@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.ams.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Request of {@code v2.ams.get_targeted_campaign_settings}: query the
  * details of one targeted campaign.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -21,12 +23,9 @@ public class GetTargetedCampaignSettingsRequest {
     /** The campaign id for query. */
     private Long campaignId;
 
-    private GetTargetedCampaignSettingsRequest(Builder b) {
-        this.campaignId = b.campaignId;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetTargetedCampaignSettingsRequest(Long campaignId) {
+        this.campaignId = campaignId;
+        validate();
     }
 
     /** Query parameters for the GET request. */
@@ -40,24 +39,6 @@ public class GetTargetedCampaignSettingsRequest {
     public void validate() {
         if (campaignId == null) {
             throw new IllegalArgumentException("campaignId is required");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Long campaignId;
-
-        public Builder campaignId(Long campaignId) {
-            this.campaignId = campaignId;
-            return this;
-        }
-
-        public GetTargetedCampaignSettingsRequest build() {
-            GetTargetedCampaignSettingsRequest request =
-                    new GetTargetedCampaignSettingsRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

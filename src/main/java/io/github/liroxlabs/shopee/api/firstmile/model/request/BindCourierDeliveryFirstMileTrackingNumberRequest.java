@@ -1,18 +1,20 @@
 package io.github.liroxlabs.shopee.api.firstmile.model.request;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
 /**
  * Request of {@code v2.first_mile.bind_courier_delivery_first_mile_tracking_number}:
  * binds orders to an existing courier delivery binding id.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -31,14 +33,14 @@ public class BindCourierDeliveryFirstMileTrackingNumberRequest {
     /** The orders to bind (up to 50). Required. */
     private List<FirstMileOrderEntry> orderList;
 
-    private BindCourierDeliveryFirstMileTrackingNumberRequest(Builder b) {
-        this.shipmentMethod = b.shipmentMethod;
-        this.bindingId = b.bindingId;
-        this.orderList = b.orderList;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private BindCourierDeliveryFirstMileTrackingNumberRequest(
+            String shipmentMethod,
+            String bindingId,
+            List<FirstMileOrderEntry> orderList) {
+        this.shipmentMethod = shipmentMethod;
+        this.bindingId = bindingId;
+        this.orderList = orderList;
+        validate();
     }
 
     /** Payload for the POST request. */
@@ -61,35 +63,5 @@ public class BindCourierDeliveryFirstMileTrackingNumberRequest {
             throw new IllegalArgumentException("bindingId is required");
         }
         FirstMileValidate.orderList("orderList", orderList);
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private String shipmentMethod;
-        private String bindingId;
-        private List<FirstMileOrderEntry> orderList;
-
-        public Builder shipmentMethod(String shipmentMethod) {
-            this.shipmentMethod = shipmentMethod;
-            return this;
-        }
-
-        public Builder bindingId(String bindingId) {
-            this.bindingId = bindingId;
-            return this;
-        }
-
-        public Builder orderList(List<FirstMileOrderEntry> orderList) {
-            this.orderList = orderList;
-            return this;
-        }
-
-        public BindCourierDeliveryFirstMileTrackingNumberRequest build() {
-            BindCourierDeliveryFirstMileTrackingNumberRequest request =
-                    new BindCourierDeliveryFirstMileTrackingNumberRequest(this);
-            request.validate();
-            return request;
-        }
     }
 }

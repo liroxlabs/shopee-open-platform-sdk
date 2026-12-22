@@ -1,18 +1,20 @@
 package io.github.liroxlabs.shopee.api.mediaspace.model.request;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
 /**
  * Request of {@code v2.media_space.complete_video_upload}
  * ({@code POST /api/v2/media_space/complete_video_upload}).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -28,14 +30,14 @@ public class CompleteVideoUploadRequest {
     /** Upload performance report. */
     private ReportDataEntry reportData;
 
-    private CompleteVideoUploadRequest(Builder b) {
-        this.videoUploadId = b.videoUploadId;
-        this.partSeqList = b.partSeqList;
-        this.reportData = b.reportData;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private CompleteVideoUploadRequest(
+            String videoUploadId,
+            List<Long> partSeqList,
+            ReportDataEntry reportData) {
+        this.videoUploadId = videoUploadId;
+        this.partSeqList = partSeqList;
+        this.reportData = reportData;
+        validate();
     }
 
     /** JSON payload for the POST request. */
@@ -95,35 +97,6 @@ public class CompleteVideoUploadRequest {
                 throw new IllegalArgumentException(
                         "reportData.uploadCost is required (milliseconds >= 0)");
             }
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private String videoUploadId;
-        private List<Long> partSeqList;
-        private ReportDataEntry reportData;
-
-        public Builder videoUploadId(String videoUploadId) {
-            this.videoUploadId = videoUploadId;
-            return this;
-        }
-
-        public Builder partSeqList(List<Long> partSeqList) {
-            this.partSeqList = partSeqList;
-            return this;
-        }
-
-        public Builder reportData(ReportDataEntry reportData) {
-            this.reportData = reportData;
-            return this;
-        }
-
-        public CompleteVideoUploadRequest build() {
-            CompleteVideoUploadRequest request = new CompleteVideoUploadRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

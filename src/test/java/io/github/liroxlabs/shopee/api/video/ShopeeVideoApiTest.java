@@ -1,11 +1,17 @@
 package io.github.liroxlabs.shopee.api.video;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import com.sun.net.httpserver.HttpExchange;
+import com.sun.net.httpserver.HttpServer;
+import io.github.liroxlabs.shopee.api.video.model.request.*;
+import io.github.liroxlabs.shopee.api.video.model.response.*;
+import io.github.liroxlabs.shopee.core.ShopeeClient;
+import io.github.liroxlabs.shopee.core.ShopeeClientBuilder;
+import io.github.liroxlabs.shopee.core.response.ShopeeApiResponse;
+import io.github.liroxlabs.shopee.core.shop.ShopeeShopConfig;
+import io.github.liroxlabs.shopee.core.shop.ShopeeShopRegistry;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -13,54 +19,9 @@ import java.io.OutputStream;
 import java.net.InetSocketAddress;
 import java.net.URLDecoder;
 import java.nio.charset.Charset;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
-import io.github.liroxlabs.shopee.api.video.model.request.DeleteVideoRequest;
-import io.github.liroxlabs.shopee.api.video.model.request.EditVideoInfoRequest;
-import io.github.liroxlabs.shopee.api.video.model.request.GetCoverListRequest;
-import io.github.liroxlabs.shopee.api.video.model.request.GetMetricTrendRequest;
-import io.github.liroxlabs.shopee.api.video.model.request.GetOverviewPerformanceRequest;
-import io.github.liroxlabs.shopee.api.video.model.request.GetProductPerformanceListRequest;
-import io.github.liroxlabs.shopee.api.video.model.request.GetVideoDetailAudienceDistributionRequest;
-import io.github.liroxlabs.shopee.api.video.model.request.GetVideoDetailMetricTrendRequest;
-import io.github.liroxlabs.shopee.api.video.model.request.GetVideoDetailPerformanceRequest;
-import io.github.liroxlabs.shopee.api.video.model.request.GetVideoDetailProductPerformanceRequest;
-import io.github.liroxlabs.shopee.api.video.model.request.GetVideoDetailRequest;
-import io.github.liroxlabs.shopee.api.video.model.request.GetVideoListRequest;
-import io.github.liroxlabs.shopee.api.video.model.request.GetVideoPerformanceListRequest;
-import io.github.liroxlabs.shopee.api.video.model.request.PostVideoRequest;
-import io.github.liroxlabs.shopee.api.video.model.response.DeleteVideoResult;
-import io.github.liroxlabs.shopee.api.video.model.response.EditVideoInfoResult;
-import io.github.liroxlabs.shopee.api.video.model.response.GetCoverListResult;
-import io.github.liroxlabs.shopee.api.video.model.response.GetMetricTrendResult;
-import io.github.liroxlabs.shopee.api.video.model.response.GetOverviewPerformanceResult;
-import io.github.liroxlabs.shopee.api.video.model.response.GetProductPerformanceListResult;
-import io.github.liroxlabs.shopee.api.video.model.response.GetVideoDetailAudienceDistributionResult;
-import io.github.liroxlabs.shopee.api.video.model.response.GetVideoDetailMetricTrendResult;
-import io.github.liroxlabs.shopee.api.video.model.response.GetVideoDetailPerformanceResult;
-import io.github.liroxlabs.shopee.api.video.model.response.GetVideoDetailProductPerformanceResult;
-import io.github.liroxlabs.shopee.api.video.model.response.GetVideoDetailResult;
-import io.github.liroxlabs.shopee.api.video.model.response.GetVideoListResult;
-import io.github.liroxlabs.shopee.api.video.model.response.GetVideoPerformanceListResult;
-import io.github.liroxlabs.shopee.api.video.model.response.GetUserDemographicsResult;
-import io.github.liroxlabs.shopee.api.video.model.response.PostVideoResult;
-import io.github.liroxlabs.shopee.core.ShopeeClient;
-import io.github.liroxlabs.shopee.core.ShopeeClientBuilder;
-import io.github.liroxlabs.shopee.core.response.ShopeeApiResponse;
-import io.github.liroxlabs.shopee.core.shop.ShopConfig;
-import io.github.liroxlabs.shopee.core.shop.ShopRegistry;
-import com.sun.net.httpserver.HttpExchange;
-import com.sun.net.httpserver.HttpServer;
-
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * End-to-end tests of the Video (v2.video.*) module against a local
@@ -175,10 +136,10 @@ class ShopeeVideoApiTest {
     }
 
     private ShopeeVideoApi registryApi() {
-        ShopRegistry registry = ShopRegistry.builder()
+        ShopeeShopRegistry registry = ShopeeShopRegistry.builder()
                 .partnerId(PARTNER_ID)
                 .apiPartnerKey(PARTNER_KEY)
-                .shop(ShopConfig.of("video-main", host, USER_ID, USER_TOKEN))
+                .shop(ShopeeShopConfig.of("video-main", host, USER_ID, USER_TOKEN))
                 .build();
         ShopeeClient client = new ShopeeClientBuilder()
                 .partnerId(PARTNER_ID)

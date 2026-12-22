@@ -7,7 +7,7 @@ import lombok.ToString;
  * Outcome of processing one inbound push request by {@link PushReceiver}.
  *
  * <p>When {@link #isAccepted()} is true, {@link #getEvent()} carries the fully
- * parsed {@link PushEvent}. Otherwise {@link #getRejectReason()} explains why
+ * parsed {@link ShopeePushEvent}. Otherwise {@link #getRejectReason()} explains why
  * the request was dropped:
  * <ul>
  *   <li>{@code invalid_signature} — Authorization header missing or mismatched;</li>
@@ -25,15 +25,15 @@ import lombok.ToString;
  */
 @Getter
 @ToString
-public final class PushResult<T> {
+public final class ShopeePushResult<T> {
 
     @Getter
     private final boolean accepted;
     private final String rejectReason;
-    private final PushEvent<T> event;
+    private final ShopeePushEvent<T> event;
     private final String rawBody;
 
-    private PushResult(boolean accepted, String rejectReason, PushEvent<T> event, String rawBody) {
+    private ShopeePushResult(boolean accepted, String rejectReason, ShopeePushEvent<T> event, String rawBody) {
         this.accepted = accepted;
         this.rejectReason = rejectReason;
         this.event = event;
@@ -41,17 +41,17 @@ public final class PushResult<T> {
     }
 
     /** Build an accepted result around a parsed event. */
-    public static <T> PushResult<T> accepted(PushEvent<T> event, String rawBody) {
-        return new PushResult<T>(true, null, event, rawBody);
+    public static <T> ShopeePushResult<T> accepted(ShopeePushEvent<T> event, String rawBody) {
+        return new ShopeePushResult<T>(true, null, event, rawBody);
     }
 
     /** Build a rejected result. */
-    public static <T> PushResult<T> rejected(String reason, String rawBody) {
-        return new PushResult<T>(false, reason, null, rawBody);
+    public static <T> ShopeePushResult<T> rejected(String reason, String rawBody) {
+        return new ShopeePushResult<T>(false, reason, null, rawBody);
     }
 
     /** The topic this request routed to, or null when rejected. */
-    public PushTopic getTopic() {
+    public ShopeePushTopic getTopic() {
         return event == null ? null : event.getTopic();
     }
 

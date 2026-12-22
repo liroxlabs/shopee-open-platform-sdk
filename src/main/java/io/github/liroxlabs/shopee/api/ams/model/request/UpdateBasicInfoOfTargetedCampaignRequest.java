@@ -1,18 +1,20 @@
 package io.github.liroxlabs.shopee.api.ams.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * Request of
  * {@code v2.ams.update_basic_info_of_targeted_campaign}: update the basic
  * info (name, period, budget) of a targeted campaign.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -40,17 +42,20 @@ public class UpdateBasicInfoOfTargetedCampaignRequest {
     /** Budget value of the campaign (not supported in TH). */
     private Float budget;
 
-    private UpdateBasicInfoOfTargetedCampaignRequest(Builder b) {
-        this.campaignId = b.campaignId;
-        this.campaignName = b.campaignName;
-        this.periodStartTime = b.periodStartTime;
-        this.periodEndTime = b.periodEndTime;
-        this.isSetBudget = b.isSetBudget;
-        this.budget = b.budget;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private UpdateBasicInfoOfTargetedCampaignRequest(
+            Long campaignId,
+            String campaignName,
+            Long periodStartTime,
+            Long periodEndTime,
+            Boolean isSetBudget,
+            Float budget) {
+        this.campaignId = campaignId;
+        this.campaignName = campaignName;
+        this.periodStartTime = periodStartTime;
+        this.periodEndTime = periodEndTime;
+        this.isSetBudget = isSetBudget;
+        this.budget = budget;
+        validate();
     }
 
     /** JSON payload for the POST request. */
@@ -84,54 +89,6 @@ public class UpdateBasicInfoOfTargetedCampaignRequest {
         }
         if (budget == null || budget < 0f) {
             throw new IllegalArgumentException("budget is required and must not be negative");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Long campaignId;
-        private String campaignName;
-        private Long periodStartTime;
-        private Long periodEndTime;
-        private Boolean isSetBudget;
-        private Float budget;
-
-        public Builder campaignId(Long campaignId) {
-            this.campaignId = campaignId;
-            return this;
-        }
-
-        public Builder campaignName(String campaignName) {
-            this.campaignName = campaignName;
-            return this;
-        }
-
-        public Builder periodStartTime(Long periodStartTime) {
-            this.periodStartTime = periodStartTime;
-            return this;
-        }
-
-        public Builder periodEndTime(Long periodEndTime) {
-            this.periodEndTime = periodEndTime;
-            return this;
-        }
-
-        public Builder isSetBudget(Boolean isSetBudget) {
-            this.isSetBudget = isSetBudget;
-            return this;
-        }
-
-        public Builder budget(Float budget) {
-            this.budget = budget;
-            return this;
-        }
-
-        public UpdateBasicInfoOfTargetedCampaignRequest build() {
-            UpdateBasicInfoOfTargetedCampaignRequest request =
-                    new UpdateBasicInfoOfTargetedCampaignRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

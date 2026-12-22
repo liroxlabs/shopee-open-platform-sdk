@@ -1,16 +1,18 @@
 package io.github.liroxlabs.shopee.api.livestream.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Request of {@code v2.livestream.end_session}: ends a livestream session.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -20,12 +22,9 @@ public class EndSessionRequest {
     /** The identifier of the livestream session. Required. */
     private Long sessionId;
 
-    private EndSessionRequest(Builder b) {
-        this.sessionId = b.sessionId;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private EndSessionRequest(Long sessionId) {
+        this.sessionId = sessionId;
+        validate();
     }
 
     /** Payload for the POST request. */
@@ -39,23 +38,6 @@ public class EndSessionRequest {
     public void validate() {
         if (sessionId == null) {
             throw new IllegalArgumentException("sessionId is required");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Long sessionId;
-
-        public Builder sessionId(Long sessionId) {
-            this.sessionId = sessionId;
-            return this;
-        }
-
-        public EndSessionRequest build() {
-            EndSessionRequest request = new EndSessionRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

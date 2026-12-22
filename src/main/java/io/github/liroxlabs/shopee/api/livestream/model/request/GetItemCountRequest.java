@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.livestream.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Request of {@code v2.livestream.get_item_count}: the item count of the
  * shopping bag of a livestream session.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -21,12 +23,9 @@ public class GetItemCountRequest {
     /** The identifier of the livestream session. Required. */
     private Long sessionId;
 
-    private GetItemCountRequest(Builder b) {
-        this.sessionId = b.sessionId;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetItemCountRequest(Long sessionId) {
+        this.sessionId = sessionId;
+        validate();
     }
 
     /** Query parameters for the GET request. */
@@ -40,23 +39,6 @@ public class GetItemCountRequest {
     public void validate() {
         if (sessionId == null) {
             throw new IllegalArgumentException("sessionId is required");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Long sessionId;
-
-        public Builder sessionId(Long sessionId) {
-            this.sessionId = sessionId;
-            return this;
-        }
-
-        public GetItemCountRequest build() {
-            GetItemCountRequest request = new GetItemCountRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

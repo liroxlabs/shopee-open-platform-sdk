@@ -1,11 +1,12 @@
 package io.github.liroxlabs.shopee.api.logistics.model.request;
 
-import java.util.List;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.List;
 
 /**
  * Request of {@code v2.logistics.batch_ship_order}
@@ -15,6 +16,7 @@ import lombok.ToString;
  * required when the order's {@code info_needed} (from
  * get_shipping_parameter) contains the matching type.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -35,15 +37,16 @@ public class BatchShipOrderRequest {
     /** The non-integrated info (only for non-integrated orders). */
     private NonIntegratedShippingInfo nonIntegrated;
 
-    private BatchShipOrderRequest(Builder b) {
-        this.orderList = b.orderList;
-        this.pickup = b.pickup;
-        this.dropoff = b.dropoff;
-        this.nonIntegrated = b.nonIntegrated;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private BatchShipOrderRequest(
+            List<BatchOrderEntry> orderList,
+            PickupShippingInfo pickup,
+            DropoffShippingInfo dropoff,
+            NonIntegratedShippingInfo nonIntegrated) {
+        this.orderList = orderList;
+        this.pickup = pickup;
+        this.dropoff = dropoff;
+        this.nonIntegrated = nonIntegrated;
+        validate();
     }
 
     /** JSON payload of the request. */
@@ -81,40 +84,5 @@ public class BatchShipOrderRequest {
          * not fill an empty string when there is no package number.
          */
         private String packageNumber;
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private List<BatchOrderEntry> orderList;
-        private PickupShippingInfo pickup;
-        private DropoffShippingInfo dropoff;
-        private NonIntegratedShippingInfo nonIntegrated;
-
-        public Builder orderList(List<BatchOrderEntry> orderList) {
-            this.orderList = orderList;
-            return this;
-        }
-
-        public Builder pickup(PickupShippingInfo pickup) {
-            this.pickup = pickup;
-            return this;
-        }
-
-        public Builder dropoff(DropoffShippingInfo dropoff) {
-            this.dropoff = dropoff;
-            return this;
-        }
-
-        public Builder nonIntegrated(NonIntegratedShippingInfo nonIntegrated) {
-            this.nonIntegrated = nonIntegrated;
-            return this;
-        }
-
-        public BatchShipOrderRequest build() {
-            BatchShipOrderRequest request = new BatchShipOrderRequest(this);
-            request.validate();
-            return request;
-        }
     }
 }

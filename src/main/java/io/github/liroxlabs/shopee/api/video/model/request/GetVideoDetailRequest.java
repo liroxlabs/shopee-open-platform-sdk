@@ -1,12 +1,13 @@
 package io.github.liroxlabs.shopee.api.video.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * Request of {@code v2.video.get_video_detail}: the detail of one video.
@@ -15,6 +16,7 @@ import lombok.ToString;
  * videos in draft status, {@code postId} for videos already posted to
  * Shopee Video.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -27,13 +29,10 @@ public class GetVideoDetailRequest {
     /** The post_id of a posted video. */
     private String postId;
 
-    private GetVideoDetailRequest(Builder b) {
-        this.videoUploadId = b.videoUploadId;
-        this.postId = b.postId;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetVideoDetailRequest(String videoUploadId, String postId) {
+        this.videoUploadId = videoUploadId;
+        this.postId = postId;
+        validate();
     }
 
     /** Query parameters for the GET request. */
@@ -58,29 +57,6 @@ public class GetVideoDetailRequest {
         if (hasUploadId && hasPostId) {
             throw new IllegalArgumentException(
                     "pass only one of videoUploadId and postId");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private String videoUploadId;
-        private String postId;
-
-        public Builder videoUploadId(String videoUploadId) {
-            this.videoUploadId = videoUploadId;
-            return this;
-        }
-
-        public Builder postId(String postId) {
-            this.postId = postId;
-            return this;
-        }
-
-        public GetVideoDetailRequest build() {
-            GetVideoDetailRequest request = new GetVideoDetailRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

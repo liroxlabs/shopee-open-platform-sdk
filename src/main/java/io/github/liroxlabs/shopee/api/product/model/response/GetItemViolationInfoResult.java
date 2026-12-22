@@ -1,13 +1,12 @@
 package io.github.liroxlabs.shopee.api.product.model.response;
 
-import java.util.List;
-
 import io.github.liroxlabs.shopee.api.product.enums.ItemStatus;
-
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.List;
 
 /**
  * Payload of {@code v2.product.get_item_violation_info}.

@@ -1,11 +1,12 @@
 package io.github.liroxlabs.shopee.api.order.model.request;
 
-import java.util.List;
-
+import io.github.liroxlabs.shopee.api.order.enums.CancelOrderReason;
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.ToString;
-import io.github.liroxlabs.shopee.api.order.enums.CancelOrderReason;
+
+import java.util.List;
 
 /**
  * Request of {@code v2.order.cancel_order}
@@ -23,6 +24,7 @@ import io.github.liroxlabs.shopee.api.order.enums.CancelOrderReason;
  * <p>Use {@code partialCancelItemList} to cancel only part of the order
  * (unavailable item quantities) while continuing to fulfill the rest.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @ToString
 @EqualsAndHashCode
@@ -33,15 +35,16 @@ public final class CancelOrderRequest {
     private final List<CancelOrderItem> itemList;
     private final List<PartialCancelItem> partialCancelItemList;
 
-    private CancelOrderRequest(Builder b) {
-        this.orderSn = b.orderSn;
-        this.cancelReason = b.cancelReason;
-        this.itemList = b.itemList;
-        this.partialCancelItemList = b.partialCancelItemList;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private CancelOrderRequest(
+            final String orderSn,
+            final CancelOrderReason cancelReason,
+            final List<CancelOrderItem> itemList,
+            final List<PartialCancelItem> partialCancelItemList) {
+        this.orderSn = orderSn;
+        this.cancelReason = cancelReason;
+        this.itemList = itemList;
+        this.partialCancelItemList = partialCancelItemList;
+        validate();
     }
 
     /** The request as its JSON payload (null fields are omitted by the mapper). */
@@ -77,44 +80,6 @@ public final class CancelOrderRequest {
                 }
                 item.validate();
             }
-        }
-    }
-
-    public static final class Builder {
-
-        private String orderSn;
-        private CancelOrderReason cancelReason;
-        private List<CancelOrderItem> itemList;
-        private List<PartialCancelItem> partialCancelItemList;
-
-        /** Required: Shopee's unique identifier for an order. */
-        public Builder orderSn(String orderSn) {
-            this.orderSn = orderSn;
-            return this;
-        }
-
-        /** Required: OUT_OF_STOCK / CUSTOMER_REQUEST / UNDELIVERABLE_AREA (TW,MY) / COD_NOT_SUPPORTED. */
-        public Builder cancelReason(CancelOrderReason cancelReason) {
-            this.cancelReason = cancelReason;
-            return this;
-        }
-
-        /** Required when cancelReason is OUT_OF_STOCK: the items being cancelled. */
-        public Builder itemList(List<CancelOrderItem> itemList) {
-            this.itemList = itemList;
-            return this;
-        }
-
-        /** Optional: item models + quantities for a partial cancellation. */
-        public Builder partialCancelItemList(List<PartialCancelItem> partialCancelItemList) {
-            this.partialCancelItemList = partialCancelItemList;
-            return this;
-        }
-
-        public CancelOrderRequest build() {
-            CancelOrderRequest request = new CancelOrderRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

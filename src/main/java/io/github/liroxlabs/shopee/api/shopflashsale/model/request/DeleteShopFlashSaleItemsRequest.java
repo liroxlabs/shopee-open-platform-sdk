@@ -1,13 +1,14 @@
 package io.github.liroxlabs.shopee.api.shopflashsale.model.request;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 /**
  * Request of {@code v2.shop_flash_sale.delete_shop_flash_sale_items}
@@ -15,6 +16,7 @@ import lombok.ToString;
  *
  * <p>Deleting an item also deletes all of its models.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -24,13 +26,10 @@ public class DeleteShopFlashSaleItemsRequest {
     private Long flashSaleId;
     private List<Long> itemIds;
 
-    private DeleteShopFlashSaleItemsRequest(Builder b) {
-        this.flashSaleId = b.flashSaleId;
-        this.itemIds = b.itemIds;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private DeleteShopFlashSaleItemsRequest(Long flashSaleId, List<Long> itemIds) {
+        this.flashSaleId = flashSaleId;
+        this.itemIds = itemIds;
+        validate();
     }
 
     /** JSON payload for the POST request. */
@@ -53,29 +52,6 @@ public class DeleteShopFlashSaleItemsRequest {
             if (id == null || id <= 0L) {
                 throw new IllegalArgumentException("itemIds contains an invalid id");
             }
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Long flashSaleId;
-        private List<Long> itemIds;
-
-        public Builder flashSaleId(Long flashSaleId) {
-            this.flashSaleId = flashSaleId;
-            return this;
-        }
-
-        public Builder itemIds(List<Long> itemIds) {
-            this.itemIds = itemIds;
-            return this;
-        }
-
-        public DeleteShopFlashSaleItemsRequest build() {
-            DeleteShopFlashSaleItemsRequest request = new DeleteShopFlashSaleItemsRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

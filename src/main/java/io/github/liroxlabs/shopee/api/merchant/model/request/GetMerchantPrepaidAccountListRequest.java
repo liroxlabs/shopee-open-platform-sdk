@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.merchant.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Request of {@code v2.merchant.get_merchant_prepaid_account_list}
  * ({@code GET /api/v2/merchant/get_merchant_prepaid_account_list}).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -26,13 +28,10 @@ public class GetMerchantPrepaidAccountListRequest {
 
     private Integer pageSize;
 
-    private GetMerchantPrepaidAccountListRequest(Builder b) {
-        this.pageNo = b.pageNo;
-        this.pageSize = b.pageSize;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetMerchantPrepaidAccountListRequest(Integer pageNo, Integer pageSize) {
+        this.pageNo = pageNo;
+        this.pageSize = pageSize;
+        validate();
     }
 
     /** Query parameters for the GET request. */
@@ -51,30 +50,6 @@ public class GetMerchantPrepaidAccountListRequest {
         if (pageSize == null || pageSize < 1 || pageSize > MAX_PAGE_SIZE) {
             throw new IllegalArgumentException(
                     "pageSize is required (1.." + MAX_PAGE_SIZE + ")");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Integer pageNo;
-        private Integer pageSize;
-
-        public Builder pageNo(Integer pageNo) {
-            this.pageNo = pageNo;
-            return this;
-        }
-
-        public Builder pageSize(Integer pageSize) {
-            this.pageSize = pageSize;
-            return this;
-        }
-
-        public GetMerchantPrepaidAccountListRequest build() {
-            GetMerchantPrepaidAccountListRequest request =
-                    new GetMerchantPrepaidAccountListRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

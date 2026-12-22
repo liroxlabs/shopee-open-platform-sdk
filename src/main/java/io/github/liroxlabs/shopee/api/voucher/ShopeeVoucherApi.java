@@ -1,16 +1,11 @@
 package io.github.liroxlabs.shopee.api.voucher;
 
-import io.github.liroxlabs.shopee.api.voucher.model.request.AddVoucherRequest;
-import io.github.liroxlabs.shopee.api.voucher.model.request.DeleteVoucherRequest;
-import io.github.liroxlabs.shopee.api.voucher.model.request.EndVoucherRequest;
-import io.github.liroxlabs.shopee.api.voucher.model.request.GetVoucherListRequest;
-import io.github.liroxlabs.shopee.api.voucher.model.request.GetVoucherRequest;
-import io.github.liroxlabs.shopee.api.voucher.model.request.UpdateVoucherRequest;
+import io.github.liroxlabs.shopee.api.voucher.model.request.*;
 import io.github.liroxlabs.shopee.api.voucher.model.response.GetVoucherListResult;
 import io.github.liroxlabs.shopee.api.voucher.model.response.GetVoucherResult;
 import io.github.liroxlabs.shopee.api.voucher.model.response.VoucherIdResult;
-import io.github.liroxlabs.shopee.core.ShopeeClient;
 import io.github.liroxlabs.shopee.core.ShopTarget;
+import io.github.liroxlabs.shopee.core.ShopeeClient;
 import io.github.liroxlabs.shopee.core.request.ApiType;
 import io.github.liroxlabs.shopee.core.request.ShopeeApiRequest;
 import io.github.liroxlabs.shopee.core.response.ShopeeApiResponse;

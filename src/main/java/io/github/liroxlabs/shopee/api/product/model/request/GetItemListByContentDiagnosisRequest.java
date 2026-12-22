@@ -1,17 +1,20 @@
 package io.github.liroxlabs.shopee.api.product.model.request;
 
-import java.util.ArrayList;
-import java.util.List;
-
+import io.github.liroxlabs.shopee.api.product.model.response.GetItemContentDiagnosisResult;
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  * Request of {@code v2.product.get_item_list_by_content_diagnosis}
  * ({@code POST /api/v2/product/get_item_list_by_content_diagnosis}).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -30,15 +33,16 @@ public class GetItemListByContentDiagnosisRequest {
     /** See {@link GetItemContentDiagnosisResult.UnfinishedTaskEntry#issueType}. */
     private List<Integer> issueType;
 
-    private GetItemListByContentDiagnosisRequest(Builder b) {
-        this.pageSize = b.pageSize;
-        this.offset = b.offset == null ? "" : b.offset;
-        this.qualityLevel = b.qualityLevel == null ? null : new ArrayList<Integer>(b.qualityLevel);
-        this.issueType = b.issueType == null ? null : new ArrayList<Integer>(b.issueType);
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetItemListByContentDiagnosisRequest(
+            Integer pageSize,
+            String offset,
+            List<Integer> qualityLevel,
+            List<Integer> issueType) {
+        this.pageSize = pageSize;
+        this.offset = offset == null ? "" : offset;
+        this.qualityLevel = qualityLevel == null ? null : new ArrayList<Integer>(qualityLevel);
+        this.issueType = issueType == null ? null : new ArrayList<Integer>(issueType);
+        validate();
     }
 
     /** JSON payload of the request. */
@@ -55,44 +59,6 @@ public class GetItemListByContentDiagnosisRequest {
         }
         if (qualityLevel == null || qualityLevel.isEmpty()) {
             throw new IllegalArgumentException("qualityLevel is required");
-        }
-    }
-
-    public static final class Builder {
-
-        private Integer pageSize;
-        private String offset;
-        private List<Integer> qualityLevel;
-        private List<Integer> issueType;
-
-        /** Required: page size, max 48. */
-        public Builder pageSize(int pageSize) {
-            this.pageSize = pageSize;
-            return this;
-        }
-
-        /** Optional: pagination offset. */
-        public Builder offset(String offset) {
-            this.offset = offset;
-            return this;
-        }
-
-        /** Required: quality level filter (1..3). */
-        public Builder qualityLevel(List<Integer> qualityLevel) {
-            this.qualityLevel = qualityLevel;
-            return this;
-        }
-
-        /** Optional: issue type filter (1..11). */
-        public Builder issueType(List<Integer> issueType) {
-            this.issueType = issueType;
-            return this;
-        }
-
-        public GetItemListByContentDiagnosisRequest build() {
-            GetItemListByContentDiagnosisRequest request = new GetItemListByContentDiagnosisRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

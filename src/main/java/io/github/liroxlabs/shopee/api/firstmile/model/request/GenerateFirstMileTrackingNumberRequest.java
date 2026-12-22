@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.firstmile.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Request of {@code v2.first_mile.generate_first_mile_tracking_number}:
  * generates first-mile tracking numbers for a declare day.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -27,13 +29,10 @@ public class GenerateFirstMileTrackingNumberRequest {
     /** Number of tracking numbers to generate (up to 20 per day). */
     private Integer quantity;
 
-    private GenerateFirstMileTrackingNumberRequest(Builder b) {
-        this.declareDate = b.declareDate;
-        this.quantity = b.quantity;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GenerateFirstMileTrackingNumberRequest(String declareDate, Integer quantity) {
+        this.declareDate = declareDate;
+        this.quantity = quantity;
+        validate();
     }
 
     /** Payload for the POST request. */
@@ -53,30 +52,6 @@ public class GenerateFirstMileTrackingNumberRequest {
                 && (quantity < 1 || quantity > MAX_QUANTITY_PER_DAY)) {
             throw new IllegalArgumentException("quantity must be 1-"
                     + MAX_QUANTITY_PER_DAY + ": " + quantity);
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private String declareDate;
-        private Integer quantity;
-
-        public Builder declareDate(String declareDate) {
-            this.declareDate = declareDate;
-            return this;
-        }
-
-        public Builder quantity(Integer quantity) {
-            this.quantity = quantity;
-            return this;
-        }
-
-        public GenerateFirstMileTrackingNumberRequest build() {
-            GenerateFirstMileTrackingNumberRequest request =
-                    new GenerateFirstMileTrackingNumberRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

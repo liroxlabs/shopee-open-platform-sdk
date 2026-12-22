@@ -1,16 +1,18 @@
 package io.github.liroxlabs.shopee.api.sbs.model.response;
 
-import java.util.List;
-
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.List;
 
 /**
  * Response of {@code v2.sbs.get_stock_movement}: the stock movement report
  * of the shop for the queried date range.
  */
+@NoArgsConstructor
 @Getter
 @Setter
 @ToString
@@ -31,9 +33,6 @@ public class GetStockMovementResult {
 
     /** The item list. */
     private List<ItemEntry> itemList;
-
-    public GetStockMovementResult() {
-    }
 
     /** One item with its warehouse SKUs. */
     @Getter

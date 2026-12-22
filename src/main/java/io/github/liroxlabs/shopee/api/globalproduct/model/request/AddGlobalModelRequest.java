@@ -1,18 +1,20 @@
 package io.github.liroxlabs.shopee.api.globalproduct.model.request;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
 /**
  * Request of {@code v2.global_product.add_global_model}: add global
  * models under a global item (1..50 per call).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -28,13 +30,10 @@ public class AddGlobalModelRequest {
     /** Global model setting list (required, 1..50). */
     private List<GlobalModelEntry> globalModel;
 
-    private AddGlobalModelRequest(Builder b) {
-        this.globalItemId = b.globalItemId;
-        this.globalModel = b.globalModel;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private AddGlobalModelRequest(Long globalItemId, List<GlobalModelEntry> globalModel) {
+        this.globalItemId = globalItemId;
+        this.globalModel = globalModel;
+        validate();
     }
 
     /** JSON payload of the POST request. */
@@ -65,29 +64,6 @@ public class AddGlobalModelRequest {
                 throw new IllegalArgumentException(
                         "each globalModel entry needs a globalModelSku");
             }
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Long globalItemId;
-        private List<GlobalModelEntry> globalModel;
-
-        public Builder globalItemId(Long globalItemId) {
-            this.globalItemId = globalItemId;
-            return this;
-        }
-
-        public Builder globalModel(List<GlobalModelEntry> globalModel) {
-            this.globalModel = globalModel;
-            return this;
-        }
-
-        public AddGlobalModelRequest build() {
-            AddGlobalModelRequest request = new AddGlobalModelRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

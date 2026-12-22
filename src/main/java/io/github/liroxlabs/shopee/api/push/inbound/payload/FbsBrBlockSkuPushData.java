@@ -2,6 +2,7 @@ package io.github.liroxlabs.shopee.api.push.inbound.payload;
 
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 
@@ -14,14 +15,12 @@ import lombok.ToString;
  * in the source documentation; fields follow the Push Parameters table (test
  * fixtures are synthetic).
  */
+@NoArgsConstructor
 @Getter
 @Setter
 @ToString
 @EqualsAndHashCode
 public class FbsBrBlockSkuPushData {
-
-    public FbsBrBlockSkuPushData() {
-    }
 
     /** Blocked shop SKU id. */
     private String shopSkuId;

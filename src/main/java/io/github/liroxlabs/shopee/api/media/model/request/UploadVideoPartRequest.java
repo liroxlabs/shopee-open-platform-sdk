@@ -1,16 +1,15 @@
 package io.github.liroxlabs.shopee.api.media.model.request;
 
-import java.nio.file.Files;
-import java.nio.file.Paths;
-import java.util.Locale;
-
 import io.github.liroxlabs.shopee.core.ShopeeApiException;
 import io.github.liroxlabs.shopee.core.request.MultipartForm;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.nio.file.Files;
+import java.nio.file.Paths;
 
 /**
  * Request of {@code v2.media.upload_video_part}
@@ -21,6 +20,7 @@ import lombok.ToString;
  * {@code v2.media.init_video_upload}, except the last part of the file.
  * This is a <b>public</b> endpoint (partner-level).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString(exclude = "partContentBytes")
@@ -45,17 +45,21 @@ public class UploadVideoPartRequest {
     /** In-memory part bytes (alternative to {@code partContentPath}). */
     private byte[] partContentBytes;
 
-    private UploadVideoPartRequest(Builder b) {
-        this.videoUploadId = b.videoUploadId;
-        this.partSeq = b.partSeq;
-        this.partMd5 = b.partMd5;
-        this.partFileName = b.partFileName;
-        this.partContentPath = b.partContentPath;
-        this.partContentBytes = b.partContentBytes;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private UploadVideoPartRequest(
+            String videoUploadId,
+            Integer partSeq,
+            String partMd5,
+            String partFileName,
+            String partContentPath,
+            byte[] partContentBytes) {
+        this.videoUploadId = videoUploadId;
+        this.partSeq = partSeq;
+        this.partMd5 = partMd5;
+        this.partFileName = partFileName;
+        this.partContentPath = partContentPath;
+        this.partContentBytes = partContentBytes;
+        validate();
+        loadFile();
     }
 
     /**
@@ -121,54 +125,6 @@ public class UploadVideoPartRequest {
         if (partContentBytes == null && (partContentPath == null || partContentPath.isEmpty())) {
             throw new IllegalArgumentException(
                     "partContentPath or partContentBytes is required");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()} and reads the file. */
-    public static final class Builder {
-
-        private String videoUploadId;
-        private Integer partSeq;
-        private String partMd5;
-        private String partFileName;
-        private String partContentPath;
-        private byte[] partContentBytes;
-
-        public Builder videoUploadId(String videoUploadId) {
-            this.videoUploadId = videoUploadId;
-            return this;
-        }
-
-        public Builder partSeq(Integer partSeq) {
-            this.partSeq = partSeq;
-            return this;
-        }
-
-        public Builder partMd5(String partMd5) {
-            this.partMd5 = partMd5;
-            return this;
-        }
-
-        public Builder partFileName(String partFileName) {
-            this.partFileName = partFileName;
-            return this;
-        }
-
-        public Builder partContentPath(String partContentPath) {
-            this.partContentPath = partContentPath;
-            return this;
-        }
-
-        public Builder partContentBytes(byte[] partContentBytes) {
-            this.partContentBytes = partContentBytes;
-            return this;
-        }
-
-        public UploadVideoPartRequest build() {
-            UploadVideoPartRequest request = new UploadVideoPartRequest(this);
-            request.validate();
-            request.loadFile();
-            return request;
         }
     }
 }

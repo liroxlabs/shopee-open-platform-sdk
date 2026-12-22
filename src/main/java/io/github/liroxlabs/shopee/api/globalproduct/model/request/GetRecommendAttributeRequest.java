@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.globalproduct.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Request of {@code v2.global_product.get_recommend_attribute}:
  * recommend attribute values for an item.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -27,14 +29,11 @@ public class GetRecommendAttributeRequest {
     /** ID of image. */
     private String coverImageId;
 
-    private GetRecommendAttributeRequest(Builder b) {
-        this.globalItemName = b.globalItemName;
-        this.categoryId = b.categoryId;
-        this.coverImageId = b.coverImageId;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetRecommendAttributeRequest(String globalItemName, Long categoryId, String coverImageId) {
+        this.globalItemName = globalItemName;
+        this.categoryId = categoryId;
+        this.coverImageId = coverImageId;
+        validate();
     }
 
     /** Query parameters of the GET request. */
@@ -55,36 +54,6 @@ public class GetRecommendAttributeRequest {
         }
         if (categoryId == null) {
             throw new IllegalArgumentException("categoryId is required");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private String globalItemName;
-        private Long categoryId;
-        private String coverImageId;
-
-        public Builder globalItemName(String globalItemName) {
-            this.globalItemName = globalItemName;
-            return this;
-        }
-
-        public Builder categoryId(Long categoryId) {
-            this.categoryId = categoryId;
-            return this;
-        }
-
-        public Builder coverImageId(String coverImageId) {
-            this.coverImageId = coverImageId;
-            return this;
-        }
-
-        public GetRecommendAttributeRequest build() {
-            GetRecommendAttributeRequest request =
-                    new GetRecommendAttributeRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

@@ -2,6 +2,7 @@ package io.github.liroxlabs.shopee.api.logistics.model.request;
 
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 
@@ -14,6 +15,7 @@ import lombok.ToString;
  * <p>Not every API needs every field; only set the fields the specific
  * API documents (null fields are omitted from the wire payload).
  */
+@NoArgsConstructor
 @Getter
 @Setter
 @ToString
@@ -34,9 +36,6 @@ public class BookingEntry {
      * THERMAL_AIR_WAYBILL.
      */
     private String shippingDocumentType;
-
-    public BookingEntry() {
-    }
 
     public BookingEntry(String bookingSn) {
         this.bookingSn = bookingSn;

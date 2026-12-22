@@ -1,12 +1,12 @@
 package io.github.liroxlabs.shopee.api.product.model.request;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-
-import java.util.List;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.ToString;
+
+import java.util.List;
 
 /**
  * Request of {@code v2.product.register_brand}
@@ -17,6 +17,7 @@ import lombok.ToString;
  * {@code brand_country} - the sample wins (samples-win rule), so the wire
  * name is {@code brand_country}.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @ToString
 @EqualsAndHashCode
@@ -35,22 +36,30 @@ public final class RegisterBrandRequest {
     private final List<BrandLicenseEntry> licenses;
     private final String brandRegistrationWebsite;
 
-    private RegisterBrandRequest(Builder b) {
-        this.originalBrandName = b.originalBrandName;
-        this.categoryList = b.categoryList;
-        this.productImage = b.productImage;
-        this.appLogoImageId = b.appLogoImageId;
-        this.brandWebsite = b.brandWebsite;
-        this.brandDescription = b.brandDescription;
-        this.additionalInformation = b.additionalInformation;
-        this.pcLogoImageId = b.pcLogoImageId;
-        this.brandRegion = b.brandRegion;
-        this.licenses = b.licenses;
-        this.brandRegistrationWebsite = b.brandRegistrationWebsite;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private RegisterBrandRequest(
+            final String originalBrandName,
+            final List<Long> categoryList,
+            final BrandProductImage productImage,
+            final String appLogoImageId,
+            final String brandWebsite,
+            final String brandDescription,
+            final String additionalInformation,
+            final String pcLogoImageId,
+            final String brandRegion,
+            final List<BrandLicenseEntry> licenses,
+            final String brandRegistrationWebsite) {
+        this.originalBrandName = originalBrandName;
+        this.categoryList = categoryList;
+        this.productImage = productImage;
+        this.appLogoImageId = appLogoImageId;
+        this.brandWebsite = brandWebsite;
+        this.brandDescription = brandDescription;
+        this.additionalInformation = additionalInformation;
+        this.pcLogoImageId = pcLogoImageId;
+        this.brandRegion = brandRegion;
+        this.licenses = licenses;
+        this.brandRegistrationWebsite = brandRegistrationWebsite;
+        validate();
     }
 
     /** The request as its JSON payload (null fields are omitted by the mapper). */
@@ -104,93 +113,6 @@ public final class RegisterBrandRequest {
         }
         if (value.length() > max) {
             throw new IllegalArgumentException(name + " length must be <= " + max);
-        }
-    }
-
-    public static final class Builder {
-
-        private String originalBrandName;
-        private List<Long> categoryList;
-        private BrandProductImage productImage;
-        private String appLogoImageId;
-        private String brandWebsite;
-        private String brandDescription;
-        private String additionalInformation;
-        private String pcLogoImageId;
-        private String brandRegion;
-        private List<BrandLicenseEntry> licenses;
-        private String brandRegistrationWebsite;
-
-        /** Required: brand name (length &lt;= 254). */
-        public Builder originalBrandName(String originalBrandName) {
-            this.originalBrandName = originalBrandName;
-            return this;
-        }
-
-        /** Required: L1/L2 category ids (1-50). */
-        public Builder categoryList(List<Long> categoryList) {
-            this.categoryList = categoryList;
-            return this;
-        }
-
-        /** Required: product images of the brand. */
-        public Builder productImage(BrandProductImage productImage) {
-            this.productImage = productImage;
-            return this;
-        }
-
-        /** Required: app client logo image hash. */
-        public Builder appLogoImageId(String appLogoImageId) {
-            this.appLogoImageId = appLogoImageId;
-            return this;
-        }
-
-        /** Required: official website of the brand. */
-        public Builder brandWebsite(String brandWebsite) {
-            this.brandWebsite = brandWebsite;
-            return this;
-        }
-
-        /** Required: brand description. */
-        public Builder brandDescription(String brandDescription) {
-            this.brandDescription = brandDescription;
-            return this;
-        }
-
-        /** Required: additional notes or comments. */
-        public Builder additionalInformation(String additionalInformation) {
-            this.additionalInformation = additionalInformation;
-            return this;
-        }
-
-        /** Required: pc client logo image hash. */
-        public Builder pcLogoImageId(String pcLogoImageId) {
-            this.pcLogoImageId = pcLogoImageId;
-            return this;
-        }
-
-        /** Required: origin region of the brand (wire name {@code brand_country}). */
-        public Builder brandRegion(String brandRegion) {
-            this.brandRegion = brandRegion;
-            return this;
-        }
-
-        /** Optional: registration certificates (blacklisted brands). */
-        public Builder licenses(List<BrandLicenseEntry> licenses) {
-            this.licenses = licenses;
-            return this;
-        }
-
-        /** Required: link to the brand registration website. */
-        public Builder brandRegistrationWebsite(String brandRegistrationWebsite) {
-            this.brandRegistrationWebsite = brandRegistrationWebsite;
-            return this;
-        }
-
-        public RegisterBrandRequest build() {
-            RegisterBrandRequest request = new RegisterBrandRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

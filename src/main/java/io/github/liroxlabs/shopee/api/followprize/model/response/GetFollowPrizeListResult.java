@@ -1,16 +1,18 @@
 package io.github.liroxlabs.shopee.api.followprize.model.response;
 
-import java.util.List;
-
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.List;
 
 /**
  * Response of {@code v2.follow_prize.get_follow_prize_list}: the follow
  * prize campaigns of the shop for the requested status.
  */
+@NoArgsConstructor
 @Getter
 @Setter
 @ToString
@@ -22,9 +24,6 @@ public class GetFollowPrizeListResult {
 
     /** The list of follow prizes. */
     private List<FollowPrizeEntry> followPrizeList;
-
-    public GetFollowPrizeListResult() {
-    }
 
     /** One follow prize in the list. */
     @Getter

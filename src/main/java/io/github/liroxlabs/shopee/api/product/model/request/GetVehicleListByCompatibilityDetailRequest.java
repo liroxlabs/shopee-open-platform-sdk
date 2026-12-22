@@ -1,11 +1,12 @@
 package io.github.liroxlabs.shopee.api.product.model.request;
 
-import java.util.LinkedHashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.ToString;
+
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 /**
  * Request of {@code v2.product.get_vehicle_list_by_compatibility_detail}
@@ -15,6 +16,7 @@ import lombok.ToString;
  * {@code Year} or {@code Version} - which level of the vehicle chain the
  * response list returns.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @ToString
 @EqualsAndHashCode
@@ -26,16 +28,18 @@ public final class GetVehicleListByCompatibilityDetailRequest {
     private final long yearId;
     private final String language;
 
-    private GetVehicleListByCompatibilityDetailRequest(Builder b) {
-        this.compatibilityDetails = b.compatibilityDetails;
-        this.brandId = b.brandId;
-        this.modelId = b.modelId;
-        this.yearId = b.yearId;
-        this.language = b.language;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetVehicleListByCompatibilityDetailRequest(
+            final String compatibilityDetails,
+            final long brandId,
+            final long modelId,
+            final long yearId,
+            final String language) {
+        this.compatibilityDetails = compatibilityDetails;
+        this.brandId = brandId;
+        this.modelId = modelId;
+        this.yearId = yearId;
+        this.language = language;
+        validate();
     }
 
     /** Business query parameters (null fields omitted). */
@@ -66,52 +70,6 @@ public final class GetVehicleListByCompatibilityDetailRequest {
         }
         if (language == null || language.trim().isEmpty()) {
             throw new IllegalArgumentException("language is required");
-        }
-    }
-
-    public static final class Builder {
-
-        private String compatibilityDetails;
-        private long brandId;
-        private long modelId;
-        private long yearId;
-        private String language;
-
-        /** Required: Brand / Model / Year / Version. */
-        public Builder compatibilityDetails(String compatibilityDetails) {
-            this.compatibilityDetails = compatibilityDetails;
-            return this;
-        }
-
-        /** Required: id of the brand. */
-        public Builder brandId(long brandId) {
-            this.brandId = brandId;
-            return this;
-        }
-
-        /** Required: id of the model (0 when the level is not set). */
-        public Builder modelId(long modelId) {
-            this.modelId = modelId;
-            return this;
-        }
-
-        /** Required: id of the year (0 when the level is not set). */
-        public Builder yearId(long yearId) {
-            this.yearId = yearId;
-            return this;
-        }
-
-        /** Required: language, e.g. {@code en} / {@code pt-br}. */
-        public Builder language(String language) {
-            this.language = language;
-            return this;
-        }
-
-        public GetVehicleListByCompatibilityDetailRequest build() {
-            GetVehicleListByCompatibilityDetailRequest request =
-                    new GetVehicleListByCompatibilityDetailRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

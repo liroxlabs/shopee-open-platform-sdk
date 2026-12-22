@@ -1,13 +1,14 @@
 package io.github.liroxlabs.shopee.api.brandportal.model.request;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 /**
  * Request of {@code v2.principal.get_content_affiliate_performance}:
@@ -18,6 +19,7 @@ import lombok.ToString;
  * {@code principal_id} and the request is signed with the principal's
  * access token.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -54,18 +56,22 @@ public class GetContentAffiliatePerformanceRequest {
      */
     private Long cursor;
 
-    private GetContentAffiliatePerformanceRequest(Builder b) {
-        this.startDate = b.startDate;
-        this.endDate = b.endDate;
-        this.timezone = b.timezone;
-        this.granularity = b.granularity;
-        this.contentList = b.contentList;
-        this.pageSize = b.pageSize;
-        this.cursor = b.cursor;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetContentAffiliatePerformanceRequest(
+            String startDate,
+            String endDate,
+            String timezone,
+            String granularity,
+            List<ContentEntry> contentList,
+            Long pageSize,
+            Long cursor) {
+        this.startDate = startDate;
+        this.endDate = endDate;
+        this.timezone = timezone;
+        this.granularity = granularity;
+        this.contentList = contentList;
+        this.pageSize = pageSize;
+        this.cursor = cursor;
+        validate();
     }
 
     /** Payload for the POST request. */
@@ -95,59 +101,5 @@ public class GetContentAffiliatePerformanceRequest {
         }
         BrandPortalValidate.positive("pageSize", pageSize);
         BrandPortalValidate.nonNegative("cursor", cursor);
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private String startDate;
-        private String endDate;
-        private String timezone;
-        private String granularity;
-        private List<ContentEntry> contentList;
-        private Long pageSize;
-        private Long cursor;
-
-        public Builder startDate(String startDate) {
-            this.startDate = startDate;
-            return this;
-        }
-
-        public Builder endDate(String endDate) {
-            this.endDate = endDate;
-            return this;
-        }
-
-        public Builder timezone(String timezone) {
-            this.timezone = timezone;
-            return this;
-        }
-
-        public Builder granularity(String granularity) {
-            this.granularity = granularity;
-            return this;
-        }
-
-        public Builder contentList(List<ContentEntry> contentList) {
-            this.contentList = contentList;
-            return this;
-        }
-
-        public Builder pageSize(Long pageSize) {
-            this.pageSize = pageSize;
-            return this;
-        }
-
-        public Builder cursor(Long cursor) {
-            this.cursor = cursor;
-            return this;
-        }
-
-        public GetContentAffiliatePerformanceRequest build() {
-            GetContentAffiliatePerformanceRequest request =
-                    new GetContentAffiliatePerformanceRequest(this);
-            request.validate();
-            return request;
-        }
     }
 }

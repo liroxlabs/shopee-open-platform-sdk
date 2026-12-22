@@ -1,20 +1,22 @@
 package io.github.liroxlabs.shopee.api.ads.model.request;
 
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 /**
  * Request of {@code v2.ads.get_product_level_campaign_id_list}: a paged
  * list of the product-level campaign ids of a shop. All parameters are
  * optional.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -34,14 +36,11 @@ public class GetProductLevelCampaignIdListRequest {
     /** Maximum number of records to return. */
     private Long limit;
 
-    private GetProductLevelCampaignIdListRequest(Builder b) {
-        this.adType = b.adType;
-        this.offset = b.offset;
-        this.limit = b.limit;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetProductLevelCampaignIdListRequest(String adType, Long offset, Long limit) {
+        this.adType = adType;
+        this.offset = offset;
+        this.limit = limit;
+        validate();
     }
 
     /** Query parameters for the GET request. */
@@ -70,36 +69,6 @@ public class GetProductLevelCampaignIdListRequest {
         }
         if (limit != null && limit <= 0) {
             throw new IllegalArgumentException("limit must be > 0: " + limit);
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private String adType;
-        private Long offset;
-        private Long limit;
-
-        public Builder adType(String adType) {
-            this.adType = adType;
-            return this;
-        }
-
-        public Builder offset(Long offset) {
-            this.offset = offset;
-            return this;
-        }
-
-        public Builder limit(Long limit) {
-            this.limit = limit;
-            return this;
-        }
-
-        public GetProductLevelCampaignIdListRequest build() {
-            GetProductLevelCampaignIdListRequest request =
-                    new GetProductLevelCampaignIdListRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

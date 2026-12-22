@@ -1,11 +1,15 @@
 package io.github.liroxlabs.shopee.api.publicapi;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import com.sun.net.httpserver.HttpExchange;
+import com.sun.net.httpserver.HttpServer;
+import io.github.liroxlabs.shopee.api.publicapi.model.request.*;
+import io.github.liroxlabs.shopee.api.publicapi.model.response.*;
+import io.github.liroxlabs.shopee.core.ShopeeClient;
+import io.github.liroxlabs.shopee.core.ShopeeClientBuilder;
+import io.github.liroxlabs.shopee.core.response.ShopeeApiResponse;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -13,33 +17,9 @@ import java.io.OutputStream;
 import java.net.InetSocketAddress;
 import java.net.URLDecoder;
 import java.nio.charset.Charset;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
-import io.github.liroxlabs.shopee.api.publicapi.model.request.GetAccessTokenRequest;
-import io.github.liroxlabs.shopee.api.publicapi.model.request.GetMerchantsByPartnerRequest;
-import io.github.liroxlabs.shopee.api.publicapi.model.request.GetShopsByPartnerRequest;
-import io.github.liroxlabs.shopee.api.publicapi.model.request.GetTokenByResendCodeRequest;
-import io.github.liroxlabs.shopee.api.publicapi.model.request.RefreshAccessTokenRequest;
-import io.github.liroxlabs.shopee.api.publicapi.model.response.GetAccessTokenResult;
-import io.github.liroxlabs.shopee.api.publicapi.model.response.GetMerchantsByPartnerResult;
-import io.github.liroxlabs.shopee.api.publicapi.model.response.GetShopeeIpRangesResult;
-import io.github.liroxlabs.shopee.api.publicapi.model.response.GetShopsByPartnerResult;
-import io.github.liroxlabs.shopee.api.publicapi.model.response.GetTokenByResendCodeResult;
-import io.github.liroxlabs.shopee.api.publicapi.model.response.RefreshAccessTokenResult;
-import io.github.liroxlabs.shopee.core.ShopeeClient;
-import io.github.liroxlabs.shopee.core.ShopeeClientBuilder;
-import io.github.liroxlabs.shopee.core.response.ShopeeApiResponse;
-import com.sun.net.httpserver.HttpExchange;
-import com.sun.net.httpserver.HttpServer;
-
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * End-to-end tests of the Public (v2.public.*) module against a local

@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.discount.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Request of {@code v2.discount.delete_discount_item}
  * ({@code POST /api/v2/discount/delete_discount_item}).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -25,14 +27,11 @@ public class DeleteDiscountItemRequest {
     /** 0 when the item has no variation. */
     private Long modelId;
 
-    private DeleteDiscountItemRequest(Builder b) {
-        this.discountId = b.discountId;
-        this.itemId = b.itemId;
-        this.modelId = b.modelId;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private DeleteDiscountItemRequest(Long discountId, Long itemId, Long modelId) {
+        this.discountId = discountId;
+        this.itemId = itemId;
+        this.modelId = modelId;
+        validate();
     }
 
     /** JSON payload for the POST request. */
@@ -54,35 +53,6 @@ public class DeleteDiscountItemRequest {
         }
         if (modelId == null || modelId < 0L) {
             throw new IllegalArgumentException("modelId is required (0 when the item has no variation)");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Long discountId;
-        private Long itemId;
-        private Long modelId;
-
-        public Builder discountId(Long discountId) {
-            this.discountId = discountId;
-            return this;
-        }
-
-        public Builder itemId(Long itemId) {
-            this.itemId = itemId;
-            return this;
-        }
-
-        public Builder modelId(Long modelId) {
-            this.modelId = modelId;
-            return this;
-        }
-
-        public DeleteDiscountItemRequest build() {
-            DeleteDiscountItemRequest request = new DeleteDiscountItemRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

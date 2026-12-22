@@ -1,7 +1,10 @@
 package io.github.liroxlabs.shopee.core.store;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import io.github.liroxlabs.shopee.core.shop.ShopeeShopConfig;
+import io.github.liroxlabs.shopee.core.shop.ShopeeShopRegistry;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -9,12 +12,8 @@ import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.ScheduledThreadPoolExecutor;
 import java.util.function.BooleanSupplier;
 
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-
-import io.github.liroxlabs.shopee.core.shop.ShopConfig;
-import io.github.liroxlabs.shopee.core.shop.ShopRegistry;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * Backoff retry for a failed token-save after a successful refresh:
@@ -24,14 +23,14 @@ class TokenSaveRetryTest {
 
     private static final long SHOP_ID = 777L;
 
-    private static final class CountingStore implements TokenStore {
+    private static final class CountingStoreShopee implements ShopeeTokenStore {
         final List<String> savedAccessTokens = new ArrayList<String>();
         volatile int saveCount;
         volatile int failFirstN = 0;
         volatile boolean alwaysFail = false;
 
         @Override
-        public TokenPair load(long shopId) {
+        public ShopeeTokenPair load(long shopId) {
             return null;
         }
 
@@ -52,8 +51,8 @@ class TokenSaveRetryTest {
     }
 
     private ScheduledExecutorService executor;
-    private CountingStore store;
-    private ShopRegistry registry;
+    private CountingStoreShopee store;
+    private ShopeeShopRegistry registry;
 
     @BeforeEach
     void setUp() {
@@ -62,11 +61,11 @@ class TokenSaveRetryTest {
             t.setDaemon(true);
             return t;
         });
-        store = new CountingStore();
-        registry = ShopRegistry.builder()
+        store = new CountingStoreShopee();
+        registry = ShopeeShopRegistry.builder()
                 .partnerId(1L)
                 .apiPartnerKey("k")
-                .shop(ShopConfig.of("s", "http://h", SHOP_ID, "at-1", "rt-1"))
+                .shop(ShopeeShopConfig.of("s", "http://h", SHOP_ID, "at-1", "rt-1"))
                 .build();
     }
 

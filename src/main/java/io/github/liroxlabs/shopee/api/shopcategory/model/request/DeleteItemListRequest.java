@@ -1,18 +1,20 @@
 package io.github.liroxlabs.shopee.api.shopcategory.model.request;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
 /**
  * Request of {@code v2.shop_category.delete_item_list}
  * ({@code POST /api/v2/shop_category/delete_item_list}).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -27,13 +29,10 @@ public class DeleteItemListRequest {
     /** Shopee's unique identifiers of the items to delete. */
     private List<Long> itemList;
 
-    private DeleteItemListRequest(Builder b) {
-        this.shopCategoryId = b.shopCategoryId;
-        this.itemList = b.itemList;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private DeleteItemListRequest(Long shopCategoryId, List<Long> itemList) {
+        this.shopCategoryId = shopCategoryId;
+        this.itemList = itemList;
+        validate();
     }
 
     /** JSON payload for the POST request. */
@@ -60,29 +59,6 @@ public class DeleteItemListRequest {
             if (itemId == null || itemId <= 0L) {
                 throw new IllegalArgumentException("itemList entries must be item ids > 0");
             }
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Long shopCategoryId;
-        private List<Long> itemList;
-
-        public Builder shopCategoryId(Long shopCategoryId) {
-            this.shopCategoryId = shopCategoryId;
-            return this;
-        }
-
-        public Builder itemList(List<Long> itemList) {
-            this.itemList = itemList;
-            return this;
-        }
-
-        public DeleteItemListRequest build() {
-            DeleteItemListRequest request = new DeleteItemListRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

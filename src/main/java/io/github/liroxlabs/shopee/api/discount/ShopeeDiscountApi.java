@@ -1,32 +1,13 @@
 package io.github.liroxlabs.shopee.api.discount;
 
-import io.github.liroxlabs.shopee.api.discount.model.request.AddDiscountItemRequest;
-import io.github.liroxlabs.shopee.api.discount.model.request.AddDiscountRequest;
-import io.github.liroxlabs.shopee.api.discount.model.request.DeleteDiscountItemRequest;
-import io.github.liroxlabs.shopee.api.discount.model.request.DeleteDiscountRequest;
-import io.github.liroxlabs.shopee.api.discount.model.request.DeleteSipDiscountRequest;
-import io.github.liroxlabs.shopee.api.discount.model.request.EndDiscountRequest;
-import io.github.liroxlabs.shopee.api.discount.model.request.GetDiscountListRequest;
-import io.github.liroxlabs.shopee.api.discount.model.request.GetDiscountRequest;
-import io.github.liroxlabs.shopee.api.discount.model.request.GetSipDiscountsRequest;
-import io.github.liroxlabs.shopee.api.discount.model.request.SetSipDiscountRequest;
-import io.github.liroxlabs.shopee.api.discount.model.request.UpdateDiscountItemRequest;
-import io.github.liroxlabs.shopee.api.discount.model.request.UpdateDiscountRequest;
-import io.github.liroxlabs.shopee.api.discount.model.response.AddDiscountItemResult;
-import io.github.liroxlabs.shopee.api.discount.model.response.AddDiscountResult;
-import io.github.liroxlabs.shopee.api.discount.model.response.DeleteDiscountItemResult;
-import io.github.liroxlabs.shopee.api.discount.model.response.DeleteSipDiscountResult;
-import io.github.liroxlabs.shopee.api.discount.model.response.DiscountModifyResult;
-import io.github.liroxlabs.shopee.api.discount.model.response.GetDiscountListResult;
-import io.github.liroxlabs.shopee.api.discount.model.response.GetDiscountResult;
-import io.github.liroxlabs.shopee.api.discount.model.response.GetSipDiscountsResult;
-import io.github.liroxlabs.shopee.api.discount.model.response.SipDiscountEntry;
-import io.github.liroxlabs.shopee.api.discount.model.response.UpdateDiscountItemResult;
-import io.github.liroxlabs.shopee.core.ShopeeClient;
+import io.github.liroxlabs.shopee.api.discount.model.request.*;
+import io.github.liroxlabs.shopee.api.discount.model.response.*;
 import io.github.liroxlabs.shopee.core.ShopTarget;
+import io.github.liroxlabs.shopee.core.ShopeeClient;
 import io.github.liroxlabs.shopee.core.request.ApiType;
 import io.github.liroxlabs.shopee.core.request.ShopeeApiRequest;
 import io.github.liroxlabs.shopee.core.response.ShopeeApiResponse;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Facade for the {@code v2.discount.*} (Discount) endpoints of the Shopee
@@ -57,6 +38,7 @@ import io.github.liroxlabs.shopee.core.response.ShopeeApiResponse;
  *   <li>{@code v2.discount.delete_sip_discount}</li>
  * </ul>
  */
+@RequiredArgsConstructor
 public class ShopeeDiscountApi {
 
     private static final String PATH_ADD_DISCOUNT = "/api/v2/discount/add_discount";
@@ -82,10 +64,6 @@ public class ShopeeDiscountApi {
             "/api/v2/discount/delete_sip_discount";
 
     private final ShopeeClient client;
-
-    public ShopeeDiscountApi(ShopeeClient client) {
-        this.client = client;
-    }
 
     // ------------------------------------------------------------------
     // v2.discount.add_discount

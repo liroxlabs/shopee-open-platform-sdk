@@ -1,14 +1,14 @@
 package io.github.liroxlabs.shopee.api.product.model.response;
 
-import java.util.List;
-
+import io.github.liroxlabs.shopee.api.product.model.common.DimensionEntry;
+import io.github.liroxlabs.shopee.api.product.model.common.ImagesEntry;
+import io.github.liroxlabs.shopee.api.product.model.common.PreOrderEntry;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
-import io.github.liroxlabs.shopee.api.product.model.common.DimensionEntry;
-import io.github.liroxlabs.shopee.api.product.model.common.ImagesEntry;
-import io.github.liroxlabs.shopee.api.product.model.common.PreOrderEntry;
+
+import java.util.List;
 
 /**
  * Result of {@code v2.product.update_item}.

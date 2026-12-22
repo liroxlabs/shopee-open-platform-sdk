@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.shopcategory.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Request of {@code v2.shop_category.add_shop_category}
  * ({@code POST /api/v2/shop_category/add_shop_category}).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -27,13 +29,10 @@ public class AddShopCategoryRequest {
     /** ShopCategory's sort weight. */
     private Integer sortWeight;
 
-    private AddShopCategoryRequest(Builder b) {
-        this.name = b.name;
-        this.sortWeight = b.sortWeight;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private AddShopCategoryRequest(String name, Integer sortWeight) {
+        this.name = name;
+        this.sortWeight = sortWeight;
+        validate();
     }
 
     /** JSON payload for the POST request. */
@@ -52,29 +51,6 @@ public class AddShopCategoryRequest {
         if (sortWeight == null || sortWeight > MAX_SORT_WEIGHT) {
             throw new IllegalArgumentException(
                     "sortWeight is required (max " + MAX_SORT_WEIGHT + ")");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private String name;
-        private Integer sortWeight;
-
-        public Builder name(String name) {
-            this.name = name;
-            return this;
-        }
-
-        public Builder sortWeight(Integer sortWeight) {
-            this.sortWeight = sortWeight;
-            return this;
-        }
-
-        public AddShopCategoryRequest build() {
-            AddShopCategoryRequest request = new AddShopCategoryRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

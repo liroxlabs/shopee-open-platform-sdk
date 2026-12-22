@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.ams.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Request of {@code v2.ams.get_optimization_suggestion_product}: list the
  * products with commission optimization suggestions.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -31,14 +33,14 @@ public class GetOptimizationSuggestionProductRequest {
      */
     private String rcmdReasonFilter;
 
-    private GetOptimizationSuggestionProductRequest(Builder b) {
-        this.pageNo = b.pageNo;
-        this.pageSize = b.pageSize;
-        this.rcmdReasonFilter = b.rcmdReasonFilter;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetOptimizationSuggestionProductRequest(
+            Integer pageNo,
+            Integer pageSize,
+            String rcmdReasonFilter) {
+        this.pageNo = pageNo;
+        this.pageSize = pageSize;
+        this.rcmdReasonFilter = rcmdReasonFilter;
+        validate();
     }
 
     /** Query parameters for the GET request. */
@@ -59,36 +61,6 @@ public class GetOptimizationSuggestionProductRequest {
         }
         if (pageSize == null || pageSize <= 0) {
             throw new IllegalArgumentException("pageSize is required");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Integer pageNo;
-        private Integer pageSize;
-        private String rcmdReasonFilter;
-
-        public Builder pageNo(Integer pageNo) {
-            this.pageNo = pageNo;
-            return this;
-        }
-
-        public Builder pageSize(Integer pageSize) {
-            this.pageSize = pageSize;
-            return this;
-        }
-
-        public Builder rcmdReasonFilter(String rcmdReasonFilter) {
-            this.rcmdReasonFilter = rcmdReasonFilter;
-            return this;
-        }
-
-        public GetOptimizationSuggestionProductRequest build() {
-            GetOptimizationSuggestionProductRequest request =
-                    new GetOptimizationSuggestionProductRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

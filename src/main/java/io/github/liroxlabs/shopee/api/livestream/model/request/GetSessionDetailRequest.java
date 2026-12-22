@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.livestream.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Request of {@code v2.livestream.get_session_detail}: the full detail of
  * one livestream session.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -21,12 +23,9 @@ public class GetSessionDetailRequest {
     /** The identifier of the livestream session. Required. */
     private Long sessionId;
 
-    private GetSessionDetailRequest(Builder b) {
-        this.sessionId = b.sessionId;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetSessionDetailRequest(Long sessionId) {
+        this.sessionId = sessionId;
+        validate();
     }
 
     /** Query parameters for the GET request. */
@@ -40,23 +39,6 @@ public class GetSessionDetailRequest {
     public void validate() {
         if (sessionId == null) {
             throw new IllegalArgumentException("sessionId is required");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Long sessionId;
-
-        public Builder sessionId(Long sessionId) {
-            this.sessionId = sessionId;
-            return this;
-        }
-
-        public GetSessionDetailRequest build() {
-            GetSessionDetailRequest request = new GetSessionDetailRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

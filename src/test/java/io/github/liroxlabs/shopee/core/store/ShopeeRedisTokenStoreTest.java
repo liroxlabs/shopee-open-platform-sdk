@@ -5,33 +5,27 @@ import io.lettuce.core.api.sync.RedisCommands;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.never;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.*;
 
 /**
- * Unit tests for {@link RedisTokenStore} against a mocked Lettuce
+ * Unit tests for {@link ShopeeRedisTokenStore} against a mocked Lettuce
  * connection - no real Redis server required.
  */
-class RedisTokenStoreTest {
+class ShopeeRedisTokenStoreTest {
 
     private StatefulRedisConnection<String, String> connection;
     private RedisCommands<String, String> commands;
-    private RedisTokenStore store;
+    private ShopeeRedisTokenStore store;
 
     @BeforeEach
     void setUp() {
         connection = mock(StatefulRedisConnection.class);
         commands = mock(RedisCommands.class);
         when(connection.sync()).thenReturn(commands);
-        store = RedisTokenStore.of(connection, "shopee:token:");
+        store = ShopeeRedisTokenStore.of(connection, "shopee:token:");
     }
 
     @Test
@@ -47,7 +41,7 @@ class RedisTokenStoreTest {
         when(commands.get("shopee:token:100:access")).thenReturn("at-1");
         when(commands.get("shopee:token:100:refresh")).thenReturn("rt-1");
 
-        TokenPair pair = store.load(100);
+        ShopeeTokenPair pair = store.load(100);
 
         assertNotNull(pair);
         assertEquals("at-1", pair.getAccessToken());
@@ -58,7 +52,7 @@ class RedisTokenStoreTest {
     void loadReturnsPairWithPartialValues() {
         when(commands.get("shopee:token:7:access")).thenReturn("at-only");
 
-        TokenPair pair = store.load(7);
+        ShopeeTokenPair pair = store.load(7);
 
         assertNotNull(pair);
         assertEquals("at-only", pair.getAccessToken());
@@ -83,7 +77,7 @@ class RedisTokenStoreTest {
 
     @Test
     void customKeyPrefixIsUsed() {
-        RedisTokenStore custom = RedisTokenStore.of(connection, "tok:");
+        ShopeeRedisTokenStore custom = ShopeeRedisTokenStore.of(connection, "tok:");
         when(commands.get("tok:5:access")).thenReturn("a");
 
         assertNotNull(custom.load(5));
@@ -94,15 +88,15 @@ class RedisTokenStoreTest {
     }
 
     /** A trivial custom codec (one plain key) standing in for an existing cache layout. */
-    private static final class TestCodec implements RedisTokenCodec {
+    private static final class TestCodecShopee implements ShopeeRedisTokenCodec {
         @Override
-        public TokenPair load(RedisCommands<String, String> commands, long shopId) {
+        public ShopeeTokenPair load(RedisCommands<String, String> commands, long shopId) {
             String v = commands.get("cache:token:" + shopId);
             if (v == null || v.isEmpty()) {
                 return null;
             }
             String[] p = v.split("\\|");
-            return new TokenPair(p[0], p.length > 1 ? p[1] : null);
+            return new ShopeeTokenPair(p[0], p.length > 1 ? p[1] : null);
         }
 
         @Override
@@ -122,11 +116,11 @@ class RedisTokenStoreTest {
 
     @Test
     void customCodecIsUsedForKeyAndValue() {
-        RedisTokenStore custom = RedisTokenStore.of(connection, new TestCodec());
+        ShopeeRedisTokenStore custom = ShopeeRedisTokenStore.of(connection, new TestCodecShopee());
 
         when(commands.get("cache:token:9")).thenReturn("a9|r9|123");
 
-        TokenPair pair = custom.load(9);
+        ShopeeTokenPair pair = custom.load(9);
         assertNotNull(pair);
         assertEquals("a9", pair.getAccessToken());
         assertEquals("r9", pair.getRefreshToken());
@@ -135,7 +129,7 @@ class RedisTokenStoreTest {
 
     @Test
     void saveWithExpireDelegatesToCodec() {
-        RedisTokenStore custom = RedisTokenStore.of(connection, new TestCodec());
+        ShopeeRedisTokenStore custom = ShopeeRedisTokenStore.of(connection, new TestCodecShopee());
 
         custom.save(9, "a-new", "r-new", 100000L);
 
@@ -144,7 +138,7 @@ class RedisTokenStoreTest {
 
     @Test
     void saveWithoutExpireOmitsField() {
-        RedisTokenStore custom = RedisTokenStore.of(connection, new TestCodec());
+        ShopeeRedisTokenStore custom = ShopeeRedisTokenStore.of(connection, new TestCodecShopee());
 
         custom.save(9, "a-only", "r-only"); // 3-arg overload -> null expiry
 
@@ -153,8 +147,8 @@ class RedisTokenStoreTest {
 
     @Test
     void codecIsExposedForIntrospection() {
-        RedisTokenCodec codec = new TestCodec();
-        RedisTokenStore store = RedisTokenStore.of(connection, codec);
+        ShopeeRedisTokenCodec codec = new TestCodecShopee();
+        ShopeeRedisTokenStore store = ShopeeRedisTokenStore.of(connection, codec);
 
         assertSame(codec, store.getCodec());
     }

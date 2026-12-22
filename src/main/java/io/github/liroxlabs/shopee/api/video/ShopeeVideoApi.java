@@ -1,39 +1,13 @@
 package io.github.liroxlabs.shopee.api.video;
 
-import io.github.liroxlabs.shopee.api.video.model.request.DeleteVideoRequest;
-import io.github.liroxlabs.shopee.api.video.model.request.EditVideoInfoRequest;
-import io.github.liroxlabs.shopee.api.video.model.request.GetCoverListRequest;
-import io.github.liroxlabs.shopee.api.video.model.request.GetMetricTrendRequest;
-import io.github.liroxlabs.shopee.api.video.model.request.GetOverviewPerformanceRequest;
-import io.github.liroxlabs.shopee.api.video.model.request.GetProductPerformanceListRequest;
-import io.github.liroxlabs.shopee.api.video.model.request.GetVideoDetailAudienceDistributionRequest;
-import io.github.liroxlabs.shopee.api.video.model.request.GetVideoDetailMetricTrendRequest;
-import io.github.liroxlabs.shopee.api.video.model.request.GetVideoDetailPerformanceRequest;
-import io.github.liroxlabs.shopee.api.video.model.request.GetVideoDetailProductPerformanceRequest;
-import io.github.liroxlabs.shopee.api.video.model.request.GetVideoDetailRequest;
-import io.github.liroxlabs.shopee.api.video.model.request.GetVideoListRequest;
-import io.github.liroxlabs.shopee.api.video.model.request.GetVideoPerformanceListRequest;
-import io.github.liroxlabs.shopee.api.video.model.request.PostVideoRequest;
-import io.github.liroxlabs.shopee.api.video.model.response.DeleteVideoResult;
-import io.github.liroxlabs.shopee.api.video.model.response.EditVideoInfoResult;
-import io.github.liroxlabs.shopee.api.video.model.response.GetCoverListResult;
-import io.github.liroxlabs.shopee.api.video.model.response.GetMetricTrendResult;
-import io.github.liroxlabs.shopee.api.video.model.response.GetOverviewPerformanceResult;
-import io.github.liroxlabs.shopee.api.video.model.response.GetProductPerformanceListResult;
-import io.github.liroxlabs.shopee.api.video.model.response.GetVideoDetailAudienceDistributionResult;
-import io.github.liroxlabs.shopee.api.video.model.response.GetVideoDetailMetricTrendResult;
-import io.github.liroxlabs.shopee.api.video.model.response.GetVideoDetailPerformanceResult;
-import io.github.liroxlabs.shopee.api.video.model.response.GetVideoDetailProductPerformanceResult;
-import io.github.liroxlabs.shopee.api.video.model.response.GetVideoDetailResult;
-import io.github.liroxlabs.shopee.api.video.model.response.GetVideoListResult;
-import io.github.liroxlabs.shopee.api.video.model.response.GetVideoPerformanceListResult;
-import io.github.liroxlabs.shopee.api.video.model.response.GetUserDemographicsResult;
-import io.github.liroxlabs.shopee.api.video.model.response.PostVideoResult;
-import io.github.liroxlabs.shopee.core.ShopeeClient;
+import io.github.liroxlabs.shopee.api.video.model.request.*;
+import io.github.liroxlabs.shopee.api.video.model.response.*;
 import io.github.liroxlabs.shopee.core.ShopTarget;
+import io.github.liroxlabs.shopee.core.ShopeeClient;
 import io.github.liroxlabs.shopee.core.request.ApiType;
 import io.github.liroxlabs.shopee.core.request.ShopeeApiRequest;
 import io.github.liroxlabs.shopee.core.response.ShopeeApiResponse;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Facade for the {@code v2.video.*} (Video) endpoints of the Shopee Open
@@ -71,6 +45,7 @@ import io.github.liroxlabs.shopee.core.response.ShopeeApiResponse;
  *   <li>{@code v2.video.get_video_detail_product_performance}</li>
  * </ul>
  */
+@RequiredArgsConstructor
 public class ShopeeVideoApi {
 
     private static final String PATH_DELETE = "/api/v2/video/delete_video";
@@ -98,10 +73,6 @@ public class ShopeeVideoApi {
     private static final String PATH_POST = "/api/v2/video/post_video";
 
     private final ShopeeClient client;
-
-    public ShopeeVideoApi(ShopeeClient client) {
-        this.client = client;
-    }
 
     // ------------------------------------------------------------------
     // v2.video.get_cover_list

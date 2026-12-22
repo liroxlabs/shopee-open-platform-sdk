@@ -1,23 +1,16 @@
 package io.github.liroxlabs.shopee.core.store;
 
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.SQLException;
-import java.sql.SQLIntegrityConstraintViolationException;
-import java.sql.Timestamp;
+import io.github.liroxlabs.shopee.core.ShopeeApiException;
+import lombok.extern.slf4j.Slf4j;
+
+import javax.sql.DataSource;
+import java.sql.*;
 import java.time.Clock;
 import java.time.Instant;
 
-import javax.sql.DataSource;
-
-import io.github.liroxlabs.shopee.core.ShopeeApiException;
-
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-
 /**
- * {@link TokenRefreshCoordinator} backed by a lock table in any relational
- * database - the same {@link DataSource} as a {@link DatabaseTokenStore}
+ * {@link ShopeeTokenRefreshCoordinator} backed by a lock table in any relational
+ * database - the same {@link DataSource} as a {@link ShopeeDatabaseTokenStore}
  * works fine.
  *
  * <p>Expected table (create it once; plain SQL that works on MySQL /
@@ -39,10 +32,8 @@ import org.slf4j.LoggerFactory;
  * <p>Pass a per-instance {@code holderId} (host name, Pod name, UUID, ...);
  * it is only compared for release, never logged with secrets.
  */
-public final class DatabaseTokenRefreshCoordinator implements TokenRefreshCoordinator {
-
-    private static final Logger log =
-            LoggerFactory.getLogger(DatabaseTokenRefreshCoordinator.class);
+@Slf4j
+public final class DatabaseShopeeTokenRefreshCoordinator implements ShopeeTokenRefreshCoordinator {
 
     public static final String DEFAULT_LOCK_TABLE = "shopee_token_lock";
     public static final long DEFAULT_TTL_MILLIS = 10_000L;
@@ -53,18 +44,18 @@ public final class DatabaseTokenRefreshCoordinator implements TokenRefreshCoordi
     private final long ttlMillis;
     private final Clock clock;
 
-    public DatabaseTokenRefreshCoordinator(DataSource dataSource, String holderId) {
+    public DatabaseShopeeTokenRefreshCoordinator(DataSource dataSource, String holderId) {
         this(dataSource, DEFAULT_LOCK_TABLE, holderId, Clock.systemUTC(), DEFAULT_TTL_MILLIS);
     }
 
-    public DatabaseTokenRefreshCoordinator(DataSource dataSource, String lockTable,
-                                           String holderId) {
+    public DatabaseShopeeTokenRefreshCoordinator(DataSource dataSource, String lockTable,
+                                                 String holderId) {
         this(dataSource, lockTable, holderId, Clock.systemUTC(), DEFAULT_TTL_MILLIS);
     }
 
     /** Package-visible constructor with an injectable clock/TTL (tests). */
-    DatabaseTokenRefreshCoordinator(DataSource dataSource, String lockTable, String holderId,
-                                    Clock clock, long ttlMillis) {
+    DatabaseShopeeTokenRefreshCoordinator(DataSource dataSource, String lockTable, String holderId,
+                                          Clock clock, long ttlMillis) {
         if (dataSource == null) {
             throw new IllegalArgumentException("dataSource is required");
         }

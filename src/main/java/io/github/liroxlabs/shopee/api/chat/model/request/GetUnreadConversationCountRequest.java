@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.chat.model.request;
 
-import java.util.LinkedHashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.LinkedHashMap;
+import java.util.Map;
+
 /**
  * Request of {@code v2.sellerchat.get_unread_conversation_count}
  * ({@code GET /api/v2/sellerchat/get_unread_conversation_count}).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -19,14 +21,12 @@ import lombok.ToString;
 public class GetUnreadConversationCountRequest {
 
     /** 0 = seller-buyer chat (default), 11 = seller-affiliate chat. */
+    @Builder.Default
     private Integer businessType = 0;
 
-    private GetUnreadConversationCountRequest(Builder b) {
-        this.businessType = b.businessType;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetUnreadConversationCountRequest(Integer businessType) {
+        this.businessType = businessType;
+        validate();
     }
 
     /** Query parameters (nulls omitted). */
@@ -40,23 +40,5 @@ public class GetUnreadConversationCountRequest {
 
     /** Always valid (only an optional enum with a default). */
     public void validate() {
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Integer businessType = 0;
-
-        public Builder businessType(Integer businessType) {
-            this.businessType = businessType;
-            return this;
-        }
-
-        public GetUnreadConversationCountRequest build() {
-            GetUnreadConversationCountRequest request =
-                    new GetUnreadConversationCountRequest(this);
-            request.validate();
-            return request;
-        }
     }
 }

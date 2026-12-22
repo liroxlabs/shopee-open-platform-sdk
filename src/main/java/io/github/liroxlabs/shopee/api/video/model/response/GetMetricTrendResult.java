@@ -1,16 +1,18 @@
 package io.github.liroxlabs.shopee.api.video.model.response;
 
-import java.util.List;
-
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.List;
 
 /**
  * Response of {@code v2.video.get_metric_trend}: one total-metric point
  * per day of the selected period.
  */
+@NoArgsConstructor
 @Getter
 @Setter
 @ToString
@@ -19,9 +21,6 @@ public class GetMetricTrendResult {
 
     /** The total metric points of the period (one per day). */
     private List<MetricEntry> videoTotalMetricList;
-
-    public GetMetricTrendResult() {
-    }
 
     /** The total video metrics of one day. */
     @Getter

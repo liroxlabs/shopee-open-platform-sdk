@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.globalproduct.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Request of {@code v2.global_product.get_publish_task_result}: query
  * the result of a publish task.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -21,12 +23,9 @@ public class GetPublishTaskResultRequest {
     /** Id of publish task (required). */
     private Long publishTaskId;
 
-    private GetPublishTaskResultRequest(Builder b) {
-        this.publishTaskId = b.publishTaskId;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetPublishTaskResultRequest(Long publishTaskId) {
+        this.publishTaskId = publishTaskId;
+        validate();
     }
 
     /** Query parameters of the GET request. */
@@ -40,24 +39,6 @@ public class GetPublishTaskResultRequest {
     public void validate() {
         if (publishTaskId == null) {
             throw new IllegalArgumentException("publishTaskId is required");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Long publishTaskId;
-
-        public Builder publishTaskId(Long publishTaskId) {
-            this.publishTaskId = publishTaskId;
-            return this;
-        }
-
-        public GetPublishTaskResultRequest build() {
-            GetPublishTaskResultRequest request =
-                    new GetPublishTaskResultRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

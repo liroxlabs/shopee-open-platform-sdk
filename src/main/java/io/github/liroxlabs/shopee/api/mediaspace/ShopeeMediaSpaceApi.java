@@ -1,19 +1,16 @@
 package io.github.liroxlabs.shopee.api.mediaspace;
 
-import io.github.liroxlabs.shopee.api.mediaspace.model.request.CompleteVideoUploadRequest;
-import io.github.liroxlabs.shopee.api.mediaspace.model.request.InitVideoUploadRequest;
-import io.github.liroxlabs.shopee.api.mediaspace.model.request.UploadImageRequest;
-import io.github.liroxlabs.shopee.api.mediaspace.model.request.UploadVideoPartRequest;
-import io.github.liroxlabs.shopee.api.mediaspace.model.request.VideoUploadIdRequest;
+import io.github.liroxlabs.shopee.api.mediaspace.model.request.*;
 import io.github.liroxlabs.shopee.api.mediaspace.model.response.GetVideoUploadResult;
 import io.github.liroxlabs.shopee.api.mediaspace.model.response.InitVideoUploadResult;
 import io.github.liroxlabs.shopee.api.mediaspace.model.response.UploadImageResult;
-import io.github.liroxlabs.shopee.core.ShopeeClient;
 import io.github.liroxlabs.shopee.core.ShopTarget;
+import io.github.liroxlabs.shopee.core.ShopeeClient;
 import io.github.liroxlabs.shopee.core.request.ApiType;
 import io.github.liroxlabs.shopee.core.request.HttpMethod;
 import io.github.liroxlabs.shopee.core.request.ShopeeApiRequest;
 import io.github.liroxlabs.shopee.core.response.ShopeeApiResponse;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Facade for the {@code v2.media_space.*} (Media Space) endpoints of the
@@ -40,6 +37,7 @@ import io.github.liroxlabs.shopee.core.response.ShopeeApiResponse;
  *   <li>{@code v2.media_space.upload_image}</li>
  * </ul>
  */
+@RequiredArgsConstructor
 public class ShopeeMediaSpaceApi {
 
     private static final String PATH_INIT_VIDEO_UPLOAD =
@@ -56,10 +54,6 @@ public class ShopeeMediaSpaceApi {
             "/api/v2/media_space/upload_image";
 
     private final ShopeeClient client;
-
-    public ShopeeMediaSpaceApi(ShopeeClient client) {
-        this.client = client;
-    }
 
     // ------------------------------------------------------------------
     // v2.media_space.init_video_upload

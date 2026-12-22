@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.ads.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Request of {@code v2.ads.get_all_cpc_ads_daily_performance}: the
  * shop-wide CPC ads performance per day over a date range.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -24,13 +26,10 @@ public class GetAllCpcAdsDailyPerformanceRequest {
     /** End date in DD-MM-YYYY. Required. */
     private String endDate;
 
-    private GetAllCpcAdsDailyPerformanceRequest(Builder b) {
-        this.startDate = b.startDate;
-        this.endDate = b.endDate;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetAllCpcAdsDailyPerformanceRequest(String startDate, String endDate) {
+        this.startDate = startDate;
+        this.endDate = endDate;
+        validate();
     }
 
     /** Query parameters for the GET request. */
@@ -45,29 +44,5 @@ public class GetAllCpcAdsDailyPerformanceRequest {
     public void validate() {
         AdsDateUtils.validate("startDate", startDate);
         AdsDateUtils.validate("endDate", endDate);
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private String startDate;
-        private String endDate;
-
-        public Builder startDate(String startDate) {
-            this.startDate = startDate;
-            return this;
-        }
-
-        public Builder endDate(String endDate) {
-            this.endDate = endDate;
-            return this;
-        }
-
-        public GetAllCpcAdsDailyPerformanceRequest build() {
-            GetAllCpcAdsDailyPerformanceRequest request =
-                    new GetAllCpcAdsDailyPerformanceRequest(this);
-            request.validate();
-            return request;
-        }
     }
 }

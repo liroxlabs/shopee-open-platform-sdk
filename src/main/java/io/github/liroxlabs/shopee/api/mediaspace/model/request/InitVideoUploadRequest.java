@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.mediaspace.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Request of {@code v2.media_space.init_video_upload}
  * ({@code POST /api/v2/media_space/init_video_upload}).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -27,13 +29,10 @@ public class InitVideoUploadRequest {
     /** Size of the video file in bytes (max 30 MB). */
     private Long fileSize;
 
-    private InitVideoUploadRequest(Builder b) {
-        this.fileMd5 = b.fileMd5;
-        this.fileSize = b.fileSize;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private InitVideoUploadRequest(String fileMd5, Long fileSize) {
+        this.fileMd5 = fileMd5;
+        this.fileSize = fileSize;
+        validate();
     }
 
     /** JSON payload for the POST request. */
@@ -55,29 +54,6 @@ public class InitVideoUploadRequest {
         if (fileSize > MAX_FILE_SIZE) {
             throw new IllegalArgumentException(
                     "fileSize exceeds the 30 MB limit (" + fileSize + " bytes)");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private String fileMd5;
-        private Long fileSize;
-
-        public Builder fileMd5(String fileMd5) {
-            this.fileMd5 = fileMd5;
-            return this;
-        }
-
-        public Builder fileSize(Long fileSize) {
-            this.fileSize = fileSize;
-            return this;
-        }
-
-        public InitVideoUploadRequest build() {
-            InitVideoUploadRequest request = new InitVideoUploadRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

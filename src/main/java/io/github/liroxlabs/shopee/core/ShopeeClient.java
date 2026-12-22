@@ -1,19 +1,8 @@
 package io.github.liroxlabs.shopee.core;
 
-import java.io.ByteArrayOutputStream;
-import java.io.IOException;
-import java.io.OutputStream;
-import java.nio.charset.Charset;
-import java.util.ArrayList;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Objects;
-import java.util.function.LongSupplier;
-
 import com.fasterxml.jackson.databind.JsonNode;
-import io.github.liroxlabs.shopee.core.auth.AuthClient;
-import io.github.liroxlabs.shopee.core.auth.model.TokenResult;
+import io.github.liroxlabs.shopee.core.auth.ShopeeAuthClient;
+import io.github.liroxlabs.shopee.core.auth.model.ShopeeTokenResult;
 import io.github.liroxlabs.shopee.core.constants.ApiConstants;
 import io.github.liroxlabs.shopee.core.http.BinaryHttpResponse;
 import io.github.liroxlabs.shopee.core.http.HttpExecutor;
@@ -25,20 +14,25 @@ import io.github.liroxlabs.shopee.core.request.HttpMethod;
 import io.github.liroxlabs.shopee.core.request.MultipartForm;
 import io.github.liroxlabs.shopee.core.request.ShopeeApiRequest;
 import io.github.liroxlabs.shopee.core.response.ShopeeApiResponse;
-import io.github.liroxlabs.shopee.core.shop.ShopRegistry;
-import io.github.liroxlabs.shopee.core.store.TokenPair;
-import io.github.liroxlabs.shopee.core.store.TokenRefreshCoordinator;
-import io.github.liroxlabs.shopee.core.store.TokenStore;
+import io.github.liroxlabs.shopee.core.shop.ShopeeShopRegistry;
 import io.github.liroxlabs.shopee.core.sign.ShopeeSigner;
+import io.github.liroxlabs.shopee.core.store.ShopeeTokenPair;
+import io.github.liroxlabs.shopee.core.store.ShopeeTokenRefreshCoordinator;
+import io.github.liroxlabs.shopee.core.store.ShopeeTokenStore;
+import lombok.extern.slf4j.Slf4j;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.OutputStream;
+import java.nio.charset.Charset;
+import java.util.*;
+import java.util.function.LongSupplier;
 
 /**
  * Shopee Open Platform v2 API client.
  *
  * <p>One client per partner (partnerId + apiPartnerKey); shops are addressed per
- * call either with an explicit access token or through a {@link ShopRegistry}
+ * call either with an explicit access token or through a {@link ShopeeShopRegistry}
  * (multi-shop setups). The client:
  *
  * <ol>
@@ -50,11 +44,11 @@ import org.slf4j.LoggerFactory;
  *       (a) transparently refresh the access token via
  *       {@code /auth/access_token/get} and write the new pair back - gated by
  *       {@code autoRefreshTokens} (and requires a refresh token);
- *       (b) reload a newer pair from the {@link TokenStore} and retry once -
+ *       (b) reload a newer pair from the {@link ShopeeTokenStore} and retry once -
  *       always on, regardless of {@code autoRefreshTokens}: another instance
  *       or an external refresher may have refreshed already</li>
- *   <li>multi-instance hardening (when a {@link TokenStore} is configured):
- *       an optional {@link TokenRefreshCoordinator} lets only one instance
+ *   <li>multi-instance hardening (when a {@link ShopeeTokenStore} is configured):
+ *       an optional {@link ShopeeTokenRefreshCoordinator} lets only one instance
  *       refresh at a time (losers wait for the store to change); a failed
  *       refresh re-loads the store in case another instance already
  *       refreshed, and retries once with the stored pair</li>
@@ -71,9 +65,8 @@ import org.slf4j.LoggerFactory;
  *
  * <p>Build instances with {@link ShopeeClientBuilder}.
  */
+@Slf4j
 public final class ShopeeClient {
-
-    private static final Logger log = LoggerFactory.getLogger(ShopeeClient.class);
 
     private final long partnerId;
     private final String defaultHost;
@@ -83,20 +76,20 @@ public final class ShopeeClient {
     private final ApiPartnerKeyProvider apiPartnerKeyProvider;
     private final HttpExecutor httpExecutor;
     private final JsonMapper jsonMapper;
-    private final ShopRegistry registry;
-    private final TokenStore tokenStore;
-    private final TokenRefreshCoordinator refreshCoordinator;
+    private final ShopeeShopRegistry registry;
+    private final ShopeeTokenStore shopeeTokenStore;
+    private final ShopeeTokenRefreshCoordinator refreshCoordinator;
     private final boolean autoRefreshTokens;
     private final LongSupplier clock;
-    private volatile AuthClient authClient;
+    private volatile ShopeeAuthClient shopeeAuthClient;
 
     /** Lock wait / poll interval for a losing instance (package-visible for tests). */
     long lockWaitMs = 10_000L;
     long lockPollIntervalMs = 500L;
 
     ShopeeClient(long partnerId, String defaultHost, ShopeeSigner signer, HttpExecutor httpExecutor,
-                 JsonMapper jsonMapper, ShopRegistry registry, TokenStore tokenStore,
-                 TokenRefreshCoordinator refreshCoordinator, boolean autoRefreshTokens,
+                 JsonMapper jsonMapper, ShopeeShopRegistry registry, ShopeeTokenStore shopeeTokenStore,
+                 ShopeeTokenRefreshCoordinator refreshCoordinator, boolean autoRefreshTokens,
                  LongSupplier clock, ApiPartnerKeyProvider apiPartnerKeyProvider) {
         this.partnerId = partnerId;
         this.defaultHost = defaultHost;
@@ -105,7 +98,7 @@ public final class ShopeeClient {
         this.httpExecutor = httpExecutor;
         this.jsonMapper = jsonMapper;
         this.registry = registry;
-        this.tokenStore = tokenStore;
+        this.shopeeTokenStore = shopeeTokenStore;
         this.refreshCoordinator = refreshCoordinator;
         this.autoRefreshTokens = autoRefreshTokens;
         this.clock = clock;
@@ -139,7 +132,7 @@ public final class ShopeeClient {
     /**
      * @throws IllegalStateException when this client was built without a registry
      */
-    public ShopRegistry registry() {
+    public ShopeeShopRegistry registry() {
         if (registry == null) {
             throw new IllegalStateException(
                     "No ShopRegistry configured on this client; "
@@ -157,14 +150,14 @@ public final class ShopeeClient {
     }
 
     /** The authorization-flow client (build auth URL / exchange / refresh tokens). */
-    public AuthClient auth() {
-        AuthClient local = authClient;
+    public ShopeeAuthClient auth() {
+        ShopeeAuthClient local = shopeeAuthClient;
         if (local == null) {
             synchronized (this) {
-                if (authClient == null) {
-                    authClient = new AuthClient(this);
+                if (shopeeAuthClient == null) {
+                    shopeeAuthClient = new ShopeeAuthClient(this);
                 }
-                local = authClient;
+                local = shopeeAuthClient;
             }
         }
         return local;
@@ -351,7 +344,7 @@ public final class ShopeeClient {
                 if (refreshCoordinator != null && target.getScopeId() != null) {
                     holdsLock = tryAcquireRefreshLock(target.getScopeId());
                     if (!holdsLock) {
-                        TokenPair stored = waitForStoreChange(target);
+                        ShopeeTokenPair stored = waitForStoreChange(target);
                         if (stored != null) {
                             applyStoredTokens(target, stored);
                             log.info("Shopee token reloaded from store for scopeId={} while waiting "
@@ -365,7 +358,7 @@ public final class ShopeeClient {
                         // should have expired by now, or the coordinator is down)
                     }
                 }
-                TokenResult tr;
+                ShopeeTokenResult tr;
                 try {
                     tr = auth().refreshAccessToken(request.getApiType(), target.getScopeId(),
                             target.getRefreshToken(), host);
@@ -390,7 +383,7 @@ public final class ShopeeClient {
                 // Self-heal: our refresh may have failed because another instance
                 // refreshed first and our refresh_token was rotated out from under
                 // us - the store then already holds a usable pair.
-                TokenPair healed = loadNewerTokensFromStore(target);
+                ShopeeTokenPair healed = loadNewerTokensFromStore(target);
                 if (healed != null) {
                     applyStoredTokens(target, healed);
                     log.info("Shopee token reloaded from store for scopeId={} after refresh failure",
@@ -404,7 +397,7 @@ public final class ShopeeClient {
             } else {
                 // ---- capability B: store-reload self-heal (no endpoint call,
                 // not gated by autoRefreshTokens) ----
-                TokenPair stored = loadNewerTokensFromStore(target);
+                ShopeeTokenPair stored = loadNewerTokensFromStore(target);
                 if (stored != null) {
                     applyStoredTokens(target, stored);
                     log.info("Shopee token reloaded from store for scopeId={} after {} - retrying",
@@ -451,13 +444,13 @@ public final class ShopeeClient {
      * currently hold (i.e. another instance already refreshed). Never throws:
      * a store problem degrades to "no self-heal available".
      */
-    private TokenPair loadNewerTokensFromStore(ShopTarget target) {
-        if (tokenStore == null || target.getScopeId() == null) {
+    private ShopeeTokenPair loadNewerTokensFromStore(ShopTarget target) {
+        if (shopeeTokenStore == null || target.getScopeId() == null) {
             return null;
         }
-        TokenPair stored;
+        ShopeeTokenPair stored;
         try {
-            stored = tokenStore.load(target.getScopeId());
+            stored = shopeeTokenStore.load(target.getScopeId());
         } catch (Exception e) {
             log.warn("TokenStore load failed during self-heal for shopId={}",
                     target.getScopeId(), e);
@@ -480,17 +473,17 @@ public final class ShopeeClient {
      * returns null when there is no store, when the shop vanished, or when
      * {@code timeoutMs} passes. Package-visible overload for tests.
      */
-    TokenPair waitForStoreChange(ShopTarget target) {
+    ShopeeTokenPair waitForStoreChange(ShopTarget target) {
         return waitForStoreChange(target, lockWaitMs, lockPollIntervalMs);
     }
 
-    TokenPair waitForStoreChange(ShopTarget target, long timeoutMs, long intervalMs) {
-        if (tokenStore == null || target.getScopeId() == null) {
+    ShopeeTokenPair waitForStoreChange(ShopTarget target, long timeoutMs, long intervalMs) {
+        if (shopeeTokenStore == null || target.getScopeId() == null) {
             return null;
         }
         long deadline = System.currentTimeMillis() + timeoutMs;
         while (true) {
-            TokenPair stored = loadNewerTokensFromStore(target);
+            ShopeeTokenPair stored = loadNewerTokensFromStore(target);
             if (stored != null) {
                 return stored;
             }
@@ -508,7 +501,7 @@ public final class ShopeeClient {
     }
 
     /** In-place registry update (no-op for credential-only clients). */
-    private void applyStoredTokens(ShopTarget target, TokenPair stored) {
+    private void applyStoredTokens(ShopTarget target, ShopeeTokenPair stored) {
         if (registry != null && target.getScopeId() != null) {
             registry.updateTokens(target.getScopeId(),
                     stored.getAccessToken(), stored.getRefreshToken());

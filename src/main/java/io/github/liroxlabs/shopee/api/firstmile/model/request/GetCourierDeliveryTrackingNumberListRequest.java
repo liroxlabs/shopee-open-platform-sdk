@@ -1,12 +1,13 @@
 package io.github.liroxlabs.shopee.api.firstmile.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * Request of {@code v2.first_mile.get_courier_delivery_tracking_number_list}:
@@ -17,6 +18,7 @@ import lombok.ToString;
  * YYYY-MM-DD) or as unix timestamps ({@code fromTimestamp}/
  * {@code toTimestamp}); when both are given the timestamps win.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -47,18 +49,22 @@ public class GetCourierDeliveryTrackingNumberListRequest {
     /** Starting entry of the page (default empty). */
     private String cursor;
 
-    private GetCourierDeliveryTrackingNumberListRequest(Builder b) {
-        this.fromDate = b.fromDate;
-        this.toDate = b.toDate;
-        this.timeRangeType = b.timeRangeType;
-        this.fromTimestamp = b.fromTimestamp;
-        this.toTimestamp = b.toTimestamp;
-        this.pageSize = b.pageSize;
-        this.cursor = b.cursor;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetCourierDeliveryTrackingNumberListRequest(
+            String fromDate,
+            String toDate,
+            String timeRangeType,
+            Long fromTimestamp,
+            Long toTimestamp,
+            Long pageSize,
+            String cursor) {
+        this.fromDate = fromDate;
+        this.toDate = toDate;
+        this.timeRangeType = timeRangeType;
+        this.fromTimestamp = fromTimestamp;
+        this.toTimestamp = toTimestamp;
+        this.pageSize = pageSize;
+        this.cursor = cursor;
+        validate();
     }
 
     /** Payload for the POST request. */
@@ -120,60 +126,6 @@ public class GetCourierDeliveryTrackingNumberListRequest {
         }
         if (pageSize != null && (pageSize < 1 || pageSize > 100)) {
             throw new IllegalArgumentException("pageSize must be 1-100: " + pageSize);
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private String fromDate;
-        private String toDate;
-        private String timeRangeType;
-        private Long fromTimestamp;
-        private Long toTimestamp;
-        private Long pageSize;
-        private String cursor;
-
-        public Builder fromDate(String fromDate) {
-            this.fromDate = fromDate;
-            return this;
-        }
-
-        public Builder toDate(String toDate) {
-            this.toDate = toDate;
-            return this;
-        }
-
-        public Builder timeRangeType(String timeRangeType) {
-            this.timeRangeType = timeRangeType;
-            return this;
-        }
-
-        public Builder fromTimestamp(Long fromTimestamp) {
-            this.fromTimestamp = fromTimestamp;
-            return this;
-        }
-
-        public Builder toTimestamp(Long toTimestamp) {
-            this.toTimestamp = toTimestamp;
-            return this;
-        }
-
-        public Builder pageSize(Long pageSize) {
-            this.pageSize = pageSize;
-            return this;
-        }
-
-        public Builder cursor(String cursor) {
-            this.cursor = cursor;
-            return this;
-        }
-
-        public GetCourierDeliveryTrackingNumberListRequest build() {
-            GetCourierDeliveryTrackingNumberListRequest request =
-                    new GetCourierDeliveryTrackingNumberListRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

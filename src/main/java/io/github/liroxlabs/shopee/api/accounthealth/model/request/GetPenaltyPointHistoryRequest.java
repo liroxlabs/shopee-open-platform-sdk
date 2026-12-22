@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.accounthealth.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Request of {@code v2.account_health.get_penalty_point_history}
  * ({@code GET /api/v2/account_health/get_penalty_point_history}).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -29,14 +31,11 @@ public class GetPenaltyPointHistoryRequest {
     /** The violation type (5, 6, 7, 8, ...). */
     private Long violationType;
 
-    private GetPenaltyPointHistoryRequest(Builder b) {
-        this.pageNo = b.pageNo;
-        this.pageSize = b.pageSize;
-        this.violationType = b.violationType;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetPenaltyPointHistoryRequest(Integer pageNo, Integer pageSize, Long violationType) {
+        this.pageNo = pageNo;
+        this.pageSize = pageSize;
+        this.violationType = violationType;
+        validate();
     }
 
     /** Query parameters for the GET request. */
@@ -59,35 +58,6 @@ public class GetPenaltyPointHistoryRequest {
         }
         if (violationType == null || violationType < 1L) {
             throw new IllegalArgumentException("violationType is required");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Integer pageNo;
-        private Integer pageSize;
-        private Long violationType;
-
-        public Builder pageNo(Integer pageNo) {
-            this.pageNo = pageNo;
-            return this;
-        }
-
-        public Builder pageSize(Integer pageSize) {
-            this.pageSize = pageSize;
-            return this;
-        }
-
-        public Builder violationType(Long violationType) {
-            this.violationType = violationType;
-            return this;
-        }
-
-        public GetPenaltyPointHistoryRequest build() {
-            GetPenaltyPointHistoryRequest request = new GetPenaltyPointHistoryRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

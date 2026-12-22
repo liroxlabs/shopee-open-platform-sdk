@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.livestream.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Request of {@code v2.livestream.ban_user_comment}: bans a user from
  * posting comments in a livestream session.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -24,13 +26,10 @@ public class BanUserCommentRequest {
     /** The user id that will be banned from posting comments. Required. */
     private Long banUserId;
 
-    private BanUserCommentRequest(Builder b) {
-        this.sessionId = b.sessionId;
-        this.banUserId = b.banUserId;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private BanUserCommentRequest(Long sessionId, Long banUserId) {
+        this.sessionId = sessionId;
+        this.banUserId = banUserId;
+        validate();
     }
 
     /** Payload for the POST request. */
@@ -48,29 +47,6 @@ public class BanUserCommentRequest {
         }
         if (banUserId == null) {
             throw new IllegalArgumentException("banUserId is required");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Long sessionId;
-        private Long banUserId;
-
-        public Builder sessionId(Long sessionId) {
-            this.sessionId = sessionId;
-            return this;
-        }
-
-        public Builder banUserId(Long banUserId) {
-            this.banUserId = banUserId;
-            return this;
-        }
-
-        public BanUserCommentRequest build() {
-            BanUserCommentRequest request = new BanUserCommentRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

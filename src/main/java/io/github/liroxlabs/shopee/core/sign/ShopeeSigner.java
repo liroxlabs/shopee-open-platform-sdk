@@ -1,12 +1,11 @@
 package io.github.liroxlabs.shopee.core.sign;
 
-import java.nio.charset.Charset;
-import java.security.GeneralSecurityException;
+import io.github.liroxlabs.shopee.core.request.ApiType;
 
 import javax.crypto.Mac;
 import javax.crypto.spec.SecretKeySpec;
-
-import io.github.liroxlabs.shopee.core.request.ApiType;
+import java.nio.charset.Charset;
+import java.security.GeneralSecurityException;
 
 /**
  * Computes the Shopee Open Platform v2 request signature.

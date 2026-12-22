@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.globalproduct.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Request of {@code v2.global_product.category_recommend}: recommend
  * categories for an item by name and cover image.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -27,13 +29,10 @@ public class CategoryRecommendRequest {
      */
     private String globalProductCoverImage;
 
-    private CategoryRecommendRequest(Builder b) {
-        this.globalItemName = b.globalItemName;
-        this.globalProductCoverImage = b.globalProductCoverImage;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private CategoryRecommendRequest(String globalItemName, String globalProductCoverImage) {
+        this.globalItemName = globalItemName;
+        this.globalProductCoverImage = globalProductCoverImage;
+        validate();
     }
 
     /** Query parameters of the GET request. */
@@ -50,30 +49,6 @@ public class CategoryRecommendRequest {
     public void validate() {
         if (globalItemName == null || globalItemName.trim().isEmpty()) {
             throw new IllegalArgumentException("globalItemName is required");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private String globalItemName;
-        private String globalProductCoverImage;
-
-        public Builder globalItemName(String globalItemName) {
-            this.globalItemName = globalItemName;
-            return this;
-        }
-
-        public Builder globalProductCoverImage(String globalProductCoverImage) {
-            this.globalProductCoverImage = globalProductCoverImage;
-            return this;
-        }
-
-        public CategoryRecommendRequest build() {
-            CategoryRecommendRequest request =
-                    new CategoryRecommendRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

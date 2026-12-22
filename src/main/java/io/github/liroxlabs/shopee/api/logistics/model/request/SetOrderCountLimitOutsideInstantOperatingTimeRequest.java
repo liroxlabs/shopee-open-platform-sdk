@@ -1,5 +1,6 @@
 package io.github.liroxlabs.shopee.api.logistics.model.request;
 
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
@@ -9,6 +10,7 @@ import lombok.ToString;
  * Request of {@code v2.logistics.set_order_count_limit_outside_instant_operating_time}
  * ({@code POST /api/v2/logistics/set_order_count_limit_outside_instant_operating_time}).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -27,13 +29,12 @@ public class SetOrderCountLimitOutsideInstantOperatingTimeRequest {
      */
     private Long orderCountLimit;
 
-    private SetOrderCountLimitOutsideInstantOperatingTimeRequest(Builder b) {
-        this.isOrderLimitEnabled = b.isOrderLimitEnabled;
-        this.orderCountLimit = b.orderCountLimit;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private SetOrderCountLimitOutsideInstantOperatingTimeRequest(
+            Boolean isOrderLimitEnabled,
+            Long orderCountLimit) {
+        this.isOrderLimitEnabled = isOrderLimitEnabled;
+        this.orderCountLimit = orderCountLimit;
+        validate();
     }
 
     /** JSON payload of the request. */
@@ -50,30 +51,6 @@ public class SetOrderCountLimitOutsideInstantOperatingTimeRequest {
         }
         if (orderCountLimit == null || orderCountLimit < 0) {
             throw new IllegalArgumentException("orderCountLimit is required and must be >= 0");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Boolean isOrderLimitEnabled;
-        private Long orderCountLimit;
-
-        public Builder isOrderLimitEnabled(Boolean isOrderLimitEnabled) {
-            this.isOrderLimitEnabled = isOrderLimitEnabled;
-            return this;
-        }
-
-        public Builder orderCountLimit(Long orderCountLimit) {
-            this.orderCountLimit = orderCountLimit;
-            return this;
-        }
-
-        public SetOrderCountLimitOutsideInstantOperatingTimeRequest build() {
-            SetOrderCountLimitOutsideInstantOperatingTimeRequest request =
-                    new SetOrderCountLimitOutsideInstantOperatingTimeRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

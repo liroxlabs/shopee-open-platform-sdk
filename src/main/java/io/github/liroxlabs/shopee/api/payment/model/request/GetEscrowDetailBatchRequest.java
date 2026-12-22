@@ -1,16 +1,18 @@
 package io.github.liroxlabs.shopee.api.payment.model.request;
 
-import java.util.List;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.List;
+
 /**
  * Request of {@code v2.payment.get_escrow_detail_batch}
  * ({@code POST /api/v2/payment/get_escrow_detail_batch}).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -26,12 +28,9 @@ public class GetEscrowDetailBatchRequest {
      */
     private List<String> orderSnList;
 
-    private GetEscrowDetailBatchRequest(Builder b) {
-        this.orderSnList = b.orderSnList;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetEscrowDetailBatchRequest(List<String> orderSnList) {
+        this.orderSnList = orderSnList;
+        validate();
     }
 
     /** JSON payload of the request. */
@@ -49,23 +48,6 @@ public class GetEscrowDetailBatchRequest {
         if (orderSnList.size() > MAX_ORDER_COUNT) {
             throw new IllegalArgumentException(
                     "orderSnList supports at most " + MAX_ORDER_COUNT + " entries");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private List<String> orderSnList;
-
-        public Builder orderSnList(List<String> orderSnList) {
-            this.orderSnList = orderSnList;
-            return this;
-        }
-
-        public GetEscrowDetailBatchRequest build() {
-            GetEscrowDetailBatchRequest request = new GetEscrowDetailBatchRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

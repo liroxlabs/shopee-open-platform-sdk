@@ -1,12 +1,13 @@
 package io.github.liroxlabs.shopee.api.sbs.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * Request of {@code v2.sbs.get_stock_aging}: queries the stock aging
@@ -14,6 +15,7 @@ import lombok.ToString;
  *
  * <p>Only {@code whsRegion} is required.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -50,20 +52,26 @@ public class GetStockAgingRequest {
     /** The L1-level product category id. */
     private Long categoryId;
 
-    private GetStockAgingRequest(Builder b) {
-        this.whsRegion = b.whsRegion;
-        this.pageNo = b.pageNo;
-        this.pageSize = b.pageSize;
-        this.searchType = b.searchType;
-        this.keyword = b.keyword;
-        this.whsIds = b.whsIds;
-        this.agingStorageTag = b.agingStorageTag;
-        this.excessStorageTag = b.excessStorageTag;
-        this.categoryId = b.categoryId;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetStockAgingRequest(
+            String whsRegion,
+            Integer pageNo,
+            Integer pageSize,
+            Integer searchType,
+            String keyword,
+            String whsIds,
+            Integer agingStorageTag,
+            Integer excessStorageTag,
+            Long categoryId) {
+        this.whsRegion = whsRegion;
+        this.pageNo = pageNo;
+        this.pageSize = pageSize;
+        this.searchType = searchType;
+        this.keyword = keyword;
+        this.whsIds = whsIds;
+        this.agingStorageTag = agingStorageTag;
+        this.excessStorageTag = excessStorageTag;
+        this.categoryId = categoryId;
+        validate();
     }
 
     /** Query parameters for the GET request. */
@@ -110,71 +118,6 @@ public class GetStockAgingRequest {
         }
         if (pageSize != null && (pageSize < 1 || pageSize > 100)) {
             throw new IllegalArgumentException("pageSize must be between 1 and 100: " + pageSize);
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private String whsRegion;
-        private Integer pageNo;
-        private Integer pageSize;
-        private Integer searchType;
-        private String keyword;
-        private String whsIds;
-        private Integer agingStorageTag;
-        private Integer excessStorageTag;
-        private Long categoryId;
-
-        public Builder whsRegion(String whsRegion) {
-            this.whsRegion = whsRegion;
-            return this;
-        }
-
-        public Builder pageNo(Integer pageNo) {
-            this.pageNo = pageNo;
-            return this;
-        }
-
-        public Builder pageSize(Integer pageSize) {
-            this.pageSize = pageSize;
-            return this;
-        }
-
-        public Builder searchType(Integer searchType) {
-            this.searchType = searchType;
-            return this;
-        }
-
-        public Builder keyword(String keyword) {
-            this.keyword = keyword;
-            return this;
-        }
-
-        public Builder whsIds(String whsIds) {
-            this.whsIds = whsIds;
-            return this;
-        }
-
-        public Builder agingStorageTag(Integer agingStorageTag) {
-            this.agingStorageTag = agingStorageTag;
-            return this;
-        }
-
-        public Builder excessStorageTag(Integer excessStorageTag) {
-            this.excessStorageTag = excessStorageTag;
-            return this;
-        }
-
-        public Builder categoryId(Long categoryId) {
-            this.categoryId = categoryId;
-            return this;
-        }
-
-        public GetStockAgingRequest build() {
-            GetStockAgingRequest request = new GetStockAgingRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.globalproduct.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Request of {@code v2.global_product.get_size_chart_list}: list the
  * template size charts of a category.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -27,14 +29,11 @@ public class GetSizeChartListRequest {
     /** Pagination cursor (empty on the first page). */
     private String cursor;
 
-    private GetSizeChartListRequest(Builder b) {
-        this.categoryId = b.categoryId;
-        this.pageSize = b.pageSize;
-        this.cursor = b.cursor;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetSizeChartListRequest(Long categoryId, Integer pageSize, String cursor) {
+        this.categoryId = categoryId;
+        this.pageSize = pageSize;
+        this.cursor = cursor;
+        validate();
     }
 
     /** Query parameters of the GET request. */
@@ -55,36 +54,6 @@ public class GetSizeChartListRequest {
         }
         if (pageSize == null || pageSize <= 0) {
             throw new IllegalArgumentException("pageSize is required");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Long categoryId;
-        private Integer pageSize;
-        private String cursor;
-
-        public Builder categoryId(Long categoryId) {
-            this.categoryId = categoryId;
-            return this;
-        }
-
-        public Builder pageSize(Integer pageSize) {
-            this.pageSize = pageSize;
-            return this;
-        }
-
-        public Builder cursor(String cursor) {
-            this.cursor = cursor;
-            return this;
-        }
-
-        public GetSizeChartListRequest build() {
-            GetSizeChartListRequest request =
-                    new GetSizeChartListRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

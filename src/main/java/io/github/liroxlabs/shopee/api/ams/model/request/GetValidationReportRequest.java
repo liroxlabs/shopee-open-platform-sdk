@@ -1,20 +1,22 @@
 package io.github.liroxlabs.shopee.api.ams.model.request;
 
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 /**
  * Request of {@code v2.ams.get_validation_report}: query the order records
  * of one AMS billing entry with optional filters. Pagination is the only
  * required part; every other parameter is a filter.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -80,26 +82,38 @@ public class GetValidationReportRequest {
     /** Order placement end time (inclusive), in seconds. */
     private Long placeOrderTimeEnd;
 
-    private GetValidationReportRequest(Builder b) {
-        this.pageNo = b.pageNo;
-        this.pageSize = b.pageSize;
-        this.validationId = b.validationId;
-        this.validationMonth = b.validationMonth;
-        this.campaignSource = b.campaignSource;
-        this.orderSn = b.orderSn;
-        this.l1CategoryId = b.l1CategoryId;
-        this.l2CategoryId = b.l2CategoryId;
-        this.l3CategoryId = b.l3CategoryId;
-        this.itemId = b.itemId;
-        this.itemName = b.itemName;
-        this.verifiedStatus = b.verifiedStatus;
-        this.attrCampaignId = b.attrCampaignId;
-        this.placeOrderTimeStart = b.placeOrderTimeStart;
-        this.placeOrderTimeEnd = b.placeOrderTimeEnd;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetValidationReportRequest(
+            Integer pageNo,
+            Integer pageSize,
+            String validationId,
+            Integer validationMonth,
+            String campaignSource,
+            String orderSn,
+            Long l1CategoryId,
+            Long l2CategoryId,
+            Long l3CategoryId,
+            Long itemId,
+            String itemName,
+            String verifiedStatus,
+            Long attrCampaignId,
+            Long placeOrderTimeStart,
+            Long placeOrderTimeEnd) {
+        this.pageNo = pageNo;
+        this.pageSize = pageSize;
+        this.validationId = validationId;
+        this.validationMonth = validationMonth;
+        this.campaignSource = campaignSource;
+        this.orderSn = orderSn;
+        this.l1CategoryId = l1CategoryId;
+        this.l2CategoryId = l2CategoryId;
+        this.l3CategoryId = l3CategoryId;
+        this.itemId = itemId;
+        this.itemName = itemName;
+        this.verifiedStatus = verifiedStatus;
+        this.attrCampaignId = attrCampaignId;
+        this.placeOrderTimeStart = placeOrderTimeStart;
+        this.placeOrderTimeEnd = placeOrderTimeEnd;
+        validate();
     }
 
     /** Query parameters for the GET request. */
@@ -176,107 +190,6 @@ public class GetValidationReportRequest {
             throw new IllegalArgumentException(
                     "verifiedStatus must be one of " + VERIFIED_STATUSES
                             + ": " + verifiedStatus);
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Integer pageNo;
-        private Integer pageSize;
-        private String validationId;
-        private Integer validationMonth;
-        private String campaignSource;
-        private String orderSn;
-        private Long l1CategoryId;
-        private Long l2CategoryId;
-        private Long l3CategoryId;
-        private Long itemId;
-        private String itemName;
-        private String verifiedStatus;
-        private Long attrCampaignId;
-        private Long placeOrderTimeStart;
-        private Long placeOrderTimeEnd;
-
-        public Builder pageNo(Integer pageNo) {
-            this.pageNo = pageNo;
-            return this;
-        }
-
-        public Builder pageSize(Integer pageSize) {
-            this.pageSize = pageSize;
-            return this;
-        }
-
-        public Builder validationId(String validationId) {
-            this.validationId = validationId;
-            return this;
-        }
-
-        public Builder validationMonth(Integer validationMonth) {
-            this.validationMonth = validationMonth;
-            return this;
-        }
-
-        public Builder campaignSource(String campaignSource) {
-            this.campaignSource = campaignSource;
-            return this;
-        }
-
-        public Builder orderSn(String orderSn) {
-            this.orderSn = orderSn;
-            return this;
-        }
-
-        public Builder l1CategoryId(Long l1CategoryId) {
-            this.l1CategoryId = l1CategoryId;
-            return this;
-        }
-
-        public Builder l2CategoryId(Long l2CategoryId) {
-            this.l2CategoryId = l2CategoryId;
-            return this;
-        }
-
-        public Builder l3CategoryId(Long l3CategoryId) {
-            this.l3CategoryId = l3CategoryId;
-            return this;
-        }
-
-        public Builder itemId(Long itemId) {
-            this.itemId = itemId;
-            return this;
-        }
-
-        public Builder itemName(String itemName) {
-            this.itemName = itemName;
-            return this;
-        }
-
-        public Builder verifiedStatus(String verifiedStatus) {
-            this.verifiedStatus = verifiedStatus;
-            return this;
-        }
-
-        public Builder attrCampaignId(Long attrCampaignId) {
-            this.attrCampaignId = attrCampaignId;
-            return this;
-        }
-
-        public Builder placeOrderTimeStart(Long placeOrderTimeStart) {
-            this.placeOrderTimeStart = placeOrderTimeStart;
-            return this;
-        }
-
-        public Builder placeOrderTimeEnd(Long placeOrderTimeEnd) {
-            this.placeOrderTimeEnd = placeOrderTimeEnd;
-            return this;
-        }
-
-        public GetValidationReportRequest build() {
-            GetValidationReportRequest request = new GetValidationReportRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

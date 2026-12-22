@@ -2,6 +2,7 @@ package io.github.liroxlabs.shopee.api.push.inbound.payload;
 
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 
@@ -15,14 +16,12 @@ import java.util.List;
  * The push only notifies that the status changed — call
  * {@code v2.order.get_detail} for the fresh order state.
  */
+@NoArgsConstructor
 @Getter
 @Setter
 @ToString
 @EqualsAndHashCode
 public class OrderStatusPushData {
-
-    public OrderStatusPushData() {
-    }
 
     /** Order number. */
     private String ordersn;

@@ -1,18 +1,20 @@
 package io.github.liroxlabs.shopee.api.video.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * Request of {@code v2.video.get_prodcut_performance_list} (sic - the
  * official endpoint name): the performance of the products linked to the
  * videos of a period, filterable by item id / name (paged).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -50,19 +52,24 @@ public class GetProductPerformanceListRequest {
     /** The product name search filter. Required. */
     private String itemName;
 
-    private GetProductPerformanceListRequest(Builder b) {
-        this.pageNo = b.pageNo;
-        this.pageSize = b.pageSize;
-        this.periodType = b.periodType;
-        this.endDate = b.endDate;
-        this.orderBy = b.orderBy;
-        this.sort = b.sort;
-        this.itemId = b.itemId;
-        this.itemName = b.itemName;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetProductPerformanceListRequest(
+            Integer pageNo,
+            Integer pageSize,
+            String periodType,
+            String endDate,
+            String orderBy,
+            String sort,
+            Long itemId,
+            String itemName) {
+        this.pageNo = pageNo;
+        this.pageSize = pageSize;
+        this.periodType = periodType;
+        this.endDate = endDate;
+        this.orderBy = orderBy;
+        this.sort = sort;
+        this.itemId = itemId;
+        this.itemName = itemName;
+        validate();
     }
 
     /** Query parameters for the GET request. */
@@ -97,66 +104,6 @@ public class GetProductPerformanceListRequest {
         }
         if (itemName == null || itemName.isEmpty()) {
             throw new IllegalArgumentException("itemName is required");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Integer pageNo;
-        private Integer pageSize;
-        private String periodType;
-        private String endDate;
-        private String orderBy;
-        private String sort;
-        private Long itemId;
-        private String itemName;
-
-        public Builder pageNo(Integer pageNo) {
-            this.pageNo = pageNo;
-            return this;
-        }
-
-        public Builder pageSize(Integer pageSize) {
-            this.pageSize = pageSize;
-            return this;
-        }
-
-        public Builder periodType(String periodType) {
-            this.periodType = periodType;
-            return this;
-        }
-
-        public Builder endDate(String endDate) {
-            this.endDate = endDate;
-            return this;
-        }
-
-        public Builder orderBy(String orderBy) {
-            this.orderBy = orderBy;
-            return this;
-        }
-
-        public Builder sort(String sort) {
-            this.sort = sort;
-            return this;
-        }
-
-        public Builder itemId(Long itemId) {
-            this.itemId = itemId;
-            return this;
-        }
-
-        public Builder itemName(String itemName) {
-            this.itemName = itemName;
-            return this;
-        }
-
-        public GetProductPerformanceListRequest build() {
-            GetProductPerformanceListRequest request =
-                    new GetProductPerformanceListRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

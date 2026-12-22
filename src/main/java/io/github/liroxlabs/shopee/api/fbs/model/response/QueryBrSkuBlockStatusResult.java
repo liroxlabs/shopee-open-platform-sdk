@@ -2,6 +2,7 @@ package io.github.liroxlabs.shopee.api.fbs.model.response;
 
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 
@@ -9,6 +10,7 @@ import lombok.ToString;
  * Response of {@code v2.fbs.query_br_sku_block_status}: whether a product
  * is blocked from selling its warehouse stock (BR).
  */
+@NoArgsConstructor
 @Getter
 @Setter
 @ToString
@@ -33,6 +35,4 @@ public class QueryBrSkuBlockStatusResult {
     /** The model name. */
     private String shopModelName;
 
-    public QueryBrSkuBlockStatusResult() {
-    }
 }

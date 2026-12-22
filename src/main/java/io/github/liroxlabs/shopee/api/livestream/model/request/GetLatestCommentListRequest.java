@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.livestream.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Request of {@code v2.livestream.get_latest_comment_list}: the latest
  * comments of a livestream session (paged by offset).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -24,13 +26,10 @@ public class GetLatestCommentListRequest {
     /** Starting entry of the page (default 0). */
     private Integer offset;
 
-    private GetLatestCommentListRequest(Builder b) {
-        this.sessionId = b.sessionId;
-        this.offset = b.offset;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetLatestCommentListRequest(Long sessionId, Integer offset) {
+        this.sessionId = sessionId;
+        this.offset = offset;
+        validate();
     }
 
     /** Query parameters for the GET request. */
@@ -50,29 +49,6 @@ public class GetLatestCommentListRequest {
         }
         if (offset != null && offset < 0) {
             throw new IllegalArgumentException("offset must be >= 0: " + offset);
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Long sessionId;
-        private Integer offset;
-
-        public Builder sessionId(Long sessionId) {
-            this.sessionId = sessionId;
-            return this;
-        }
-
-        public Builder offset(Integer offset) {
-            this.offset = offset;
-            return this;
-        }
-
-        public GetLatestCommentListRequest build() {
-            GetLatestCommentListRequest request = new GetLatestCommentListRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

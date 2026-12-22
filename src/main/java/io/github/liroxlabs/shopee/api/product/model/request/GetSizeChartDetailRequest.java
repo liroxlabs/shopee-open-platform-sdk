@@ -1,16 +1,18 @@
 package io.github.liroxlabs.shopee.api.product.model.request;
 
-import java.util.LinkedHashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.ToString;
+
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 /**
  * Request of {@code v2.product.get_size_chart_detail}
  * ({@code GET /api/v2/product/get_size_chart_detail}).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @ToString
 @EqualsAndHashCode
@@ -18,12 +20,9 @@ public final class GetSizeChartDetailRequest {
 
     private final long sizeChartId;
 
-    private GetSizeChartDetailRequest(Builder b) {
-        this.sizeChartId = b.sizeChartId;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetSizeChartDetailRequest(final long sizeChartId) {
+        this.sizeChartId = sizeChartId;
+        validate();
     }
 
     /** Business query parameters (null fields omitted). */
@@ -36,23 +35,6 @@ public final class GetSizeChartDetailRequest {
     public void validate() {
         if (sizeChartId <= 0) {
             throw new IllegalArgumentException("sizeChartId is required");
-        }
-    }
-
-    public static final class Builder {
-
-        private long sizeChartId;
-
-        /** Required: id of the size chart. */
-        public Builder sizeChartId(long sizeChartId) {
-            this.sizeChartId = sizeChartId;
-            return this;
-        }
-
-        public GetSizeChartDetailRequest build() {
-            GetSizeChartDetailRequest request = new GetSizeChartDetailRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

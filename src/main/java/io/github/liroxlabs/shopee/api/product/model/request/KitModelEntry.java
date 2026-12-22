@@ -1,14 +1,8 @@
 package io.github.liroxlabs.shopee.api.product.model.request;
 
-import java.util.List;
+import lombok.*;
 
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.EqualsAndHashCode;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
-import lombok.ToString;
+import java.util.List;
 
 /**
  * One model of a kit item (used by add_kit_item / update_kit_item).

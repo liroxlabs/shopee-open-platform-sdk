@@ -1,15 +1,17 @@
 package io.github.liroxlabs.shopee.api.product.model.request;
 
-import java.util.List;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.ToString;
+
+import java.util.List;
 
 /**
  * Request of {@code v2.product.update_sip_item_price}
  * ({@code POST /api/v2/product/update_sip_item_price}).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @ToString
 @EqualsAndHashCode
@@ -18,13 +20,10 @@ public final class UpdateSipItemPriceRequest {
     private final long itemId;
     private final List<SipItemPriceEntry> sipItemPrice;
 
-    private UpdateSipItemPriceRequest(Builder b) {
-        this.itemId = b.itemId;
-        this.sipItemPrice = b.sipItemPrice;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private UpdateSipItemPriceRequest(final long itemId, final List<SipItemPriceEntry> sipItemPrice) {
+        this.itemId = itemId;
+        this.sipItemPrice = sipItemPrice;
+        validate();
     }
 
     /** The request as its JSON payload (null fields are omitted by the mapper). */
@@ -44,30 +43,6 @@ public final class UpdateSipItemPriceRequest {
                 throw new IllegalArgumentException("sipItemPrice must not contain null entries");
             }
             entry.validate();
-        }
-    }
-
-    public static final class Builder {
-
-        private long itemId;
-        private List<SipItemPriceEntry> sipItemPrice;
-
-        /** Required: id of the item. */
-        public Builder itemId(long itemId) {
-            this.itemId = itemId;
-            return this;
-        }
-
-        /** Required: the models with their new SIP prices. */
-        public Builder sipItemPrice(List<SipItemPriceEntry> sipItemPrice) {
-            this.sipItemPrice = sipItemPrice;
-            return this;
-        }
-
-        public UpdateSipItemPriceRequest build() {
-            UpdateSipItemPriceRequest request = new UpdateSipItemPriceRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

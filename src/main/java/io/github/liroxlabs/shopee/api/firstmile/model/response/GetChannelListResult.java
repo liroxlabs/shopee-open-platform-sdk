@@ -1,16 +1,18 @@
 package io.github.liroxlabs.shopee.api.firstmile.model.response;
 
-import java.util.List;
-
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.List;
 
 /**
  * Response of {@code v2.first_mile.get_channel_list}: the first-mile
  * logistics channels of a region.
  */
+@NoArgsConstructor
 @Getter
 @Setter
 @ToString
@@ -19,9 +21,6 @@ public class GetChannelListResult {
 
     /** The logistics channels. */
     private List<ChannelEntry> logisticsChannelList;
-
-    public GetChannelListResult() {
-    }
 
     /** One first-mile logistics channel. */
     @Getter

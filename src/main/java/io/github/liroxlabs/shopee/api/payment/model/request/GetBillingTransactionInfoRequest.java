@@ -1,16 +1,18 @@
 package io.github.liroxlabs.shopee.api.payment.model.request;
 
-import java.util.List;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.List;
+
 /**
  * Request of {@code v2.payment.get_billing_transaction_info}
  * ({@code POST /api/v2/payment/get_billing_transaction_info}).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -36,15 +38,16 @@ public class GetBillingTransactionInfoRequest {
     /** Number of entries returned (max 100). */
     private Integer pageSize;
 
-    private GetBillingTransactionInfoRequest(Builder b) {
-        this.billingTransactionInfoType = b.billingTransactionInfoType;
-        this.encryptedPayoutIds = b.encryptedPayoutIds;
-        this.cursor = b.cursor;
-        this.pageSize = b.pageSize;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetBillingTransactionInfoRequest(
+            Integer billingTransactionInfoType,
+            List<String> encryptedPayoutIds,
+            String cursor,
+            Integer pageSize) {
+        this.billingTransactionInfoType = billingTransactionInfoType;
+        this.encryptedPayoutIds = encryptedPayoutIds;
+        this.cursor = cursor;
+        this.pageSize = pageSize;
+        validate();
     }
 
     /** JSON payload of the request. */
@@ -68,41 +71,6 @@ public class GetBillingTransactionInfoRequest {
         if (pageSize == null || pageSize < 1 || pageSize > MAX_PAGE_SIZE) {
             throw new IllegalArgumentException(
                     "pageSize must be between 1 and " + MAX_PAGE_SIZE);
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Integer billingTransactionInfoType;
-        private List<String> encryptedPayoutIds;
-        private String cursor;
-        private Integer pageSize;
-
-        public Builder billingTransactionInfoType(Integer billingTransactionInfoType) {
-            this.billingTransactionInfoType = billingTransactionInfoType;
-            return this;
-        }
-
-        public Builder encryptedPayoutIds(List<String> encryptedPayoutIds) {
-            this.encryptedPayoutIds = encryptedPayoutIds;
-            return this;
-        }
-
-        public Builder cursor(String cursor) {
-            this.cursor = cursor;
-            return this;
-        }
-
-        public Builder pageSize(Integer pageSize) {
-            this.pageSize = pageSize;
-            return this;
-        }
-
-        public GetBillingTransactionInfoRequest build() {
-            GetBillingTransactionInfoRequest request = new GetBillingTransactionInfoRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

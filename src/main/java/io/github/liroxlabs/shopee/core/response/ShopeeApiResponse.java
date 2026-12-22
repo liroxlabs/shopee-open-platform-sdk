@@ -2,7 +2,6 @@ package io.github.liroxlabs.shopee.core.response;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import io.github.liroxlabs.shopee.core.ShopeeApiException;
-
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;

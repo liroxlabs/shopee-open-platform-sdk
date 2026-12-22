@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.globalproduct.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Request of {@code v2.global_product.delete_global_model}: delete one
  * global model of a global item.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -24,13 +26,10 @@ public class DeleteGlobalModelRequest {
     /** Shopee's unique identifier for an global model (required). */
     private Long globalModelId;
 
-    private DeleteGlobalModelRequest(Builder b) {
-        this.globalItemId = b.globalItemId;
-        this.globalModelId = b.globalModelId;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private DeleteGlobalModelRequest(Long globalItemId, Long globalModelId) {
+        this.globalItemId = globalItemId;
+        this.globalModelId = globalModelId;
+        validate();
     }
 
     /** JSON payload of the POST request. */
@@ -48,30 +47,6 @@ public class DeleteGlobalModelRequest {
         }
         if (globalModelId == null) {
             throw new IllegalArgumentException("globalModelId is required");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Long globalItemId;
-        private Long globalModelId;
-
-        public Builder globalItemId(Long globalItemId) {
-            this.globalItemId = globalItemId;
-            return this;
-        }
-
-        public Builder globalModelId(Long globalModelId) {
-            this.globalModelId = globalModelId;
-            return this;
-        }
-
-        public DeleteGlobalModelRequest build() {
-            DeleteGlobalModelRequest request =
-                    new DeleteGlobalModelRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

@@ -2,6 +2,7 @@ package io.github.liroxlabs.shopee.api.push.inbound.payload;
 
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 
@@ -13,14 +14,12 @@ import lombok.ToString;
  * Notifies promotion state changes (create / update / lock stock / finish …) of
  * an item or its variation.
  */
+@NoArgsConstructor
 @Getter
 @Setter
 @ToString
 @EqualsAndHashCode
 public class ItemPromotionPushData {
-
-    public ItemPromotionPushData() {
-    }
 
     /** Shop id. */
     private Long shopId;

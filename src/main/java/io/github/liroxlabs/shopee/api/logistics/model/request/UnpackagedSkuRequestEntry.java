@@ -2,6 +2,7 @@ package io.github.liroxlabs.shopee.api.logistics.model.request;
 
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 
@@ -9,6 +10,7 @@ import lombok.ToString;
  * One {@code unpackaged_sku_requests[]} entry of
  * {@code v2.logistics.create_shipping_document_job}.
  */
+@NoArgsConstructor
 @Getter
 @Setter
 @ToString
@@ -20,9 +22,6 @@ public class UnpackagedSkuRequestEntry {
 
     /** Number of label copies for this SKU (600 total max). */
     private Long quantity;
-
-    public UnpackagedSkuRequestEntry() {
-    }
 
     public UnpackagedSkuRequestEntry(String unpackagedSkuId, long quantity) {
         this.unpackagedSkuId = unpackagedSkuId;

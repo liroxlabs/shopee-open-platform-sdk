@@ -2,6 +2,7 @@ package io.github.liroxlabs.shopee.api.chat.model.common;
 
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 
@@ -12,6 +13,7 @@ import lombok.ToString;
  * The original nested classes were removed so that request and response
  * models share this single type.
  */
+@NoArgsConstructor
 @Getter
 @Setter
 @ToString
@@ -24,6 +26,4 @@ public class SourceContentEntry {
     /** Item ID of the quoted item message. */
     private Long itemId;
 
-    public SourceContentEntry() {
-    }
 }

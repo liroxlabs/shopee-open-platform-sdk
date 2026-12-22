@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.ams.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Request of {@code v2.ams.update_auto_add_new_product_setting}: toggle the
  * auto-add-new-product feature of open campaigns.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -27,13 +29,10 @@ public class UpdateAutoAddNewProductSettingRequest {
      */
     private Float commissionRate;
 
-    private UpdateAutoAddNewProductSettingRequest(Builder b) {
-        this.open = b.open;
-        this.commissionRate = b.commissionRate;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private UpdateAutoAddNewProductSettingRequest(Boolean open, Float commissionRate) {
+        this.open = open;
+        this.commissionRate = commissionRate;
+        validate();
     }
 
     /** JSON payload for the POST request. */
@@ -51,30 +50,6 @@ public class UpdateAutoAddNewProductSettingRequest {
         }
         if (commissionRate == null || commissionRate <= 0f) {
             throw new IllegalArgumentException("commissionRate is required and must be positive");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Boolean open;
-        private Float commissionRate;
-
-        public Builder open(Boolean open) {
-            this.open = open;
-            return this;
-        }
-
-        public Builder commissionRate(Float commissionRate) {
-            this.commissionRate = commissionRate;
-            return this;
-        }
-
-        public UpdateAutoAddNewProductSettingRequest build() {
-            UpdateAutoAddNewProductSettingRequest request =
-                    new UpdateAutoAddNewProductSettingRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

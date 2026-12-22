@@ -2,6 +2,7 @@ package io.github.liroxlabs.shopee.api.push.inbound.payload;
 
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 
@@ -12,14 +13,12 @@ import lombok.ToString;
  * <p>Documented at <a href="https://open.shopee.com/push-mechanism/30">push-mechanism/30</a>.
  * Notifies that a scheduled item publish failed.
  */
+@NoArgsConstructor
 @Getter
 @Setter
 @ToString
 @EqualsAndHashCode
 public class ItemScheduledPublishFailedPushData {
-
-    public ItemScheduledPublishFailedPushData() {
-    }
 
     /** Shop id. */
     private Long shopId;

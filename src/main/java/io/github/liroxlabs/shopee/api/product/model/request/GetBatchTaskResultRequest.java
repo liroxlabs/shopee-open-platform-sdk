@@ -1,16 +1,18 @@
 package io.github.liroxlabs.shopee.api.product.model.request;
 
-import java.util.LinkedHashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.ToString;
+
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 /**
  * Request of {@code v2.product.get_batch_task_result}
  * ({@code GET /api/v2/product/get_batch_task_result}).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @ToString
 @EqualsAndHashCode
@@ -37,13 +39,10 @@ public final class GetBatchTaskResultRequest {
     private final TaskType taskType;
     private final long taskId;
 
-    private GetBatchTaskResultRequest(Builder b) {
-        this.taskType = b.taskType;
-        this.taskId = b.taskId;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetBatchTaskResultRequest(final TaskType taskType, final long taskId) {
+        this.taskType = taskType;
+        this.taskId = taskId;
+        validate();
     }
 
     /** Business query parameters (null fields omitted). */
@@ -60,30 +59,6 @@ public final class GetBatchTaskResultRequest {
         }
         if (taskId <= 0) {
             throw new IllegalArgumentException("taskId is required");
-        }
-    }
-
-    public static final class Builder {
-
-        private TaskType taskType;
-        private long taskId;
-
-        /** Required: the task type. */
-        public Builder taskType(TaskType taskType) {
-            this.taskType = taskType;
-            return this;
-        }
-
-        /** Required: the task id to query. */
-        public Builder taskId(long taskId) {
-            this.taskId = taskId;
-            return this;
-        }
-
-        public GetBatchTaskResultRequest build() {
-            GetBatchTaskResultRequest request = new GetBatchTaskResultRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

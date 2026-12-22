@@ -1,19 +1,21 @@
 package io.github.liroxlabs.shopee.api.globalproduct.model.request;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 /**
  * Request of {@code v2.global_product.get_publishable_shop}: list the
  * shops a global item can be published to. When {@code shopIdList} is
  * omitted, the first 300 publishable shops are returned.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -26,13 +28,10 @@ public class GetPublishableShopRequest {
     /** Shop id list to check. */
     private List<Long> shopIdList;
 
-    private GetPublishableShopRequest(Builder b) {
-        this.globalItemId = b.globalItemId;
-        this.shopIdList = b.shopIdList;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetPublishableShopRequest(Long globalItemId, List<Long> shopIdList) {
+        this.globalItemId = globalItemId;
+        this.shopIdList = shopIdList;
+        validate();
     }
 
     /** Query parameters of the GET request. */
@@ -61,29 +60,5 @@ public class GetPublishableShopRequest {
             sb.append(id);
         }
         return sb.toString();
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Long globalItemId;
-        private List<Long> shopIdList;
-
-        public Builder globalItemId(Long globalItemId) {
-            this.globalItemId = globalItemId;
-            return this;
-        }
-
-        public Builder shopIdList(List<Long> shopIdList) {
-            this.shopIdList = shopIdList;
-            return this;
-        }
-
-        public GetPublishableShopRequest build() {
-            GetPublishableShopRequest request =
-                    new GetPublishableShopRequest(this);
-            request.validate();
-            return request;
-        }
     }
 }

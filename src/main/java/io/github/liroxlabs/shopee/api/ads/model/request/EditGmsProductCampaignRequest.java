@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.ads.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Request of {@code v2.ads.edit_gms_product_campaign}: edits the settings
  * of an existing GMS product campaign.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -42,18 +44,22 @@ public class EditGmsProductCampaignRequest {
     /** A string generated to prevent duplicate requests. */
     private String referenceId;
 
-    private EditGmsProductCampaignRequest(Builder b) {
-        this.campaignId = b.campaignId;
-        this.editAction = b.editAction;
-        this.dailyBudget = b.dailyBudget;
-        this.startDate = b.startDate;
-        this.endDate = b.endDate;
-        this.roasTarget = b.roasTarget;
-        this.referenceId = b.referenceId;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private EditGmsProductCampaignRequest(
+            Long campaignId,
+            String editAction,
+            Double dailyBudget,
+            String startDate,
+            String endDate,
+            Double roasTarget,
+            String referenceId) {
+        this.campaignId = campaignId;
+        this.editAction = editAction;
+        this.dailyBudget = dailyBudget;
+        this.startDate = startDate;
+        this.endDate = endDate;
+        this.roasTarget = roasTarget;
+        this.referenceId = referenceId;
+        validate();
     }
 
     /** Payload for the POST request. */
@@ -99,60 +105,6 @@ public class EditGmsProductCampaignRequest {
         if (roasTarget != null && roasTarget < 0) {
             throw new IllegalArgumentException(
                     "roasTarget must be >= 0: " + roasTarget);
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Long campaignId;
-        private String editAction;
-        private Double dailyBudget;
-        private String startDate;
-        private String endDate;
-        private Double roasTarget;
-        private String referenceId;
-
-        public Builder campaignId(Long campaignId) {
-            this.campaignId = campaignId;
-            return this;
-        }
-
-        public Builder editAction(String editAction) {
-            this.editAction = editAction;
-            return this;
-        }
-
-        public Builder dailyBudget(Double dailyBudget) {
-            this.dailyBudget = dailyBudget;
-            return this;
-        }
-
-        public Builder startDate(String startDate) {
-            this.startDate = startDate;
-            return this;
-        }
-
-        public Builder endDate(String endDate) {
-            this.endDate = endDate;
-            return this;
-        }
-
-        public Builder roasTarget(Double roasTarget) {
-            this.roasTarget = roasTarget;
-            return this;
-        }
-
-        public Builder referenceId(String referenceId) {
-            this.referenceId = referenceId;
-            return this;
-        }
-
-        public EditGmsProductCampaignRequest build() {
-            EditGmsProductCampaignRequest request =
-                    new EditGmsProductCampaignRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

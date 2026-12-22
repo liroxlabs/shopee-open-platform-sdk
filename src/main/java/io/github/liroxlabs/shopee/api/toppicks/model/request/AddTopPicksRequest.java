@@ -1,18 +1,20 @@
 package io.github.liroxlabs.shopee.api.toppicks.model.request;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
 /**
  * Request of {@code v2.top_picks.add_top_picks}: creates a top picks
  * collection for the shop.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -31,14 +33,11 @@ public class AddTopPicksRequest {
      */
     private Boolean isActivated;
 
-    private AddTopPicksRequest(Builder b) {
-        this.name = b.name;
-        this.itemIdList = b.itemIdList;
-        this.isActivated = b.isActivated;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private AddTopPicksRequest(String name, List<Long> itemIdList, Boolean isActivated) {
+        this.name = name;
+        this.itemIdList = itemIdList;
+        this.isActivated = isActivated;
+        validate();
     }
 
     /** Payload for the POST request. */
@@ -60,35 +59,6 @@ public class AddTopPicksRequest {
         }
         if (isActivated == null) {
             throw new IllegalArgumentException("isActivated is required");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private String name;
-        private List<Long> itemIdList;
-        private Boolean isActivated;
-
-        public Builder name(String name) {
-            this.name = name;
-            return this;
-        }
-
-        public Builder itemIdList(List<Long> itemIdList) {
-            this.itemIdList = itemIdList;
-            return this;
-        }
-
-        public Builder isActivated(Boolean isActivated) {
-            this.isActivated = isActivated;
-            return this;
-        }
-
-        public AddTopPicksRequest build() {
-            AddTopPicksRequest request = new AddTopPicksRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

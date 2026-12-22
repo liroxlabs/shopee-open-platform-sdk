@@ -1,11 +1,12 @@
 package io.github.liroxlabs.shopee.api.video.model.response;
 
-import java.util.List;
-
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.List;
 
 /**
  * Response of {@code v2.video.get_video_detail}: the detail of one video
@@ -15,6 +16,7 @@ import lombok.ToString;
  * {@code aigc_label} field outside the {@code response} object; it is not
  * mapped here.
  */
+@NoArgsConstructor
 @Getter
 @Setter
 @ToString
@@ -69,6 +71,4 @@ public class GetVideoDetailResult {
     /** The last update time of the video (millisecond timestamp). */
     private Long updateTime;
 
-    public GetVideoDetailResult() {
-    }
 }

@@ -1,16 +1,18 @@
 package io.github.liroxlabs.shopee.api.firstmile.model.response;
 
-import java.util.List;
-
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.List;
 
 /**
  * Response of {@code v2.first_mile.get_transit_warehouse_list}: the transit
  * warehouses of a region / shipment method.
  */
+@NoArgsConstructor
 @Getter
 @Setter
 @ToString
@@ -19,9 +21,6 @@ public class GetTransitWarehouseListResult {
 
     /** The transit warehouses. */
     private List<WarehouseEntry> transitWarehouseList;
-
-    public GetTransitWarehouseListResult() {
-    }
 
     /** One transit warehouse. */
     @Getter

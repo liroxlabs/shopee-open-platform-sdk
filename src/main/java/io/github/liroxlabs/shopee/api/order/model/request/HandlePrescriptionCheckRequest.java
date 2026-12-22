@@ -1,10 +1,11 @@
 package io.github.liroxlabs.shopee.api.order.model.request;
 
-import java.util.List;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.ToString;
+
+import java.util.List;
 
 /**
  * Request of {@code v2.order.handle_prescription_check}
@@ -18,6 +19,7 @@ import lombok.ToString;
  *   <li>{@code free_text} only usable when {@code reject_reason_code} is 5</li>
  * </ul>
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @ToString
 @EqualsAndHashCode
@@ -35,17 +37,20 @@ public final class HandlePrescriptionCheckRequest {
     private final String pharmacistName;
     private final String freeText;
 
-    private HandlePrescriptionCheckRequest(Builder b) {
-        this.orderSn = b.orderSn;
-        this.isApproved = b.isApproved;
-        this.rejectReasonCode = b.rejectReasonCode;
-        this.items = b.items;
-        this.pharmacistName = b.pharmacistName;
-        this.freeText = b.freeText;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private HandlePrescriptionCheckRequest(
+            final String orderSn,
+            final Boolean isApproved,
+            final Integer rejectReasonCode,
+            final List<PrescriptionCheckItem> items,
+            final String pharmacistName,
+            final String freeText) {
+        this.orderSn = orderSn;
+        this.isApproved = isApproved;
+        this.rejectReasonCode = rejectReasonCode;
+        this.items = items;
+        this.pharmacistName = pharmacistName;
+        this.freeText = freeText;
+        validate();
     }
 
     /** The request as its JSON payload (null fields are omitted by the mapper). */
@@ -76,61 +81,6 @@ public final class HandlePrescriptionCheckRequest {
                 }
                 item.validate();
             }
-        }
-    }
-
-    public static final class Builder {
-
-        private String orderSn;
-        private Boolean isApproved;
-        private Integer rejectReasonCode;
-        private List<PrescriptionCheckItem> items;
-        private String pharmacistName;
-        private String freeText;
-
-        /** Required: Shopee's unique identifier for an order. */
-        public Builder orderSn(String orderSn) {
-            this.orderSn = orderSn;
-            return this;
-        }
-
-        /** Required: approve (true) or reject (false) the prescription. */
-        public Builder isApproved(Boolean isApproved) {
-            this.isApproved = isApproved;
-            return this;
-        }
-
-        /**
-         * Optional on rejection: 1 Invalid Prescription, 2 Incorrect Dosage,
-         * 3 No Prescription, 4 Unclear Image, 5 Free Text.
-         */
-        public Builder rejectReasonCode(Integer rejectReasonCode) {
-            this.rejectReasonCode = rejectReasonCode;
-            return this;
-        }
-
-        /** Optional: the invalid items that make the prescription get rejected. */
-        public Builder items(List<PrescriptionCheckItem> items) {
-            this.items = items;
-            return this;
-        }
-
-        /** Optional: full name of the pharmacist (required for PH and ID). */
-        public Builder pharmacistName(String pharmacistName) {
-            this.pharmacistName = pharmacistName;
-            return this;
-        }
-
-        /** Optional: the rejection reason; only usable when rejectReasonCode is 5. */
-        public Builder freeText(String freeText) {
-            this.freeText = freeText;
-            return this;
-        }
-
-        public HandlePrescriptionCheckRequest build() {
-            HandlePrescriptionCheckRequest request = new HandlePrescriptionCheckRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

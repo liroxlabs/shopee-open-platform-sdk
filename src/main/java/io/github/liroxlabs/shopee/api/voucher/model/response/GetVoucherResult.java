@@ -1,11 +1,11 @@
 package io.github.liroxlabs.shopee.api.voucher.model.response;
 
-import java.util.List;
-
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.List;
 
 /**
  * Result of {@code v2.voucher.get_voucher}: the full voucher details.

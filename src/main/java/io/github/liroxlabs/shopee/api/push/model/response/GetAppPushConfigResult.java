@@ -1,11 +1,11 @@
 package io.github.liroxlabs.shopee.api.push.model.response;
 
-import java.util.List;
-
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.List;
 
 /**
  * Response of {@code v2.push.get_app_push_config}

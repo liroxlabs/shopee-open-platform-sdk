@@ -1,9 +1,9 @@
 package io.github.liroxlabs.shopee.core.constants;
 
+import org.junit.jupiter.api.Test;
+
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-
-import org.junit.jupiter.api.Test;
 
 /** Matrix for {@link ApiConstants#isPartnerKeyError} - the trigger for the
  *  one-shot key reload + retry in {@code ShopeeClient}. */

@@ -1,11 +1,12 @@
 package io.github.liroxlabs.shopee.api.order.model.request;
 
-import java.util.LinkedHashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.ToString;
+
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 /**
  * Request of {@code v2.order.download_invoice_doc}
@@ -14,6 +15,7 @@ import lombok.ToString;
  * the order. The successful answer is the binary file itself, not the JSON
  * envelope - see {@code ShopeeOrderApi.downloadInvoiceDoc(...)}.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @ToString
 @EqualsAndHashCode
@@ -21,12 +23,9 @@ public final class DownloadInvoiceDocRequest {
 
     private final String orderSn;
 
-    private DownloadInvoiceDocRequest(Builder b) {
-        this.orderSn = b.orderSn;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private DownloadInvoiceDocRequest(final String orderSn) {
+        this.orderSn = orderSn;
+        validate();
     }
 
     /** Serializes non-null fields to snake_case query parameters. */
@@ -40,23 +39,6 @@ public final class DownloadInvoiceDocRequest {
     public void validate() {
         if (orderSn == null || orderSn.trim().isEmpty()) {
             throw new IllegalArgumentException("orderSn is required");
-        }
-    }
-
-    public static final class Builder {
-
-        private String orderSn;
-
-        /** Required: Shopee's unique identifier for an order. */
-        public Builder orderSn(String orderSn) {
-            this.orderSn = orderSn;
-            return this;
-        }
-
-        public DownloadInvoiceDocRequest build() {
-            DownloadInvoiceDocRequest request = new DownloadInvoiceDocRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

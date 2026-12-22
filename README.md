@@ -45,10 +45,10 @@ Shopee 开放平台 **v2** 接口的 Java 客户端 SDK。薄客户端 + 强类�
     - **数据与授权**：Public 6（OAuth token 获取/刷新、店铺/商家列表、IP 白名单）、
       BrandPortal 11（品牌门户，principal_id 鉴权域）
     - **推送接收（inbound，35 个 topic / 8 大分类）**：Shopee → 你的回调 URL 的
-      推送接收组件 —— `PushVerifier`（HMAC-SHA256 签名校验，`Authorization`
+      推送接收组件 —— `ShopeePushVerifier`（HMAC-SHA256 签名校验，`Authorization`
       头 = hex(HMAC-SHA256(pushPartnerKey, url + "|" + 原始请求体))；push key 与出站
-      API key 独立，`shopee.push-partner-key`，2025-02 起）+ `PushEvent`
-      信封（data/shop_id/partner_id/code/timestamp）+ `PushTopic` 35 机制枚举
+      API key 独立，`shopee.push-partner-key`，2025-02 起）+ `ShopeePushEvent`
+      信封（data/shop_id/partner_id/code/timestamp）+ `ShopeePushTopic` 35 机制枚举
       （envelope code → 强类型 payload）+ `PushReceiver`（验签 → 路由 → 解析，
       35 个强类型 payload DTO；支持 key 轮换：宽限期双 key 验签 + provider 自愈）。
       SDK 不监听端口，宿主应用提供回调端点（约 5 行
@@ -144,7 +144,7 @@ if (resp.isSuccess()) {
 | 1  | `mvn clean install`，业务工程加依赖              | 本章 + 三     |
 | 2  | 配 partner 凭证 + `shopee.host`（按服务部署位置选网关） | 使用手册 §3、§5 |
 | 3  | 每个店铺走一次 OAuth 授权，拿到 token 对              | 使用手册 §6    |
-| 4  | token 入库（配 `token-store`；已有 token 缓存结构不同可实现 `RedisTokenCodec` 复用，见 §8.3），启动时自动加载、刷新自动写回；**多实例部署**加刷新锁 + 自愈合（见 §8.6/§8.7） | 使用手册 §8（redis 全部案例见 §8.3，多机部署见 §8.6） |
+| 4  | token 入库（配 `token-store`；已有 token 缓存结构不同可实现 `ShopeeRedisTokenCodec` 复用，见 §8.3），启动时自动加载、刷新自动写回；**多实例部署**加刷新锁 + 自愈合（见 §8.6/§8.7） | 使用手册 §8（redis 全部案例见 §8.3，多机部署见 §8.6） |
 | 5  | 业务代码按"三种调用风格"调接口                         | 使用手册 §7.1  |
 | 6  | 上线后按错误码表处理业务错误                           | 使用手册 §7.3  |
 | 7  | （可选）订阅推送 topic：暴露回调端点 + 约 5 行接线 `PushReceiver`（验签/路由/解析全自动） | 使用手册 §14  |
@@ -201,6 +201,6 @@ mvn install    # 装入本地仓库供业务工程引用
 
 | 文档                                                                   | 面向        | 内容                                                                                                                      |
 |----------------------------------------------------------------------|-----------|-------------------------------------------------------------------------------------------------------------------------|
-| [docs/usage-example.md](docs/usage-example.md)                       | 使用者       | **全场景使用手册**（唯一用法事实源）：7 个构建入口、配置键全表、网关选择、OAuth 授权、API 调用与错误处理、4 种 token 持久化（redis 的 key/value 格式可经 `RedisTokenCodec` 自定义）、多店铺多站点、Spring Boot 接入（4 种）、推送接收（inbound）接线（§14）、扩展新接口、测试、FAQ、扩展口子、配置存储位置推荐（§16） |
+| [docs/usage-example.md](docs/usage-example.md)                       | 使用者       | **全场景使用手册**（唯一用法事实源）：7 个构建入口、配置键全表、网关选择、OAuth 授权、API 调用与错误处理、4 种 token 持久化（redis 的 key/value 格式可经 `ShopeeRedisTokenCodec` 自定义）、多店铺多站点、Spring Boot 接入（4 种）、推送接收（inbound）接线（§14）、扩展新接口、测试、FAQ、扩展口子、配置存储位置推荐（§16） |
 | [docs/feature-overview.md](docs/feature-overview.md)                 | 维护者 / 接手人 | 已实现功能清单（按功能块，含源码位置索引）+ 包结构 + 21 个扩展口子与故意不开放的边界                                                                          |
 | [docs/api-list.md](docs/api-list.md)                                 | 所有人（参考）   | Shopee 开放平台 v2 全部接口目录（33 个模块）+ SDK 实现状态                                                                                 |

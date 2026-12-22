@@ -2,6 +2,7 @@ package io.github.liroxlabs.shopee.api.livestream.model.request;
 
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 
@@ -10,6 +11,7 @@ import lombok.ToString;
  * ({@code v2.livestream.add_item_list}, {@code v2.livestream.update_item_list}
  * and {@code v2.livestream.delete_item_list}).
  */
+@NoArgsConstructor
 @Getter
 @Setter
 @ToString
@@ -21,9 +23,6 @@ public class LivestreamItemEntry {
 
     /** The shop id of this item. */
     private Long shopId;
-
-    public LivestreamItemEntry() {
-    }
 
     public LivestreamItemEntry(Long itemId, Long shopId) {
         this.itemId = itemId;

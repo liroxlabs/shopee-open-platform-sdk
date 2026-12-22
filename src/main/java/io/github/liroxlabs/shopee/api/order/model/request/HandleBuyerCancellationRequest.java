@@ -1,15 +1,17 @@
 package io.github.liroxlabs.shopee.api.order.model.request;
 
+import io.github.liroxlabs.shopee.api.order.enums.CancellationOperation;
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.ToString;
-import io.github.liroxlabs.shopee.api.order.enums.CancellationOperation;
 
 /**
  * Request of {@code v2.order.handle_buyer_cancellation}
  * ({@code POST /api/v2/order/handle_buyer_cancellation}).
  * Accepts or rejects a buyer's cancellation application.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @ToString
 @EqualsAndHashCode
@@ -18,13 +20,10 @@ public final class HandleBuyerCancellationRequest {
     private final String orderSn;
     private final CancellationOperation operation;
 
-    private HandleBuyerCancellationRequest(Builder b) {
-        this.orderSn = b.orderSn;
-        this.operation = b.operation;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private HandleBuyerCancellationRequest(final String orderSn, final CancellationOperation operation) {
+        this.orderSn = orderSn;
+        this.operation = operation;
+        validate();
     }
 
     /** The request as its JSON payload. */
@@ -39,30 +38,6 @@ public final class HandleBuyerCancellationRequest {
         }
         if (operation == null) {
             throw new IllegalArgumentException("operation is required (ACCEPT / REJECT)");
-        }
-    }
-
-    public static final class Builder {
-
-        private String orderSn;
-        private CancellationOperation operation;
-
-        /** Required: Shopee's unique identifier for an order. */
-        public Builder orderSn(String orderSn) {
-            this.orderSn = orderSn;
-            return this;
-        }
-
-        /** Required: ACCEPT or REJECT. */
-        public Builder operation(CancellationOperation operation) {
-            this.operation = operation;
-            return this;
-        }
-
-        public HandleBuyerCancellationRequest build() {
-            HandleBuyerCancellationRequest request = new HandleBuyerCancellationRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

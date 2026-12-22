@@ -1,10 +1,10 @@
 package io.github.liroxlabs.shopee.api.order.model.response;
 
+import io.github.liroxlabs.shopee.api.common.Geolocation;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
-import io.github.liroxlabs.shopee.api.common.Geolocation;
 
 /**
  * Detailed breakdown of the recipient address, as returned by the order /

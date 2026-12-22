@@ -1,11 +1,11 @@
 package io.github.liroxlabs.shopee.api.logistics.model.response;
 
+import io.github.liroxlabs.shopee.api.logistics.model.common.PackagingDimensionEntry;
+import io.github.liroxlabs.shopee.api.logistics.model.common.PackagingFeeEntry;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
-import io.github.liroxlabs.shopee.api.logistics.model.common.PackagingDimensionEntry;
-import io.github.liroxlabs.shopee.api.logistics.model.common.PackagingFeeEntry;
 
 /**
  * Result of {@code v2.logistics.get_mart_packaging_info} and

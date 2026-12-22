@@ -2,11 +2,12 @@ package io.github.liroxlabs.shopee.api.installation;
 
 import io.github.liroxlabs.shopee.api.installation.model.request.ReceiveInstallationOrderRequest;
 import io.github.liroxlabs.shopee.api.installation.model.request.ValidateInstallationOtpCodeRequest;
-import io.github.liroxlabs.shopee.core.ShopeeClient;
 import io.github.liroxlabs.shopee.core.ShopTarget;
+import io.github.liroxlabs.shopee.core.ShopeeClient;
 import io.github.liroxlabs.shopee.core.request.ApiType;
 import io.github.liroxlabs.shopee.core.request.ShopeeApiRequest;
 import io.github.liroxlabs.shopee.core.response.ShopeeApiResponse;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Facade for the {@code v2.installation.*} (Installation Service
@@ -23,6 +24,7 @@ import io.github.liroxlabs.shopee.core.response.ShopeeApiResponse;
  *   <li>{@code v2.installation.validate_installation_otp_code}</li>
  * </ul>
  */
+@RequiredArgsConstructor
 public class ShopeeInstallationApi {
 
     private static final String PATH_RECEIVE_ORDER =
@@ -35,10 +37,6 @@ public class ShopeeInstallationApi {
             new ShopTarget(null, null, null, null);
 
     private final ShopeeClient client;
-
-    public ShopeeInstallationApi(ShopeeClient client) {
-        this.client = client;
-    }
 
     /**
      * Receive an installation order and move its status to

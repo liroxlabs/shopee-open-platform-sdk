@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.ams.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Request of {@code v2.ams.add_all_products_to_open_campaign}: add all
  * eligible products of the shop to an open campaign in one batch.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -33,14 +35,14 @@ public class AddAllProductsToOpenCampaignRequest {
      */
     private Long periodEndTime;
 
-    private AddAllProductsToOpenCampaignRequest(Builder b) {
-        this.commissionRate = b.commissionRate;
-        this.periodStartTime = b.periodStartTime;
-        this.periodEndTime = b.periodEndTime;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private AddAllProductsToOpenCampaignRequest(
+            Float commissionRate,
+            Long periodStartTime,
+            Long periodEndTime) {
+        this.commissionRate = commissionRate;
+        this.periodStartTime = periodStartTime;
+        this.periodEndTime = periodEndTime;
+        validate();
     }
 
     /** JSON payload for the POST request. */
@@ -62,36 +64,6 @@ public class AddAllProductsToOpenCampaignRequest {
         }
         if (periodEndTime == null) {
             throw new IllegalArgumentException("periodEndTime is required");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Float commissionRate;
-        private Long periodStartTime;
-        private Long periodEndTime;
-
-        public Builder commissionRate(Float commissionRate) {
-            this.commissionRate = commissionRate;
-            return this;
-        }
-
-        public Builder periodStartTime(Long periodStartTime) {
-            this.periodStartTime = periodStartTime;
-            return this;
-        }
-
-        public Builder periodEndTime(Long periodEndTime) {
-            this.periodEndTime = periodEndTime;
-            return this;
-        }
-
-        public AddAllProductsToOpenCampaignRequest build() {
-            AddAllProductsToOpenCampaignRequest request =
-                    new AddAllProductsToOpenCampaignRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

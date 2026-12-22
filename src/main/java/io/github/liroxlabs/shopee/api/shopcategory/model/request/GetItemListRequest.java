@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.shopcategory.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Request of {@code v2.shop_category.get_item_list}
  * ({@code GET /api/v2/shop_category/get_item_list}).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -29,14 +31,11 @@ public class GetItemListRequest {
     /** Starts from 0. */
     private Integer pageNo;
 
-    private GetItemListRequest(Builder b) {
-        this.shopCategoryId = b.shopCategoryId;
-        this.pageSize = b.pageSize;
-        this.pageNo = b.pageNo;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetItemListRequest(Long shopCategoryId, Integer pageSize, Integer pageNo) {
+        this.shopCategoryId = shopCategoryId;
+        this.pageSize = pageSize;
+        this.pageNo = pageNo;
+        validate();
     }
 
     /** Query parameters for the GET request. */
@@ -59,35 +58,6 @@ public class GetItemListRequest {
         }
         if (pageNo == null || pageNo < 0) {
             throw new IllegalArgumentException("pageNo is required (starts from 0)");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Long shopCategoryId;
-        private Integer pageSize;
-        private Integer pageNo;
-
-        public Builder shopCategoryId(Long shopCategoryId) {
-            this.shopCategoryId = shopCategoryId;
-            return this;
-        }
-
-        public Builder pageSize(Integer pageSize) {
-            this.pageSize = pageSize;
-            return this;
-        }
-
-        public Builder pageNo(Integer pageNo) {
-            this.pageNo = pageNo;
-            return this;
-        }
-
-        public GetItemListRequest build() {
-            GetItemListRequest request = new GetItemListRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

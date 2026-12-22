@@ -1,5 +1,6 @@
 package io.github.liroxlabs.shopee.api.logistics.model.request;
 
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
@@ -10,6 +11,7 @@ import lombok.ToString;
  * ({@code POST /api/v2/logistics/download_to_label}), a binary waybill
  * download (TW TO labels).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -22,15 +24,13 @@ public class DownloadToLabelRequest {
     private Integer sortingGroup;
 
     /** The TO quantity, up to 100 per request (default 1). */
+    @Builder.Default
     private Integer quantity = 1;
 
-    private DownloadToLabelRequest(Builder b) {
-        this.sortingGroup = b.sortingGroup;
-        this.quantity = b.quantity;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private DownloadToLabelRequest(Integer sortingGroup, Integer quantity) {
+        this.sortingGroup = sortingGroup;
+        this.quantity = quantity;
+        validate();
     }
 
     /** JSON payload of the request. */
@@ -47,29 +47,6 @@ public class DownloadToLabelRequest {
         }
         if (quantity == null || quantity < 1 || quantity > MAX_QUANTITY) {
             throw new IllegalArgumentException("quantity must be 1-100");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Integer sortingGroup;
-        private Integer quantity = 1;
-
-        public Builder sortingGroup(Integer sortingGroup) {
-            this.sortingGroup = sortingGroup;
-            return this;
-        }
-
-        public Builder quantity(Integer quantity) {
-            this.quantity = quantity;
-            return this;
-        }
-
-        public DownloadToLabelRequest build() {
-            DownloadToLabelRequest request = new DownloadToLabelRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

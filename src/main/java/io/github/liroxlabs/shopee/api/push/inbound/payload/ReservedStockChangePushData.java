@@ -3,6 +3,7 @@ package io.github.liroxlabs.shopee.api.push.inbound.payload;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 
@@ -16,14 +17,12 @@ import java.util.List;
  * Notifies that stock reserved by a promotion changed; the changed fields and
  * their old/new values are listed in {@link #changedValues}.
  */
+@NoArgsConstructor
 @Getter
 @Setter
 @ToString
 @EqualsAndHashCode
 public class ReservedStockChangePushData {
-
-    public ReservedStockChangePushData() {
-    }
 
     /** Shop id. */
     private Long shopId;

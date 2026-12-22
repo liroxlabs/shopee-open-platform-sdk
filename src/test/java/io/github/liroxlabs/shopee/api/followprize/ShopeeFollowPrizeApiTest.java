@@ -1,9 +1,17 @@
 package io.github.liroxlabs.shopee.api.followprize;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import com.sun.net.httpserver.HttpExchange;
+import com.sun.net.httpserver.HttpServer;
+import io.github.liroxlabs.shopee.api.followprize.model.request.*;
+import io.github.liroxlabs.shopee.api.followprize.model.response.*;
+import io.github.liroxlabs.shopee.core.ShopeeClient;
+import io.github.liroxlabs.shopee.core.ShopeeClientBuilder;
+import io.github.liroxlabs.shopee.core.response.ShopeeApiResponse;
+import io.github.liroxlabs.shopee.core.shop.ShopeeShopConfig;
+import io.github.liroxlabs.shopee.core.shop.ShopeeShopRegistry;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -11,35 +19,9 @@ import java.io.OutputStream;
 import java.net.InetSocketAddress;
 import java.net.URLDecoder;
 import java.nio.charset.Charset;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
-import io.github.liroxlabs.shopee.api.followprize.model.request.AddFollowPrizeRequest;
-import io.github.liroxlabs.shopee.api.followprize.model.request.DeleteFollowPrizeRequest;
-import io.github.liroxlabs.shopee.api.followprize.model.request.EndFollowPrizeRequest;
-import io.github.liroxlabs.shopee.api.followprize.model.request.GetFollowPrizeDetailRequest;
-import io.github.liroxlabs.shopee.api.followprize.model.request.GetFollowPrizeListRequest;
-import io.github.liroxlabs.shopee.api.followprize.model.request.UpdateFollowPrizeRequest;
-import io.github.liroxlabs.shopee.api.followprize.model.response.AddFollowPrizeResult;
-import io.github.liroxlabs.shopee.api.followprize.model.response.DeleteFollowPrizeResult;
-import io.github.liroxlabs.shopee.api.followprize.model.response.EndFollowPrizeResult;
-import io.github.liroxlabs.shopee.api.followprize.model.response.GetFollowPrizeDetailResult;
-import io.github.liroxlabs.shopee.api.followprize.model.response.GetFollowPrizeListResult;
-import io.github.liroxlabs.shopee.api.followprize.model.response.UpdateFollowPrizeResult;
-import io.github.liroxlabs.shopee.core.ShopeeClient;
-import io.github.liroxlabs.shopee.core.ShopeeClientBuilder;
-import io.github.liroxlabs.shopee.core.response.ShopeeApiResponse;
-import io.github.liroxlabs.shopee.core.shop.ShopConfig;
-import io.github.liroxlabs.shopee.core.shop.ShopRegistry;
-import com.sun.net.httpserver.HttpExchange;
-import com.sun.net.httpserver.HttpServer;
-
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * End-to-end tests of the FollowPrize (v2.follow_prize.*) module against a
@@ -136,10 +118,10 @@ class ShopeeFollowPrizeApiTest {
     }
 
     private ShopeeFollowPrizeApi registryApi() {
-        ShopRegistry registry = ShopRegistry.builder()
+        ShopeeShopRegistry registry = ShopeeShopRegistry.builder()
                 .partnerId(PARTNER_ID)
                 .apiPartnerKey(PARTNER_KEY)
-                .shop(ShopConfig.of("main", host, SHOP_ID, SHOP_TOKEN))
+                .shop(ShopeeShopConfig.of("main", host, SHOP_ID, SHOP_TOKEN))
                 .build();
         ShopeeClient client = new ShopeeClientBuilder()
                 .partnerId(PARTNER_ID)

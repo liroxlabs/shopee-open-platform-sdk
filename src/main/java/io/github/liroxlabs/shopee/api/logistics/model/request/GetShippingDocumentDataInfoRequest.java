@@ -1,11 +1,12 @@
 package io.github.liroxlabs.shopee.api.logistics.model.request;
 
-import java.util.List;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.List;
 
 /**
  * Request of {@code v2.logistics.get_shipping_document_data_info}
@@ -14,6 +15,7 @@ import lombok.ToString;
  * <p>Query the recipient address as an image plus the raw shipping
  * document info (used for self-designed waybills).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -32,14 +34,14 @@ public class GetShippingDocumentDataInfoRequest {
     /** The recipient address fields to render as images. */
     private List<RecipientAddressInfoEntry> recipientAddressInfo;
 
-    private GetShippingDocumentDataInfoRequest(Builder b) {
-        this.orderSn = b.orderSn;
-        this.packageNumber = b.packageNumber;
-        this.recipientAddressInfo = b.recipientAddressInfo;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetShippingDocumentDataInfoRequest(
+            String orderSn,
+            String packageNumber,
+            List<RecipientAddressInfoEntry> recipientAddressInfo) {
+        this.orderSn = orderSn;
+        this.packageNumber = packageNumber;
+        this.recipientAddressInfo = recipientAddressInfo;
+        validate();
     }
 
     /** JSON payload of the request. */
@@ -65,36 +67,6 @@ public class GetShippingDocumentDataInfoRequest {
                 throw new IllegalArgumentException("recipientAddressInfo[] entry is required");
             }
             e.validate();
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private String orderSn;
-        private String packageNumber;
-        private List<RecipientAddressInfoEntry> recipientAddressInfo;
-
-        public Builder orderSn(String orderSn) {
-            this.orderSn = orderSn;
-            return this;
-        }
-
-        public Builder packageNumber(String packageNumber) {
-            this.packageNumber = packageNumber;
-            return this;
-        }
-
-        public Builder recipientAddressInfo(
-                List<RecipientAddressInfoEntry> recipientAddressInfo) {
-            this.recipientAddressInfo = recipientAddressInfo;
-            return this;
-        }
-
-        public GetShippingDocumentDataInfoRequest build() {
-            GetShippingDocumentDataInfoRequest request = new GetShippingDocumentDataInfoRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

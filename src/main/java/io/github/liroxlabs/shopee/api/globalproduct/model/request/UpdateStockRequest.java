@@ -1,18 +1,20 @@
 package io.github.liroxlabs.shopee.api.globalproduct.model.request;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
 /**
  * Request of {@code v2.global_product.update_stock}: update the stocks
  * of global models (1..50 per call).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -28,13 +30,10 @@ public class UpdateStockRequest {
     /** Stock settings for global models (required, 1..50). */
     private List<ModelStockEntry> stockList;
 
-    private UpdateStockRequest(Builder b) {
-        this.globalItemId = b.globalItemId;
-        this.stockList = b.stockList;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private UpdateStockRequest(Long globalItemId, List<ModelStockEntry> stockList) {
+        this.globalItemId = globalItemId;
+        this.stockList = stockList;
+        validate();
     }
 
     /** JSON payload of the POST request. */
@@ -86,29 +85,6 @@ public class UpdateStockRequest {
                                List<SellerStockEntry> sellerStock) {
             this.globalModelId = globalModelId;
             this.sellerStock = sellerStock;
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Long globalItemId;
-        private List<ModelStockEntry> stockList;
-
-        public Builder globalItemId(Long globalItemId) {
-            this.globalItemId = globalItemId;
-            return this;
-        }
-
-        public Builder stockList(List<ModelStockEntry> stockList) {
-            this.stockList = stockList;
-            return this;
-        }
-
-        public UpdateStockRequest build() {
-            UpdateStockRequest request = new UpdateStockRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

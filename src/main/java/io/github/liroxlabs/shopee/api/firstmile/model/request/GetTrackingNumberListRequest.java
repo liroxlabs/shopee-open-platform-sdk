@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.firstmile.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Request of {@code v2.first_mile.get_tracking_number_list}: the
  * first-mile tracking numbers of a declare date range (paged by cursor).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -30,15 +32,12 @@ public class GetTrackingNumberListRequest {
     /** Starting entry of the page (default empty). */
     private String cursor;
 
-    private GetTrackingNumberListRequest(Builder b) {
-        this.fromDate = b.fromDate;
-        this.toDate = b.toDate;
-        this.pageSize = b.pageSize;
-        this.cursor = b.cursor;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetTrackingNumberListRequest(String fromDate, String toDate, Integer pageSize, String cursor) {
+        this.fromDate = fromDate;
+        this.toDate = toDate;
+        this.pageSize = pageSize;
+        this.cursor = cursor;
+        validate();
     }
 
     /** Query parameters for the GET request. */
@@ -61,41 +60,6 @@ public class GetTrackingNumberListRequest {
         FirstMileValidate.date("toDate", toDate);
         if (pageSize != null && (pageSize < 1 || pageSize > 100)) {
             throw new IllegalArgumentException("pageSize must be 1-100: " + pageSize);
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private String fromDate;
-        private String toDate;
-        private Integer pageSize;
-        private String cursor;
-
-        public Builder fromDate(String fromDate) {
-            this.fromDate = fromDate;
-            return this;
-        }
-
-        public Builder toDate(String toDate) {
-            this.toDate = toDate;
-            return this;
-        }
-
-        public Builder pageSize(Integer pageSize) {
-            this.pageSize = pageSize;
-            return this;
-        }
-
-        public Builder cursor(String cursor) {
-            this.cursor = cursor;
-            return this;
-        }
-
-        public GetTrackingNumberListRequest build() {
-            GetTrackingNumberListRequest request = new GetTrackingNumberListRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

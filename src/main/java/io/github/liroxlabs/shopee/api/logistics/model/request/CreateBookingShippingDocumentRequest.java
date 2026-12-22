@@ -1,16 +1,18 @@
 package io.github.liroxlabs.shopee.api.logistics.model.request;
 
-import java.util.List;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.List;
+
 /**
  * Request of {@code v2.logistics.create_booking_shipping_document}
  * ({@code POST /api/v2/logistics/create_booking_shipping_document}).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -26,12 +28,9 @@ public class CreateBookingShippingDocumentRequest {
      */
     private List<BookingEntry> bookingList;
 
-    private CreateBookingShippingDocumentRequest(Builder b) {
-        this.bookingList = b.bookingList;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private CreateBookingShippingDocumentRequest(List<BookingEntry> bookingList) {
+        this.bookingList = bookingList;
+        validate();
     }
 
     /** JSON payload of the request. */
@@ -54,24 +53,6 @@ public class CreateBookingShippingDocumentRequest {
                 throw new IllegalArgumentException(
                         "bookingList[].bookingSn and shippingDocumentType are required");
             }
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private List<BookingEntry> bookingList;
-
-        public Builder bookingList(List<BookingEntry> bookingList) {
-            this.bookingList = bookingList;
-            return this;
-        }
-
-        public CreateBookingShippingDocumentRequest build() {
-            CreateBookingShippingDocumentRequest request =
-                    new CreateBookingShippingDocumentRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

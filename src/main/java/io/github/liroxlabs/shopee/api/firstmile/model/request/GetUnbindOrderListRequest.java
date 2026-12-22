@@ -1,18 +1,20 @@
 package io.github.liroxlabs.shopee.api.firstmile.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * Request of {@code v2.first_mile.get_unbind_order_list}: the orders of a
  * shop that are not yet bound to a first-mile tracking number (paged by
  * cursor).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -31,14 +33,11 @@ public class GetUnbindOrderListRequest {
      */
     private String responseOptionalFields;
 
-    private GetUnbindOrderListRequest(Builder b) {
-        this.cursor = b.cursor;
-        this.pageSize = b.pageSize;
-        this.responseOptionalFields = b.responseOptionalFields;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetUnbindOrderListRequest(String cursor, Integer pageSize, String responseOptionalFields) {
+        this.cursor = cursor;
+        this.pageSize = pageSize;
+        this.responseOptionalFields = responseOptionalFields;
+        validate();
     }
 
     /** Query parameters for the GET request. */
@@ -60,35 +59,6 @@ public class GetUnbindOrderListRequest {
     public void validate() {
         if (pageSize != null && (pageSize < 1 || pageSize > 100)) {
             throw new IllegalArgumentException("pageSize must be 1-100: " + pageSize);
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private String cursor;
-        private Integer pageSize;
-        private String responseOptionalFields;
-
-        public Builder cursor(String cursor) {
-            this.cursor = cursor;
-            return this;
-        }
-
-        public Builder pageSize(Integer pageSize) {
-            this.pageSize = pageSize;
-            return this;
-        }
-
-        public Builder responseOptionalFields(String responseOptionalFields) {
-            this.responseOptionalFields = responseOptionalFields;
-            return this;
-        }
-
-        public GetUnbindOrderListRequest build() {
-            GetUnbindOrderListRequest request = new GetUnbindOrderListRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

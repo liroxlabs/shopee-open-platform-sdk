@@ -1,16 +1,18 @@
 package io.github.liroxlabs.shopee.api.livestream.model.response;
 
-import java.util.List;
-
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.List;
 
 /**
  * Response of {@code v2.livestream.get_session_item_metric}: the
  * per-item metrics of a session (paged).
  */
+@NoArgsConstructor
 @Getter
 @Setter
 @ToString
@@ -25,9 +27,6 @@ public class GetSessionItemMetricResult {
 
     /** The item metrics of the current page. */
     private List<ItemMetricEntry> list;
-
-    public GetSessionItemMetricResult() {
-    }
 
     /** The item + its metrics for one entry. */
     @Getter

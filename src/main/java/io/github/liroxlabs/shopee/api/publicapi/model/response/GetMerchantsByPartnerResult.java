@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.publicapi.model.response;
 
-import java.util.List;
-
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.List;
 
 /**
  * Response of {@code v2.public.get_merchants_by_partner}: the merchants
  * authorized to the partner. Returned at the top level of the envelope (no
  * {@code response} wrapper).
  */
+@NoArgsConstructor
 @Getter
 @Setter
 @ToString
@@ -23,9 +25,6 @@ public class GetMerchantsByPartnerResult {
 
     /** Whether the list has more than one page. */
     private Boolean more;
-
-    public GetMerchantsByPartnerResult() {
-    }
 
     /** One authorized merchant. */
     @Getter

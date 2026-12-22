@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.firstmile.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Request of {@code v2.first_mile.get_transit_warehouse_list}: the transit
  * warehouses of a region / shipment method.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -29,13 +31,10 @@ public class GetTransitWarehouseListRequest {
     /** The shipment method (pickup / dropoff / self_deliver / courier_delivery). */
     private String shipmentMethod;
 
-    private GetTransitWarehouseListRequest(Builder b) {
-        this.region = b.region;
-        this.shipmentMethod = b.shipmentMethod;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetTransitWarehouseListRequest(String region, String shipmentMethod) {
+        this.region = region;
+        this.shipmentMethod = shipmentMethod;
+        validate();
     }
 
     /** Query parameters for the GET request. */
@@ -68,30 +67,6 @@ public class GetTransitWarehouseListRequest {
                         "shipmentMethod must be one of pickup/dropoff/self_deliver/"
                                 + "courier_delivery: " + shipmentMethod);
             }
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private String region;
-        private String shipmentMethod;
-
-        public Builder region(String region) {
-            this.region = region;
-            return this;
-        }
-
-        public Builder shipmentMethod(String shipmentMethod) {
-            this.shipmentMethod = shipmentMethod;
-            return this;
-        }
-
-        public GetTransitWarehouseListRequest build() {
-            GetTransitWarehouseListRequest request =
-                    new GetTransitWarehouseListRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

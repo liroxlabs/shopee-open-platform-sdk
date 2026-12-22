@@ -1,13 +1,14 @@
 package io.github.liroxlabs.shopee.api.brandportal.model.request;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 /**
  * Request of {@code v2.principal.get_shop_affiliate_performance}:
@@ -17,6 +18,7 @@ import lombok.ToString;
  * {@code principal_id} and the request is signed with the principal's
  * access token.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -40,16 +42,18 @@ public class GetShopAffiliatePerformanceRequest {
      */
     private List<ShopEntry> shopList;
 
-    private GetShopAffiliatePerformanceRequest(Builder b) {
-        this.startDate = b.startDate;
-        this.endDate = b.endDate;
-        this.timezone = b.timezone;
-        this.granularity = b.granularity;
-        this.shopList = b.shopList;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetShopAffiliatePerformanceRequest(
+            String startDate,
+            String endDate,
+            String timezone,
+            String granularity,
+            List<ShopEntry> shopList) {
+        this.startDate = startDate;
+        this.endDate = endDate;
+        this.timezone = timezone;
+        this.granularity = granularity;
+        this.shopList = shopList;
+        validate();
     }
 
     /** Payload for the POST request. */
@@ -74,48 +78,6 @@ public class GetShopAffiliatePerformanceRequest {
             for (ShopEntry e : shopList) {
                 e.validate();
             }
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private String startDate;
-        private String endDate;
-        private String timezone;
-        private String granularity;
-        private List<ShopEntry> shopList;
-
-        public Builder startDate(String startDate) {
-            this.startDate = startDate;
-            return this;
-        }
-
-        public Builder endDate(String endDate) {
-            this.endDate = endDate;
-            return this;
-        }
-
-        public Builder timezone(String timezone) {
-            this.timezone = timezone;
-            return this;
-        }
-
-        public Builder granularity(String granularity) {
-            this.granularity = granularity;
-            return this;
-        }
-
-        public Builder shopList(List<ShopEntry> shopList) {
-            this.shopList = shopList;
-            return this;
-        }
-
-        public GetShopAffiliatePerformanceRequest build() {
-            GetShopAffiliatePerformanceRequest request =
-                    new GetShopAffiliatePerformanceRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

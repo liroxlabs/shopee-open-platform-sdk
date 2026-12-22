@@ -1,5 +1,6 @@
 package io.github.liroxlabs.shopee.api.order.model.request;
 
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.ToString;
@@ -11,6 +12,7 @@ import lombok.ToString;
  * <p>Undoes a previous split: after the call the order has only one package.
  * Only usable while the order status is still READY_TO_SHIP.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @ToString
 @EqualsAndHashCode
@@ -18,12 +20,9 @@ public final class UnsplitOrderRequest {
 
     private final String orderSn;
 
-    private UnsplitOrderRequest(Builder b) {
-        this.orderSn = b.orderSn;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private UnsplitOrderRequest(final String orderSn) {
+        this.orderSn = orderSn;
+        validate();
     }
 
     /** The request as its JSON payload. */
@@ -35,23 +34,6 @@ public final class UnsplitOrderRequest {
     public void validate() {
         if (orderSn == null || orderSn.trim().isEmpty()) {
             throw new IllegalArgumentException("orderSn is required");
-        }
-    }
-
-    public static final class Builder {
-
-        private String orderSn;
-
-        /** Required: Shopee's unique identifier for an order. */
-        public Builder orderSn(String orderSn) {
-            this.orderSn = orderSn;
-            return this;
-        }
-
-        public UnsplitOrderRequest build() {
-            UnsplitOrderRequest request = new UnsplitOrderRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

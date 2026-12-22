@@ -2,7 +2,6 @@ package io.github.liroxlabs.shopee.core.auth.model;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import io.github.liroxlabs.shopee.core.ShopeeApiException;
-
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
@@ -20,7 +19,7 @@ import lombok.ToString;
 @Setter
 @ToString(exclude = {"accessToken", "refreshToken"})
 @EqualsAndHashCode(exclude = {"accessToken", "refreshToken"})
-public class TokenResult {
+public class ShopeeTokenResult {
 
     private String accessToken;
     private String refreshToken;

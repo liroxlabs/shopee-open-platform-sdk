@@ -1,19 +1,21 @@
 package io.github.liroxlabs.shopee.api.firstmile.model.request;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 /**
  * Request of {@code v2.first_mile.generate_and_bind_first_mile_tracking_number}:
  * generates a first-mile tracking number (courier delivery) and binds the
  * given orders to it in one call.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -32,15 +34,16 @@ public class GenerateAndBindFirstMileTrackingNumberRequest {
     /** The courier delivery information. Required. */
     private CourierDeliveryInfoEntry courierDeliveryInfo;
 
-    private GenerateAndBindFirstMileTrackingNumberRequest(Builder b) {
-        this.shipmentMethod = b.shipmentMethod;
-        this.region = b.region;
-        this.orderList = b.orderList;
-        this.courierDeliveryInfo = b.courierDeliveryInfo;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GenerateAndBindFirstMileTrackingNumberRequest(
+            String shipmentMethod,
+            String region,
+            List<FirstMileOrderEntry> orderList,
+            CourierDeliveryInfoEntry courierDeliveryInfo) {
+        this.shipmentMethod = shipmentMethod;
+        this.region = region;
+        this.orderList = orderList;
+        this.courierDeliveryInfo = courierDeliveryInfo;
+        validate();
     }
 
     /** Payload for the POST request. */
@@ -67,42 +70,6 @@ public class GenerateAndBindFirstMileTrackingNumberRequest {
             throw new IllegalArgumentException("courierDeliveryInfo is required");
         }
         courierDeliveryInfo.validate();
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private String shipmentMethod;
-        private String region;
-        private List<FirstMileOrderEntry> orderList;
-        private CourierDeliveryInfoEntry courierDeliveryInfo;
-
-        public Builder shipmentMethod(String shipmentMethod) {
-            this.shipmentMethod = shipmentMethod;
-            return this;
-        }
-
-        public Builder region(String region) {
-            this.region = region;
-            return this;
-        }
-
-        public Builder orderList(List<FirstMileOrderEntry> orderList) {
-            this.orderList = orderList;
-            return this;
-        }
-
-        public Builder courierDeliveryInfo(CourierDeliveryInfoEntry courierDeliveryInfo) {
-            this.courierDeliveryInfo = courierDeliveryInfo;
-            return this;
-        }
-
-        public GenerateAndBindFirstMileTrackingNumberRequest build() {
-            GenerateAndBindFirstMileTrackingNumberRequest request =
-                    new GenerateAndBindFirstMileTrackingNumberRequest(this);
-            request.validate();
-            return request;
-        }
     }
 
     /**

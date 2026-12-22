@@ -11,15 +11,15 @@ package io.github.liroxlabs.shopee.core.store;
  * (or refresh without it) if the store does not update in time.
  *
  * <p>Single-instance deployments leave the coordinator unset (null = no-op).
- * Built-ins: {@link DatabaseTokenRefreshCoordinator} (lock table, any RDBMS)
- * and {@link RedisTokenRefreshCoordinator} (SET NX + TTL).
+ * Built-ins: {@link DatabaseShopeeTokenRefreshCoordinator} (lock table, any RDBMS)
+ * and {@link RedisShopeeTokenRefreshCoordinator} (SET NX + TTL).
  *
  * <p>Implementations must be thread-safe and must tolerate failure: the SDK
  * catches exceptions from these methods and degrades to an unlocked refresh.
  *
- * @see io.github.liroxlabs.shopee.core.ShopeeClientBuilder#refreshCoordinator(TokenRefreshCoordinator)
+ * @see io.github.liroxlabs.shopee.core.ShopeeClientBuilder#refreshCoordinator(ShopeeTokenRefreshCoordinator)
  */
-public interface TokenRefreshCoordinator {
+public interface ShopeeTokenRefreshCoordinator {
 
     /**
      * Tries to acquire the refresh lock for a shop.

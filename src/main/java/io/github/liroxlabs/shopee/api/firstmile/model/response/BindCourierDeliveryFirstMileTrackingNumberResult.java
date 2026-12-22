@@ -1,16 +1,18 @@
 package io.github.liroxlabs.shopee.api.firstmile.model.response;
 
-import java.util.List;
-
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.List;
 
 /**
  * Response of {@code v2.first_mile.bind_courier_delivery_first_mile_tracking_number}:
  * the binding id with the success / fail order lists.
  */
+@NoArgsConstructor
 @Getter
 @Setter
 @ToString
@@ -26,6 +28,4 @@ public class BindCourierDeliveryFirstMileTrackingNumberResult {
     /** The orders that failed to bind, with the error details. */
     private List<FirstMileOrderFailEntry> failList;
 
-    public BindCourierDeliveryFirstMileTrackingNumberResult() {
-    }
 }

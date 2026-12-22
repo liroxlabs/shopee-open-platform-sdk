@@ -1,11 +1,11 @@
 package io.github.liroxlabs.shopee.core.request;
 
-import java.util.LinkedHashMap;
-import java.util.Map;
-
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.ToString;
+
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 /**
  * A {@code multipart/form-data} payload for file-upload APIs

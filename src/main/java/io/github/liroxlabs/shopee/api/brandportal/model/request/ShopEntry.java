@@ -2,6 +2,7 @@ package io.github.liroxlabs.shopee.api.brandportal.model.request;
 
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 
@@ -10,6 +11,7 @@ import lombok.ToString;
  * (v2.principal.*) endpoints: the shop to query and the optional currency
  * for its amount-based metrics.
  */
+@NoArgsConstructor
 @Getter
 @Setter
 @ToString
@@ -24,9 +26,6 @@ public class ShopEntry {
      * when omitted.
      */
     private String currency;
-
-    public ShopEntry() {
-    }
 
     public ShopEntry(Long shopId, String currency) {
         this.shopId = shopId;

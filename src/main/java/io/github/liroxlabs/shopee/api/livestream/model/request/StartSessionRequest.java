@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.livestream.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Request of {@code v2.livestream.start_session}: starts a livestream
  * session on the given stream domain.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -27,14 +29,11 @@ public class StartSessionRequest {
     /** Whether the stream is an AI stream. */
     private Boolean aiStream;
 
-    private StartSessionRequest(Builder b) {
-        this.sessionId = b.sessionId;
-        this.domainId = b.domainId;
-        this.aiStream = b.aiStream;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private StartSessionRequest(Long sessionId, Long domainId, Boolean aiStream) {
+        this.sessionId = sessionId;
+        this.domainId = domainId;
+        this.aiStream = aiStream;
+        validate();
     }
 
     /** Payload for the POST request. */
@@ -55,35 +54,6 @@ public class StartSessionRequest {
         }
         if (domainId == null) {
             throw new IllegalArgumentException("domainId is required");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Long sessionId;
-        private Long domainId;
-        private Boolean aiStream;
-
-        public Builder sessionId(Long sessionId) {
-            this.sessionId = sessionId;
-            return this;
-        }
-
-        public Builder domainId(Long domainId) {
-            this.domainId = domainId;
-            return this;
-        }
-
-        public Builder aiStream(Boolean aiStream) {
-            this.aiStream = aiStream;
-            return this;
-        }
-
-        public StartSessionRequest build() {
-            StartSessionRequest request = new StartSessionRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

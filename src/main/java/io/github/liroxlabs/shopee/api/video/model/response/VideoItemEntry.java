@@ -2,6 +2,7 @@ package io.github.liroxlabs.shopee.api.video.model.response;
 
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 
@@ -9,6 +10,7 @@ import lombok.ToString;
  * A shared product entry linked with a Shopee Video (responses of
  * {@code v2.video.get_video_detail} and {@code v2.video.get_video_list}).
  */
+@NoArgsConstructor
 @Getter
 @Setter
 @ToString
@@ -39,6 +41,4 @@ public class VideoItemEntry {
     /** The stock of the item. */
     private Long stock;
 
-    public VideoItemEntry() {
-    }
 }

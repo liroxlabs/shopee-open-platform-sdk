@@ -1,31 +1,17 @@
 package io.github.liroxlabs.shopee.api.shopflashsale;
 
 import com.fasterxml.jackson.core.type.TypeReference;
-import io.github.liroxlabs.shopee.api.shopflashsale.model.request.AddShopFlashSaleItemsRequest;
-import io.github.liroxlabs.shopee.api.shopflashsale.model.request.CreateShopFlashSaleRequest;
-import io.github.liroxlabs.shopee.api.shopflashsale.model.request.DeleteShopFlashSaleItemsRequest;
-import io.github.liroxlabs.shopee.api.shopflashsale.model.request.DeleteShopFlashSaleRequest;
-import io.github.liroxlabs.shopee.api.shopflashsale.model.request.GetShopFlashSaleItemsRequest;
-import io.github.liroxlabs.shopee.api.shopflashsale.model.request.GetShopFlashSaleListRequest;
-import io.github.liroxlabs.shopee.api.shopflashsale.model.request.GetShopFlashSaleRequest;
-import io.github.liroxlabs.shopee.api.shopflashsale.model.request.GetTimeSlotIdRequest;
-import io.github.liroxlabs.shopee.api.shopflashsale.model.request.UpdateShopFlashSaleItemsRequest;
-import io.github.liroxlabs.shopee.api.shopflashsale.model.request.UpdateShopFlashSaleRequest;
-import io.github.liroxlabs.shopee.api.shopflashsale.model.response.FlashSaleFailedItemsResult;
-import io.github.liroxlabs.shopee.api.shopflashsale.model.response.FlashSaleStatusResult;
-import io.github.liroxlabs.shopee.api.shopflashsale.model.response.GetItemCriteriaResult;
-import io.github.liroxlabs.shopee.api.shopflashsale.model.response.GetShopFlashSaleItemsResult;
-import io.github.liroxlabs.shopee.api.shopflashsale.model.response.GetShopFlashSaleListResult;
-import io.github.liroxlabs.shopee.api.shopflashsale.model.response.GetShopFlashSaleResult;
-import io.github.liroxlabs.shopee.api.shopflashsale.model.response.TimeSlotEntry;
-import io.github.liroxlabs.shopee.core.ShopeeClient;
+import io.github.liroxlabs.shopee.api.shopflashsale.model.request.*;
+import io.github.liroxlabs.shopee.api.shopflashsale.model.response.*;
 import io.github.liroxlabs.shopee.core.ShopTarget;
+import io.github.liroxlabs.shopee.core.ShopeeClient;
 import io.github.liroxlabs.shopee.core.request.ApiType;
 import io.github.liroxlabs.shopee.core.request.HttpMethod;
 import io.github.liroxlabs.shopee.core.request.ShopeeApiRequest;
 import io.github.liroxlabs.shopee.core.response.ShopeeApiResponse;
 
 import java.util.List;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Facade for the {@code v2.shop_flash_sale.*} (Shop Flash Sale) endpoints
@@ -55,6 +41,7 @@ import java.util.List;
  *   <li>{@code v2.shop_flash_sale.delete_shop_flash_sale_items}</li>
  * </ul>
  */
+@RequiredArgsConstructor
 public class ShopeeShopFlashSaleApi {
 
     private static final String PATH_GET_TIME_SLOT_ID =
@@ -81,10 +68,6 @@ public class ShopeeShopFlashSaleApi {
             "/api/v2/shop_flash_sale/delete_shop_flash_sale_items";
 
     private final ShopeeClient client;
-
-    public ShopeeShopFlashSaleApi(ShopeeClient client) {
-        this.client = client;
-    }
 
     // ------------------------------------------------------------------
     // v2.shop_flash_sale.get_time_slot_id (response is a JSON array)

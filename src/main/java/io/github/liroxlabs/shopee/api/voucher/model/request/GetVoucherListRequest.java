@@ -1,19 +1,21 @@
 package io.github.liroxlabs.shopee.api.voucher.model.request;
 
-import java.util.Arrays;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.Arrays;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
 /**
  * Request of {@code v2.voucher.get_voucher_list}
  * ({@code GET /api/v2/voucher/get_voucher_list}).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -21,25 +23,25 @@ import lombok.ToString;
 public class GetVoucherListRequest {
 
     /** Status filter: all, ongoing, upcoming or expired. */
+    @Builder.Default
     private String status = "all";
 
     /** Page number, starting from 1 (default 1, maximum 5000). */
+    @Builder.Default
     private Integer pageNo = 1;
 
     /** Maximum entries per page (default 20, maximum 100). */
+    @Builder.Default
     private Integer pageSize = 20;
 
     private static final List<String> STATUSES =
             Arrays.asList("all", "ongoing", "upcoming", "expired");
 
-    private GetVoucherListRequest(Builder b) {
-        this.status = b.status;
-        this.pageNo = b.pageNo;
-        this.pageSize = b.pageSize;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetVoucherListRequest(String status, Integer pageNo, Integer pageSize) {
+        this.status = status;
+        this.pageNo = pageNo;
+        this.pageSize = pageSize;
+        validate();
     }
 
     /** Query parameters (null values omitted). */
@@ -73,35 +75,6 @@ public class GetVoucherListRequest {
         }
         if (pageSize != null && (pageSize < 1 || pageSize > 100)) {
             throw new IllegalArgumentException("pageSize must be between 1 and 100");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private String status = "all";
-        private Integer pageNo = 1;
-        private Integer pageSize = 20;
-
-        public Builder status(String status) {
-            this.status = status;
-            return this;
-        }
-
-        public Builder pageNo(Integer pageNo) {
-            this.pageNo = pageNo;
-            return this;
-        }
-
-        public Builder pageSize(Integer pageSize) {
-            this.pageSize = pageSize;
-            return this;
-        }
-
-        public GetVoucherListRequest build() {
-            GetVoucherListRequest request = new GetVoucherListRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

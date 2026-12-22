@@ -2,6 +2,7 @@ package io.github.liroxlabs.shopee.api.livestream.model.response;
 
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 
@@ -9,6 +10,7 @@ import lombok.ToString;
  * Response of {@code v2.livestream.get_session_detail}: the full detail
  * of one livestream session.
  */
+@NoArgsConstructor
 @Getter
 @Setter
 @ToString
@@ -52,9 +54,6 @@ public class GetSessionDetailResult {
 
     /** The stream push/play urls of the session. */
     private StreamUrlListEntry streamUrlList;
-
-    public GetSessionDetailResult() {
-    }
 
     /** The stream urls block of a session. */
     @Getter

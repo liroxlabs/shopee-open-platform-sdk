@@ -1,16 +1,18 @@
 package io.github.liroxlabs.shopee.api.firstmile.model.response;
 
-import java.util.List;
-
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.List;
 
 /**
  * Response of {@code v2.first_mile.get_detail}: the detail of one
  * first-mile tracking number (orders paged by cursor).
  */
+@NoArgsConstructor
 @Getter
 @Setter
 @ToString
@@ -44,6 +46,4 @@ public class GetDetailResult {
     /** The orders of the current page. */
     private List<FirstMileDetailOrderEntry> orderList;
 
-    public GetDetailResult() {
-    }
 }

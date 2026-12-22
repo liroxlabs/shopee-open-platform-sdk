@@ -1,14 +1,10 @@
 package io.github.liroxlabs.shopee.api.product.model.request;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
-
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.ToString;
+
+import java.util.*;
 
 /**
  * Request of {@code v2.product.get_direct_item_list}

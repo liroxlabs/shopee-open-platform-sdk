@@ -1,17 +1,16 @@
 package io.github.liroxlabs.shopee.api.chat.model.request;
 
-import java.io.IOException;
-import java.io.InputStream;
-import java.util.Arrays;
-import java.util.List;
-
 import io.github.liroxlabs.shopee.core.ShopeeApiException;
 import io.github.liroxlabs.shopee.core.request.MultipartForm;
-
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.io.IOException;
+import java.io.InputStream;
+import java.util.Arrays;
+import java.util.List;
 
 /**
  * Request of {@code v2.sellerchat.upload_image}

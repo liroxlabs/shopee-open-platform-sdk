@@ -1,16 +1,16 @@
 package io.github.liroxlabs.shopee.core.auth;
 
-import java.util.LinkedHashMap;
-import java.util.Map;
-
-import io.github.liroxlabs.shopee.core.auth.model.TokenResult;
-import io.github.liroxlabs.shopee.core.constants.ApiConstants;
 import io.github.liroxlabs.shopee.core.ShopeeApiException;
 import io.github.liroxlabs.shopee.core.ShopeeClient;
+import io.github.liroxlabs.shopee.core.auth.model.ShopeeTokenResult;
+import io.github.liroxlabs.shopee.core.constants.ApiConstants;
 import io.github.liroxlabs.shopee.core.http.HttpResponse;
 import io.github.liroxlabs.shopee.core.http.UrlUtils;
 import io.github.liroxlabs.shopee.core.request.ApiType;
 import io.github.liroxlabs.shopee.core.request.ShopeeApiRequest;
+
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 /**
  * Authorization flow of the Shopee Open Platform v2:
@@ -28,11 +28,11 @@ import io.github.liroxlabs.shopee.core.request.ShopeeApiRequest;
  * <p>Get an instance from {@code ShopeeClient.auth()}.
  * @author lizhibao
  */
-public final class AuthClient {
+public final class ShopeeAuthClient {
 
     private final ShopeeClient client;
 
-    public AuthClient(ShopeeClient client) {
+    public ShopeeAuthClient(ShopeeClient client) {
         this.client = client;
     }
 
@@ -67,11 +67,11 @@ public final class AuthClient {
     // ------------------------------------------------------------------
 
     /** Exchanges the one-time authorization code for tokens (shop level). */
-    public TokenResult exchangeShopToken(String code, long shopId) {
+    public ShopeeTokenResult exchangeShopToken(String code, long shopId) {
         return exchangeShopToken(code, shopId, null);
     }
 
-    public TokenResult exchangeShopToken(String code, long shopId, String host) {
+    public ShopeeTokenResult exchangeShopToken(String code, long shopId, String host) {
         checkCode(code);
         Map<String, Object> body = new LinkedHashMap<String, Object>();
         body.put(ApiConstants.PARAM_PARTNER_ID, client.partnerId());
@@ -81,11 +81,11 @@ public final class AuthClient {
     }
 
     /** Exchanges the one-time authorization code for tokens (main account level). */
-    public TokenResult exchangeAccountToken(String code, long mainAccountId) {
+    public ShopeeTokenResult exchangeAccountToken(String code, long mainAccountId) {
         return exchangeAccountToken(code, mainAccountId, null);
     }
 
-    public TokenResult exchangeAccountToken(String code, long mainAccountId, String host) {
+    public ShopeeTokenResult exchangeAccountToken(String code, long mainAccountId, String host) {
         checkCode(code);
         Map<String, Object> body = new LinkedHashMap<String, Object>();
         body.put(ApiConstants.PARAM_PARTNER_ID, client.partnerId());
@@ -99,11 +99,11 @@ public final class AuthClient {
     // ------------------------------------------------------------------
 
     /** Refreshes the access token of a shop. */
-    public TokenResult refreshShopToken(long shopId, String refreshToken) {
+    public ShopeeTokenResult refreshShopToken(long shopId, String refreshToken) {
         return refreshShopToken(shopId, refreshToken, null);
     }
 
-    public TokenResult refreshShopToken(long shopId, String refreshToken, String host) {
+    public ShopeeTokenResult refreshShopToken(long shopId, String refreshToken, String host) {
         checkRefreshToken(refreshToken);
         Map<String, Object> body = new LinkedHashMap<String, Object>();
         body.put(ApiConstants.PARAM_PARTNER_ID, client.partnerId());
@@ -113,11 +113,11 @@ public final class AuthClient {
     }
 
     /** Refreshes the access token of a merchant (main account). */
-    public TokenResult refreshMerchantToken(long merchantId, String refreshToken) {
+    public ShopeeTokenResult refreshMerchantToken(long merchantId, String refreshToken) {
         return refreshMerchantToken(merchantId, refreshToken, null);
     }
 
-    public TokenResult refreshMerchantToken(long merchantId, String refreshToken, String host) {
+    public ShopeeTokenResult refreshMerchantToken(long merchantId, String refreshToken, String host) {
         checkRefreshToken(refreshToken);
         Map<String, Object> body = new LinkedHashMap<String, Object>();
         body.put(ApiConstants.PARAM_PARTNER_ID, client.partnerId());
@@ -130,8 +130,8 @@ public final class AuthClient {
      * Generic refresh used by the client's transparent auto-refresh path;
      * also usable directly for advanced token management.
      */
-    public TokenResult refreshAccessToken(ApiType apiType, Long scopeId,
-                                          String refreshToken, String host) {
+    public ShopeeTokenResult refreshAccessToken(ApiType apiType, Long scopeId,
+                                                String refreshToken, String host) {
         if (scopeId == null) {
             throw new IllegalArgumentException("scopeId is required to refresh a token");
         }
@@ -148,7 +148,7 @@ public final class AuthClient {
     // internals
     // ------------------------------------------------------------------
 
-    private TokenResult doAuthRequest(String path, Map<String, Object> body, String host) {
+    private ShopeeTokenResult doAuthRequest(String path, Map<String, Object> body, String host) {
         ShopeeApiRequest request = ShopeeApiRequest.post(path, ApiType.PUBLIC, null, body);
         if (host != null) {
             request = request.withHost(host);
@@ -159,9 +159,9 @@ public final class AuthClient {
             throw new ShopeeApiException("empty_response",
                     "Empty response from " + path, null, http.getStatus());
         }
-        TokenResult result;
+        ShopeeTokenResult result;
         try {
-            result = client.json().readValue(text, TokenResult.class);
+            result = client.json().readValue(text, ShopeeTokenResult.class);
         } catch (ShopeeApiException e) {
             throw new ShopeeApiException("http_error." + http.getStatus(),
                     truncate(text), null, http.getStatus());

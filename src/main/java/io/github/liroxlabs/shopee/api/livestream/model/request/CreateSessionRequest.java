@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.livestream.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Request of {@code v2.livestream.create_session}: creates a livestream
  * session.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -36,15 +38,12 @@ public class CreateSessionRequest {
     /** Whether the session is a test session. */
     private Boolean isTest;
 
-    private CreateSessionRequest(Builder b) {
-        this.title = b.title;
-        this.description = b.description;
-        this.coverImageUrl = b.coverImageUrl;
-        this.isTest = b.isTest;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private CreateSessionRequest(String title, String description, String coverImageUrl, Boolean isTest) {
+        this.title = title;
+        this.description = description;
+        this.coverImageUrl = coverImageUrl;
+        this.isTest = isTest;
+        validate();
     }
 
     /** Payload for the POST request. */
@@ -75,41 +74,6 @@ public class CreateSessionRequest {
         }
         if (coverImageUrl == null || coverImageUrl.isEmpty()) {
             throw new IllegalArgumentException("coverImageUrl is required");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private String title;
-        private String description;
-        private String coverImageUrl;
-        private Boolean isTest;
-
-        public Builder title(String title) {
-            this.title = title;
-            return this;
-        }
-
-        public Builder description(String description) {
-            this.description = description;
-            return this;
-        }
-
-        public Builder coverImageUrl(String coverImageUrl) {
-            this.coverImageUrl = coverImageUrl;
-            return this;
-        }
-
-        public Builder isTest(Boolean isTest) {
-            this.isTest = isTest;
-            return this;
-        }
-
-        public CreateSessionRequest build() {
-            CreateSessionRequest request = new CreateSessionRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

@@ -1,11 +1,11 @@
 package io.github.liroxlabs.shopee.api.shop.model.response;
 
-import java.util.List;
-
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.List;
 
 /**
  * Result of {@code v2.shop.get_authorised_reseller_brand}.

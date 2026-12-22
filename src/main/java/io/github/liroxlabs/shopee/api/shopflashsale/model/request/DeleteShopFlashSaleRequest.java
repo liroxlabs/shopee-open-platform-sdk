@@ -1,12 +1,13 @@
 package io.github.liroxlabs.shopee.api.shopflashsale.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * Request of {@code v2.shop_flash_sale.delete_shop_flash_sale}
@@ -14,6 +15,7 @@ import lombok.ToString;
  *
  * <p>Ongoing and expired shop flash sales cannot be deleted.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -22,12 +24,9 @@ public class DeleteShopFlashSaleRequest {
 
     private Long flashSaleId;
 
-    private DeleteShopFlashSaleRequest(Builder b) {
-        this.flashSaleId = b.flashSaleId;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private DeleteShopFlashSaleRequest(Long flashSaleId) {
+        this.flashSaleId = flashSaleId;
+        validate();
     }
 
     /** JSON payload for the POST request. */
@@ -41,23 +40,6 @@ public class DeleteShopFlashSaleRequest {
     public void validate() {
         if (flashSaleId == null || flashSaleId <= 0L) {
             throw new IllegalArgumentException("flashSaleId is required");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Long flashSaleId;
-
-        public Builder flashSaleId(Long flashSaleId) {
-            this.flashSaleId = flashSaleId;
-            return this;
-        }
-
-        public DeleteShopFlashSaleRequest build() {
-            DeleteShopFlashSaleRequest request = new DeleteShopFlashSaleRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

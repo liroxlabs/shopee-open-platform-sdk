@@ -1,19 +1,20 @@
 package io.github.liroxlabs.shopee.api.merchant.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
 import io.github.liroxlabs.shopee.api.merchant.model.DoubleSidedCursor;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Request of {@code v2.merchant.get_warehouse_eligible_shop_list}
  * ({@code POST /api/v2/merchant/get_warehouse_eligible_shop_list}).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -29,14 +30,14 @@ public class GetWarehouseEligibleShopListRequest {
     /** The double-sided pagination cursor. */
     private DoubleSidedCursor cursor;
 
-    private GetWarehouseEligibleShopListRequest(Builder b) {
-        this.warehouseType = b.warehouseType;
-        this.warehouseId = b.warehouseId;
-        this.cursor = b.cursor;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetWarehouseEligibleShopListRequest(
+            Integer warehouseType,
+            Long warehouseId,
+            DoubleSidedCursor cursor) {
+        this.warehouseType = warehouseType;
+        this.warehouseId = warehouseId;
+        this.cursor = cursor;
+        validate();
     }
 
     /** JSON payload for the POST request. */
@@ -63,35 +64,5 @@ public class GetWarehouseEligibleShopListRequest {
             throw new IllegalArgumentException("cursor is required");
         }
         cursor.validate();
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Integer warehouseType;
-        private Long warehouseId;
-        private DoubleSidedCursor cursor;
-
-        public Builder warehouseType(Integer warehouseType) {
-            this.warehouseType = warehouseType;
-            return this;
-        }
-
-        public Builder warehouseId(Long warehouseId) {
-            this.warehouseId = warehouseId;
-            return this;
-        }
-
-        public Builder cursor(DoubleSidedCursor cursor) {
-            this.cursor = cursor;
-            return this;
-        }
-
-        public GetWarehouseEligibleShopListRequest build() {
-            GetWarehouseEligibleShopListRequest request =
-                    new GetWarehouseEligibleShopListRequest(this);
-            request.validate();
-            return request;
-        }
     }
 }

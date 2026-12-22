@@ -1,19 +1,13 @@
 package io.github.liroxlabs.shopee.core.shop;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import io.github.liroxlabs.shopee.core.ShopeeApiException;
+import io.github.liroxlabs.shopee.core.ShopeeClientBuilder;
+import io.github.liroxlabs.shopee.core.store.ShopeeTokenStoreSpec;
+import org.junit.jupiter.api.Test;
 
 import java.util.Properties;
 
-import org.junit.jupiter.api.Test;
-
-import io.github.liroxlabs.shopee.core.ShopeeApiException;
-import io.github.liroxlabs.shopee.core.ShopeeClient;
-import io.github.liroxlabs.shopee.core.ShopeeClientBuilder;
-import io.github.liroxlabs.shopee.core.store.TokenStoreSpec;
+import static org.junit.jupiter.api.Assertions.*;
 
 class ShopeePropertiesTest {
 
@@ -45,7 +39,7 @@ class ShopeePropertiesTest {
         p.setProperty("shopee.token-store.redis.key-prefix", "app:tok:");
         p.setProperty("shopee.token-store.redis.timeout-ms", "5000");
 
-        TokenStoreSpec s = ShopeeProperties.parse(p).tokenStore();
+        ShopeeTokenStoreSpec s = ShopeeProperties.parse(p).tokenStore();
         assertNotNull(s);
         assertEquals("redis", s.getType());
         assertEquals("my_tokens", s.getDbTable());

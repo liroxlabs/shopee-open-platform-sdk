@@ -1,15 +1,17 @@
 package io.github.liroxlabs.shopee.api.product.model.request;
 
-import java.util.List;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.ToString;
+
+import java.util.List;
 
 /**
  * Request of {@code v2.product.update_model}
  * ({@code POST /api/v2/product/update_model}).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @ToString
 @EqualsAndHashCode
@@ -18,13 +20,10 @@ public final class UpdateModelRequest {
     private final long itemId;
     private final List<UpdateModelEntry> model;
 
-    private UpdateModelRequest(Builder b) {
-        this.itemId = b.itemId;
-        this.model = b.model;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private UpdateModelRequest(final long itemId, final List<UpdateModelEntry> model) {
+        this.itemId = itemId;
+        this.model = model;
+        validate();
     }
 
     /** The request as its JSON payload (null fields are omitted by the mapper). */
@@ -44,30 +43,6 @@ public final class UpdateModelRequest {
                 throw new IllegalArgumentException("model must not contain null entries");
             }
             entry.validate();
-        }
-    }
-
-    public static final class Builder {
-
-        private long itemId;
-        private List<UpdateModelEntry> model;
-
-        /** Required: id of the item. */
-        public Builder itemId(long itemId) {
-            this.itemId = itemId;
-            return this;
-        }
-
-        /** Required: 1-50 models to update. */
-        public Builder model(List<UpdateModelEntry> model) {
-            this.model = model;
-            return this;
-        }
-
-        public UpdateModelRequest build() {
-            UpdateModelRequest request = new UpdateModelRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

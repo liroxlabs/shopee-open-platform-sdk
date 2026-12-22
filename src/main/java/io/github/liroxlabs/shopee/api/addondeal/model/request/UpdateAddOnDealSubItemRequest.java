@@ -1,19 +1,21 @@
 package io.github.liroxlabs.shopee.api.addondeal.model.request;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
+import io.github.liroxlabs.shopee.api.addondeal.model.common.SubItemEntry;
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
-import io.github.liroxlabs.shopee.api.addondeal.model.common.SubItemEntry;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 /**
  * Request of {@code v2.add_on_deal.update_add_on_deal_sub_item}
  * ({@code POST /api/v2/add_on_deal/update_add_on_deal_sub_item}).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -23,13 +25,10 @@ public class UpdateAddOnDealSubItemRequest {
     private Long addOnDealId;
     private List<SubItemEntry> subItemList;
 
-    private UpdateAddOnDealSubItemRequest(Builder b) {
-        this.addOnDealId = b.addOnDealId;
-        this.subItemList = b.subItemList;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private UpdateAddOnDealSubItemRequest(Long addOnDealId, List<SubItemEntry> subItemList) {
+        this.addOnDealId = addOnDealId;
+        this.subItemList = subItemList;
+        validate();
     }
 
     /** JSON payload for the POST request. */
@@ -72,27 +71,4 @@ public class UpdateAddOnDealSubItemRequest {
     }
 
     /** One sub item updated in the add on deal. */
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Long addOnDealId;
-        private List<SubItemEntry> subItemList;
-
-        public Builder addOnDealId(Long addOnDealId) {
-            this.addOnDealId = addOnDealId;
-            return this;
-        }
-
-        public Builder subItemList(List<SubItemEntry> subItemList) {
-            this.subItemList = subItemList;
-            return this;
-        }
-
-        public UpdateAddOnDealSubItemRequest build() {
-            UpdateAddOnDealSubItemRequest request = new UpdateAddOnDealSubItemRequest(this);
-            request.validate();
-            return request;
-        }
-    }
 }

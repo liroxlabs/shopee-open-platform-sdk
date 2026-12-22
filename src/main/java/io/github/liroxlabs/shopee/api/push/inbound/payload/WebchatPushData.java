@@ -2,6 +2,7 @@ package io.github.liroxlabs.shopee.api.push.inbound.payload;
 
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 
@@ -26,14 +27,12 @@ import java.util.List;
  *       shows an empty string — kept as String so both forms parse.</li>
  * </ul>
  */
+@NoArgsConstructor
 @Getter
 @Setter
 @ToString
 @EqualsAndHashCode
 public class WebchatPushData {
-
-    public WebchatPushData() {
-    }
 
     /** Message type, e.g. "text". */
     private String type;

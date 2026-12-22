@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.shopflashsale.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Request of {@code v2.shop_flash_sale.update_shop_flash_sale}
  * ({@code POST /api/v2/shop_flash_sale/update_shop_flash_sale}).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -23,13 +25,10 @@ public class UpdateShopFlashSaleRequest {
     /** The status to set: 1 = enabled, 2 = disabled. */
     private Integer status;
 
-    private UpdateShopFlashSaleRequest(Builder b) {
-        this.flashSaleId = b.flashSaleId;
-        this.status = b.status;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private UpdateShopFlashSaleRequest(Long flashSaleId, Integer status) {
+        this.flashSaleId = flashSaleId;
+        this.status = status;
+        validate();
     }
 
     /** JSON payload for the POST request. */
@@ -47,29 +46,6 @@ public class UpdateShopFlashSaleRequest {
         }
         if (status == null || (status != 1 && status != 2)) {
             throw new IllegalArgumentException("status is required (1 = enabled, 2 = disabled)");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Long flashSaleId;
-        private Integer status;
-
-        public Builder flashSaleId(Long flashSaleId) {
-            this.flashSaleId = flashSaleId;
-            return this;
-        }
-
-        public Builder status(Integer status) {
-            this.status = status;
-            return this;
-        }
-
-        public UpdateShopFlashSaleRequest build() {
-            UpdateShopFlashSaleRequest request = new UpdateShopFlashSaleRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

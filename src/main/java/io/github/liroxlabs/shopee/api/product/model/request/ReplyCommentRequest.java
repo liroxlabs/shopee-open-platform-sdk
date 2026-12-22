@@ -1,10 +1,11 @@
 package io.github.liroxlabs.shopee.api.product.model.request;
 
-import java.util.List;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.ToString;
+
+import java.util.List;
 
 /**
  * Request of {@code v2.product.reply_comment}
@@ -13,6 +14,7 @@ import lombok.ToString;
  * <p>Shopee limits enforced by {@link #validate()}: {@code comment_list}
  * length 1-100.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @ToString
 @EqualsAndHashCode
@@ -20,12 +22,9 @@ public final class ReplyCommentRequest {
 
     private final List<ReplyCommentEntry> commentList;
 
-    private ReplyCommentRequest(Builder b) {
-        this.commentList = b.commentList;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private ReplyCommentRequest(final List<ReplyCommentEntry> commentList) {
+        this.commentList = commentList;
+        validate();
     }
 
     /** The request as its JSON payload (null fields are omitted by the mapper). */
@@ -42,23 +41,6 @@ public final class ReplyCommentRequest {
                 throw new IllegalArgumentException("commentList must not contain null entries");
             }
             entry.validate();
-        }
-    }
-
-    public static final class Builder {
-
-        private List<ReplyCommentEntry> commentList;
-
-        /** Required: 1-100 comments to reply to. */
-        public Builder commentList(List<ReplyCommentEntry> commentList) {
-            this.commentList = commentList;
-            return this;
-        }
-
-        public ReplyCommentRequest build() {
-            ReplyCommentRequest request = new ReplyCommentRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

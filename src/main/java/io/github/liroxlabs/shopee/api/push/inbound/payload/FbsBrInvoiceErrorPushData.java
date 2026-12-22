@@ -2,6 +2,7 @@ package io.github.liroxlabs.shopee.api.push.inbound.payload;
 
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 
@@ -17,14 +18,12 @@ import java.util.List;
  * {@code v2.fbr.get_shop_invoice_error} API parameters (test fixtures are
  * synthetic).
  */
+@NoArgsConstructor
 @Getter
 @Setter
 @ToString
 @EqualsAndHashCode
 public class FbsBrInvoiceErrorPushData {
-
-    public FbsBrInvoiceErrorPushData() {
-    }
 
     /** Shop id. */
     private Long shopId;

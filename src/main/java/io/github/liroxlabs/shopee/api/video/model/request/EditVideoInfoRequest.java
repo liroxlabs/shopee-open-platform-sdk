@@ -1,18 +1,20 @@
 package io.github.liroxlabs.shopee.api.video.model.request;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
 /**
  * Request of {@code v2.video.edit_video_info}: edits the info of uploaded
  * videos (drafts), up to 5 per call.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -34,13 +36,10 @@ public class EditVideoInfoRequest {
      */
     private Boolean aigcLabel;
 
-    private EditVideoInfoRequest(Builder b) {
-        this.videoUploadList = b.videoUploadList;
-        this.aigcLabel = b.aigcLabel;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private EditVideoInfoRequest(List<VideoInfoEntry> videoUploadList, Boolean aigcLabel) {
+        this.videoUploadList = videoUploadList;
+        this.aigcLabel = aigcLabel;
+        validate();
     }
 
     /** Payload for the POST request. */
@@ -69,29 +68,6 @@ public class EditVideoInfoRequest {
         }
         if (aigcLabel == null) {
             throw new IllegalArgumentException("aigcLabel is required");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private List<VideoInfoEntry> videoUploadList;
-        private Boolean aigcLabel;
-
-        public Builder videoUploadList(List<VideoInfoEntry> videoUploadList) {
-            this.videoUploadList = videoUploadList;
-            return this;
-        }
-
-        public Builder aigcLabel(Boolean aigcLabel) {
-            this.aigcLabel = aigcLabel;
-            return this;
-        }
-
-        public EditVideoInfoRequest build() {
-            EditVideoInfoRequest request = new EditVideoInfoRequest(this);
-            request.validate();
-            return request;
         }
     }
 

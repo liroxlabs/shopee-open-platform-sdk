@@ -1,19 +1,21 @@
 package io.github.liroxlabs.shopee.api.globalproduct.model.request;
 
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
 /**
  * Request of {@code v2.global_product.create_publish_task}: create a
  * task that publishes a global item to one shop.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -36,15 +38,16 @@ public class CreatePublishTaskRequest {
     /** Item information. */
     private PublishItemEntry item;
 
-    private CreatePublishTaskRequest(Builder b) {
-        this.globalItemId = b.globalItemId;
-        this.shopId = b.shopId;
-        this.shopRegion = b.shopRegion;
-        this.item = b.item;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private CreatePublishTaskRequest(
+            Long globalItemId,
+            Integer shopId,
+            String shopRegion,
+            PublishItemEntry item) {
+        this.globalItemId = globalItemId;
+        this.shopId = shopId;
+        this.shopRegion = shopRegion;
+        this.item = item;
+        validate();
     }
 
     /** JSON payload of the POST request. */
@@ -176,42 +179,6 @@ public class CreatePublishTaskRequest {
         private Integer daysToShip;
 
         public ItemPreOrderEntry() {
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Long globalItemId;
-        private Integer shopId;
-        private String shopRegion;
-        private PublishItemEntry item;
-
-        public Builder globalItemId(Long globalItemId) {
-            this.globalItemId = globalItemId;
-            return this;
-        }
-
-        public Builder shopId(Integer shopId) {
-            this.shopId = shopId;
-            return this;
-        }
-
-        public Builder shopRegion(String shopRegion) {
-            this.shopRegion = shopRegion;
-            return this;
-        }
-
-        public Builder item(PublishItemEntry item) {
-            this.item = item;
-            return this;
-        }
-
-        public CreatePublishTaskRequest build() {
-            CreatePublishTaskRequest request =
-                    new CreatePublishTaskRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

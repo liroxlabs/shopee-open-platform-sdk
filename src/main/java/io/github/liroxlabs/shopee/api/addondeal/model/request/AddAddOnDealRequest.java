@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.addondeal.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Request of {@code v2.add_on_deal.add_add_on_deal}
  * ({@code POST /api/v2/add_on_deal/add_add_on_deal}).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -42,18 +44,22 @@ public class AddAddOnDealRequest {
     /** Max add-on products a customer can purchase per order (1..100). */
     private Integer promotionPurchaseLimit;
 
-    private AddAddOnDealRequest(Builder b) {
-        this.addOnDealName = b.addOnDealName;
-        this.startTime = b.startTime;
-        this.endTime = b.endTime;
-        this.promotionType = b.promotionType;
-        this.purchaseMinSpend = b.purchaseMinSpend;
-        this.perGiftNum = b.perGiftNum;
-        this.promotionPurchaseLimit = b.promotionPurchaseLimit;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private AddAddOnDealRequest(
+            String addOnDealName,
+            Long startTime,
+            Long endTime,
+            Integer promotionType,
+            Double purchaseMinSpend,
+            Integer perGiftNum,
+            Integer promotionPurchaseLimit) {
+        this.addOnDealName = addOnDealName;
+        this.startTime = startTime;
+        this.endTime = endTime;
+        this.promotionType = promotionType;
+        this.purchaseMinSpend = purchaseMinSpend;
+        this.perGiftNum = perGiftNum;
+        this.promotionPurchaseLimit = promotionPurchaseLimit;
+        validate();
     }
 
     /** JSON payload for the POST request. */
@@ -100,59 +106,6 @@ public class AddAddOnDealRequest {
                 || promotionPurchaseLimit < 1 || promotionPurchaseLimit > 100) {
             throw new IllegalArgumentException(
                     "promotionPurchaseLimit is required (1..100)");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private String addOnDealName;
-        private Long startTime;
-        private Long endTime;
-        private Integer promotionType;
-        private Double purchaseMinSpend;
-        private Integer perGiftNum;
-        private Integer promotionPurchaseLimit;
-
-        public Builder addOnDealName(String addOnDealName) {
-            this.addOnDealName = addOnDealName;
-            return this;
-        }
-
-        public Builder startTime(Long startTime) {
-            this.startTime = startTime;
-            return this;
-        }
-
-        public Builder endTime(Long endTime) {
-            this.endTime = endTime;
-            return this;
-        }
-
-        public Builder promotionType(Integer promotionType) {
-            this.promotionType = promotionType;
-            return this;
-        }
-
-        public Builder purchaseMinSpend(Double purchaseMinSpend) {
-            this.purchaseMinSpend = purchaseMinSpend;
-            return this;
-        }
-
-        public Builder perGiftNum(Integer perGiftNum) {
-            this.perGiftNum = perGiftNum;
-            return this;
-        }
-
-        public Builder promotionPurchaseLimit(Integer promotionPurchaseLimit) {
-            this.promotionPurchaseLimit = promotionPurchaseLimit;
-            return this;
-        }
-
-        public AddAddOnDealRequest build() {
-            AddAddOnDealRequest request = new AddAddOnDealRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

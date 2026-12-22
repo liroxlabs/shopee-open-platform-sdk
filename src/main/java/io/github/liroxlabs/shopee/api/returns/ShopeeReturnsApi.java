@@ -1,37 +1,14 @@
 package io.github.liroxlabs.shopee.api.returns;
 
-import io.github.liroxlabs.shopee.api.returns.model.request.AcceptOfferRequest;
-import io.github.liroxlabs.shopee.api.returns.model.request.CancelDisputeRequest;
-import io.github.liroxlabs.shopee.api.returns.model.request.ConfirmRequest;
-import io.github.liroxlabs.shopee.api.returns.model.request.ConvertImageRequest;
-import io.github.liroxlabs.shopee.api.returns.model.request.DisputeRequest;
-import io.github.liroxlabs.shopee.api.returns.model.request.GetAvailableSolutionsRequest;
-import io.github.liroxlabs.shopee.api.returns.model.request.GetReturnDetailRequest;
-import io.github.liroxlabs.shopee.api.returns.model.request.GetReturnDisputeReasonRequest;
-import io.github.liroxlabs.shopee.api.returns.model.request.GetReturnListRequest;
-import io.github.liroxlabs.shopee.api.returns.model.request.GetReverseTrackingInfoRequest;
-import io.github.liroxlabs.shopee.api.returns.model.request.GetShippingCarrierRequest;
-import io.github.liroxlabs.shopee.api.returns.model.request.OfferRequest;
-import io.github.liroxlabs.shopee.api.returns.model.request.QueryProofRequest;
-import io.github.liroxlabs.shopee.api.returns.model.request.UploadProofRequest;
-import io.github.liroxlabs.shopee.api.returns.model.request.UploadShippingProofRequest;
-import io.github.liroxlabs.shopee.api.returns.model.response.CancelDisputeResult;
-import io.github.liroxlabs.shopee.api.returns.model.response.ConvertImageResult;
-import io.github.liroxlabs.shopee.api.returns.model.response.DisputeResult;
-import io.github.liroxlabs.shopee.api.returns.model.response.GetAvailableSolutionsResult;
-import io.github.liroxlabs.shopee.api.returns.model.response.GetReturnDetailResult;
-import io.github.liroxlabs.shopee.api.returns.model.response.GetReturnDisputeReasonResult;
-import io.github.liroxlabs.shopee.api.returns.model.response.GetReturnListResult;
-import io.github.liroxlabs.shopee.api.returns.model.response.GetReverseTrackingInfoResult;
-import io.github.liroxlabs.shopee.api.returns.model.response.GetShippingCarrierResult;
-import io.github.liroxlabs.shopee.api.returns.model.response.QueryProofResult;
-import io.github.liroxlabs.shopee.api.returns.model.response.ReturnSnResult;
-import io.github.liroxlabs.shopee.core.ShopeeClient;
+import io.github.liroxlabs.shopee.api.returns.model.request.*;
+import io.github.liroxlabs.shopee.api.returns.model.response.*;
 import io.github.liroxlabs.shopee.core.ShopTarget;
+import io.github.liroxlabs.shopee.core.ShopeeClient;
 import io.github.liroxlabs.shopee.core.request.ApiType;
 import io.github.liroxlabs.shopee.core.request.HttpMethod;
 import io.github.liroxlabs.shopee.core.request.ShopeeApiRequest;
 import io.github.liroxlabs.shopee.core.response.ShopeeApiResponse;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Facade for the {@code v2.returns.*} (Returns) endpoints of the Shopee
@@ -65,6 +42,7 @@ import io.github.liroxlabs.shopee.core.response.ShopeeApiResponse;
  *   <li>{@code v2.returns.get_reverse_tracking_info}</li>
  * </ul>
  */
+@RequiredArgsConstructor
 public class ShopeeReturnsApi {
 
     private static final String PATH_GET_RETURN_LIST = "/api/v2/returns/get_return_list";
@@ -89,10 +67,6 @@ public class ShopeeReturnsApi {
             "/api/v2/returns/get_reverse_tracking_info";
 
     private final ShopeeClient client;
-
-    public ShopeeReturnsApi(ShopeeClient client) {
-        this.client = client;
-    }
 
     // ------------------------------------------------------------------
     // v2.returns.get_return_list

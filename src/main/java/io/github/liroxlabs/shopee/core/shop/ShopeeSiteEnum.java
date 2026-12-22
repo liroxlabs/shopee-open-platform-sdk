@@ -7,7 +7,7 @@ import io.github.liroxlabs.shopee.core.constants.HostConstants;
  * all sites; only the host differs. See {@link HostConstants} for which
  * gateway fits where <b>your service</b> is deployed.
  */
-public enum SiteEnum {
+public enum ShopeeSiteEnum {
 
     INTERNATIONAL(HostConstants.INTERNATIONAL),
     CHINA(HostConstants.CHINA),
@@ -17,7 +17,7 @@ public enum SiteEnum {
 
     private final String host;
 
-    SiteEnum(String host) {
+    ShopeeSiteEnum(String host) {
         this.host = host;
     }
 
@@ -43,7 +43,7 @@ public enum SiteEnum {
         // match the site name case-insensitively, ignoring -/_ (e.g. "sandbox-china"
         // matches SANDBOX_CHINA)
         String normalized = s.toLowerCase().replace("-", "").replace("_", "");
-        for (SiteEnum site : values()) {
+        for (ShopeeSiteEnum site : values()) {
             if (site.name().toLowerCase().replace("_", "").equals(normalized)) {
                 return site.host;
             }

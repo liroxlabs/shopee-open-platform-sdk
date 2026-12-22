@@ -1,19 +1,21 @@
 package io.github.liroxlabs.shopee.api.ads.model.request;
 
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
 /**
  * Request of {@code v2.ads.edit_gms_item_product_campaign}: adds or
  * removes items from a GMS product campaign.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -37,14 +39,11 @@ public class EditGmsItemProductCampaignRequest {
     /** Item ids to add or remove (1-30). Required. */
     private List<Long> itemIdList;
 
-    private EditGmsItemProductCampaignRequest(Builder b) {
-        this.campaignId = b.campaignId;
-        this.editAction = b.editAction;
-        this.itemIdList = b.itemIdList;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private EditGmsItemProductCampaignRequest(Long campaignId, String editAction, List<Long> itemIdList) {
+        this.campaignId = campaignId;
+        this.editAction = editAction;
+        this.itemIdList = itemIdList;
+        validate();
     }
 
     /** Payload for the POST request. */
@@ -71,36 +70,6 @@ public class EditGmsItemProductCampaignRequest {
             throw new IllegalArgumentException("itemIdList must contain "
                     + MIN_ITEM_IDS + "-" + MAX_ITEM_IDS + " entries: "
                     + (itemIdList == null ? null : itemIdList.size()));
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Long campaignId;
-        private String editAction;
-        private List<Long> itemIdList;
-
-        public Builder campaignId(Long campaignId) {
-            this.campaignId = campaignId;
-            return this;
-        }
-
-        public Builder editAction(String editAction) {
-            this.editAction = editAction;
-            return this;
-        }
-
-        public Builder itemIdList(List<Long> itemIdList) {
-            this.itemIdList = itemIdList;
-            return this;
-        }
-
-        public EditGmsItemProductCampaignRequest build() {
-            EditGmsItemProductCampaignRequest request =
-                    new EditGmsItemProductCampaignRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

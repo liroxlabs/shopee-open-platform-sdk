@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.livestream.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Request of {@code v2.livestream.unban_user_comment}: unbans a user so
  * they can post comments in a livestream session again.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -24,13 +26,10 @@ public class UnbanUserCommentRequest {
     /** The user id to unban. Required. */
     private Long unbanUserId;
 
-    private UnbanUserCommentRequest(Builder b) {
-        this.sessionId = b.sessionId;
-        this.unbanUserId = b.unbanUserId;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private UnbanUserCommentRequest(Long sessionId, Long unbanUserId) {
+        this.sessionId = sessionId;
+        this.unbanUserId = unbanUserId;
+        validate();
     }
 
     /** Payload for the POST request. */
@@ -48,29 +47,6 @@ public class UnbanUserCommentRequest {
         }
         if (unbanUserId == null) {
             throw new IllegalArgumentException("unbanUserId is required");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Long sessionId;
-        private Long unbanUserId;
-
-        public Builder sessionId(Long sessionId) {
-            this.sessionId = sessionId;
-            return this;
-        }
-
-        public Builder unbanUserId(Long unbanUserId) {
-            this.unbanUserId = unbanUserId;
-            return this;
-        }
-
-        public UnbanUserCommentRequest build() {
-            UnbanUserCommentRequest request = new UnbanUserCommentRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

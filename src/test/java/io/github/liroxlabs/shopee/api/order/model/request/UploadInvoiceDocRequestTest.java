@@ -1,14 +1,11 @@
 package io.github.liroxlabs.shopee.api.order.model.request;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import io.github.liroxlabs.shopee.core.request.MultipartForm;
+import org.junit.jupiter.api.Test;
 
 import java.nio.charset.Charset;
 
-import org.junit.jupiter.api.Test;
-
-import io.github.liroxlabs.shopee.core.request.MultipartForm;
+import static org.junit.jupiter.api.Assertions.*;
 
 class UploadInvoiceDocRequestTest {
 

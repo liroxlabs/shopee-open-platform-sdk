@@ -1,11 +1,11 @@
 package io.github.liroxlabs.shopee.api.order.model.response;
 
-import java.util.List;
-
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.List;
 
 /**
  * Payload of {@code v2.order.get_booking_detail} (the {@code response} object).

@@ -1,5 +1,6 @@
 package io.github.liroxlabs.shopee.api.product.model.request;
 
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
@@ -13,6 +14,7 @@ import lombok.ToString;
  * submits only {@code page_size} + {@code item_name}; all filters except
  * {@code page_size} are therefore treated as optional.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -31,17 +33,20 @@ public class SearchUnpackagedModelListRequest {
 
     private String unpackagedSkuId;
 
-    private SearchUnpackagedModelListRequest(Builder b) {
-        this.pageSize = b.pageSize;
-        this.cursor = b.cursor == null ? "" : b.cursor;
-        this.itemId = b.itemId;
-        this.itemName = b.itemName;
-        this.modelId = b.modelId;
-        this.unpackagedSkuId = b.unpackagedSkuId;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private SearchUnpackagedModelListRequest(
+            Integer pageSize,
+            String cursor,
+            Long itemId,
+            String itemName,
+            Long modelId,
+            String unpackagedSkuId) {
+        this.pageSize = pageSize;
+        this.cursor = cursor == null ? "" : cursor;
+        this.itemId = itemId;
+        this.itemName = itemName;
+        this.modelId = modelId;
+        this.unpackagedSkuId = unpackagedSkuId;
+        validate();
     }
 
     /** JSON payload of the request (null filters omitted). */
@@ -52,58 +57,6 @@ public class SearchUnpackagedModelListRequest {
     public void validate() {
         if (pageSize == null || pageSize < 1 || pageSize > 100) {
             throw new IllegalArgumentException("pageSize must be between 1 and 100");
-        }
-    }
-
-    public static final class Builder {
-
-        private Integer pageSize;
-        private String cursor;
-        private Long itemId;
-        private String itemName;
-        private Long modelId;
-        private String unpackagedSkuId;
-
-        /** Required: page size. */
-        public Builder pageSize(int pageSize) {
-            this.pageSize = pageSize;
-            return this;
-        }
-
-        /** Optional: pagination cursor. */
-        public Builder cursor(String cursor) {
-            this.cursor = cursor;
-            return this;
-        }
-
-        /** Optional: item id filter. */
-        public Builder itemId(long itemId) {
-            this.itemId = itemId;
-            return this;
-        }
-
-        /** Optional: item name keyword filter. */
-        public Builder itemName(String itemName) {
-            this.itemName = itemName;
-            return this;
-        }
-
-        /** Optional: model id filter. */
-        public Builder modelId(long modelId) {
-            this.modelId = modelId;
-            return this;
-        }
-
-        /** Optional: unpackaged sku id filter. */
-        public Builder unpackagedSkuId(String unpackagedSkuId) {
-            this.unpackagedSkuId = unpackagedSkuId;
-            return this;
-        }
-
-        public SearchUnpackagedModelListRequest build() {
-            SearchUnpackagedModelListRequest request = new SearchUnpackagedModelListRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

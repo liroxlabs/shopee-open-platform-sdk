@@ -1,20 +1,16 @@
 package io.github.liroxlabs.shopee.api.media;
 
-import io.github.liroxlabs.shopee.api.media.model.request.CancelVideoUploadRequest;
-import io.github.liroxlabs.shopee.api.media.model.request.CompleteVideoUploadRequest;
-import io.github.liroxlabs.shopee.api.media.model.request.GetVideoUploadResultRequest;
-import io.github.liroxlabs.shopee.api.media.model.request.InitVideoUploadRequest;
-import io.github.liroxlabs.shopee.api.media.model.request.UploadImageRequest;
-import io.github.liroxlabs.shopee.api.media.model.request.UploadVideoPartRequest;
+import io.github.liroxlabs.shopee.api.media.model.request.*;
 import io.github.liroxlabs.shopee.api.media.model.response.GetVideoUploadResultResult;
 import io.github.liroxlabs.shopee.api.media.model.response.InitVideoUploadResult;
 import io.github.liroxlabs.shopee.api.media.model.response.UploadImageResult;
-import io.github.liroxlabs.shopee.core.ShopeeClient;
 import io.github.liroxlabs.shopee.core.ShopTarget;
+import io.github.liroxlabs.shopee.core.ShopeeClient;
 import io.github.liroxlabs.shopee.core.request.ApiType;
 import io.github.liroxlabs.shopee.core.request.HttpMethod;
 import io.github.liroxlabs.shopee.core.request.ShopeeApiRequest;
 import io.github.liroxlabs.shopee.core.response.ShopeeApiResponse;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Facade for the {@code v2.media.*} (Media) endpoints of the Shopee Open
@@ -35,6 +31,7 @@ import io.github.liroxlabs.shopee.core.response.ShopeeApiResponse;
  *   <li>{@code v2.media.cancel_video_upload}</li>
  * </ul>
  */
+@RequiredArgsConstructor
 public class ShopeeMediaApi {
 
     private static final String PATH_CANCEL_VIDEO_UPLOAD =
@@ -54,10 +51,6 @@ public class ShopeeMediaApi {
             new ShopTarget(null, null, null, null);
 
     private final ShopeeClient client;
-
-    public ShopeeMediaApi(ShopeeClient client) {
-        this.client = client;
-    }
 
     // ------------------------------------------------------------------
     // v2.media.upload_image (multipart)

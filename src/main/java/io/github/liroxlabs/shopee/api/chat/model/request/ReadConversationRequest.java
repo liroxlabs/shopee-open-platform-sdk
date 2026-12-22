@@ -1,5 +1,6 @@
 package io.github.liroxlabs.shopee.api.chat.model.request;
 
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
@@ -9,6 +10,7 @@ import lombok.ToString;
  * Request of {@code v2.sellerchat.read_conversation}
  * ({@code POST /api/v2/sellerchat/read_conversation}).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -25,16 +27,14 @@ public class ReadConversationRequest {
     private String lastReadMessageId;
 
     /** 0 = seller-buyer chat (default), 11 = seller-affiliate chat. */
+    @Builder.Default
     private Integer businessType = 0;
 
-    private ReadConversationRequest(Builder b) {
-        this.conversationId = b.conversationId;
-        this.lastReadMessageId = b.lastReadMessageId;
-        this.businessType = b.businessType;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private ReadConversationRequest(Long conversationId, String lastReadMessageId, Integer businessType) {
+        this.conversationId = conversationId;
+        this.lastReadMessageId = lastReadMessageId;
+        this.businessType = businessType;
+        validate();
     }
 
     /** JSON payload of the request (null fields omitted). */
@@ -51,35 +51,6 @@ public class ReadConversationRequest {
         }
         if (lastReadMessageId == null || lastReadMessageId.isEmpty()) {
             throw new IllegalArgumentException("lastReadMessageId is required");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Long conversationId;
-        private String lastReadMessageId;
-        private Integer businessType = 0;
-
-        public Builder conversationId(Long conversationId) {
-            this.conversationId = conversationId;
-            return this;
-        }
-
-        public Builder lastReadMessageId(String lastReadMessageId) {
-            this.lastReadMessageId = lastReadMessageId;
-            return this;
-        }
-
-        public Builder businessType(Integer businessType) {
-            this.businessType = businessType;
-            return this;
-        }
-
-        public ReadConversationRequest build() {
-            ReadConversationRequest request = new ReadConversationRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

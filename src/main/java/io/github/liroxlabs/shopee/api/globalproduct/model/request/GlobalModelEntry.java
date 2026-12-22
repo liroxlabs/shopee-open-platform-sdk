@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.globalproduct.model.request;
 
-import java.util.List;
-
+import io.github.liroxlabs.shopee.api.globalproduct.model.common.PreOrderEntry;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
-import io.github.liroxlabs.shopee.api.globalproduct.model.common.PreOrderEntry;
+
+import java.util.List;
 
 /**
  * One global model setting ({@code global_model} element) shared by
  * {@code add_global_model} and {@code init_tier_variation}.
  */
+@NoArgsConstructor
 @Getter
 @Setter
 @ToString
@@ -41,6 +43,4 @@ public class GlobalModelEntry {
     /** Pre-order information of this global model. */
     private PreOrderEntry preOrder;
 
-    public GlobalModelEntry() {
-    }
 }

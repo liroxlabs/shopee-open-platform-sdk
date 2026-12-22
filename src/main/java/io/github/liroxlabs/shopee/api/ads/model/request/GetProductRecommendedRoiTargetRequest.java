@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.ads.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Request of {@code v2.ads.get_product_recommended_roi_target}: Shopee's
  * recommended ROI target bands for a product ad.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -24,13 +26,10 @@ public class GetProductRecommendedRoiTargetRequest {
     /** Unique identifier for a product. Required. */
     private Integer itemId;
 
-    private GetProductRecommendedRoiTargetRequest(Builder b) {
-        this.referenceId = b.referenceId;
-        this.itemId = b.itemId;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetProductRecommendedRoiTargetRequest(String referenceId, Integer itemId) {
+        this.referenceId = referenceId;
+        this.itemId = itemId;
+        validate();
     }
 
     /** Query parameters for the GET request. */
@@ -48,30 +47,6 @@ public class GetProductRecommendedRoiTargetRequest {
         }
         if (itemId == null) {
             throw new IllegalArgumentException("itemId is required");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private String referenceId;
-        private Integer itemId;
-
-        public Builder referenceId(String referenceId) {
-            this.referenceId = referenceId;
-            return this;
-        }
-
-        public Builder itemId(Integer itemId) {
-            this.itemId = itemId;
-            return this;
-        }
-
-        public GetProductRecommendedRoiTargetRequest build() {
-            GetProductRecommendedRoiTargetRequest request =
-                    new GetProductRecommendedRoiTargetRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

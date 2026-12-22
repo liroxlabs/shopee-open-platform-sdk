@@ -2,6 +2,7 @@ package io.github.liroxlabs.shopee.api.video.model.response;
 
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 
@@ -9,6 +10,7 @@ import lombok.ToString;
  * Response of {@code v2.video.get_video_detail_performance}: the overall
  * performance data of one posted video.
  */
+@NoArgsConstructor
 @Getter
 @Setter
 @ToString
@@ -20,9 +22,6 @@ public class GetVideoDetailPerformanceResult {
 
     /** The overall performance of the video. */
     private VideoPerformanceEntry videoPerformance;
-
-    public GetVideoDetailPerformanceResult() {
-    }
 
     /** The post info of the video. */
     @Getter

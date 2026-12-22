@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.discount.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Request of {@code v2.discount.delete_discount}
  * ({@code POST /api/v2/discount/delete_discount}).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -20,12 +22,9 @@ public class DeleteDiscountRequest {
 
     private Long discountId;
 
-    private DeleteDiscountRequest(Builder b) {
-        this.discountId = b.discountId;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private DeleteDiscountRequest(Long discountId) {
+        this.discountId = discountId;
+        validate();
     }
 
     /** JSON payload for the POST request. */
@@ -39,23 +38,6 @@ public class DeleteDiscountRequest {
     public void validate() {
         if (discountId == null || discountId <= 0L) {
             throw new IllegalArgumentException("discountId is required");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Long discountId;
-
-        public Builder discountId(Long discountId) {
-            this.discountId = discountId;
-            return this;
-        }
-
-        public DeleteDiscountRequest build() {
-            DeleteDiscountRequest request = new DeleteDiscountRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

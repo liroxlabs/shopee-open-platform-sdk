@@ -1,10 +1,10 @@
 package io.github.liroxlabs.shopee.core;
 
+import org.yaml.snakeyaml.Yaml;
+
 import java.util.List;
 import java.util.Map;
 import java.util.Properties;
-
-import org.yaml.snakeyaml.Yaml;
 
 /**
  * Parses a Shopee configuration document in YAML syntax and flattens it into

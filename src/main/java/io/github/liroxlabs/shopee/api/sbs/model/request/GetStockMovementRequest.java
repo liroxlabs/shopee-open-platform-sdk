@@ -1,15 +1,16 @@
 package io.github.liroxlabs.shopee.api.sbs.model.request;
 
+import lombok.Builder;
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
+import lombok.Setter;
+import lombok.ToString;
+
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
-
-import lombok.EqualsAndHashCode;
-import lombok.Getter;
-import lombok.Setter;
-import lombok.ToString;
 
 /**
  * Request of {@code v2.sbs.get_stock_movement}: queries the stock
@@ -17,6 +18,7 @@ import lombok.ToString;
  *
  * <p>{@code whsRegion}, {@code startTime} and {@code endTime} are required.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -62,22 +64,30 @@ public class GetStockMovementRequest {
     /** The variation filter. */
     private String variation;
 
-    private GetStockMovementRequest(Builder b) {
-        this.whsRegion = b.whsRegion;
-        this.startTime = b.startTime;
-        this.endTime = b.endTime;
-        this.pageNo = b.pageNo;
-        this.pageSize = b.pageSize;
-        this.whsIds = b.whsIds;
-        this.categoryIdL1 = b.categoryIdL1;
-        this.skuId = b.skuId;
-        this.itemId = b.itemId;
-        this.itemName = b.itemName;
-        this.variation = b.variation;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetStockMovementRequest(
+            String whsRegion,
+            String startTime,
+            String endTime,
+            Integer pageNo,
+            Integer pageSize,
+            String whsIds,
+            Long categoryIdL1,
+            String skuId,
+            String itemId,
+            String itemName,
+            String variation) {
+        this.whsRegion = whsRegion;
+        this.startTime = startTime;
+        this.endTime = endTime;
+        this.pageNo = pageNo;
+        this.pageSize = pageSize;
+        this.whsIds = whsIds;
+        this.categoryIdL1 = categoryIdL1;
+        this.skuId = skuId;
+        this.itemId = itemId;
+        this.itemName = itemName;
+        this.variation = variation;
+        validate();
     }
 
     /** Query parameters for the GET request. */
@@ -158,83 +168,6 @@ public class GetStockMovementRequest {
             return fmt.parse(value);
         } catch (ParseException e) {
             return null;
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private String whsRegion;
-        private String startTime;
-        private String endTime;
-        private Integer pageNo;
-        private Integer pageSize;
-        private String whsIds;
-        private Long categoryIdL1;
-        private String skuId;
-        private String itemId;
-        private String itemName;
-        private String variation;
-
-        public Builder whsRegion(String whsRegion) {
-            this.whsRegion = whsRegion;
-            return this;
-        }
-
-        public Builder startTime(String startTime) {
-            this.startTime = startTime;
-            return this;
-        }
-
-        public Builder endTime(String endTime) {
-            this.endTime = endTime;
-            return this;
-        }
-
-        public Builder pageNo(Integer pageNo) {
-            this.pageNo = pageNo;
-            return this;
-        }
-
-        public Builder pageSize(Integer pageSize) {
-            this.pageSize = pageSize;
-            return this;
-        }
-
-        public Builder whsIds(String whsIds) {
-            this.whsIds = whsIds;
-            return this;
-        }
-
-        public Builder categoryIdL1(Long categoryIdL1) {
-            this.categoryIdL1 = categoryIdL1;
-            return this;
-        }
-
-        public Builder skuId(String skuId) {
-            this.skuId = skuId;
-            return this;
-        }
-
-        public Builder itemId(String itemId) {
-            this.itemId = itemId;
-            return this;
-        }
-
-        public Builder itemName(String itemName) {
-            this.itemName = itemName;
-            return this;
-        }
-
-        public Builder variation(String variation) {
-            this.variation = variation;
-            return this;
-        }
-
-        public GetStockMovementRequest build() {
-            GetStockMovementRequest request = new GetStockMovementRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

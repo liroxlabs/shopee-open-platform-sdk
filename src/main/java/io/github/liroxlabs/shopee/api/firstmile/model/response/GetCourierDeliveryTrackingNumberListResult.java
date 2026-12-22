@@ -1,16 +1,18 @@
 package io.github.liroxlabs.shopee.api.firstmile.model.response;
 
-import java.util.List;
-
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.List;
 
 /**
  * Response of {@code v2.first_mile.get_courier_delivery_tracking_number_list}:
  * the courier delivery tracking numbers of a time range (paged by cursor).
  */
+@NoArgsConstructor
 @Getter
 @Setter
 @ToString
@@ -25,9 +27,6 @@ public class GetCourierDeliveryTrackingNumberListResult {
 
     /** The tracking numbers of the current page. */
     private List<TrackingNumberEntry> trackingNumberList;
-
-    public GetCourierDeliveryTrackingNumberListResult() {
-    }
 
     /** One courier delivery tracking number. */
     @Getter

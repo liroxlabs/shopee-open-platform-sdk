@@ -1,16 +1,15 @@
 package io.github.liroxlabs.shopee.api.mediaspace.model.request;
 
-import java.nio.file.Files;
-import java.nio.file.Paths;
-import java.util.Locale;
-
 import io.github.liroxlabs.shopee.core.ShopeeApiException;
 import io.github.liroxlabs.shopee.core.request.MultipartForm;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.nio.file.Files;
+import java.nio.file.Paths;
 
 /**
  * Request of {@code v2.media_space.upload_video_part}
@@ -19,6 +18,7 @@ import lombok.ToString;
  * <p>The part size should be exactly 4 MB, except the last part of the
  * file.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString(exclude = "fileBytes")
@@ -46,18 +46,23 @@ public class UploadVideoPartRequest {
     /** MIME type of the part (defaults to application/octet-stream). */
     private String fileContentType;
 
-    private UploadVideoPartRequest(Builder b) {
-        this.videoUploadId = b.videoUploadId;
-        this.partSeq = b.partSeq;
-        this.contentMd5 = b.contentMd5;
-        this.filePath = b.filePath;
-        this.fileName = b.fileName;
-        this.fileBytes = b.fileBytes;
-        this.fileContentType = b.fileContentType;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private UploadVideoPartRequest(
+            String videoUploadId,
+            Long partSeq,
+            String contentMd5,
+            String filePath,
+            String fileName,
+            byte[] fileBytes,
+            String fileContentType) {
+        this.videoUploadId = videoUploadId;
+        this.partSeq = partSeq;
+        this.contentMd5 = contentMd5;
+        this.filePath = filePath;
+        this.fileName = fileName;
+        this.fileBytes = fileBytes;
+        this.fileContentType = fileContentType;
+        validate();
+        loadFile();
     }
 
     /**
@@ -115,60 +120,6 @@ public class UploadVideoPartRequest {
         }
         if (fileBytes == null && (filePath == null || filePath.isEmpty())) {
             throw new IllegalArgumentException("filePath or fileBytes is required");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()} and reads the file. */
-    public static final class Builder {
-
-        private String videoUploadId;
-        private Long partSeq;
-        private String contentMd5;
-        private String filePath;
-        private String fileName;
-        private byte[] fileBytes;
-        private String fileContentType;
-
-        public Builder videoUploadId(String videoUploadId) {
-            this.videoUploadId = videoUploadId;
-            return this;
-        }
-
-        public Builder partSeq(Long partSeq) {
-            this.partSeq = partSeq;
-            return this;
-        }
-
-        public Builder contentMd5(String contentMd5) {
-            this.contentMd5 = contentMd5;
-            return this;
-        }
-
-        public Builder filePath(String filePath) {
-            this.filePath = filePath;
-            return this;
-        }
-
-        public Builder fileName(String fileName) {
-            this.fileName = fileName;
-            return this;
-        }
-
-        public Builder fileBytes(byte[] fileBytes) {
-            this.fileBytes = fileBytes;
-            return this;
-        }
-
-        public Builder fileContentType(String fileContentType) {
-            this.fileContentType = fileContentType;
-            return this;
-        }
-
-        public UploadVideoPartRequest build() {
-            UploadVideoPartRequest request = new UploadVideoPartRequest(this);
-            request.validate();
-            request.loadFile();
-            return request;
         }
     }
 }

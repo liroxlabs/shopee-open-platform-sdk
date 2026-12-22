@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.globalproduct.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Request of {@code v2.global_product.delete_global_item}: delete a
  * global item.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -21,12 +23,9 @@ public class DeleteGlobalItemRequest {
     /** The id of global item to delete (required). */
     private Long globalItemId;
 
-    private DeleteGlobalItemRequest(Builder b) {
-        this.globalItemId = b.globalItemId;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private DeleteGlobalItemRequest(Long globalItemId) {
+        this.globalItemId = globalItemId;
+        validate();
     }
 
     /** JSON payload of the POST request. */
@@ -40,24 +39,6 @@ public class DeleteGlobalItemRequest {
     public void validate() {
         if (globalItemId == null) {
             throw new IllegalArgumentException("globalItemId is required");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Long globalItemId;
-
-        public Builder globalItemId(Long globalItemId) {
-            this.globalItemId = globalItemId;
-            return this;
-        }
-
-        public DeleteGlobalItemRequest build() {
-            DeleteGlobalItemRequest request =
-                    new DeleteGlobalItemRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

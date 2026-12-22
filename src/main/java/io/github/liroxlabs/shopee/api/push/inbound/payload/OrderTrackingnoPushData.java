@@ -2,6 +2,7 @@ package io.github.liroxlabs.shopee.api.push.inbound.payload;
 
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 
@@ -12,14 +13,12 @@ import lombok.ToString;
  * <p>Documented at <a href="https://open.shopee.com/push-mechanism/2">push-mechanism/2</a>.
  * Notifies that a tracking number was assigned to a package of an order.
  */
+@NoArgsConstructor
 @Getter
 @Setter
 @ToString
 @EqualsAndHashCode
 public class OrderTrackingnoPushData {
-
-    public OrderTrackingnoPushData() {
-    }
 
     /** Order number. */
     private String ordersn;

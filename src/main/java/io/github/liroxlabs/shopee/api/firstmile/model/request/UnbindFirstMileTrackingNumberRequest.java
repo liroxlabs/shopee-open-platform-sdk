@@ -1,18 +1,20 @@
 package io.github.liroxlabs.shopee.api.firstmile.model.request;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
 /**
  * Request of {@code v2.first_mile.unbind_first_mile_tracking_number}:
  * unbinds orders from a first-mile tracking number.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -25,13 +27,12 @@ public class UnbindFirstMileTrackingNumberRequest {
     /** The orders to unbind (up to 50). Required. */
     private List<FirstMileOrderEntry> orderList;
 
-    private UnbindFirstMileTrackingNumberRequest(Builder b) {
-        this.firstMileTrackingNumber = b.firstMileTrackingNumber;
-        this.orderList = b.orderList;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private UnbindFirstMileTrackingNumberRequest(
+            String firstMileTrackingNumber,
+            List<FirstMileOrderEntry> orderList) {
+        this.firstMileTrackingNumber = firstMileTrackingNumber;
+        this.orderList = orderList;
+        validate();
     }
 
     /** Payload for the POST request. */
@@ -48,29 +49,5 @@ public class UnbindFirstMileTrackingNumberRequest {
             throw new IllegalArgumentException("firstMileTrackingNumber is required");
         }
         FirstMileValidate.orderList("orderList", orderList);
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private String firstMileTrackingNumber;
-        private List<FirstMileOrderEntry> orderList;
-
-        public Builder firstMileTrackingNumber(String firstMileTrackingNumber) {
-            this.firstMileTrackingNumber = firstMileTrackingNumber;
-            return this;
-        }
-
-        public Builder orderList(List<FirstMileOrderEntry> orderList) {
-            this.orderList = orderList;
-            return this;
-        }
-
-        public UnbindFirstMileTrackingNumberRequest build() {
-            UnbindFirstMileTrackingNumberRequest request =
-                    new UnbindFirstMileTrackingNumberRequest(this);
-            request.validate();
-            return request;
-        }
     }
 }

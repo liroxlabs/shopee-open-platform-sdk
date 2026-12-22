@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.shopflashsale.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Request of {@code v2.shop_flash_sale.get_shop_flash_sale_items}
  * ({@code GET /api/v2/shop_flash_sale/get_shop_flash_sale_items}).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -32,14 +34,11 @@ public class GetShopFlashSaleItemsRequest {
     /** 1..100. */
     private Long limit;
 
-    private GetShopFlashSaleItemsRequest(Builder b) {
-        this.flashSaleId = b.flashSaleId;
-        this.offset = b.offset;
-        this.limit = b.limit;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetShopFlashSaleItemsRequest(Long flashSaleId, Long offset, Long limit) {
+        this.flashSaleId = flashSaleId;
+        this.offset = offset;
+        this.limit = limit;
+        validate();
     }
 
     /** Query parameters for the GET request. */
@@ -61,35 +60,6 @@ public class GetShopFlashSaleItemsRequest {
         }
         if (limit == null || limit < 1L || limit > MAX_LIMIT) {
             throw new IllegalArgumentException("limit is required (1.." + MAX_LIMIT + ")");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Long flashSaleId;
-        private Long offset;
-        private Long limit;
-
-        public Builder flashSaleId(Long flashSaleId) {
-            this.flashSaleId = flashSaleId;
-            return this;
-        }
-
-        public Builder offset(Long offset) {
-            this.offset = offset;
-            return this;
-        }
-
-        public Builder limit(Long limit) {
-            this.limit = limit;
-            return this;
-        }
-
-        public GetShopFlashSaleItemsRequest build() {
-            GetShopFlashSaleItemsRequest request = new GetShopFlashSaleItemsRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

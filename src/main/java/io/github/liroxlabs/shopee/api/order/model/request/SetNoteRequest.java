@@ -1,5 +1,6 @@
 package io.github.liroxlabs.shopee.api.order.model.request;
 
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.ToString;
@@ -9,6 +10,7 @@ import lombok.ToString;
  * ({@code POST /api/v2/order/set_note}).
  * Sets the seller's note for an order (an empty string clears it).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @ToString
 @EqualsAndHashCode
@@ -17,13 +19,10 @@ public final class SetNoteRequest {
     private final String orderSn;
     private final String note;
 
-    private SetNoteRequest(Builder b) {
-        this.orderSn = b.orderSn;
-        this.note = b.note;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private SetNoteRequest(final String orderSn, final String note) {
+        this.orderSn = orderSn;
+        this.note = note;
+        validate();
     }
 
     /** The request as its JSON payload. */
@@ -38,30 +37,6 @@ public final class SetNoteRequest {
         }
         if (note == null) {
             throw new IllegalArgumentException("note is required (empty string clears it)");
-        }
-    }
-
-    public static final class Builder {
-
-        private String orderSn;
-        private String note;
-
-        /** Required: Shopee's unique identifier for an order. */
-        public Builder orderSn(String orderSn) {
-            this.orderSn = orderSn;
-            return this;
-        }
-
-        /** Required: the note for the seller's own reference (empty string clears it). */
-        public Builder note(String note) {
-            this.note = note;
-            return this;
-        }
-
-        public SetNoteRequest build() {
-            SetNoteRequest request = new SetNoteRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

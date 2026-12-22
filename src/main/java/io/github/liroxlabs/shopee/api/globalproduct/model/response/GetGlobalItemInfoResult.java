@@ -1,12 +1,12 @@
 package io.github.liroxlabs.shopee.api.globalproduct.model.response;
 
-import java.util.List;
-
+import io.github.liroxlabs.shopee.api.globalproduct.model.common.PreOrderEntry;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
-import io.github.liroxlabs.shopee.api.globalproduct.model.common.PreOrderEntry;
+
+import java.util.List;
 
 /**
  * Result of {@code v2.global_product.get_global_item_info}: the details

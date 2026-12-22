@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.ads.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Request of {@code v2.ads.get_gms_campaign_performance}: the aggregated
  * performance report of a GMS campaign over a date range.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -27,14 +29,11 @@ public class GetGmsCampaignPerformanceRequest {
     /** End date (DD-MM-YYYY). Required. */
     private String endDate;
 
-    private GetGmsCampaignPerformanceRequest(Builder b) {
-        this.campaignId = b.campaignId;
-        this.startDate = b.startDate;
-        this.endDate = b.endDate;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetGmsCampaignPerformanceRequest(Long campaignId, String startDate, String endDate) {
+        this.campaignId = campaignId;
+        this.startDate = startDate;
+        this.endDate = endDate;
+        validate();
     }
 
     /** Payload for the POST request. */
@@ -52,35 +51,5 @@ public class GetGmsCampaignPerformanceRequest {
     public void validate() {
         AdsDateUtils.validate("startDate", startDate);
         AdsDateUtils.validate("endDate", endDate);
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Long campaignId;
-        private String startDate;
-        private String endDate;
-
-        public Builder campaignId(Long campaignId) {
-            this.campaignId = campaignId;
-            return this;
-        }
-
-        public Builder startDate(String startDate) {
-            this.startDate = startDate;
-            return this;
-        }
-
-        public Builder endDate(String endDate) {
-            this.endDate = endDate;
-            return this;
-        }
-
-        public GetGmsCampaignPerformanceRequest build() {
-            GetGmsCampaignPerformanceRequest request =
-                    new GetGmsCampaignPerformanceRequest(this);
-            request.validate();
-            return request;
-        }
     }
 }

@@ -1,13 +1,14 @@
 package io.github.liroxlabs.shopee.api.video.model.request;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 /**
  * Request of {@code v2.video.delete_video}: deletes uploaded videos.
@@ -16,6 +17,7 @@ import lombok.ToString;
  * for videos in draft status, {@code postIdList} for videos already posted
  * to Shopee Video.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -28,13 +30,10 @@ public class DeleteVideoRequest {
     /** The post_ids to delete (posted videos). */
     private List<String> postIdList;
 
-    private DeleteVideoRequest(Builder b) {
-        this.videoUploadIdList = b.videoUploadIdList;
-        this.postIdList = b.postIdList;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private DeleteVideoRequest(List<String> videoUploadIdList, List<String> postIdList) {
+        this.videoUploadIdList = videoUploadIdList;
+        this.postIdList = postIdList;
+        validate();
     }
 
     /** Payload for the POST request. */
@@ -60,29 +59,6 @@ public class DeleteVideoRequest {
         if (hasUploadIds && hasPostIds) {
             throw new IllegalArgumentException(
                     "pass only one of videoUploadIdList and postIdList");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private List<String> videoUploadIdList;
-        private List<String> postIdList;
-
-        public Builder videoUploadIdList(List<String> videoUploadIdList) {
-            this.videoUploadIdList = videoUploadIdList;
-            return this;
-        }
-
-        public Builder postIdList(List<String> postIdList) {
-            this.postIdList = postIdList;
-            return this;
-        }
-
-        public DeleteVideoRequest build() {
-            DeleteVideoRequest request = new DeleteVideoRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

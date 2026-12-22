@@ -1,15 +1,17 @@
 package io.github.liroxlabs.shopee.api.video.model.response;
 
-import java.util.List;
-
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.List;
 
 /**
  * Response of {@code v2.video.delete_video}: the delete result per video.
  */
+@NoArgsConstructor
 @Getter
 @Setter
 @ToString
@@ -21,9 +23,6 @@ public class DeleteVideoResult {
 
     /** The videos that failed to delete, with the reason. */
     private List<FailureEntry> failureList;
-
-    public DeleteVideoResult() {
-    }
 
     /** One successfully deleted video. */
     @Getter

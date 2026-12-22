@@ -1,5 +1,6 @@
 package io.github.liroxlabs.shopee.api.chat.model.request;
 
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
@@ -9,6 +10,7 @@ import lombok.ToString;
  * Request of {@code v2.sellerchat.delete_conversation}
  * ({@code POST /api/v2/sellerchat/delete_conversation}).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -19,15 +21,13 @@ public class DeleteConversationRequest {
     private Long conversationId;
 
     /** 0 = seller-buyer chat (default), 11 = seller-affiliate chat. */
+    @Builder.Default
     private Integer businessType = 0;
 
-    private DeleteConversationRequest(Builder b) {
-        this.conversationId = b.conversationId;
-        this.businessType = b.businessType;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private DeleteConversationRequest(Long conversationId, Integer businessType) {
+        this.conversationId = conversationId;
+        this.businessType = businessType;
+        validate();
     }
 
     /** JSON payload of the request (null fields omitted). */
@@ -41,29 +41,6 @@ public class DeleteConversationRequest {
     public void validate() {
         if (conversationId == null) {
             throw new IllegalArgumentException("conversationId is required");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Long conversationId;
-        private Integer businessType = 0;
-
-        public Builder conversationId(Long conversationId) {
-            this.conversationId = conversationId;
-            return this;
-        }
-
-        public Builder businessType(Integer businessType) {
-            this.businessType = businessType;
-            return this;
-        }
-
-        public DeleteConversationRequest build() {
-            DeleteConversationRequest request = new DeleteConversationRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

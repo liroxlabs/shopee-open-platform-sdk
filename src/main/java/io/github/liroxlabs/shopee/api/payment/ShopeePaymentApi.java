@@ -1,44 +1,16 @@
 package io.github.liroxlabs.shopee.api.payment;
 
 import com.fasterxml.jackson.core.type.TypeReference;
-import io.github.liroxlabs.shopee.api.payment.model.request.GetBillingTransactionInfoRequest;
-import io.github.liroxlabs.shopee.api.payment.model.request.GetEscrowDetailBatchRequest;
-import io.github.liroxlabs.shopee.api.payment.model.request.GetEscrowDetailRequest;
-import io.github.liroxlabs.shopee.api.payment.model.request.GetEscrowListRequest;
-import io.github.liroxlabs.shopee.api.payment.model.request.GetItemInstallmentStatusRequest;
-import io.github.liroxlabs.shopee.api.payment.model.request.GetIncomeDetailRequest;
-import io.github.liroxlabs.shopee.api.payment.model.request.GetIncomeOverviewRequest;
-import io.github.liroxlabs.shopee.api.payment.model.request.GetIncomeReportRequest;
-import io.github.liroxlabs.shopee.api.payment.model.request.GetIncomeStatementRequest;
-import io.github.liroxlabs.shopee.api.payment.model.request.GetPayoutDetailRequest;
-import io.github.liroxlabs.shopee.api.payment.model.request.GetPayoutInfoRequest;
-import io.github.liroxlabs.shopee.api.payment.model.request.GetWalletTransactionListRequest;
-import io.github.liroxlabs.shopee.api.payment.model.request.GenerateIncomeReportRequest;
-import io.github.liroxlabs.shopee.api.payment.model.request.GenerateIncomeStatementRequest;
-import io.github.liroxlabs.shopee.api.payment.model.request.SetItemInstallmentStatusRequest;
-import io.github.liroxlabs.shopee.api.payment.model.request.SetShopInstallmentStatusRequest;
-import io.github.liroxlabs.shopee.api.payment.model.response.GetBillingTransactionInfoResult;
-import io.github.liroxlabs.shopee.api.payment.model.response.GetEscrowDetailBatchResult;
-import io.github.liroxlabs.shopee.api.payment.model.response.GetEscrowDetailResult;
-import io.github.liroxlabs.shopee.api.payment.model.response.GetEscrowListResult;
-import io.github.liroxlabs.shopee.api.payment.model.response.GetIncomeDetailResult;
-import io.github.liroxlabs.shopee.api.payment.model.response.GetIncomeOverviewResult;
-import io.github.liroxlabs.shopee.api.payment.model.response.GetPayoutDetailResult;
-import io.github.liroxlabs.shopee.api.payment.model.response.GetPayoutInfoResult;
-import io.github.liroxlabs.shopee.api.payment.model.response.GetShopInstallmentStatusResult;
-import io.github.liroxlabs.shopee.api.payment.model.response.GetWalletTransactionListResult;
-import io.github.liroxlabs.shopee.api.payment.model.response.IncomeDocumentResult;
-import io.github.liroxlabs.shopee.api.payment.model.response.IncomeFileIdResult;
-import io.github.liroxlabs.shopee.api.payment.model.response.ItemInstallmentResult;
-import io.github.liroxlabs.shopee.api.payment.model.response.PaymentMethodEntry;
-import io.github.liroxlabs.shopee.api.payment.model.response.SetShopInstallmentStatusResult;
-import io.github.liroxlabs.shopee.core.ShopeeClient;
+import io.github.liroxlabs.shopee.api.payment.model.request.*;
+import io.github.liroxlabs.shopee.api.payment.model.response.*;
 import io.github.liroxlabs.shopee.core.ShopTarget;
+import io.github.liroxlabs.shopee.core.ShopeeClient;
 import io.github.liroxlabs.shopee.core.request.ApiType;
 import io.github.liroxlabs.shopee.core.request.ShopeeApiRequest;
 import io.github.liroxlabs.shopee.core.response.ShopeeApiResponse;
 
 import java.util.List;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Facade for the {@code v2.payment.*} (Payment) endpoints of the Shopee
@@ -75,6 +47,7 @@ import java.util.List;
  *   <li>{@code v2.payment.get_income_detail}</li>
  * </ul>
  */
+@RequiredArgsConstructor
 public class ShopeePaymentApi {
 
     private static final String PATH_GET_ESCROW_DETAIL = "/api/v2/payment/get_escrow_detail";
@@ -108,10 +81,6 @@ public class ShopeePaymentApi {
     private static final String PATH_GET_INCOME_DETAIL = "/api/v2/payment/get_income_detail";
 
     private final ShopeeClient client;
-
-    public ShopeePaymentApi(ShopeeClient client) {
-        this.client = client;
-    }
 
     // ------------------------------------------------------------------
     // v2.payment.get_escrow_detail

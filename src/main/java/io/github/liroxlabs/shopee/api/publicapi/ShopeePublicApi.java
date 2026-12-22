@@ -1,22 +1,14 @@
 package io.github.liroxlabs.shopee.api.publicapi;
 
-import io.github.liroxlabs.shopee.api.publicapi.model.request.GetAccessTokenRequest;
-import io.github.liroxlabs.shopee.api.publicapi.model.request.GetMerchantsByPartnerRequest;
-import io.github.liroxlabs.shopee.api.publicapi.model.request.GetShopsByPartnerRequest;
-import io.github.liroxlabs.shopee.api.publicapi.model.request.GetTokenByResendCodeRequest;
-import io.github.liroxlabs.shopee.api.publicapi.model.request.RefreshAccessTokenRequest;
-import io.github.liroxlabs.shopee.api.publicapi.model.response.GetAccessTokenResult;
-import io.github.liroxlabs.shopee.api.publicapi.model.response.GetMerchantsByPartnerResult;
-import io.github.liroxlabs.shopee.api.publicapi.model.response.GetShopeeIpRangesResult;
-import io.github.liroxlabs.shopee.api.publicapi.model.response.GetShopsByPartnerResult;
-import io.github.liroxlabs.shopee.api.publicapi.model.response.GetTokenByResendCodeResult;
-import io.github.liroxlabs.shopee.api.publicapi.model.response.RefreshAccessTokenResult;
-import io.github.liroxlabs.shopee.core.ShopeeClient;
+import io.github.liroxlabs.shopee.api.publicapi.model.request.*;
+import io.github.liroxlabs.shopee.api.publicapi.model.response.*;
 import io.github.liroxlabs.shopee.core.ShopTarget;
+import io.github.liroxlabs.shopee.core.ShopeeClient;
 import io.github.liroxlabs.shopee.core.request.ApiType;
 import io.github.liroxlabs.shopee.core.request.HttpMethod;
 import io.github.liroxlabs.shopee.core.request.ShopeeApiRequest;
 import io.github.liroxlabs.shopee.core.response.ShopeeApiResponse;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Facade for the {@code v2.public.*} (Public) endpoints of the Shopee Open
@@ -42,6 +34,7 @@ import io.github.liroxlabs.shopee.core.response.ShopeeApiResponse;
  *   <li>{@code v2.public.get_shopee_ip_ranges}</li>
  * </ul>
  */
+@RequiredArgsConstructor
 public class ShopeePublicApi {
 
     private static final String PATH_GET_ACCESS_TOKEN = "/api/v2/auth/token/get";
@@ -60,10 +53,6 @@ public class ShopeePublicApi {
             new ShopTarget(null, null, null, null);
 
     private final ShopeeClient client;
-
-    public ShopeePublicApi(ShopeeClient client) {
-        this.client = client;
-    }
 
     // ------------------------------------------------------------------
     // v2.public.get_access_token

@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.fbs.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Request of {@code v2.fbs.query_br_sku_block_status}: queries whether a
  * product is blocked from selling its warehouse stock (BR).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -21,12 +23,9 @@ public class QueryBrSkuBlockStatusRequest {
     /** The shop sku id (itemID_modelID, e.g. "123_234"). Required. */
     private String shopSkuId;
 
-    private QueryBrSkuBlockStatusRequest(Builder b) {
-        this.shopSkuId = b.shopSkuId;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private QueryBrSkuBlockStatusRequest(String shopSkuId) {
+        this.shopSkuId = shopSkuId;
+        validate();
     }
 
     /** Query parameters for the GET request. */
@@ -40,23 +39,6 @@ public class QueryBrSkuBlockStatusRequest {
     public void validate() {
         if (shopSkuId == null || shopSkuId.isEmpty()) {
             throw new IllegalArgumentException("shopSkuId is required");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private String shopSkuId;
-
-        public Builder shopSkuId(String shopSkuId) {
-            this.shopSkuId = shopSkuId;
-            return this;
-        }
-
-        public QueryBrSkuBlockStatusRequest build() {
-            QueryBrSkuBlockStatusRequest request = new QueryBrSkuBlockStatusRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

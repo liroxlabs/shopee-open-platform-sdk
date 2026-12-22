@@ -2,6 +2,7 @@ package io.github.liroxlabs.shopee.api.livestream.model.response;
 
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 
@@ -9,6 +10,7 @@ import lombok.ToString;
  * The affiliate block of a livestream item (shared by the item list,
  * item set, liked and recent item responses).
  */
+@NoArgsConstructor
 @Getter
 @Setter
 @ToString
@@ -29,9 +31,6 @@ public class LivestreamAffiliateInfoEntry {
 
     /** Campaign end time (unix seconds). */
     private Long campaignEndTime;
-
-    public LivestreamAffiliateInfoEntry() {
-    }
 
     public LivestreamAffiliateInfoEntry(Double commissionRate, Boolean isCampaign,
                                         String campaignMcnName, Long campaignStartTime,

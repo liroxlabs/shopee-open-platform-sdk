@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.accounthealth.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Request of {@code v2.account_health.get_punishment_history}
  * ({@code GET /api/v2/account_health/get_punishment_history}).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -35,14 +37,11 @@ public class GetPunishmentHistoryRequest {
     /** 1 = ongoing, 2 = ended. */
     private Integer punishmentStatus;
 
-    private GetPunishmentHistoryRequest(Builder b) {
-        this.pageNo = b.pageNo;
-        this.pageSize = b.pageSize;
-        this.punishmentStatus = b.punishmentStatus;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetPunishmentHistoryRequest(Integer pageNo, Integer pageSize, Integer punishmentStatus) {
+        this.pageNo = pageNo;
+        this.pageSize = pageSize;
+        this.punishmentStatus = punishmentStatus;
+        validate();
     }
 
     /** Query parameters for the GET request. */
@@ -67,35 +66,6 @@ public class GetPunishmentHistoryRequest {
                 || (punishmentStatus != STATUS_ONGOING && punishmentStatus != STATUS_ENDED)) {
             throw new IllegalArgumentException(
                     "punishmentStatus is required (1 = ongoing, 2 = ended)");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Integer pageNo;
-        private Integer pageSize;
-        private Integer punishmentStatus;
-
-        public Builder pageNo(Integer pageNo) {
-            this.pageNo = pageNo;
-            return this;
-        }
-
-        public Builder pageSize(Integer pageSize) {
-            this.pageSize = pageSize;
-            return this;
-        }
-
-        public Builder punishmentStatus(Integer punishmentStatus) {
-            this.punishmentStatus = punishmentStatus;
-            return this;
-        }
-
-        public GetPunishmentHistoryRequest build() {
-            GetPunishmentHistoryRequest request = new GetPunishmentHistoryRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

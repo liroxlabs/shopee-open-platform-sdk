@@ -1,13 +1,14 @@
 package io.github.liroxlabs.shopee.api.brandportal.model.request;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 /**
  * Request of {@code v2.principal.get_session_livestream_performance}:
@@ -18,6 +19,7 @@ import lombok.ToString;
  * {@code principal_id} and the request is signed with the principal's
  * access token.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -54,18 +56,22 @@ public class GetSessionLivestreamPerformanceRequest {
      */
     private Long cursor;
 
-    private GetSessionLivestreamPerformanceRequest(Builder b) {
-        this.startDate = b.startDate;
-        this.endDate = b.endDate;
-        this.timezone = b.timezone;
-        this.granularity = b.granularity;
-        this.sessionList = b.sessionList;
-        this.pageSize = b.pageSize;
-        this.cursor = b.cursor;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetSessionLivestreamPerformanceRequest(
+            String startDate,
+            String endDate,
+            String timezone,
+            String granularity,
+            List<SessionEntry> sessionList,
+            Long pageSize,
+            Long cursor) {
+        this.startDate = startDate;
+        this.endDate = endDate;
+        this.timezone = timezone;
+        this.granularity = granularity;
+        this.sessionList = sessionList;
+        this.pageSize = pageSize;
+        this.cursor = cursor;
+        validate();
     }
 
     /** Payload for the POST request. */
@@ -95,59 +101,5 @@ public class GetSessionLivestreamPerformanceRequest {
         }
         BrandPortalValidate.positive("pageSize", pageSize);
         BrandPortalValidate.nonNegative("cursor", cursor);
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private String startDate;
-        private String endDate;
-        private String timezone;
-        private String granularity;
-        private List<SessionEntry> sessionList;
-        private Long pageSize;
-        private Long cursor;
-
-        public Builder startDate(String startDate) {
-            this.startDate = startDate;
-            return this;
-        }
-
-        public Builder endDate(String endDate) {
-            this.endDate = endDate;
-            return this;
-        }
-
-        public Builder timezone(String timezone) {
-            this.timezone = timezone;
-            return this;
-        }
-
-        public Builder granularity(String granularity) {
-            this.granularity = granularity;
-            return this;
-        }
-
-        public Builder sessionList(List<SessionEntry> sessionList) {
-            this.sessionList = sessionList;
-            return this;
-        }
-
-        public Builder pageSize(Long pageSize) {
-            this.pageSize = pageSize;
-            return this;
-        }
-
-        public Builder cursor(Long cursor) {
-            this.cursor = cursor;
-            return this;
-        }
-
-        public GetSessionLivestreamPerformanceRequest build() {
-            GetSessionLivestreamPerformanceRequest request =
-                    new GetSessionLivestreamPerformanceRequest(this);
-            request.validate();
-            return request;
-        }
     }
 }

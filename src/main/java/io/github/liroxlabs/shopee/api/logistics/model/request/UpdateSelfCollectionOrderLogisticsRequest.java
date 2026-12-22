@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.logistics.model.request;
 
-import java.util.Arrays;
-import java.util.List;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.Arrays;
+import java.util.List;
+
 /**
  * Request of {@code v2.logistics.update_self_collection_order_logistics}
  * ({@code POST /api/v2/logistics/update_self_collection_order_logistics}).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -42,15 +44,16 @@ public class UpdateSelfCollectionOrderLogisticsRequest {
      */
     private String pin;
 
-    private UpdateSelfCollectionOrderLogisticsRequest(Builder b) {
-        this.packageNumber = b.packageNumber;
-        this.selfCollectionLogisticsAction = b.selfCollectionLogisticsAction;
-        this.epocImageList = b.epocImageList;
-        this.pin = b.pin;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private UpdateSelfCollectionOrderLogisticsRequest(
+            String packageNumber,
+            String selfCollectionLogisticsAction,
+            List<String> epocImageList,
+            String pin) {
+        this.packageNumber = packageNumber;
+        this.selfCollectionLogisticsAction = selfCollectionLogisticsAction;
+        this.epocImageList = epocImageList;
+        this.pin = pin;
+        validate();
     }
 
     /** JSON payload of the request. */
@@ -74,42 +77,6 @@ public class UpdateSelfCollectionOrderLogisticsRequest {
                 && (epocImageList == null || epocImageList.isEmpty())) {
             throw new IllegalArgumentException(
                     "epocImageList is required when selfCollectionLogisticsAction = order_collected");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private String packageNumber;
-        private String selfCollectionLogisticsAction;
-        private List<String> epocImageList;
-        private String pin;
-
-        public Builder packageNumber(String packageNumber) {
-            this.packageNumber = packageNumber;
-            return this;
-        }
-
-        public Builder selfCollectionLogisticsAction(String selfCollectionLogisticsAction) {
-            this.selfCollectionLogisticsAction = selfCollectionLogisticsAction;
-            return this;
-        }
-
-        public Builder epocImageList(List<String> epocImageList) {
-            this.epocImageList = epocImageList;
-            return this;
-        }
-
-        public Builder pin(String pin) {
-            this.pin = pin;
-            return this;
-        }
-
-        public UpdateSelfCollectionOrderLogisticsRequest build() {
-            UpdateSelfCollectionOrderLogisticsRequest request =
-                    new UpdateSelfCollectionOrderLogisticsRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

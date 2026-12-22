@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.ams.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Request of {@code v2.ams.get_open_campaign_performance}: the open
  * campaign performance of one product over a date range.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -36,17 +38,20 @@ public class GetOpenCampaignPerformanceRequest {
     /** The item id to query. */
     private Long itemId;
 
-    private GetOpenCampaignPerformanceRequest(Builder b) {
-        this.periodType = b.periodType;
-        this.startDate = b.startDate;
-        this.endDate = b.endDate;
-        this.pageNo = b.pageNo;
-        this.pageSize = b.pageSize;
-        this.itemId = b.itemId;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetOpenCampaignPerformanceRequest(
+            String periodType,
+            String startDate,
+            String endDate,
+            Integer pageNo,
+            Integer pageSize,
+            Long itemId) {
+        this.periodType = periodType;
+        this.startDate = startDate;
+        this.endDate = endDate;
+        this.pageNo = pageNo;
+        this.pageSize = pageSize;
+        this.itemId = itemId;
+        validate();
     }
 
     /** Query parameters for the GET request. */
@@ -78,54 +83,6 @@ public class GetOpenCampaignPerformanceRequest {
         }
         if (itemId == null) {
             throw new IllegalArgumentException("itemId is required");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private String periodType;
-        private String startDate;
-        private String endDate;
-        private Integer pageNo;
-        private Integer pageSize;
-        private Long itemId;
-
-        public Builder periodType(String periodType) {
-            this.periodType = periodType;
-            return this;
-        }
-
-        public Builder startDate(String startDate) {
-            this.startDate = startDate;
-            return this;
-        }
-
-        public Builder endDate(String endDate) {
-            this.endDate = endDate;
-            return this;
-        }
-
-        public Builder pageNo(Integer pageNo) {
-            this.pageNo = pageNo;
-            return this;
-        }
-
-        public Builder pageSize(Integer pageSize) {
-            this.pageSize = pageSize;
-            return this;
-        }
-
-        public Builder itemId(Long itemId) {
-            this.itemId = itemId;
-            return this;
-        }
-
-        public GetOpenCampaignPerformanceRequest build() {
-            GetOpenCampaignPerformanceRequest request =
-                    new GetOpenCampaignPerformanceRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

@@ -1,9 +1,9 @@
 package io.github.liroxlabs.shopee.api.livestream.model.response;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 
@@ -11,6 +11,7 @@ import lombok.ToString;
  * Response of {@code v2.livestream.get_session_metric}: the aggregated
  * metrics of a livestream session.
  */
+@NoArgsConstructor
 @Getter
 @Setter
 @ToString
@@ -57,6 +58,4 @@ public class GetSessionMetricResult {
     /** Average viewer duration watching the stream (seconds). */
     private Long avgViewingDuration;
 
-    public GetSessionMetricResult() {
-    }
 }

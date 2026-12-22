@@ -1,24 +1,20 @@
 package io.github.liroxlabs.shopee.api.merchant;
 
-import java.util.List;
-
 import com.fasterxml.jackson.core.type.TypeReference;
 import io.github.liroxlabs.shopee.api.merchant.model.request.GetMerchantPrepaidAccountListRequest;
 import io.github.liroxlabs.shopee.api.merchant.model.request.GetMerchantWarehouseListRequest;
 import io.github.liroxlabs.shopee.api.merchant.model.request.GetShopListByMerchantRequest;
 import io.github.liroxlabs.shopee.api.merchant.model.request.GetWarehouseEligibleShopListRequest;
-import io.github.liroxlabs.shopee.api.merchant.model.response.GetMerchantInfoResult;
-import io.github.liroxlabs.shopee.api.merchant.model.response.GetMerchantPrepaidAccountListResult;
-import io.github.liroxlabs.shopee.api.merchant.model.response.GetMerchantWarehouseListResult;
-import io.github.liroxlabs.shopee.api.merchant.model.response.GetShopListByMerchantResult;
-import io.github.liroxlabs.shopee.api.merchant.model.response.GetWarehouseEligibleShopListResult;
-import io.github.liroxlabs.shopee.api.merchant.model.response.WarehouseLocationEntry;
-import io.github.liroxlabs.shopee.core.ShopeeClient;
+import io.github.liroxlabs.shopee.api.merchant.model.response.*;
 import io.github.liroxlabs.shopee.core.ShopTarget;
+import io.github.liroxlabs.shopee.core.ShopeeClient;
 import io.github.liroxlabs.shopee.core.request.ApiType;
 import io.github.liroxlabs.shopee.core.request.HttpMethod;
 import io.github.liroxlabs.shopee.core.request.ShopeeApiRequest;
 import io.github.liroxlabs.shopee.core.response.ShopeeApiResponse;
+
+import java.util.List;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Facade for the {@code v2.merchant.*} (Merchant) endpoints of the Shopee
@@ -45,6 +41,7 @@ import io.github.liroxlabs.shopee.core.response.ShopeeApiResponse;
  *   <li>{@code v2.merchant.get_merchant_prepaid_account_list}</li>
  * </ul>
  */
+@RequiredArgsConstructor
 public class ShopeeMerchantApi {
 
     private static final String PATH_GET_MERCHANT_INFO =
@@ -66,10 +63,6 @@ public class ShopeeMerchantApi {
                     };
 
     private final ShopeeClient client;
-
-    public ShopeeMerchantApi(ShopeeClient client) {
-        this.client = client;
-    }
 
     // ------------------------------------------------------------------
     // v2.merchant.get_merchant_info

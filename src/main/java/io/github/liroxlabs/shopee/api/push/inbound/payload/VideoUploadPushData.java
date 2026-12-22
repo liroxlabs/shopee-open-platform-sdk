@@ -2,6 +2,7 @@ package io.github.liroxlabs.shopee.api.push.inbound.payload;
 
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 
@@ -16,14 +17,12 @@ import java.util.List;
  * Parameters table; the doc's success sample is truncated, so the {@code videoInfo}
  * shape (per-region URLs) is built from the parameter list.
  */
+@NoArgsConstructor
 @Getter
 @Setter
 @ToString
 @EqualsAndHashCode
 public class VideoUploadPushData {
-
-    public VideoUploadPushData() {
-    }
 
     /** Video upload id. */
     private String videoUploadId;

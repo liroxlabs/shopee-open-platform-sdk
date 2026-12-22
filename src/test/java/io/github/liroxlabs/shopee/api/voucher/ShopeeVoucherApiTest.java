@@ -1,39 +1,25 @@
 package io.github.liroxlabs.shopee.api.voucher;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.OutputStream;
-import java.net.InetSocketAddress;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
-
-import io.github.liroxlabs.shopee.api.voucher.model.request.AddVoucherRequest;
-import io.github.liroxlabs.shopee.api.voucher.model.request.DeleteVoucherRequest;
-import io.github.liroxlabs.shopee.api.voucher.model.request.EndVoucherRequest;
-import io.github.liroxlabs.shopee.api.voucher.model.request.GetVoucherListRequest;
-import io.github.liroxlabs.shopee.api.voucher.model.request.GetVoucherRequest;
-import io.github.liroxlabs.shopee.api.voucher.model.request.UpdateVoucherRequest;
+import com.sun.net.httpserver.HttpExchange;
+import com.sun.net.httpserver.HttpServer;
+import io.github.liroxlabs.shopee.api.voucher.model.request.*;
 import io.github.liroxlabs.shopee.api.voucher.model.response.GetVoucherListResult;
 import io.github.liroxlabs.shopee.api.voucher.model.response.GetVoucherResult;
 import io.github.liroxlabs.shopee.api.voucher.model.response.VoucherIdResult;
 import io.github.liroxlabs.shopee.core.ShopeeClient;
 import io.github.liroxlabs.shopee.core.ShopeeClientBuilder;
 import io.github.liroxlabs.shopee.core.response.ShopeeApiResponse;
-import com.sun.net.httpserver.HttpExchange;
-import com.sun.net.httpserver.HttpServer;
-
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.net.InetSocketAddress;
+import java.util.*;
+
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * End-to-end tests of the voucher module against a local {@link HttpServer}.

@@ -1,18 +1,20 @@
 package io.github.liroxlabs.shopee.api.globalproduct.model.request;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
 /**
  * Request of {@code v2.global_product.update_price}: update the prices
  * of global models (1..50 per call).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -28,13 +30,10 @@ public class UpdatePriceRequest {
     /** Price settings for global models (required, 1..50). */
     private List<PriceEntry> priceList;
 
-    private UpdatePriceRequest(Builder b) {
-        this.globalItemId = b.globalItemId;
-        this.priceList = b.priceList;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private UpdatePriceRequest(Long globalItemId, List<PriceEntry> priceList) {
+        this.globalItemId = globalItemId;
+        this.priceList = priceList;
+        validate();
     }
 
     /** JSON payload of the POST request. */
@@ -87,29 +86,6 @@ public class UpdatePriceRequest {
         public PriceEntry(Long globalModelId, Float originalPrice) {
             this.globalModelId = globalModelId;
             this.originalPrice = originalPrice;
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Long globalItemId;
-        private List<PriceEntry> priceList;
-
-        public Builder globalItemId(Long globalItemId) {
-            this.globalItemId = globalItemId;
-            return this;
-        }
-
-        public Builder priceList(List<PriceEntry> priceList) {
-            this.priceList = priceList;
-            return this;
-        }
-
-        public UpdatePriceRequest build() {
-            UpdatePriceRequest request = new UpdatePriceRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

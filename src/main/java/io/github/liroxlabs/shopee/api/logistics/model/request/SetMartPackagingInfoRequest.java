@@ -1,16 +1,18 @@
 package io.github.liroxlabs.shopee.api.logistics.model.request;
 
+import io.github.liroxlabs.shopee.api.logistics.model.common.PackagingDimensionEntry;
+import io.github.liroxlabs.shopee.api.logistics.model.common.PackagingFeeEntry;
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
-import io.github.liroxlabs.shopee.api.logistics.model.common.PackagingDimensionEntry;
-import io.github.liroxlabs.shopee.api.logistics.model.common.PackagingFeeEntry;
 
 /**
  * Request of {@code v2.logistics.set_mart_packaging_info}
  * ({@code POST /api/v2/logistics/set_mart_packaging_info}).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -29,14 +31,14 @@ public class SetMartPackagingInfoRequest {
     /** The packaging fee (required when enable = true). */
     private PackagingFeeEntry packagingFee;
 
-    private SetMartPackagingInfoRequest(Builder b) {
-        this.enable = b.enable;
-        this.dimension = b.dimension;
-        this.packagingFee = b.packagingFee;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private SetMartPackagingInfoRequest(
+            Boolean enable,
+            PackagingDimensionEntry dimension,
+            PackagingFeeEntry packagingFee) {
+        this.enable = enable;
+        this.dimension = dimension;
+        this.packagingFee = packagingFee;
+        validate();
     }
 
     /** JSON payload of the request. */
@@ -67,33 +69,4 @@ public class SetMartPackagingInfoRequest {
     /** The packaging dimension in centimeters. */
 
     /** The packaging fee in the local currency. */
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Boolean enable;
-        private PackagingDimensionEntry dimension;
-        private PackagingFeeEntry packagingFee;
-
-        public Builder enable(Boolean enable) {
-            this.enable = enable;
-            return this;
-        }
-
-        public Builder dimension(PackagingDimensionEntry dimension) {
-            this.dimension = dimension;
-            return this;
-        }
-
-        public Builder packagingFee(PackagingFeeEntry packagingFee) {
-            this.packagingFee = packagingFee;
-            return this;
-        }
-
-        public SetMartPackagingInfoRequest build() {
-            SetMartPackagingInfoRequest request = new SetMartPackagingInfoRequest(this);
-            request.validate();
-            return request;
-        }
-    }
 }

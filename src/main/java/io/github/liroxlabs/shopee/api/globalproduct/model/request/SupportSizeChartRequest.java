@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.globalproduct.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Request of {@code v2.global_product.support_size_chart}: check
  * whether a category supports size charts.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -21,12 +23,9 @@ public class SupportSizeChartRequest {
     /** Id of category (required). */
     private Long categoryId;
 
-    private SupportSizeChartRequest(Builder b) {
-        this.categoryId = b.categoryId;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private SupportSizeChartRequest(Long categoryId) {
+        this.categoryId = categoryId;
+        validate();
     }
 
     /** Query parameters of the GET request. */
@@ -40,24 +39,6 @@ public class SupportSizeChartRequest {
     public void validate() {
         if (categoryId == null) {
             throw new IllegalArgumentException("categoryId is required");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Long categoryId;
-
-        public Builder categoryId(Long categoryId) {
-            this.categoryId = categoryId;
-            return this;
-        }
-
-        public SupportSizeChartRequest build() {
-            SupportSizeChartRequest request =
-                    new SupportSizeChartRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

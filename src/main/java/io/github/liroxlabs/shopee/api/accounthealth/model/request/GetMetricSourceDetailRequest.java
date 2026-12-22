@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.accounthealth.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Request of {@code v2.account_health.get_metric_source_detail}
  * ({@code GET /api/v2/account_health/get_metric_source_detail}).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -29,14 +31,11 @@ public class GetMetricSourceDetailRequest {
 
     private Integer pageSize;
 
-    private GetMetricSourceDetailRequest(Builder b) {
-        this.metricId = b.metricId;
-        this.pageNo = b.pageNo;
-        this.pageSize = b.pageSize;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetMetricSourceDetailRequest(Long metricId, Integer pageNo, Integer pageSize) {
+        this.metricId = metricId;
+        this.pageNo = pageNo;
+        this.pageSize = pageSize;
+        validate();
     }
 
     /** Query parameters for the GET request. */
@@ -59,35 +58,6 @@ public class GetMetricSourceDetailRequest {
         if (pageSize == null || pageSize < 1 || pageSize > MAX_PAGE_SIZE) {
             throw new IllegalArgumentException(
                     "pageSize is required (1.." + MAX_PAGE_SIZE + ")");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Long metricId;
-        private Integer pageNo;
-        private Integer pageSize;
-
-        public Builder metricId(Long metricId) {
-            this.metricId = metricId;
-            return this;
-        }
-
-        public Builder pageNo(Integer pageNo) {
-            this.pageNo = pageNo;
-            return this;
-        }
-
-        public Builder pageSize(Integer pageSize) {
-            this.pageSize = pageSize;
-            return this;
-        }
-
-        public GetMetricSourceDetailRequest build() {
-            GetMetricSourceDetailRequest request = new GetMetricSourceDetailRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

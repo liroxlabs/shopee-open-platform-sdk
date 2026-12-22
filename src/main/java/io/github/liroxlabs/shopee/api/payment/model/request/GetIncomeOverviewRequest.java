@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.payment.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Request of {@code v2.payment.get_income_overview}
  * ({@code GET /api/v2/payment/get_income_overview}).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -24,12 +26,9 @@ public class GetIncomeOverviewRequest {
      */
     private Integer incomeStatus;
 
-    private GetIncomeOverviewRequest(Builder b) {
-        this.incomeStatus = b.incomeStatus;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetIncomeOverviewRequest(Integer incomeStatus) {
+        this.incomeStatus = incomeStatus;
+        validate();
     }
 
     /** Query parameters for the GET request. */
@@ -45,23 +44,6 @@ public class GetIncomeOverviewRequest {
     public void validate() {
         if (incomeStatus == null) {
             throw new IllegalArgumentException("incomeStatus is required");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Integer incomeStatus;
-
-        public Builder incomeStatus(Integer incomeStatus) {
-            this.incomeStatus = incomeStatus;
-            return this;
-        }
-
-        public GetIncomeOverviewRequest build() {
-            GetIncomeOverviewRequest request = new GetIncomeOverviewRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

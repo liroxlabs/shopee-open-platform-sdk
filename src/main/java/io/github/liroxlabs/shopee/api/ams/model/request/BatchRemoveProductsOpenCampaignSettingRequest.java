@@ -1,19 +1,21 @@
 package io.github.liroxlabs.shopee.api.ams.model.request;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 /**
  * Request of
  * {@code v2.ams.batch_remove_products_open_campaign_setting}: remove a batch
  * of products (at most 50) from their open campaigns.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -26,12 +28,9 @@ public class BatchRemoveProductsOpenCampaignSettingRequest {
     /** Open campaign ids of the products to remove (1..50). */
     private List<Long> campaignIds;
 
-    private BatchRemoveProductsOpenCampaignSettingRequest(Builder b) {
-        this.campaignIds = b.campaignIds;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private BatchRemoveProductsOpenCampaignSettingRequest(List<Long> campaignIds) {
+        this.campaignIds = campaignIds;
+        validate();
     }
 
     /** JSON payload for the POST request. */
@@ -49,24 +48,6 @@ public class BatchRemoveProductsOpenCampaignSettingRequest {
         if (campaignIds.size() > MAX_CAMPAIGN_IDS) {
             throw new IllegalArgumentException(
                     "campaignIds must contain at most " + MAX_CAMPAIGN_IDS + " ids");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private List<Long> campaignIds;
-
-        public Builder campaignIds(List<Long> campaignIds) {
-            this.campaignIds = campaignIds;
-            return this;
-        }
-
-        public BatchRemoveProductsOpenCampaignSettingRequest build() {
-            BatchRemoveProductsOpenCampaignSettingRequest request =
-                    new BatchRemoveProductsOpenCampaignSettingRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

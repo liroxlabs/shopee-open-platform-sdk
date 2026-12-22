@@ -2,6 +2,7 @@ package io.github.liroxlabs.shopee.api.push.inbound.payload;
 
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 
@@ -15,14 +16,12 @@ import lombok.ToString;
  * table (test fixtures are synthetic). The doc additionally lists an
  * envelope-level {@code update_time}, which the receiver ignores.
  */
+@NoArgsConstructor
 @Getter
 @Setter
 @ToString
 @EqualsAndHashCode
 public class FbsBrInvoiceIssuedPushData {
-
-    public FbsBrInvoiceIssuedPushData() {
-    }
 
     /** Document type, e.g. "Sale". */
     private String documentType;

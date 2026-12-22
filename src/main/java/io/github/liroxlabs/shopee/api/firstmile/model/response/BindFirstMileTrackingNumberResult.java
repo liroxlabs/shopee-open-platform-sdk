@@ -1,16 +1,18 @@
 package io.github.liroxlabs.shopee.api.firstmile.model.response;
 
-import java.util.List;
-
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.List;
 
 /**
  * Response of {@code v2.first_mile.bind_first_mile_tracking_number}: the
  * binding result per order.
  */
+@NoArgsConstructor
 @Getter
 @Setter
 @ToString
@@ -23,6 +25,4 @@ public class BindFirstMileTrackingNumberResult {
     /** The per-order binding results (fail_* fields absent on success). */
     private List<FirstMileOrderResultEntry> orderList;
 
-    public BindFirstMileTrackingNumberResult() {
-    }
 }

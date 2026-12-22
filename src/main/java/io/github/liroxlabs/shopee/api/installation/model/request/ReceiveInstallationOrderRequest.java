@@ -1,12 +1,13 @@
 package io.github.liroxlabs.shopee.api.installation.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * Request of {@code v2.installation.receive_installation_order}: moves
@@ -15,6 +16,7 @@ import lombok.ToString;
  * <p>This is a partner-level (public) API: the request is signed with
  * {@code partnerId} only, no shop scope and no access token.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -33,13 +35,10 @@ public class ReceiveInstallationOrderRequest {
      */
     private String reason;
 
-    private ReceiveInstallationOrderRequest(Builder b) {
-        this.installationOrderId = b.installationOrderId;
-        this.reason = b.reason;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private ReceiveInstallationOrderRequest(Long installationOrderId, String reason) {
+        this.installationOrderId = installationOrderId;
+        this.reason = reason;
+        validate();
     }
 
     /** Payload for the POST request. */
@@ -57,29 +56,6 @@ public class ReceiveInstallationOrderRequest {
         }
         if (reason == null) {
             throw new IllegalArgumentException("reason is required");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Long installationOrderId;
-        private String reason;
-
-        public Builder installationOrderId(Long installationOrderId) {
-            this.installationOrderId = installationOrderId;
-            return this;
-        }
-
-        public Builder reason(String reason) {
-            this.reason = reason;
-            return this;
-        }
-
-        public ReceiveInstallationOrderRequest build() {
-            ReceiveInstallationOrderRequest request = new ReceiveInstallationOrderRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

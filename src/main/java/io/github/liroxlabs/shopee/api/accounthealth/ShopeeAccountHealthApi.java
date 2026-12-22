@@ -1,22 +1,14 @@
 package io.github.liroxlabs.shopee.api.accounthealth;
 
-import io.github.liroxlabs.shopee.api.accounthealth.model.request.GetLateOrdersRequest;
-import io.github.liroxlabs.shopee.api.accounthealth.model.request.GetListingsWithIssuesRequest;
-import io.github.liroxlabs.shopee.api.accounthealth.model.request.GetMetricSourceDetailRequest;
-import io.github.liroxlabs.shopee.api.accounthealth.model.request.GetPenaltyPointHistoryRequest;
-import io.github.liroxlabs.shopee.api.accounthealth.model.request.GetPunishmentHistoryRequest;
-import io.github.liroxlabs.shopee.api.accounthealth.model.response.GetLateOrdersResult;
-import io.github.liroxlabs.shopee.api.accounthealth.model.response.GetListingsWithIssuesResult;
-import io.github.liroxlabs.shopee.api.accounthealth.model.response.GetMetricSourceDetailResult;
-import io.github.liroxlabs.shopee.api.accounthealth.model.response.GetPenaltyPointHistoryResult;
-import io.github.liroxlabs.shopee.api.accounthealth.model.response.GetPunishmentHistoryResult;
-import io.github.liroxlabs.shopee.api.accounthealth.model.response.GetShopPerformanceResult;
-import io.github.liroxlabs.shopee.core.ShopeeClient;
+import io.github.liroxlabs.shopee.api.accounthealth.model.request.*;
+import io.github.liroxlabs.shopee.api.accounthealth.model.response.*;
 import io.github.liroxlabs.shopee.core.ShopTarget;
+import io.github.liroxlabs.shopee.core.ShopeeClient;
 import io.github.liroxlabs.shopee.core.request.ApiType;
 import io.github.liroxlabs.shopee.core.request.HttpMethod;
 import io.github.liroxlabs.shopee.core.request.ShopeeApiRequest;
 import io.github.liroxlabs.shopee.core.response.ShopeeApiResponse;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Facade for the {@code v2.account_health.*} (Account Health) endpoints
@@ -41,6 +33,7 @@ import io.github.liroxlabs.shopee.core.response.ShopeeApiResponse;
  *   <li>{@code v2.account_health.get_late_orders}</li>
  * </ul>
  */
+@RequiredArgsConstructor
 public class ShopeeAccountHealthApi {
 
     private static final String PATH_GET_SHOP_PERFORMANCE =
@@ -57,10 +50,6 @@ public class ShopeeAccountHealthApi {
             "/api/v2/account_health/get_late_orders";
 
     private final ShopeeClient client;
-
-    public ShopeeAccountHealthApi(ShopeeClient client) {
-        this.client = client;
-    }
 
     // ------------------------------------------------------------------
     // v2.account_health.get_shop_performance

@@ -1,5 +1,6 @@
 package io.github.liroxlabs.shopee.api.logistics.model.request;
 
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
@@ -9,6 +10,7 @@ import lombok.ToString;
  * Request of {@code v2.logistics.update_shipping_order}
  * ({@code POST /api/v2/logistics/update_shipping_order}).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -27,14 +29,11 @@ public class UpdateShippingOrderRequest {
     /** The new pickup arrangement (address + time slot). */
     private PickupShippingInfo pickup;
 
-    private UpdateShippingOrderRequest(Builder b) {
-        this.orderSn = b.orderSn;
-        this.packageNumber = b.packageNumber;
-        this.pickup = b.pickup;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private UpdateShippingOrderRequest(String orderSn, String packageNumber, PickupShippingInfo pickup) {
+        this.orderSn = orderSn;
+        this.packageNumber = packageNumber;
+        this.pickup = pickup;
+        validate();
     }
 
     /** JSON payload of the request. */
@@ -55,35 +54,6 @@ public class UpdateShippingOrderRequest {
         if (pickup == null || pickup.getAddressId() == null
                 || pickup.getPickupTimeId() == null || pickup.getPickupTimeId().isEmpty()) {
             throw new IllegalArgumentException("pickup.addressId and pickup.pickupTimeId are required");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private String orderSn;
-        private String packageNumber;
-        private PickupShippingInfo pickup;
-
-        public Builder orderSn(String orderSn) {
-            this.orderSn = orderSn;
-            return this;
-        }
-
-        public Builder packageNumber(String packageNumber) {
-            this.packageNumber = packageNumber;
-            return this;
-        }
-
-        public Builder pickup(PickupShippingInfo pickup) {
-            this.pickup = pickup;
-            return this;
-        }
-
-        public UpdateShippingOrderRequest build() {
-            UpdateShippingOrderRequest request = new UpdateShippingOrderRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

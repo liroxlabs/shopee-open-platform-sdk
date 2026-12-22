@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.globalproduct.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Request of {@code v2.global_product.get_global_model_list}: get the
  * tier variations and global models of a global item.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -21,12 +23,9 @@ public class GetGlobalModelListRequest {
     /** The id of global item (required). */
     private Long globalItemId;
 
-    private GetGlobalModelListRequest(Builder b) {
-        this.globalItemId = b.globalItemId;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetGlobalModelListRequest(Long globalItemId) {
+        this.globalItemId = globalItemId;
+        validate();
     }
 
     /** Query parameters of the GET request. */
@@ -40,24 +39,6 @@ public class GetGlobalModelListRequest {
     public void validate() {
         if (globalItemId == null) {
             throw new IllegalArgumentException("globalItemId is required");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Long globalItemId;
-
-        public Builder globalItemId(Long globalItemId) {
-            this.globalItemId = globalItemId;
-            return this;
-        }
-
-        public GetGlobalModelListRequest build() {
-            GetGlobalModelListRequest request =
-                    new GetGlobalModelListRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

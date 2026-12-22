@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.video.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Request of {@code v2.video.get_video_performance_list}: the performance
  * list of the posted videos of a period, filterable by caption (paged).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -45,18 +47,22 @@ public class GetVideoPerformanceListRequest {
     /** The sort direction (asc / desc). Required. */
     private String sort;
 
-    private GetVideoPerformanceListRequest(Builder b) {
-        this.pageNo = b.pageNo;
-        this.pageSize = b.pageSize;
-        this.periodType = b.periodType;
-        this.endDate = b.endDate;
-        this.caption = b.caption;
-        this.orderBy = b.orderBy;
-        this.sort = b.sort;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetVideoPerformanceListRequest(
+            Integer pageNo,
+            Integer pageSize,
+            String periodType,
+            String endDate,
+            String caption,
+            String orderBy,
+            String sort) {
+        this.pageNo = pageNo;
+        this.pageSize = pageSize;
+        this.periodType = periodType;
+        this.endDate = endDate;
+        this.caption = caption;
+        this.orderBy = orderBy;
+        this.sort = sort;
+        validate();
     }
 
     /** Query parameters for the GET request. */
@@ -86,59 +92,5 @@ public class GetVideoPerformanceListRequest {
             throw new IllegalArgumentException("orderBy is required");
         }
         VideoValidate.sort("sort", sort);
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Integer pageNo;
-        private Integer pageSize;
-        private String periodType;
-        private String endDate;
-        private String caption;
-        private String orderBy;
-        private String sort;
-
-        public Builder pageNo(Integer pageNo) {
-            this.pageNo = pageNo;
-            return this;
-        }
-
-        public Builder pageSize(Integer pageSize) {
-            this.pageSize = pageSize;
-            return this;
-        }
-
-        public Builder periodType(String periodType) {
-            this.periodType = periodType;
-            return this;
-        }
-
-        public Builder endDate(String endDate) {
-            this.endDate = endDate;
-            return this;
-        }
-
-        public Builder caption(String caption) {
-            this.caption = caption;
-            return this;
-        }
-
-        public Builder orderBy(String orderBy) {
-            this.orderBy = orderBy;
-            return this;
-        }
-
-        public Builder sort(String sort) {
-            this.sort = sort;
-            return this;
-        }
-
-        public GetVideoPerformanceListRequest build() {
-            GetVideoPerformanceListRequest request =
-                    new GetVideoPerformanceListRequest(this);
-            request.validate();
-            return request;
-        }
     }
 }

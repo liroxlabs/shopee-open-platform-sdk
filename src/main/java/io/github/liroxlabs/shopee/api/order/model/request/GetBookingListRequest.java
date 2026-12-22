@@ -1,13 +1,14 @@
 package io.github.liroxlabs.shopee.api.order.model.request;
 
-import java.util.LinkedHashMap;
-import java.util.Map;
-
+import io.github.liroxlabs.shopee.api.common.TimeRangeField;
+import io.github.liroxlabs.shopee.api.order.enums.BookingStatus;
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.ToString;
-import io.github.liroxlabs.shopee.api.common.TimeRangeField;
-import io.github.liroxlabs.shopee.api.order.enums.BookingStatus;
+
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 /**
  * Request of {@code v2.order.get_booking_list}
@@ -21,6 +22,7 @@ import io.github.liroxlabs.shopee.api.order.enums.BookingStatus;
  *   <li>at most one {@code booking_status} filter per call</li>
  * </ul>
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @ToString
 @EqualsAndHashCode
@@ -35,17 +37,20 @@ public final class GetBookingListRequest {
     private final String cursor;
     private final BookingStatus bookingStatus;
 
-    private GetBookingListRequest(Builder b) {
-        this.timeRangeField = b.timeRangeField;
-        this.timeFrom = b.timeFrom;
-        this.timeTo = b.timeTo;
-        this.pageSize = b.pageSize;
-        this.cursor = b.cursor;
-        this.bookingStatus = b.bookingStatus;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetBookingListRequest(
+            final TimeRangeField timeRangeField,
+            final long timeFrom,
+            final long timeTo,
+            final int pageSize,
+            final String cursor,
+            final BookingStatus bookingStatus) {
+        this.timeRangeField = timeRangeField;
+        this.timeFrom = timeFrom;
+        this.timeTo = timeTo;
+        this.pageSize = pageSize;
+        this.cursor = cursor;
+        this.bookingStatus = bookingStatus;
+        validate();
     }
 
     /** Serializes non-null fields to snake_case query parameters. */
@@ -84,58 +89,6 @@ public final class GetBookingListRequest {
         }
         if (pageSize < 1 || pageSize > 100) {
             throw new IllegalArgumentException("pageSize must be between 1 and 100");
-        }
-    }
-
-    public static final class Builder {
-
-        private TimeRangeField timeRangeField;
-        private long timeFrom;
-        private long timeTo;
-        private int pageSize;
-        private String cursor;
-        private BookingStatus bookingStatus;
-
-        /** Required: which timestamp field the range filters on. */
-        public Builder timeRangeField(TimeRangeField timeRangeField) {
-            this.timeRangeField = timeRangeField;
-            return this;
-        }
-
-        /** Required: range start, unix seconds. */
-        public Builder timeFrom(long timeFrom) {
-            this.timeFrom = timeFrom;
-            return this;
-        }
-
-        /** Required: range end, unix seconds (max 15 days after timeFrom). */
-        public Builder timeTo(long timeTo) {
-            this.timeTo = timeTo;
-            return this;
-        }
-
-        /** Required: entries per page, 1-100. */
-        public Builder pageSize(int pageSize) {
-            this.pageSize = pageSize;
-            return this;
-        }
-
-        /** Cursor of the next page (from the result's booking list items). */
-        public Builder cursor(String cursor) {
-            this.cursor = cursor;
-            return this;
-        }
-
-        /** Optional: one booking status filter per call. */
-        public Builder bookingStatus(BookingStatus bookingStatus) {
-            this.bookingStatus = bookingStatus;
-            return this;
-        }
-
-        public GetBookingListRequest build() {
-            GetBookingListRequest request = new GetBookingListRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

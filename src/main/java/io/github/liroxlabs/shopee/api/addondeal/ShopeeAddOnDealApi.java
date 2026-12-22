@@ -1,31 +1,13 @@
 package io.github.liroxlabs.shopee.api.addondeal;
 
-import io.github.liroxlabs.shopee.api.addondeal.model.request.AddAddOnDealMainItemRequest;
-import io.github.liroxlabs.shopee.api.addondeal.model.request.AddAddOnDealRequest;
-import io.github.liroxlabs.shopee.api.addondeal.model.request.AddAddOnDealSubItemRequest;
-import io.github.liroxlabs.shopee.api.addondeal.model.request.DeleteAddOnDealMainItemRequest;
-import io.github.liroxlabs.shopee.api.addondeal.model.request.DeleteAddOnDealRequest;
-import io.github.liroxlabs.shopee.api.addondeal.model.request.DeleteAddOnDealSubItemRequest;
-import io.github.liroxlabs.shopee.api.addondeal.model.request.EndAddOnDealRequest;
-import io.github.liroxlabs.shopee.api.addondeal.model.request.GetAddOnDealIdRequest;
-import io.github.liroxlabs.shopee.api.addondeal.model.request.GetAddOnDealListRequest;
-import io.github.liroxlabs.shopee.api.addondeal.model.request.UpdateAddOnDealMainItemRequest;
-import io.github.liroxlabs.shopee.api.addondeal.model.request.UpdateAddOnDealRequest;
-import io.github.liroxlabs.shopee.api.addondeal.model.request.UpdateAddOnDealSubItemRequest;
-import io.github.liroxlabs.shopee.api.addondeal.model.response.AddAddOnDealSubItemResult;
-import io.github.liroxlabs.shopee.api.addondeal.model.response.AddOnDealIdResult;
-import io.github.liroxlabs.shopee.api.addondeal.model.response.AddOnDealInfoResult;
-import io.github.liroxlabs.shopee.api.addondeal.model.response.AddOnDealMainItemResult;
-import io.github.liroxlabs.shopee.api.addondeal.model.response.DeleteAddOnDealMainItemResult;
-import io.github.liroxlabs.shopee.api.addondeal.model.response.DeleteAddOnDealSubItemResult;
-import io.github.liroxlabs.shopee.api.addondeal.model.response.GetAddOnDealListResult;
-import io.github.liroxlabs.shopee.api.addondeal.model.response.GetAddOnDealSubItemResult;
-import io.github.liroxlabs.shopee.api.addondeal.model.response.UpdateAddOnDealSubItemResult;
-import io.github.liroxlabs.shopee.core.ShopeeClient;
+import io.github.liroxlabs.shopee.api.addondeal.model.request.*;
+import io.github.liroxlabs.shopee.api.addondeal.model.response.*;
 import io.github.liroxlabs.shopee.core.ShopTarget;
+import io.github.liroxlabs.shopee.core.ShopeeClient;
 import io.github.liroxlabs.shopee.core.request.ApiType;
 import io.github.liroxlabs.shopee.core.request.ShopeeApiRequest;
 import io.github.liroxlabs.shopee.core.response.ShopeeApiResponse;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Facade for the {@code v2.add_on_deal.*} (Add-On Deal) endpoints of the
@@ -58,6 +40,7 @@ import io.github.liroxlabs.shopee.core.response.ShopeeApiResponse;
  *   <li>{@code v2.add_on_deal.end_add_on_deal}</li>
  * </ul>
  */
+@RequiredArgsConstructor
 public class ShopeeAddOnDealApi {
 
     private static final String PATH_ADD_ADD_ON_DEAL =
@@ -90,10 +73,6 @@ public class ShopeeAddOnDealApi {
             "/api/v2/add_on_deal/end_add_on_deal";
 
     private final ShopeeClient client;
-
-    public ShopeeAddOnDealApi(ShopeeClient client) {
-        this.client = client;
-    }
 
     // ------------------------------------------------------------------
     // v2.add_on_deal.add_add_on_deal

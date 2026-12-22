@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.followprize.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Request of {@code v2.follow_prize.update_follow_prize}: updates the
  * editable fields of an existing follow prize campaign.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -36,17 +38,20 @@ public class UpdateFollowPrizeRequest {
     /** The minimum spend required for using the follow prize. Required. */
     private Double minSpend;
 
-    private UpdateFollowPrizeRequest(Builder b) {
-        this.followPrizeName = b.followPrizeName;
-        this.campaignId = b.campaignId;
-        this.startTime = b.startTime;
-        this.endTime = b.endTime;
-        this.usageQuantity = b.usageQuantity;
-        this.minSpend = b.minSpend;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private UpdateFollowPrizeRequest(
+            String followPrizeName,
+            Integer campaignId,
+            Long startTime,
+            Long endTime,
+            Integer usageQuantity,
+            Double minSpend) {
+        this.followPrizeName = followPrizeName;
+        this.campaignId = campaignId;
+        this.startTime = startTime;
+        this.endTime = endTime;
+        this.usageQuantity = usageQuantity;
+        this.minSpend = minSpend;
+        validate();
     }
 
     /** Payload for the POST request. */
@@ -86,53 +91,6 @@ public class UpdateFollowPrizeRequest {
         }
         if (minSpend == null || minSpend < 0) {
             throw new IllegalArgumentException("minSpend is required and must be >= 0");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private String followPrizeName;
-        private Integer campaignId;
-        private Long startTime;
-        private Long endTime;
-        private Integer usageQuantity;
-        private Double minSpend;
-
-        public Builder followPrizeName(String followPrizeName) {
-            this.followPrizeName = followPrizeName;
-            return this;
-        }
-
-        public Builder campaignId(Integer campaignId) {
-            this.campaignId = campaignId;
-            return this;
-        }
-
-        public Builder startTime(Long startTime) {
-            this.startTime = startTime;
-            return this;
-        }
-
-        public Builder endTime(Long endTime) {
-            this.endTime = endTime;
-            return this;
-        }
-
-        public Builder usageQuantity(Integer usageQuantity) {
-            this.usageQuantity = usageQuantity;
-            return this;
-        }
-
-        public Builder minSpend(Double minSpend) {
-            this.minSpend = minSpend;
-            return this;
-        }
-
-        public UpdateFollowPrizeRequest build() {
-            UpdateFollowPrizeRequest request = new UpdateFollowPrizeRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

@@ -1,53 +1,16 @@
 package io.github.liroxlabs.shopee.api.ads;
 
-import java.util.List;
-
 import com.fasterxml.jackson.core.type.TypeReference;
-import io.github.liroxlabs.shopee.api.ads.model.request.CreateGmsProductCampaignRequest;
-import io.github.liroxlabs.shopee.api.ads.model.request.CreateManualProductAdsRequest;
-import io.github.liroxlabs.shopee.api.ads.model.request.EditGmsItemProductCampaignRequest;
-import io.github.liroxlabs.shopee.api.ads.model.request.EditGmsProductCampaignRequest;
-import io.github.liroxlabs.shopee.api.ads.model.request.EditManualProductAdKeywordsRequest;
-import io.github.liroxlabs.shopee.api.ads.model.request.EditManualProductAdsRequest;
-import io.github.liroxlabs.shopee.api.ads.model.request.GetAllCpcAdsDailyPerformanceRequest;
-import io.github.liroxlabs.shopee.api.ads.model.request.GetAllCpcAdsHourlyPerformanceRequest;
-import io.github.liroxlabs.shopee.api.ads.model.request.GetCreateProductAdBudgetSuggestionRequest;
-import io.github.liroxlabs.shopee.api.ads.model.request.GetGmsCampaignPerformanceRequest;
-import io.github.liroxlabs.shopee.api.ads.model.request.GetGmsItemPerformanceRequest;
-import io.github.liroxlabs.shopee.api.ads.model.request.GetProductCampaignDailyPerformanceRequest;
-import io.github.liroxlabs.shopee.api.ads.model.request.GetProductCampaignHourlyPerformanceRequest;
-import io.github.liroxlabs.shopee.api.ads.model.request.GetProductLevelCampaignIdListRequest;
-import io.github.liroxlabs.shopee.api.ads.model.request.GetProductLevelCampaignSettingInfoRequest;
-import io.github.liroxlabs.shopee.api.ads.model.request.GetProductRecommendedRoiTargetRequest;
-import io.github.liroxlabs.shopee.api.ads.model.request.GetRecommendedKeywordListRequest;
-import io.github.liroxlabs.shopee.api.ads.model.request.ListGmsUserDeletedItemRequest;
-import io.github.liroxlabs.shopee.api.ads.model.response.AdsCampaignIdEntry;
-import io.github.liroxlabs.shopee.api.ads.model.response.CheckCreateGmsProductCampaignEligibilityResult;
-import io.github.liroxlabs.shopee.api.ads.model.response.CpcAdsDailyMetricsEntry;
-import io.github.liroxlabs.shopee.api.ads.model.response.CpcAdsHourlyMetricsEntry;
-import io.github.liroxlabs.shopee.api.ads.model.response.CreateGmsProductCampaignResult;
-import io.github.liroxlabs.shopee.api.ads.model.response.EditGmsItemProductCampaignResult;
-import io.github.liroxlabs.shopee.api.ads.model.response.EditGmsProductCampaignResult;
-import io.github.liroxlabs.shopee.api.ads.model.response.EditManualProductAdKeywordsResultEntry;
-import io.github.liroxlabs.shopee.api.ads.model.response.GetAdsFacilShopRateResult;
-import io.github.liroxlabs.shopee.api.ads.model.response.GetCreateProductAdBudgetSuggestionResult;
-import io.github.liroxlabs.shopee.api.ads.model.response.GetGmsCampaignPerformanceResult;
-import io.github.liroxlabs.shopee.api.ads.model.response.GetGmsItemPerformanceResult;
-import io.github.liroxlabs.shopee.api.ads.model.response.GetProductLevelCampaignIdListResult;
-import io.github.liroxlabs.shopee.api.ads.model.response.GetProductLevelCampaignSettingInfoResult;
-import io.github.liroxlabs.shopee.api.ads.model.response.GetProductRecommendedRoiTargetResult;
-import io.github.liroxlabs.shopee.api.ads.model.response.GetRecommendedKeywordListResult;
-import io.github.liroxlabs.shopee.api.ads.model.response.GetShopToggleInfoResult;
-import io.github.liroxlabs.shopee.api.ads.model.response.GetTotalBalanceResult;
-import io.github.liroxlabs.shopee.api.ads.model.response.ListGmsUserDeletedItemResult;
-import io.github.liroxlabs.shopee.api.ads.model.response.ProductCampaignPerformanceEntry;
-import io.github.liroxlabs.shopee.api.ads.model.response.RecommendedItemEntry;
-import io.github.liroxlabs.shopee.core.ShopeeClient;
+import io.github.liroxlabs.shopee.api.ads.model.request.*;
+import io.github.liroxlabs.shopee.api.ads.model.response.*;
 import io.github.liroxlabs.shopee.core.ShopTarget;
+import io.github.liroxlabs.shopee.core.ShopeeClient;
 import io.github.liroxlabs.shopee.core.request.ApiType;
 import io.github.liroxlabs.shopee.core.request.HttpMethod;
 import io.github.liroxlabs.shopee.core.request.ShopeeApiRequest;
 import io.github.liroxlabs.shopee.core.response.ShopeeApiResponse;
+
+import java.util.List;
 
 /**
  * Facade for the {@code v2.ads.*} (Product Ads / GMS) endpoints of the

@@ -1,18 +1,20 @@
 package io.github.liroxlabs.shopee.api.ams.model.request;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
 /**
  * Request of {@code v2.ams.create_new_targeted_campaign}: create a new
  * targeted campaign with a fixed set of items and affiliates.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -46,19 +48,24 @@ public class CreateNewTargetedCampaignRequest {
     /** Affiliates associated with the campaign (required, non-empty). */
     private List<AffiliateIdEntry> affiliateList;
 
-    private CreateNewTargetedCampaignRequest(Builder b) {
-        this.campaignName = b.campaignName;
-        this.periodStartTime = b.periodStartTime;
-        this.periodEndTime = b.periodEndTime;
-        this.isSetBudget = b.isSetBudget;
-        this.budget = b.budget;
-        this.sellerMessage = b.sellerMessage;
-        this.itemList = b.itemList;
-        this.affiliateList = b.affiliateList;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private CreateNewTargetedCampaignRequest(
+            String campaignName,
+            Long periodStartTime,
+            Long periodEndTime,
+            Boolean isSetBudget,
+            Float budget,
+            String sellerMessage,
+            List<ItemRateEntry> itemList,
+            List<AffiliateIdEntry> affiliateList) {
+        this.campaignName = campaignName;
+        this.periodStartTime = periodStartTime;
+        this.periodEndTime = periodEndTime;
+        this.isSetBudget = isSetBudget;
+        this.budget = budget;
+        this.sellerMessage = sellerMessage;
+        this.itemList = itemList;
+        this.affiliateList = affiliateList;
+        validate();
     }
 
     /** JSON payload for the POST request. */
@@ -154,66 +161,6 @@ public class CreateNewTargetedCampaignRequest {
 
         public AffiliateIdEntry(Long affiliateId) {
             this.affiliateId = affiliateId;
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private String campaignName;
-        private Long periodStartTime;
-        private Long periodEndTime;
-        private Boolean isSetBudget;
-        private Float budget;
-        private String sellerMessage;
-        private List<ItemRateEntry> itemList;
-        private List<AffiliateIdEntry> affiliateList;
-
-        public Builder campaignName(String campaignName) {
-            this.campaignName = campaignName;
-            return this;
-        }
-
-        public Builder periodStartTime(Long periodStartTime) {
-            this.periodStartTime = periodStartTime;
-            return this;
-        }
-
-        public Builder periodEndTime(Long periodEndTime) {
-            this.periodEndTime = periodEndTime;
-            return this;
-        }
-
-        public Builder isSetBudget(Boolean isSetBudget) {
-            this.isSetBudget = isSetBudget;
-            return this;
-        }
-
-        public Builder budget(Float budget) {
-            this.budget = budget;
-            return this;
-        }
-
-        public Builder sellerMessage(String sellerMessage) {
-            this.sellerMessage = sellerMessage;
-            return this;
-        }
-
-        public Builder itemList(List<ItemRateEntry> itemList) {
-            this.itemList = itemList;
-            return this;
-        }
-
-        public Builder affiliateList(List<AffiliateIdEntry> affiliateList) {
-            this.affiliateList = affiliateList;
-            return this;
-        }
-
-        public CreateNewTargetedCampaignRequest build() {
-            CreateNewTargetedCampaignRequest request =
-                    new CreateNewTargetedCampaignRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

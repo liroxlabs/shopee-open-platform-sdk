@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.ams.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Request of {@code v2.ams.get_managed_affiliate_list}: list the affiliates
  * the seller is managing (white-listed) for targeted campaigns.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -27,13 +29,10 @@ public class GetManagedAffiliateListRequest {
     /** Page size (required, 1..100). */
     private Integer pageSize;
 
-    private GetManagedAffiliateListRequest(Builder b) {
-        this.pageNo = b.pageNo;
-        this.pageSize = b.pageSize;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetManagedAffiliateListRequest(Integer pageNo, Integer pageSize) {
+        this.pageNo = pageNo;
+        this.pageSize = pageSize;
+        validate();
     }
 
     /** Query parameters for the GET request. */
@@ -55,30 +54,6 @@ public class GetManagedAffiliateListRequest {
         if (pageSize > MAX_PAGE_SIZE) {
             throw new IllegalArgumentException(
                     "pageSize must be at most " + MAX_PAGE_SIZE);
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Integer pageNo;
-        private Integer pageSize;
-
-        public Builder pageNo(Integer pageNo) {
-            this.pageNo = pageNo;
-            return this;
-        }
-
-        public Builder pageSize(Integer pageSize) {
-            this.pageSize = pageSize;
-            return this;
-        }
-
-        public GetManagedAffiliateListRequest build() {
-            GetManagedAffiliateListRequest request =
-                    new GetManagedAffiliateListRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

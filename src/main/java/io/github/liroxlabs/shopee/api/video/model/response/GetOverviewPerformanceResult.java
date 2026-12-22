@@ -2,6 +2,7 @@ package io.github.liroxlabs.shopee.api.video.model.response;
 
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 
@@ -10,6 +11,7 @@ import lombok.ToString;
  * performance of all videos of a period, split into key metrics,
  * conversion and engagement.
  */
+@NoArgsConstructor
 @Getter
 @Setter
 @ToString
@@ -27,9 +29,6 @@ public class GetOverviewPerformanceResult {
 
     /** The data offline computation time. */
     private String fetchedDateRange;
-
-    public GetOverviewPerformanceResult() {
-    }
 
     /** The key metrics. */
     @Getter

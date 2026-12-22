@@ -1,5 +1,6 @@
 package io.github.liroxlabs.shopee.api.shop.model.request;
 
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
@@ -9,6 +10,7 @@ import lombok.ToString;
  * Request of {@code v2.shop.set_shop_holiday_mode}
  * ({@code POST /api/v2/shop/set_shop_holiday_mode}).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -36,16 +38,18 @@ public class SetShopHolidayModeRequest {
     /** Description of the holiday. */
     private String holidayModeDescription;
 
-    private SetShopHolidayModeRequest(Builder b) {
-        this.holidayModeOn = b.holidayModeOn;
-        this.holidayModeType = b.holidayModeType;
-        this.holidayModeStartTime = b.holidayModeStartTime;
-        this.holidayModeEndTime = b.holidayModeEndTime;
-        this.holidayModeDescription = b.holidayModeDescription;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private SetShopHolidayModeRequest(
+            Boolean holidayModeOn,
+            Integer holidayModeType,
+            Long holidayModeStartTime,
+            Long holidayModeEndTime,
+            String holidayModeDescription) {
+        this.holidayModeOn = holidayModeOn;
+        this.holidayModeType = holidayModeType;
+        this.holidayModeStartTime = holidayModeStartTime;
+        this.holidayModeEndTime = holidayModeEndTime;
+        this.holidayModeDescription = holidayModeDescription;
+        validate();
     }
 
     /** JSON payload of the request (null fields omitted). */
@@ -80,47 +84,6 @@ public class SetShopHolidayModeRequest {
         }
         if (holidayModeDescription == null || holidayModeDescription.isEmpty()) {
             throw new IllegalArgumentException("holidayModeDescription is required");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Boolean holidayModeOn;
-        private Integer holidayModeType;
-        private Long holidayModeStartTime;
-        private Long holidayModeEndTime;
-        private String holidayModeDescription;
-
-        public Builder holidayModeOn(Boolean holidayModeOn) {
-            this.holidayModeOn = holidayModeOn;
-            return this;
-        }
-
-        public Builder holidayModeType(Integer holidayModeType) {
-            this.holidayModeType = holidayModeType;
-            return this;
-        }
-
-        public Builder holidayModeStartTime(Long holidayModeStartTime) {
-            this.holidayModeStartTime = holidayModeStartTime;
-            return this;
-        }
-
-        public Builder holidayModeEndTime(Long holidayModeEndTime) {
-            this.holidayModeEndTime = holidayModeEndTime;
-            return this;
-        }
-
-        public Builder holidayModeDescription(String holidayModeDescription) {
-            this.holidayModeDescription = holidayModeDescription;
-            return this;
-        }
-
-        public SetShopHolidayModeRequest build() {
-            SetShopHolidayModeRequest request = new SetShopHolidayModeRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

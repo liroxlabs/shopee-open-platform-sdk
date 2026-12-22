@@ -1,12 +1,13 @@
 package io.github.liroxlabs.shopee.api.discount.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * Request of {@code v2.discount.add_discount}
@@ -15,6 +16,7 @@ import lombok.ToString;
  * <p>The start time must be at least 1 hour later than the current time and
  * the discount period must be less than 180 days.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -28,14 +30,11 @@ public class AddDiscountRequest {
 
     private Long endTime;
 
-    private AddDiscountRequest(Builder b) {
-        this.discountName = b.discountName;
-        this.startTime = b.startTime;
-        this.endTime = b.endTime;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private AddDiscountRequest(String discountName, Long startTime, Long endTime) {
+        this.discountName = discountName;
+        this.startTime = startTime;
+        this.endTime = endTime;
+        validate();
     }
 
     /** JSON payload for the POST request. */
@@ -60,35 +59,6 @@ public class AddDiscountRequest {
         }
         if (endTime <= startTime) {
             throw new IllegalArgumentException("endTime must be later than startTime");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private String discountName;
-        private Long startTime;
-        private Long endTime;
-
-        public Builder discountName(String discountName) {
-            this.discountName = discountName;
-            return this;
-        }
-
-        public Builder startTime(Long startTime) {
-            this.startTime = startTime;
-            return this;
-        }
-
-        public Builder endTime(Long endTime) {
-            this.endTime = endTime;
-            return this;
-        }
-
-        public AddDiscountRequest build() {
-            AddDiscountRequest request = new AddDiscountRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

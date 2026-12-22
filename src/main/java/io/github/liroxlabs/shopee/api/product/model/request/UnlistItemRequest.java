@@ -1,10 +1,11 @@
 package io.github.liroxlabs.shopee.api.product.model.request;
 
-import java.util.List;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.ToString;
+
+import java.util.List;
 
 /**
  * Request of {@code v2.product.unlist_item}
@@ -13,6 +14,7 @@ import lombok.ToString;
  * <p>Shopee limits enforced by {@link #validate()}: {@code item_list} length
  * 1-50.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @ToString
 @EqualsAndHashCode
@@ -20,12 +22,9 @@ public final class UnlistItemRequest {
 
     private final List<UnlistItemEntry> itemList;
 
-    private UnlistItemRequest(Builder b) {
-        this.itemList = b.itemList;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private UnlistItemRequest(final List<UnlistItemEntry> itemList) {
+        this.itemList = itemList;
+        validate();
     }
 
     /** The request as its JSON payload (null fields are omitted by the mapper). */
@@ -42,23 +41,6 @@ public final class UnlistItemRequest {
                 throw new IllegalArgumentException("itemList must not contain null entries");
             }
             entry.validate();
-        }
-    }
-
-    public static final class Builder {
-
-        private List<UnlistItemEntry> itemList;
-
-        /** Required: 1-50 items to list / unlist. */
-        public Builder itemList(List<UnlistItemEntry> itemList) {
-            this.itemList = itemList;
-            return this;
-        }
-
-        public UnlistItemRequest build() {
-            UnlistItemRequest request = new UnlistItemRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

@@ -2,6 +2,7 @@ package io.github.liroxlabs.shopee.api.livestream.model.response;
 
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 
@@ -11,6 +12,7 @@ import lombok.ToString;
  * {@code v2.livestream.get_like_item_list} and
  * {@code v2.livestream.get_recent_item_list}).
  */
+@NoArgsConstructor
 @Getter
 @Setter
 @ToString
@@ -35,6 +37,4 @@ public class LivestreamListItemEntry {
     /** The affiliate information of the item. */
     private LivestreamAffiliateInfoEntry affiliateInfo;
 
-    public LivestreamListItemEntry() {
-    }
 }

@@ -1,19 +1,21 @@
 package io.github.liroxlabs.shopee.api.chat.model.request;
 
-import java.util.Arrays;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.Arrays;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
 /**
  * Request of {@code v2.sellerchat.get_csat_msg_details}
  * ({@code GET /api/v2/sellerchat/get_csat_msg_details}).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -24,9 +26,11 @@ public class GetCsatMsgDetailsRequest {
     private String csatResult;
 
     /** Starting entry of the page (default 0). */
+    @Builder.Default
     private Long pageNo = 0L;
 
     /** Page size; default 25, maximum 60. */
+    @Builder.Default
     private Long pageSize = 25L;
 
     /** Start date range as YYYYMMDD (int64); last 180 days supported. */
@@ -37,16 +41,18 @@ public class GetCsatMsgDetailsRequest {
 
     private static final List<String> RESULTS = Arrays.asList("Good", "Bad", "Average");
 
-    private GetCsatMsgDetailsRequest(Builder b) {
-        this.csatResult = b.csatResult;
-        this.pageNo = b.pageNo;
-        this.pageSize = b.pageSize;
-        this.timeFrom = b.timeFrom;
-        this.timeTo = b.timeTo;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetCsatMsgDetailsRequest(
+            String csatResult,
+            Long pageNo,
+            Long pageSize,
+            Long timeFrom,
+            Long timeTo) {
+        this.csatResult = csatResult;
+        this.pageNo = pageNo;
+        this.pageSize = pageSize;
+        this.timeFrom = timeFrom;
+        this.timeTo = timeTo;
+        validate();
     }
 
     /** Query parameters (nulls omitted). */
@@ -86,47 +92,6 @@ public class GetCsatMsgDetailsRequest {
         }
         if (timeFrom != null && timeTo != null && timeTo < timeFrom) {
             throw new IllegalArgumentException("timeTo must be after timeFrom");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private String csatResult;
-        private Long pageNo = 0L;
-        private Long pageSize = 25L;
-        private Long timeFrom;
-        private Long timeTo;
-
-        public Builder csatResult(String csatResult) {
-            this.csatResult = csatResult;
-            return this;
-        }
-
-        public Builder pageNo(Long pageNo) {
-            this.pageNo = pageNo;
-            return this;
-        }
-
-        public Builder pageSize(Long pageSize) {
-            this.pageSize = pageSize;
-            return this;
-        }
-
-        public Builder timeFrom(Long timeFrom) {
-            this.timeFrom = timeFrom;
-            return this;
-        }
-
-        public Builder timeTo(Long timeTo) {
-            this.timeTo = timeTo;
-            return this;
-        }
-
-        public GetCsatMsgDetailsRequest build() {
-            GetCsatMsgDetailsRequest request = new GetCsatMsgDetailsRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

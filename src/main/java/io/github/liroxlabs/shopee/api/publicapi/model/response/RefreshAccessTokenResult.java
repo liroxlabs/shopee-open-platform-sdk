@@ -2,6 +2,7 @@ package io.github.liroxlabs.shopee.api.publicapi.model.response;
 
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 
@@ -10,6 +11,7 @@ import lombok.ToString;
  * and the scope ids used for the refresh. Returned at the top level of the
  * envelope (no {@code response} wrapper).
  */
+@NoArgsConstructor
 @Getter
 @Setter
 @ToString
@@ -43,6 +45,4 @@ public class RefreshAccessTokenResult {
     /** The validity period of the access token, in seconds. */
     private Long expireIn;
 
-    public RefreshAccessTokenResult() {
-    }
 }

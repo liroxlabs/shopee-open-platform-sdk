@@ -2,6 +2,7 @@ package io.github.liroxlabs.shopee.api.push.inbound.payload;
 
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 
@@ -12,14 +13,12 @@ import lombok.ToString;
  * <p>Documented at <a href="https://open.shopee.com/push-mechanism/33">push-mechanism/33</a>.
  * Notifies that a package's fulfilment status changed.
  */
+@NoArgsConstructor
 @Getter
 @Setter
 @ToString
 @EqualsAndHashCode
 public class PackageFulfillmentStatusPushData {
-
-    public PackageFulfillmentStatusPushData() {
-    }
 
     /** Order number. */
     private String ordersn;

@@ -1,16 +1,18 @@
 package io.github.liroxlabs.shopee.api.returns.model.request;
 
-import java.util.List;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.List;
+
 /**
  * Request of {@code v2.returns.dispute}
  * ({@code POST /api/v2/returns/dispute}).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -38,16 +40,18 @@ public class DisputeRequest {
     /** The content of the dispute reason. */
     private String disputeTextReason;
 
-    private DisputeRequest(Builder b) {
-        this.returnSn = b.returnSn;
-        this.email = b.email;
-        this.disputeReasonId = b.disputeReasonId;
-        this.imageList = b.imageList;
-        this.disputeTextReason = b.disputeTextReason;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private DisputeRequest(
+            String returnSn,
+            String email,
+            Integer disputeReasonId,
+            List<DisputeImageModuleEntry> imageList,
+            String disputeTextReason) {
+        this.returnSn = returnSn;
+        this.email = email;
+        this.disputeReasonId = disputeReasonId;
+        this.imageList = imageList;
+        this.disputeTextReason = disputeTextReason;
+        validate();
     }
 
     /** JSON payload of the request. */
@@ -73,47 +77,6 @@ public class DisputeRequest {
         }
         if (disputeTextReason == null || disputeTextReason.isEmpty()) {
             throw new IllegalArgumentException("disputeTextReason is required");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private String returnSn;
-        private String email;
-        private Integer disputeReasonId;
-        private List<DisputeImageModuleEntry> imageList;
-        private String disputeTextReason;
-
-        public Builder returnSn(String returnSn) {
-            this.returnSn = returnSn;
-            return this;
-        }
-
-        public Builder email(String email) {
-            this.email = email;
-            return this;
-        }
-
-        public Builder disputeReasonId(Integer disputeReasonId) {
-            this.disputeReasonId = disputeReasonId;
-            return this;
-        }
-
-        public Builder imageList(List<DisputeImageModuleEntry> imageList) {
-            this.imageList = imageList;
-            return this;
-        }
-
-        public Builder disputeTextReason(String disputeTextReason) {
-            this.disputeTextReason = disputeTextReason;
-            return this;
-        }
-
-        public DisputeRequest build() {
-            DisputeRequest request = new DisputeRequest(this);
-            request.validate();
-            return request;
         }
     }
 

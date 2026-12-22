@@ -1,18 +1,20 @@
 package io.github.liroxlabs.shopee.api.bundledeal.model.request;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
 /**
  * Request of {@code v2.bundle_deal.delete_bundle_deal_item}
  * ({@code POST /api/v2/bundle_deal/delete_bundle_deal_item}).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -24,13 +26,10 @@ public class DeleteBundleDealItemRequest {
     /** The items deleted from the bundle deal. */
     private List<ItemRefEntry> itemList;
 
-    private DeleteBundleDealItemRequest(Builder b) {
-        this.bundleDealId = b.bundleDealId;
-        this.itemList = b.itemList;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private DeleteBundleDealItemRequest(Long bundleDealId, List<ItemRefEntry> itemList) {
+        this.bundleDealId = bundleDealId;
+        this.itemList = itemList;
+        validate();
     }
 
     /** JSON payload for the POST request. */
@@ -64,28 +63,5 @@ public class DeleteBundleDealItemRequest {
     public static class ItemRefEntry {
 
         private Long itemId;
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Long bundleDealId;
-        private List<ItemRefEntry> itemList;
-
-        public Builder bundleDealId(Long bundleDealId) {
-            this.bundleDealId = bundleDealId;
-            return this;
-        }
-
-        public Builder itemList(List<ItemRefEntry> itemList) {
-            this.itemList = itemList;
-            return this;
-        }
-
-        public DeleteBundleDealItemRequest build() {
-            DeleteBundleDealItemRequest request = new DeleteBundleDealItemRequest(this);
-            request.validate();
-            return request;
-        }
     }
 }

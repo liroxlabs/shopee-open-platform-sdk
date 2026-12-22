@@ -1,20 +1,22 @@
 package io.github.liroxlabs.shopee.api.ams.model.request;
 
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 /**
  * Request of {@code v2.ams.get_conversion_report}: query the AMS order
  * conversion records with optional filters. Pagination is the only
  * required part; every other parameter is a filter.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -122,36 +124,58 @@ public class GetConversionReportRequest {
     /** AMS fee deduction end time (inclusive), in seconds. */
     private Long amsDeductionTimeEnd;
 
-    private GetConversionReportRequest(Builder b) {
-        this.pageNo = b.pageNo;
-        this.pageSize = b.pageSize;
-        this.orderSn = b.orderSn;
-        this.affiliateId = b.affiliateId;
-        this.itemId = b.itemId;
-        this.itemName = b.itemName;
-        this.l1CategoryId = b.l1CategoryId;
-        this.l2CategoryId = b.l2CategoryId;
-        this.l3CategoryId = b.l3CategoryId;
-        this.orderStatus = b.orderStatus;
-        this.verifiedStatus = b.verifiedStatus;
-        this.buyerStatus = b.buyerStatus;
-        this.attrCampaignId = b.attrCampaignId;
-        this.campaignPartner = b.campaignPartner;
-        this.sellerCampaignType = b.sellerCampaignType;
-        this.deductionStatus = b.deductionStatus;
-        this.deductionMethod = b.deductionMethod;
-        this.placeOrderTimeStart = b.placeOrderTimeStart;
-        this.placeOrderTimeEnd = b.placeOrderTimeEnd;
-        this.orderCompletedTimeStart = b.orderCompletedTimeStart;
-        this.orderCompletedTimeEnd = b.orderCompletedTimeEnd;
-        this.conversionCompletedTimeStart = b.conversionCompletedTimeStart;
-        this.conversionCompletedTimeEnd = b.conversionCompletedTimeEnd;
-        this.amsDeductionTimeStart = b.amsDeductionTimeStart;
-        this.amsDeductionTimeEnd = b.amsDeductionTimeEnd;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetConversionReportRequest(
+            Integer pageNo,
+            Integer pageSize,
+            String orderSn,
+            Long affiliateId,
+            Long itemId,
+            String itemName,
+            Long l1CategoryId,
+            Long l2CategoryId,
+            Long l3CategoryId,
+            String orderStatus,
+            String verifiedStatus,
+            String buyerStatus,
+            Long attrCampaignId,
+            String campaignPartner,
+            String sellerCampaignType,
+            String deductionStatus,
+            String deductionMethod,
+            Long placeOrderTimeStart,
+            Long placeOrderTimeEnd,
+            Long orderCompletedTimeStart,
+            Long orderCompletedTimeEnd,
+            Long conversionCompletedTimeStart,
+            Long conversionCompletedTimeEnd,
+            Long amsDeductionTimeStart,
+            Long amsDeductionTimeEnd) {
+        this.pageNo = pageNo;
+        this.pageSize = pageSize;
+        this.orderSn = orderSn;
+        this.affiliateId = affiliateId;
+        this.itemId = itemId;
+        this.itemName = itemName;
+        this.l1CategoryId = l1CategoryId;
+        this.l2CategoryId = l2CategoryId;
+        this.l3CategoryId = l3CategoryId;
+        this.orderStatus = orderStatus;
+        this.verifiedStatus = verifiedStatus;
+        this.buyerStatus = buyerStatus;
+        this.attrCampaignId = attrCampaignId;
+        this.campaignPartner = campaignPartner;
+        this.sellerCampaignType = sellerCampaignType;
+        this.deductionStatus = deductionStatus;
+        this.deductionMethod = deductionMethod;
+        this.placeOrderTimeStart = placeOrderTimeStart;
+        this.placeOrderTimeEnd = placeOrderTimeEnd;
+        this.orderCompletedTimeStart = orderCompletedTimeStart;
+        this.orderCompletedTimeEnd = orderCompletedTimeEnd;
+        this.conversionCompletedTimeStart = conversionCompletedTimeStart;
+        this.conversionCompletedTimeEnd = conversionCompletedTimeEnd;
+        this.amsDeductionTimeStart = amsDeductionTimeStart;
+        this.amsDeductionTimeEnd = amsDeductionTimeEnd;
+        validate();
     }
 
     /** Query parameters for the GET request. */
@@ -279,167 +303,6 @@ public class GetConversionReportRequest {
             throw new IllegalArgumentException(
                     "deductionStatus must be one of " + DEDUCTION_STATUSES
                             + ": " + deductionStatus);
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Integer pageNo;
-        private Integer pageSize;
-        private String orderSn;
-        private Long affiliateId;
-        private Long itemId;
-        private String itemName;
-        private Long l1CategoryId;
-        private Long l2CategoryId;
-        private Long l3CategoryId;
-        private String orderStatus;
-        private String verifiedStatus;
-        private String buyerStatus;
-        private Long attrCampaignId;
-        private String campaignPartner;
-        private String sellerCampaignType;
-        private String deductionStatus;
-        private String deductionMethod;
-        private Long placeOrderTimeStart;
-        private Long placeOrderTimeEnd;
-        private Long orderCompletedTimeStart;
-        private Long orderCompletedTimeEnd;
-        private Long conversionCompletedTimeStart;
-        private Long conversionCompletedTimeEnd;
-        private Long amsDeductionTimeStart;
-        private Long amsDeductionTimeEnd;
-
-        public Builder pageNo(Integer pageNo) {
-            this.pageNo = pageNo;
-            return this;
-        }
-
-        public Builder pageSize(Integer pageSize) {
-            this.pageSize = pageSize;
-            return this;
-        }
-
-        public Builder orderSn(String orderSn) {
-            this.orderSn = orderSn;
-            return this;
-        }
-
-        public Builder affiliateId(Long affiliateId) {
-            this.affiliateId = affiliateId;
-            return this;
-        }
-
-        public Builder itemId(Long itemId) {
-            this.itemId = itemId;
-            return this;
-        }
-
-        public Builder itemName(String itemName) {
-            this.itemName = itemName;
-            return this;
-        }
-
-        public Builder l1CategoryId(Long l1CategoryId) {
-            this.l1CategoryId = l1CategoryId;
-            return this;
-        }
-
-        public Builder l2CategoryId(Long l2CategoryId) {
-            this.l2CategoryId = l2CategoryId;
-            return this;
-        }
-
-        public Builder l3CategoryId(Long l3CategoryId) {
-            this.l3CategoryId = l3CategoryId;
-            return this;
-        }
-
-        public Builder orderStatus(String orderStatus) {
-            this.orderStatus = orderStatus;
-            return this;
-        }
-
-        public Builder verifiedStatus(String verifiedStatus) {
-            this.verifiedStatus = verifiedStatus;
-            return this;
-        }
-
-        public Builder buyerStatus(String buyerStatus) {
-            this.buyerStatus = buyerStatus;
-            return this;
-        }
-
-        public Builder attrCampaignId(Long attrCampaignId) {
-            this.attrCampaignId = attrCampaignId;
-            return this;
-        }
-
-        public Builder campaignPartner(String campaignPartner) {
-            this.campaignPartner = campaignPartner;
-            return this;
-        }
-
-        public Builder sellerCampaignType(String sellerCampaignType) {
-            this.sellerCampaignType = sellerCampaignType;
-            return this;
-        }
-
-        public Builder deductionStatus(String deductionStatus) {
-            this.deductionStatus = deductionStatus;
-            return this;
-        }
-
-        public Builder deductionMethod(String deductionMethod) {
-            this.deductionMethod = deductionMethod;
-            return this;
-        }
-
-        public Builder placeOrderTimeStart(Long placeOrderTimeStart) {
-            this.placeOrderTimeStart = placeOrderTimeStart;
-            return this;
-        }
-
-        public Builder placeOrderTimeEnd(Long placeOrderTimeEnd) {
-            this.placeOrderTimeEnd = placeOrderTimeEnd;
-            return this;
-        }
-
-        public Builder orderCompletedTimeStart(Long orderCompletedTimeStart) {
-            this.orderCompletedTimeStart = orderCompletedTimeStart;
-            return this;
-        }
-
-        public Builder orderCompletedTimeEnd(Long orderCompletedTimeEnd) {
-            this.orderCompletedTimeEnd = orderCompletedTimeEnd;
-            return this;
-        }
-
-        public Builder conversionCompletedTimeStart(Long conversionCompletedTimeStart) {
-            this.conversionCompletedTimeStart = conversionCompletedTimeStart;
-            return this;
-        }
-
-        public Builder conversionCompletedTimeEnd(Long conversionCompletedTimeEnd) {
-            this.conversionCompletedTimeEnd = conversionCompletedTimeEnd;
-            return this;
-        }
-
-        public Builder amsDeductionTimeStart(Long amsDeductionTimeStart) {
-            this.amsDeductionTimeStart = amsDeductionTimeStart;
-            return this;
-        }
-
-        public Builder amsDeductionTimeEnd(Long amsDeductionTimeEnd) {
-            this.amsDeductionTimeEnd = amsDeductionTimeEnd;
-            return this;
-        }
-
-        public GetConversionReportRequest build() {
-            GetConversionReportRequest request = new GetConversionReportRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

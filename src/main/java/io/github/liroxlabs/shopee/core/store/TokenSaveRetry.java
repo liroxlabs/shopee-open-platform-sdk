@@ -1,19 +1,17 @@
 package io.github.liroxlabs.shopee.core.store;
 
+import io.github.liroxlabs.shopee.core.shop.ShopeeShopConfig;
+import io.github.liroxlabs.shopee.core.shop.ShopeeShopRegistry;
+import lombok.extern.slf4j.Slf4j;
+
 import java.util.Objects;
 import java.util.concurrent.RejectedExecutionException;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.ScheduledThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 
-import io.github.liroxlabs.shopee.core.shop.ShopConfig;
-import io.github.liroxlabs.shopee.core.shop.ShopRegistry;
-
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-
 /**
- * Bounded backoff retry for a failed {@link TokenStore#save} that happened
+ * Bounded backoff retry for a failed {@link ShopeeTokenStore#save} that happened
  * right after a <b>successful</b> token refresh.
  *
  * <p>The refresh itself succeeded and the in-memory token is already up to
@@ -30,9 +28,8 @@ import org.slf4j.LoggerFactory;
  * <p>This class never throws; a broken store only degrades to the original
  * "WARN and move on" behaviour.
  */
+@Slf4j
 public final class TokenSaveRetry {
-
-    private static final Logger log = LoggerFactory.getLogger(TokenSaveRetry.class);
 
     static final long[] DEFAULT_DELAYS_MS = {1_000L, 5_000L, 30_000L};
 
@@ -50,14 +47,14 @@ public final class TokenSaveRetry {
      * Schedules the bounded retry for a failed save. Safe to call from the
      * API-calling thread; returns immediately.
      */
-    public static void schedule(TokenStore store, ShopRegistry registry, long shopId,
+    public static void schedule(ShopeeTokenStore store, ShopeeShopRegistry registry, long shopId,
                                 String accessToken, String refreshToken, Long expireAtEpochSec) {
         schedule(store, registry, shopId, accessToken, refreshToken, expireAtEpochSec,
                 EXECUTOR, DEFAULT_DELAYS_MS);
     }
 
     /** Package-visible overload with an injectable executor/delays (tests). */
-    static void schedule(TokenStore store, ShopRegistry registry, long shopId,
+    static void schedule(ShopeeTokenStore store, ShopeeShopRegistry registry, long shopId,
                          final String accessToken, final String refreshToken,
                          final Long expireAtEpochSec,
                          ScheduledExecutorService executor, final long[] delaysMs) {
@@ -72,7 +69,7 @@ public final class TokenSaveRetry {
         }
     }
 
-    private static void attempt(TokenStore store, ShopRegistry registry, long shopId,
+    private static void attempt(ShopeeTokenStore store, ShopeeShopRegistry registry, long shopId,
                                 final String accessToken, final String refreshToken,
                                 final Long expireAtEpochSec,
                                 ScheduledExecutorService executor, final long[] delaysMs,
@@ -81,7 +78,7 @@ public final class TokenSaveRetry {
             if (!registry.hasShop(shopId)) {
                 return; // shop vanished since the refresh; nothing to persist
             }
-            ShopConfig current = registry.require(shopId);
+            ShopeeShopConfig current = registry.require(shopId);
             if (!Objects.equals(accessToken, current.getAccessToken())) {
                 return; // a newer refresh took over; persisting the old pair would regress
             }

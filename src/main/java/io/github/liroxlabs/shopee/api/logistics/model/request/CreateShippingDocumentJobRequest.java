@@ -1,11 +1,12 @@
 package io.github.liroxlabs.shopee.api.logistics.model.request;
 
-import java.util.List;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.List;
 
 /**
  * Request of {@code v2.logistics.create_shipping_document_job}
@@ -14,6 +15,7 @@ import lombok.ToString;
  * <p>Exactly one of {@code unpackagedSkuRequests}, {@code packageList}
  * or {@code bookingSn} may be populated (max 600 labels total).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -34,15 +36,16 @@ public class CreateShippingDocumentJobRequest {
     /** Booking SNs to generate labels for (mutually exclusive). */
     private List<String> bookingSn;
 
-    private CreateShippingDocumentJobRequest(Builder b) {
-        this.shippingDocumentType = b.shippingDocumentType;
-        this.unpackagedSkuRequests = b.unpackagedSkuRequests;
-        this.packageList = b.packageList;
-        this.bookingSn = b.bookingSn;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private CreateShippingDocumentJobRequest(
+            String shippingDocumentType,
+            List<UnpackagedSkuRequestEntry> unpackagedSkuRequests,
+            List<String> packageList,
+            List<String> bookingSn) {
+        this.shippingDocumentType = shippingDocumentType;
+        this.unpackagedSkuRequests = unpackagedSkuRequests;
+        this.packageList = packageList;
+        this.bookingSn = bookingSn;
+        validate();
     }
 
     /** JSON payload of the request. */
@@ -89,41 +92,6 @@ public class CreateShippingDocumentJobRequest {
         if (provided != 1) {
             throw new IllegalArgumentException(
                     "exactly one of unpackagedSkuRequests/packageList/bookingSn must be provided");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private String shippingDocumentType;
-        private List<UnpackagedSkuRequestEntry> unpackagedSkuRequests;
-        private List<String> packageList;
-        private List<String> bookingSn;
-
-        public Builder shippingDocumentType(String shippingDocumentType) {
-            this.shippingDocumentType = shippingDocumentType;
-            return this;
-        }
-
-        public Builder unpackagedSkuRequests(List<UnpackagedSkuRequestEntry> unpackagedSkuRequests) {
-            this.unpackagedSkuRequests = unpackagedSkuRequests;
-            return this;
-        }
-
-        public Builder packageList(List<String> packageList) {
-            this.packageList = packageList;
-            return this;
-        }
-
-        public Builder bookingSn(List<String> bookingSn) {
-            this.bookingSn = bookingSn;
-            return this;
-        }
-
-        public CreateShippingDocumentJobRequest build() {
-            CreateShippingDocumentJobRequest request = new CreateShippingDocumentJobRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

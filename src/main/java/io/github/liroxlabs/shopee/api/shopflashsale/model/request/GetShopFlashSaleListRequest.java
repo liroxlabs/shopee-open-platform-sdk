@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.shopflashsale.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Request of {@code v2.shop_flash_sale.get_shop_flash_sale_list}
  * ({@code GET /api/v2/shop_flash_sale/get_shop_flash_sale_list}).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -37,16 +39,18 @@ public class GetShopFlashSaleListRequest {
     /** 1..100. */
     private Long limit;
 
-    private GetShopFlashSaleListRequest(Builder b) {
-        this.type = b.type;
-        this.startTime = b.startTime;
-        this.endTime = b.endTime;
-        this.offset = b.offset;
-        this.limit = b.limit;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetShopFlashSaleListRequest(
+            Integer type,
+            Long startTime,
+            Long endTime,
+            Long offset,
+            Long limit) {
+        this.type = type;
+        this.startTime = startTime;
+        this.endTime = endTime;
+        this.offset = offset;
+        this.limit = limit;
+        validate();
     }
 
     /** Query parameters for the GET request. */
@@ -79,47 +83,6 @@ public class GetShopFlashSaleListRequest {
         }
         if (limit == null || limit < 1L || limit > MAX_LIMIT) {
             throw new IllegalArgumentException("limit is required (1.." + MAX_LIMIT + ")");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Integer type;
-        private Long startTime;
-        private Long endTime;
-        private Long offset;
-        private Long limit;
-
-        public Builder type(Integer type) {
-            this.type = type;
-            return this;
-        }
-
-        public Builder startTime(Long startTime) {
-            this.startTime = startTime;
-            return this;
-        }
-
-        public Builder endTime(Long endTime) {
-            this.endTime = endTime;
-            return this;
-        }
-
-        public Builder offset(Long offset) {
-            this.offset = offset;
-            return this;
-        }
-
-        public Builder limit(Long limit) {
-            this.limit = limit;
-            return this;
-        }
-
-        public GetShopFlashSaleListRequest build() {
-            GetShopFlashSaleListRequest request = new GetShopFlashSaleListRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

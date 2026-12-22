@@ -1,11 +1,11 @@
 package io.github.liroxlabs.shopee.api.ads.model.response;
 
-import java.util.List;
-
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.List;
 
 /**
  * One entry of the {@code v2.ads.edit_manual_product_ad_keywords} response

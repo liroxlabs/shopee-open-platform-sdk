@@ -1,19 +1,21 @@
 package io.github.liroxlabs.shopee.api.firstmile.model.request;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 /**
  * Request of {@code v2.first_mile.bind_first_mile_tracking_number}: binds
  * orders to an existing first-mile tracking number (pickup / dropoff /
  * self_deliver).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -62,23 +64,32 @@ public class BindFirstMileTrackingNumberRequest {
     /** The warehouse type (0 = normal, 1 = vendor). */
     private Integer warehouseType;
 
-    private BindFirstMileTrackingNumberRequest(Builder b) {
-        this.firstMileTrackingNumber = b.firstMileTrackingNumber;
-        this.shipmentMethod = b.shipmentMethod;
-        this.region = b.region;
-        this.logisticsChannelId = b.logisticsChannelId;
-        this.volume = b.volume;
-        this.weight = b.weight;
-        this.width = b.width;
-        this.length = b.length;
-        this.height = b.height;
-        this.orderList = b.orderList;
-        this.warehouseId = b.warehouseId;
-        this.warehouseType = b.warehouseType;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private BindFirstMileTrackingNumberRequest(
+            String firstMileTrackingNumber,
+            String shipmentMethod,
+            String region,
+            Integer logisticsChannelId,
+            Double volume,
+            Double weight,
+            Double width,
+            Double length,
+            Double height,
+            List<FirstMileOrderEntry> orderList,
+            String warehouseId,
+            Integer warehouseType) {
+        this.firstMileTrackingNumber = firstMileTrackingNumber;
+        this.shipmentMethod = shipmentMethod;
+        this.region = region;
+        this.logisticsChannelId = logisticsChannelId;
+        this.volume = volume;
+        this.weight = weight;
+        this.width = width;
+        this.length = length;
+        this.height = height;
+        this.orderList = orderList;
+        this.warehouseId = warehouseId;
+        this.warehouseType = warehouseType;
+        validate();
     }
 
     /** Payload for the POST request. */
@@ -150,90 +161,6 @@ public class BindFirstMileTrackingNumberRequest {
         FirstMileValidate.orderList("orderList", orderList);
         if (warehouseType != null && warehouseType != 0 && warehouseType != 1) {
             throw new IllegalArgumentException("warehouseType must be 0 or 1: " + warehouseType);
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private String firstMileTrackingNumber;
-        private String shipmentMethod;
-        private String region;
-        private Integer logisticsChannelId;
-        private Double volume;
-        private Double weight;
-        private Double width;
-        private Double length;
-        private Double height;
-        private List<FirstMileOrderEntry> orderList;
-        private String warehouseId;
-        private Integer warehouseType;
-
-        public Builder firstMileTrackingNumber(String firstMileTrackingNumber) {
-            this.firstMileTrackingNumber = firstMileTrackingNumber;
-            return this;
-        }
-
-        public Builder shipmentMethod(String shipmentMethod) {
-            this.shipmentMethod = shipmentMethod;
-            return this;
-        }
-
-        public Builder region(String region) {
-            this.region = region;
-            return this;
-        }
-
-        public Builder logisticsChannelId(Integer logisticsChannelId) {
-            this.logisticsChannelId = logisticsChannelId;
-            return this;
-        }
-
-        public Builder volume(Double volume) {
-            this.volume = volume;
-            return this;
-        }
-
-        public Builder weight(Double weight) {
-            this.weight = weight;
-            return this;
-        }
-
-        public Builder width(Double width) {
-            this.width = width;
-            return this;
-        }
-
-        public Builder length(Double length) {
-            this.length = length;
-            return this;
-        }
-
-        public Builder height(Double height) {
-            this.height = height;
-            return this;
-        }
-
-        public Builder orderList(List<FirstMileOrderEntry> orderList) {
-            this.orderList = orderList;
-            return this;
-        }
-
-        public Builder warehouseId(String warehouseId) {
-            this.warehouseId = warehouseId;
-            return this;
-        }
-
-        public Builder warehouseType(Integer warehouseType) {
-            this.warehouseType = warehouseType;
-            return this;
-        }
-
-        public BindFirstMileTrackingNumberRequest build() {
-            BindFirstMileTrackingNumberRequest request =
-                    new BindFirstMileTrackingNumberRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

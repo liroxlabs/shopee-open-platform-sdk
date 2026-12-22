@@ -1,12 +1,12 @@
 package io.github.liroxlabs.shopee.api.ams.model.response;
 
-import java.util.List;
-
+import io.github.liroxlabs.shopee.api.ams.model.common.FailedAffiliateEntry;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
-import io.github.liroxlabs.shopee.api.ams.model.common.FailedAffiliateEntry;
+
+import java.util.List;
 
 /**
  * Response of

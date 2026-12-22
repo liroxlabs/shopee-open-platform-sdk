@@ -1,12 +1,13 @@
 package io.github.liroxlabs.shopee.api.media.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * Request of {@code v2.media.init_video_upload}: initializes a chunked
@@ -16,6 +17,7 @@ import lombok.ToString;
  * <p>This is a <b>public</b> endpoint (partner-level, no shop or user
  * scope).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -40,16 +42,18 @@ public class InitVideoUploadRequest {
     /** The video duration in seconds. Required. */
     private Integer duration;
 
-    private InitVideoUploadRequest(Builder b) {
-        this.business = b.business;
-        this.scene = b.scene;
-        this.fileName = b.fileName;
-        this.fileSize = b.fileSize;
-        this.duration = b.duration;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private InitVideoUploadRequest(
+            Integer business,
+            Integer scene,
+            String fileName,
+            Long fileSize,
+            Integer duration) {
+        this.business = business;
+        this.scene = scene;
+        this.fileName = fileName;
+        this.fileSize = fileSize;
+        this.duration = duration;
+        validate();
     }
 
     /** Payload for the POST request. */
@@ -80,47 +84,6 @@ public class InitVideoUploadRequest {
         if (duration == null || duration <= 0) {
             throw new IllegalArgumentException("duration must be a positive number of seconds: "
                     + duration);
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Integer business;
-        private Integer scene;
-        private String fileName;
-        private Long fileSize;
-        private Integer duration;
-
-        public Builder business(Integer business) {
-            this.business = business;
-            return this;
-        }
-
-        public Builder scene(Integer scene) {
-            this.scene = scene;
-            return this;
-        }
-
-        public Builder fileName(String fileName) {
-            this.fileName = fileName;
-            return this;
-        }
-
-        public Builder fileSize(Long fileSize) {
-            this.fileSize = fileSize;
-            return this;
-        }
-
-        public Builder duration(Integer duration) {
-            this.duration = duration;
-            return this;
-        }
-
-        public InitVideoUploadRequest build() {
-            InitVideoUploadRequest request = new InitVideoUploadRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

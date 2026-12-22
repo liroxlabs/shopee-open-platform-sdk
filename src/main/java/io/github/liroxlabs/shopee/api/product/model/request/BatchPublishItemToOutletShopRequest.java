@@ -1,15 +1,10 @@
 package io.github.liroxlabs.shopee.api.product.model.request;
 
+import lombok.*;
+
 import java.util.ArrayList;
 import java.util.List;
-
-import lombok.AllArgsConstructor;
 import lombok.Builder;
-import lombok.EqualsAndHashCode;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
-import lombok.ToString;
 
 /**
  * Request of {@code v2.product.batch_publish_item_to_outlet_shop}
@@ -17,6 +12,7 @@ import lombok.ToString;
  * for the single-item variant, of
  * {@code v2.product.publish_item_to_outlet_shop}.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -26,13 +22,10 @@ public class BatchPublishItemToOutletShopRequest {
     /** Items to publish; size between 1 and 100. */
     private List<BatchPublishItemToOutletShopItemEntry> itemList;
 
-    private BatchPublishItemToOutletShopRequest(Builder b) {
-        this.itemList = b.itemList == null
-                ? null : new ArrayList<BatchPublishItemToOutletShopItemEntry>(b.itemList);
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private BatchPublishItemToOutletShopRequest(List<BatchPublishItemToOutletShopItemEntry> itemList) {
+        this.itemList = itemList == null
+                ? null : new ArrayList<BatchPublishItemToOutletShopItemEntry>(itemList);
+        validate();
     }
 
     /** JSON payload of the request. */
@@ -255,23 +248,6 @@ public class BatchPublishItemToOutletShopRequest {
             if (purchaseLimit == null) {
                 throw new IllegalArgumentException("purchaseLimit is required");
             }
-        }
-    }
-
-    public static final class Builder {
-
-        private List<BatchPublishItemToOutletShopItemEntry> itemList;
-
-        /** Required: items to publish, at most 100. */
-        public Builder itemList(List<BatchPublishItemToOutletShopItemEntry> itemList) {
-            this.itemList = itemList;
-            return this;
-        }
-
-        public BatchPublishItemToOutletShopRequest build() {
-            BatchPublishItemToOutletShopRequest request = new BatchPublishItemToOutletShopRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

@@ -1,15 +1,11 @@
 package io.github.liroxlabs.shopee.core.shop;
 
-import java.util.ArrayList;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Properties;
+import io.github.liroxlabs.shopee.core.ShopeeApiException;
+import io.github.liroxlabs.shopee.core.store.ShopeeTokenStoreSpec;
+
+import java.util.*;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-
-import io.github.liroxlabs.shopee.core.ShopeeApiException;
-import io.github.liroxlabs.shopee.core.store.TokenStoreSpec;
 
 /**
  * Parser for the SDK's {@code .properties} configuration.
@@ -23,7 +19,7 @@ import io.github.liroxlabs.shopee.core.store.TokenStoreSpec;
  * shopee.partner-id=80001
  * shopee.api-partner-key=${SHOPEE_API_PARTNER_KEY}
  * shopee.push-partner-key=${SHOPEE_PUSH_PARTNER_KEY}
- * shopee.host=https://partner.shopeemobile.com
+ * shopee.host=<a href="https://partner.shopeemobile.com">...</a>
  * shopee.auto-refresh-tokens=true
  *
  * shopee.shops[0].name=sg-main-shop
@@ -80,7 +76,7 @@ public final class ShopeeProperties {
 
     private static final String K_TOKEN_STORE = "token-store";
 
-    private static final Pattern SHOP_BRACKET = Pattern.compile("^shops\\[(\\d+)\\]\\.([^.\\[]+)$");
+    private static final Pattern SHOP_BRACKET = Pattern.compile("^shops\\[(\\d+)]\\.([^.\\[]+)$");
     private static final Pattern SHOP_DOT = Pattern.compile("^shops\\.(\\d+)\\.(.+.)$");
 
     private final long partnerId;
@@ -90,13 +86,13 @@ public final class ShopeeProperties {
     private final String host;
     private final Integer connectTimeoutMs;
     private final Integer readTimeoutMs;
-    private final List<ShopConfig> shops;
-    private final TokenStoreSpec tokenStore;
+    private final List<ShopeeShopConfig> shops;
+    private final ShopeeTokenStoreSpec shopeeTokenStoreSpec;
 
     private ShopeeProperties(long partnerId, String apiPartnerKey, String pushPartnerKey,
                              boolean autoRefreshTokens, String host, Integer connectTimeoutMs,
-                             Integer readTimeoutMs, List<ShopConfig> shops,
-                             TokenStoreSpec tokenStore) {
+                             Integer readTimeoutMs, List<ShopeeShopConfig> shops,
+                             ShopeeTokenStoreSpec tokenStore) {
         this.partnerId = partnerId;
         this.apiPartnerKey = apiPartnerKey;
         this.pushPartnerKey = pushPartnerKey;
@@ -105,7 +101,7 @@ public final class ShopeeProperties {
         this.connectTimeoutMs = connectTimeoutMs;
         this.readTimeoutMs = readTimeoutMs;
         this.shops = shops;
-        this.tokenStore = tokenStore;
+        this.shopeeTokenStoreSpec = tokenStore;
     }
 
     public static ShopeeProperties parse(Properties props) {
@@ -122,8 +118,8 @@ public final class ShopeeProperties {
         }
 
         // ---- top-level values (single segment after the prefix) ----
-        Map<String, String> top = new LinkedHashMap<String, String>();
-        Map<String, String> storeCfg = new LinkedHashMap<String, String>();
+        Map<String, String> top = new LinkedHashMap<>();
+        Map<String, String> storeCfg = new LinkedHashMap<>();
         for (Map.Entry<Object, Object> e : props.entrySet()) {
             String key = String.valueOf(e.getKey());
             if (!key.startsWith(p + ".")) {
@@ -138,7 +134,7 @@ public final class ShopeeProperties {
                         String.valueOf(e.getValue()));
             }
         }
-        TokenStoreSpec tokenStore = storeCfg.isEmpty() ? null : buildStoreSpec(storeCfg);
+        ShopeeTokenStoreSpec tokenStore = storeCfg.isEmpty() ? null : buildStoreSpec(storeCfg);
 
         long partnerId = 0;
         String partnerIdRaw = top.get(K_PARTNER_ID);
@@ -156,13 +152,13 @@ public final class ShopeeProperties {
         }
         String apiPartnerKey = top.get(K_API_PARTNER_KEY);
         if (apiPartnerKey != null) {
-            apiPartnerKey = ShopRegistry.placeholder(apiPartnerKey);
+            apiPartnerKey = ShopeeShopRegistry.placeholder(apiPartnerKey);
         }
         // optional push key: never validated here - the application hands it
         // to the PushReceiver (push signatures use it, not the API key)
         String pushPartnerKey = top.get(K_PUSH_PARTNER_KEY);
         if (pushPartnerKey != null) {
-            pushPartnerKey = ShopRegistry.placeholder(pushPartnerKey);
+            pushPartnerKey = ShopeeShopRegistry.placeholder(pushPartnerKey);
         }
         String autoRefreshRaw = top.get(K_AUTO_REFRESH);
         boolean autoRefresh = autoRefreshRaw == null || Boolean.parseBoolean(autoRefreshRaw.trim());
@@ -173,7 +169,7 @@ public final class ShopeeProperties {
         Integer readTimeout = parseInt(top.get(K_READ_TIMEOUT), "read-timeout-ms");
 
         // ---- shop entries ----
-        Map<Integer, Map<String, String>> shopFields = new LinkedHashMap<Integer, Map<String, String>>();
+        Map<Integer, Map<String, String>> shopFields = new LinkedHashMap<>();
         for (Map.Entry<Object, Object> e : props.entrySet()) {
             String key = String.valueOf(e.getKey());
             if (!key.startsWith(p + ".")) {
@@ -187,22 +183,18 @@ public final class ShopeeProperties {
             if (m.matches()) {
                 int index = Integer.parseInt(m.group(1));
                 String field = norm(m.group(2));
-                Map<String, String> f = shopFields.get(index);
-                if (f == null) {
-                    f = new LinkedHashMap<String, String>();
-                    shopFields.put(index, f);
-                }
+                Map<String, String> f = shopFields.computeIfAbsent(index, k -> new LinkedHashMap<>());
                 f.putIfAbsent(field, String.valueOf(e.getValue()));
             }
         }
 
-        List<ShopConfig> shops = new ArrayList<ShopConfig>();
+        List<ShopeeShopConfig> shops = new ArrayList<>();
         for (Map.Entry<Integer, Map<String, String>> entry : shopFields.entrySet()) {
             Map<String, String> f = entry.getValue();
             String name = f.get(K_NAME);
             String site = f.get(K_SITE) != null ? f.get(K_SITE) : f.get(K_HOST);
-            String accessToken = ShopRegistry.placeholder(f.get(K_ACCESS_TOKEN));
-            String refreshToken = ShopRegistry.placeholder(f.get(K_REFRESH_TOKEN));
+            String accessToken = ShopeeShopRegistry.placeholder(f.get(K_ACCESS_TOKEN));
+            String refreshToken = ShopeeShopRegistry.placeholder(f.get(K_REFRESH_TOKEN));
             long scopeId = 0;
             String shopIdRaw = f.get(K_SHOP_ID);
             if (shopIdRaw != null && !shopIdRaw.isEmpty()) {
@@ -225,7 +217,7 @@ public final class ShopeeProperties {
                         + "(international / china / americas / sandbox / sandbox-china "
                         + "or a full http(s) URL)");
             }
-            shops.add(ShopConfig.of(name, resolvedHost, scopeId,
+            shops.add(ShopeeShopConfig.of(name, resolvedHost, scopeId,
                     emptyToNull(accessToken), emptyToNull(refreshToken)));
         }
 
@@ -234,11 +226,11 @@ public final class ShopeeProperties {
     }
 
     /**
-     * Builds a {@link ShopRegistry} from the parsed values.
+     * Builds a {@link ShopeeShopRegistry} from the parsed values.
      *
      * @throws ShopeeApiException when partner credentials or at least one shop are missing
      */
-    public ShopRegistry buildRegistry() {
+    public ShopeeShopRegistry buildRegistry() {
         if (partnerId <= 0) {
             throw configError("'partner-id' is required");
         }
@@ -249,11 +241,11 @@ public final class ShopeeProperties {
             throw configError("No shops configured (add at least one '"
                     + DEFAULT_PREFIX + ".shops[0].*' entry)");
         }
-        ShopRegistry.Builder b = ShopRegistry.builder()
+        ShopeeShopRegistry.Builder b = ShopeeShopRegistry.builder()
                 .partnerId(partnerId)
                 .apiPartnerKey(apiPartnerKey)
                 .autoRefreshTokens(autoRefreshTokens);
-        for (ShopConfig s : shops) {
+        for (ShopeeShopConfig s : shops) {
             b.shop(s);
         }
         return b.build();
@@ -295,13 +287,13 @@ public final class ShopeeProperties {
     }
 
     /** Parsed shop entries (may be empty for a credential-only client). */
-    public List<ShopConfig> shops() {
+    public List<ShopeeShopConfig> shops() {
         return shops;
     }
 
     /** Parsed {@code shopee.token-store.*} configuration, or null when absent. */
-    public TokenStoreSpec tokenStore() {
-        return tokenStore;
+    public ShopeeTokenStoreSpec tokenStore() {
+        return shopeeTokenStoreSpec;
     }
 
     // ------------------------------------------------------------------
@@ -313,8 +305,8 @@ public final class ShopeeProperties {
         return s == null ? "" : s.toLowerCase().replace("-", "").replace("_", "");
     }
 
-    private static TokenStoreSpec buildStoreSpec(Map<String, String> cfg) {
-        TokenStoreSpec s = new TokenStoreSpec();
+    private static ShopeeTokenStoreSpec buildStoreSpec(Map<String, String> cfg) {
+        ShopeeTokenStoreSpec s = new ShopeeTokenStoreSpec();
         if (cfg.containsKey("type")) {
             s.setType(cfg.get("type"));
         }
@@ -328,7 +320,7 @@ public final class ShopeeProperties {
             s.setRedisPort(parseInt(cfg.get("redis.port"), "token-store.redis.port"));
         }
         if (cfg.containsKey("redis.password")) {
-            s.setRedisPassword(ShopRegistry.placeholder(cfg.get("redis.password")));
+            s.setRedisPassword(ShopeeShopRegistry.placeholder(cfg.get("redis.password")));
         }
         if (cfg.containsKey("redis.database")) {
             s.setRedisDatabase(parseInt(cfg.get("redis.database"), "token-store.redis.database"));
@@ -343,12 +335,12 @@ public final class ShopeeProperties {
     }
 
     /**
-     * Resolves a host/site configuration value via {@link SiteEnum#resolveHost}
+     * Resolves a host/site configuration value via {@link ShopeeSiteEnum#resolveHost}
      * and converts unknown-site errors into a config parse error.
      */
     private static String resolveHostQuietly(String siteOrHost, String what) {
         try {
-            return SiteEnum.resolveHost(siteOrHost);
+            return ShopeeSiteEnum.resolveHost(siteOrHost);
         } catch (IllegalArgumentException iae) {
             throw configError("Invalid " + what + ": " + siteOrHost
                     + " (international / china / americas / sandbox / sandbox-china "

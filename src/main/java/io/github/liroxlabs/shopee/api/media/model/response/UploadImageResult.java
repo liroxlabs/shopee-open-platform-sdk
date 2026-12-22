@@ -1,16 +1,18 @@
 package io.github.liroxlabs.shopee.api.media.model.response;
 
-import java.util.List;
-
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.List;
 
 /**
  * Response of {@code v2.media.upload_image}: the uploaded image(s) with
  * their Shopee-hosted URLs.
  */
+@NoArgsConstructor
 @Getter
 @Setter
 @ToString
@@ -19,9 +21,6 @@ public class UploadImageResult {
 
     /** The list of uploaded images. */
     private List<ImageEntry> imageList;
-
-    public UploadImageResult() {
-    }
 
     /** One uploaded image. */
     @Getter

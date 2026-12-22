@@ -1,32 +1,13 @@
 package io.github.liroxlabs.shopee.api.brandportal;
 
-import io.github.liroxlabs.shopee.api.brandportal.model.request.GetClipVideoPerformanceRequest;
-import io.github.liroxlabs.shopee.api.brandportal.model.request.GetContentAffiliatePerformanceRequest;
-import io.github.liroxlabs.shopee.api.brandportal.model.request.GetPrincipalAffiliatePerformanceRequest;
-import io.github.liroxlabs.shopee.api.brandportal.model.request.GetPrincipalLivestreamPerformanceRequest;
-import io.github.liroxlabs.shopee.api.brandportal.model.request.GetPrincipalSalesPerformanceDetailRequest;
-import io.github.liroxlabs.shopee.api.brandportal.model.request.GetPrincipalVideoPerformanceRequest;
-import io.github.liroxlabs.shopee.api.brandportal.model.request.GetSessionLivestreamPerformanceRequest;
-import io.github.liroxlabs.shopee.api.brandportal.model.request.GetShopAffiliatePerformanceRequest;
-import io.github.liroxlabs.shopee.api.brandportal.model.request.GetShopLivestreamPerformanceRequest;
-import io.github.liroxlabs.shopee.api.brandportal.model.request.GetShopSalesPerformanceDetailRequest;
-import io.github.liroxlabs.shopee.api.brandportal.model.request.GetShopVideoPerformanceRequest;
-import io.github.liroxlabs.shopee.api.brandportal.model.response.GetClipVideoPerformanceResult;
-import io.github.liroxlabs.shopee.api.brandportal.model.response.GetContentAffiliatePerformanceResult;
-import io.github.liroxlabs.shopee.api.brandportal.model.response.GetPrincipalAffiliatePerformanceResult;
-import io.github.liroxlabs.shopee.api.brandportal.model.response.GetPrincipalLivestreamPerformanceResult;
-import io.github.liroxlabs.shopee.api.brandportal.model.response.GetPrincipalSalesPerformanceDetailResult;
-import io.github.liroxlabs.shopee.api.brandportal.model.response.GetPrincipalVideoPerformanceResult;
-import io.github.liroxlabs.shopee.api.brandportal.model.response.GetSessionLivestreamPerformanceResult;
-import io.github.liroxlabs.shopee.api.brandportal.model.response.GetShopAffiliatePerformanceResult;
-import io.github.liroxlabs.shopee.api.brandportal.model.response.GetShopLivestreamPerformanceResult;
-import io.github.liroxlabs.shopee.api.brandportal.model.response.GetShopSalesPerformanceDetailResult;
-import io.github.liroxlabs.shopee.api.brandportal.model.response.GetShopVideoPerformanceResult;
-import io.github.liroxlabs.shopee.core.ShopeeClient;
+import io.github.liroxlabs.shopee.api.brandportal.model.request.*;
+import io.github.liroxlabs.shopee.api.brandportal.model.response.*;
 import io.github.liroxlabs.shopee.core.ShopTarget;
+import io.github.liroxlabs.shopee.core.ShopeeClient;
 import io.github.liroxlabs.shopee.core.request.ApiType;
 import io.github.liroxlabs.shopee.core.request.ShopeeApiRequest;
 import io.github.liroxlabs.shopee.core.response.ShopeeApiResponse;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Facade for the {@code v2.principal.*} (BrandPortal) endpoints of the
@@ -62,6 +43,7 @@ import io.github.liroxlabs.shopee.core.response.ShopeeApiResponse;
  *   <li>{@code v2.principal.get_clip_video_performance}</li>
  * </ul>
  */
+@RequiredArgsConstructor
 public class ShopeeBrandPortalApi {
 
     private static final String PATH_CLIP_VIDEO =
@@ -88,10 +70,6 @@ public class ShopeeBrandPortalApi {
             "/api/v2/principal/get_shop_video_performance";
 
     private final ShopeeClient client;
-
-    public ShopeeBrandPortalApi(ShopeeClient client) {
-        this.client = client;
-    }
 
     // ------------------------------------------------------------------
     // v2.principal.get_shop_sales_performance_detail

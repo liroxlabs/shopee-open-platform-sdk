@@ -1,18 +1,20 @@
 package io.github.liroxlabs.shopee.api.globalproduct.model.request;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
 /**
  * Request of {@code v2.global_product.get_global_item_id}: map shop item
  * ids to global item ids (up to 20 item ids).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -28,13 +30,10 @@ public class GetGlobalItemIdRequest {
     /** Item id list (required, 1..20). */
     private List<Long> itemIdList;
 
-    private GetGlobalItemIdRequest(Builder b) {
-        this.shopId = b.shopId;
-        this.itemIdList = b.itemIdList;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetGlobalItemIdRequest(Long shopId, List<Long> itemIdList) {
+        this.shopId = shopId;
+        this.itemIdList = itemIdList;
+        validate();
     }
 
     /** Query parameters of the GET request. */
@@ -57,30 +56,6 @@ public class GetGlobalItemIdRequest {
         if (itemIdList.size() > MAX_ITEM_IDS) {
             throw new IllegalArgumentException(
                     "itemIdList accepts at most " + MAX_ITEM_IDS + " ids");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Long shopId;
-        private List<Long> itemIdList;
-
-        public Builder shopId(Long shopId) {
-            this.shopId = shopId;
-            return this;
-        }
-
-        public Builder itemIdList(List<Long> itemIdList) {
-            this.itemIdList = itemIdList;
-            return this;
-        }
-
-        public GetGlobalItemIdRequest build() {
-            GetGlobalItemIdRequest request =
-                    new GetGlobalItemIdRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

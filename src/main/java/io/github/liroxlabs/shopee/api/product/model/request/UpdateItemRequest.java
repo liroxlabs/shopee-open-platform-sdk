@@ -1,14 +1,14 @@
 package io.github.liroxlabs.shopee.api.product.model.request;
 
-import java.util.ArrayList;
-import java.util.List;
-
 import io.github.liroxlabs.shopee.api.product.model.response.GetItemBaseInfoResult;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Request of {@code v2.product.update_item}
@@ -25,6 +25,7 @@ import lombok.ToString;
  * {@code BatchAddItemRequest.CertificationInfoEntry} is used, which the
  * server accepts for both.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -126,46 +127,75 @@ public class UpdateItemRequest {
     /** BCRS container settings of the default model. */
     private BcrsSettingEntry bcrsSetting;
 
-    private UpdateItemRequest(Builder b) {
-        this.itemId = b.itemId;
-        this.itemName = b.itemName;
-        this.description = b.description;
-        this.descriptionType = b.descriptionType;
-        this.descriptionInfo = b.descriptionInfo;
-        this.weight = b.weight;
-        this.categoryId = b.categoryId;
-        this.itemStatus = b.itemStatus;
-        this.condition = b.condition;
-        this.itemSku = b.itemSku;
-        this.image = b.image;
-        this.attributeList = b.attributeList == null
-                ? null : new ArrayList<CertificationAttributeEntry>(b.attributeList);
-        this.preOrder = b.preOrder;
-        this.wholesale = b.wholesale == null
-                ? null : new ArrayList<BatchAddItemRequest.WholesaleEntry>(b.wholesale);
-        this.videoUploadId = b.videoUploadId == null
-                ? null : new ArrayList<String>(b.videoUploadId);
-        this.brand = b.brand;
-        this.itemDangerous = b.itemDangerous;
-        this.taxInfo = b.taxInfo;
-        this.complaintPolicy = b.complaintPolicy;
-        this.gtinCode = b.gtinCode;
-        this.dsCatRcmdId = b.dsCatRcmdId;
-        this.promotionImages = b.promotionImages;
-        this.compatibilityInfo = b.compatibilityInfo;
-        this.dimension = b.dimension;
-        this.scheduledPublishTime = b.scheduledPublishTime;
-        this.authorisedBrandId = b.authorisedBrandId;
-        this.sizeChartInfo = b.sizeChartInfo;
-        this.certificationInfo = b.certificationInfo;
-        this.purchaseLimitInfo = b.purchaseLimitInfo;
-        this.medicineId = b.medicineId;
-        this.isBcrs = b.isBcrs;
-        this.bcrsSetting = b.bcrsSetting;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private UpdateItemRequest(
+            Long itemId,
+            String itemName,
+            String description,
+            String descriptionType,
+            GetItemBaseInfoResult.DescriptionInfo descriptionInfo,
+            Double weight,
+            Long categoryId,
+            String itemStatus,
+            String condition,
+            String itemSku,
+            BatchAddItemRequest.ItemImageEntry image,
+            List<CertificationAttributeEntry> attributeList,
+            ModelPreOrderEntry preOrder,
+            List<BatchAddItemRequest.WholesaleEntry> wholesale,
+            List<String> videoUploadId,
+            BatchAddItemRequest.BrandInfoEntry brand,
+            Integer itemDangerous,
+            BatchAddItemRequest.TaxInfoEntry taxInfo,
+            BatchAddItemRequest.ComplaintPolicyEntry complaintPolicy,
+            String gtinCode,
+            String dsCatRcmdId,
+            BatchAddItemRequest.ItemImageEntry promotionImages,
+            BatchAddItemRequest.CompatibilityInfoEntry compatibilityInfo,
+            ModelDimensionEntry dimension,
+            Long scheduledPublishTime,
+            Long authorisedBrandId,
+            BatchAddItemRequest.SizeChartInfoEntry sizeChartInfo,
+            BatchAddItemRequest.CertificationInfoEntry certificationInfo,
+            BatchAddItemRequest.PurchaseLimitInfoEntry purchaseLimitInfo,
+            Long medicineId,
+            Boolean isBcrs,
+            BcrsSettingEntry bcrsSetting) {
+        this.itemId = itemId;
+        this.itemName = itemName;
+        this.description = description;
+        this.descriptionType = descriptionType;
+        this.descriptionInfo = descriptionInfo;
+        this.weight = weight;
+        this.categoryId = categoryId;
+        this.itemStatus = itemStatus;
+        this.condition = condition;
+        this.itemSku = itemSku;
+        this.image = image;
+        this.attributeList = attributeList == null
+                ? null : new ArrayList<CertificationAttributeEntry>(attributeList);
+        this.preOrder = preOrder;
+        this.wholesale = wholesale == null
+                ? null : new ArrayList<BatchAddItemRequest.WholesaleEntry>(wholesale);
+        this.videoUploadId = videoUploadId == null
+                ? null : new ArrayList<String>(videoUploadId);
+        this.brand = brand;
+        this.itemDangerous = itemDangerous;
+        this.taxInfo = taxInfo;
+        this.complaintPolicy = complaintPolicy;
+        this.gtinCode = gtinCode;
+        this.dsCatRcmdId = dsCatRcmdId;
+        this.promotionImages = promotionImages;
+        this.compatibilityInfo = compatibilityInfo;
+        this.dimension = dimension;
+        this.scheduledPublishTime = scheduledPublishTime;
+        this.authorisedBrandId = authorisedBrandId;
+        this.sizeChartInfo = sizeChartInfo;
+        this.certificationInfo = certificationInfo;
+        this.purchaseLimitInfo = purchaseLimitInfo;
+        this.medicineId = medicineId;
+        this.isBcrs = isBcrs;
+        this.bcrsSetting = bcrsSetting;
+        validate();
     }
 
     /** JSON payload of the request (null fields omitted). */
@@ -264,214 +294,6 @@ public class UpdateItemRequest {
         }
         if (bcrsSetting != null) {
             bcrsSetting.validate();
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Long itemId;
-        private String itemName;
-        private String description;
-        private String descriptionType;
-        private GetItemBaseInfoResult.DescriptionInfo descriptionInfo;
-        private Double weight;
-        private Long categoryId;
-        private String itemStatus;
-        private String condition;
-        private String itemSku;
-        private BatchAddItemRequest.ItemImageEntry image;
-        private List<CertificationAttributeEntry> attributeList;
-        private ModelPreOrderEntry preOrder;
-        private List<BatchAddItemRequest.WholesaleEntry> wholesale;
-        private List<String> videoUploadId;
-        private BatchAddItemRequest.BrandInfoEntry brand;
-        private Integer itemDangerous;
-        private BatchAddItemRequest.TaxInfoEntry taxInfo;
-        private BatchAddItemRequest.ComplaintPolicyEntry complaintPolicy;
-        private String gtinCode;
-        private String dsCatRcmdId;
-        private BatchAddItemRequest.ItemImageEntry promotionImages;
-        private BatchAddItemRequest.CompatibilityInfoEntry compatibilityInfo;
-        private ModelDimensionEntry dimension;
-        private Long scheduledPublishTime;
-        private Long authorisedBrandId;
-        private BatchAddItemRequest.SizeChartInfoEntry sizeChartInfo;
-        private BatchAddItemRequest.CertificationInfoEntry certificationInfo;
-        private BatchAddItemRequest.PurchaseLimitInfoEntry purchaseLimitInfo;
-        private Long medicineId;
-        private Boolean isBcrs;
-        private BcrsSettingEntry bcrsSetting;
-
-        /** Required: ID of the item. */
-        public Builder itemId(Long itemId) {
-            this.itemId = itemId;
-            return this;
-        }
-
-        public Builder itemName(String itemName) {
-            this.itemName = itemName;
-            return this;
-        }
-
-        public Builder description(String description) {
-            this.description = description;
-            return this;
-        }
-
-        public Builder descriptionType(String descriptionType) {
-            this.descriptionType = descriptionType;
-            return this;
-        }
-
-        public Builder descriptionInfo(
-                GetItemBaseInfoResult.DescriptionInfo descriptionInfo) {
-            this.descriptionInfo = descriptionInfo;
-            return this;
-        }
-
-        public Builder weight(Double weight) {
-            this.weight = weight;
-            return this;
-        }
-
-        public Builder categoryId(Long categoryId) {
-            this.categoryId = categoryId;
-            return this;
-        }
-
-        public Builder itemStatus(String itemStatus) {
-            this.itemStatus = itemStatus;
-            return this;
-        }
-
-        public Builder condition(String condition) {
-            this.condition = condition;
-            return this;
-        }
-
-        public Builder itemSku(String itemSku) {
-            this.itemSku = itemSku;
-            return this;
-        }
-
-        public Builder image(BatchAddItemRequest.ItemImageEntry image) {
-            this.image = image;
-            return this;
-        }
-
-        public Builder attributeList(List<CertificationAttributeEntry> attributeList) {
-            this.attributeList = attributeList;
-            return this;
-        }
-
-        public Builder preOrder(ModelPreOrderEntry preOrder) {
-            this.preOrder = preOrder;
-            return this;
-        }
-
-        public Builder wholesale(List<BatchAddItemRequest.WholesaleEntry> wholesale) {
-            this.wholesale = wholesale;
-            return this;
-        }
-
-        public Builder videoUploadId(List<String> videoUploadId) {
-            this.videoUploadId = videoUploadId;
-            return this;
-        }
-
-        public Builder brand(BatchAddItemRequest.BrandInfoEntry brand) {
-            this.brand = brand;
-            return this;
-        }
-
-        public Builder itemDangerous(Integer itemDangerous) {
-            this.itemDangerous = itemDangerous;
-            return this;
-        }
-
-        public Builder taxInfo(BatchAddItemRequest.TaxInfoEntry taxInfo) {
-            this.taxInfo = taxInfo;
-            return this;
-        }
-
-        public Builder complaintPolicy(BatchAddItemRequest.ComplaintPolicyEntry complaintPolicy) {
-            this.complaintPolicy = complaintPolicy;
-            return this;
-        }
-
-        public Builder gtinCode(String gtinCode) {
-            this.gtinCode = gtinCode;
-            return this;
-        }
-
-        public Builder dsCatRcmdId(String dsCatRcmdId) {
-            this.dsCatRcmdId = dsCatRcmdId;
-            return this;
-        }
-
-        public Builder promotionImages(BatchAddItemRequest.ItemImageEntry promotionImages) {
-            this.promotionImages = promotionImages;
-            return this;
-        }
-
-        public Builder compatibilityInfo(
-                BatchAddItemRequest.CompatibilityInfoEntry compatibilityInfo) {
-            this.compatibilityInfo = compatibilityInfo;
-            return this;
-        }
-
-        public Builder dimension(ModelDimensionEntry dimension) {
-            this.dimension = dimension;
-            return this;
-        }
-
-        public Builder scheduledPublishTime(Long scheduledPublishTime) {
-            this.scheduledPublishTime = scheduledPublishTime;
-            return this;
-        }
-
-        public Builder authorisedBrandId(Long authorisedBrandId) {
-            this.authorisedBrandId = authorisedBrandId;
-            return this;
-        }
-
-        public Builder sizeChartInfo(BatchAddItemRequest.SizeChartInfoEntry sizeChartInfo) {
-            this.sizeChartInfo = sizeChartInfo;
-            return this;
-        }
-
-        public Builder certificationInfo(
-                BatchAddItemRequest.CertificationInfoEntry certificationInfo) {
-            this.certificationInfo = certificationInfo;
-            return this;
-        }
-
-        public Builder purchaseLimitInfo(
-                BatchAddItemRequest.PurchaseLimitInfoEntry purchaseLimitInfo) {
-            this.purchaseLimitInfo = purchaseLimitInfo;
-            return this;
-        }
-
-        public Builder medicineId(Long medicineId) {
-            this.medicineId = medicineId;
-            return this;
-        }
-
-        public Builder isBcrs(Boolean isBcrs) {
-            this.isBcrs = isBcrs;
-            return this;
-        }
-
-        public Builder bcrsSetting(BcrsSettingEntry bcrsSetting) {
-            this.bcrsSetting = bcrsSetting;
-            return this;
-        }
-
-        public UpdateItemRequest build() {
-            UpdateItemRequest request = new UpdateItemRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

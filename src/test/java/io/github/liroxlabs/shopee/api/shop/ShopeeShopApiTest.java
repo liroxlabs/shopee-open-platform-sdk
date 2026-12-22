@@ -1,45 +1,23 @@
 package io.github.liroxlabs.shopee.api.shop;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import com.sun.net.httpserver.HttpExchange;
+import com.sun.net.httpserver.HttpServer;
+import io.github.liroxlabs.shopee.api.shop.model.request.*;
+import io.github.liroxlabs.shopee.api.shop.model.response.*;
+import io.github.liroxlabs.shopee.core.ShopeeClient;
+import io.github.liroxlabs.shopee.core.ShopeeClientBuilder;
+import io.github.liroxlabs.shopee.core.response.ShopeeApiResponse;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.InetSocketAddress;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
-import io.github.liroxlabs.shopee.api.shop.model.request.GetAuthorisedResellerBrandRequest;
-import io.github.liroxlabs.shopee.api.shop.model.request.GetShopNotificationRequest;
-import io.github.liroxlabs.shopee.api.shop.model.request.GetWarehouseDetailRequest;
-import io.github.liroxlabs.shopee.api.shop.model.request.SetShopHolidayModeRequest;
-import io.github.liroxlabs.shopee.api.shop.model.request.UpdateProfileRequest;
-import io.github.liroxlabs.shopee.api.shop.model.response.GetAuthorisedResellerBrandResult;
-import io.github.liroxlabs.shopee.api.shop.model.response.GetBrShopOnboardingInfoResult;
-import io.github.liroxlabs.shopee.api.shop.model.response.GetProfileResult;
-import io.github.liroxlabs.shopee.api.shop.model.response.GetShopHolidayModeResult;
-import io.github.liroxlabs.shopee.api.shop.model.response.GetShopNotificationResult;
-import io.github.liroxlabs.shopee.api.shop.model.response.SetShopHolidayModeResult;
-import io.github.liroxlabs.shopee.api.shop.model.response.ShopInfoResult;
-import io.github.liroxlabs.shopee.api.shop.model.response.UpdateProfileResult;
-import io.github.liroxlabs.shopee.api.shop.model.response.WarehouseDetailEntry;
-import io.github.liroxlabs.shopee.core.ShopeeClient;
-import io.github.liroxlabs.shopee.core.ShopeeClientBuilder;
-import io.github.liroxlabs.shopee.core.response.ShopeeApiResponse;
-import com.sun.net.httpserver.HttpExchange;
-import com.sun.net.httpserver.HttpServer;
-
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * End-to-end tests of the shop module against a local {@link HttpServer}:

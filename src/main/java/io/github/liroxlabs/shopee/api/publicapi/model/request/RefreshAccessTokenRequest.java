@@ -1,12 +1,13 @@
 package io.github.liroxlabs.shopee.api.publicapi.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * Request of {@code v2.public.refresh_access_token}
@@ -19,6 +20,7 @@ import lombok.ToString;
  *
  * <p>This is a public (unscoped) endpoint.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -46,18 +48,22 @@ public class RefreshAccessTokenRequest {
     /** The principal id the refresh token belongs to (one of the scope ids). */
     private Long principalId;
 
-    private RefreshAccessTokenRequest(Builder b) {
-        this.refreshToken = b.refreshToken;
-        this.partnerId = b.partnerId;
-        this.shopId = b.shopId;
-        this.merchantId = b.merchantId;
-        this.supplierId = b.supplierId;
-        this.userId = b.userId;
-        this.principalId = b.principalId;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private RefreshAccessTokenRequest(
+            String refreshToken,
+            Long partnerId,
+            Long shopId,
+            Long merchantId,
+            Long supplierId,
+            Long userId,
+            Long principalId) {
+        this.refreshToken = refreshToken;
+        this.partnerId = partnerId;
+        this.shopId = shopId;
+        this.merchantId = merchantId;
+        this.supplierId = supplierId;
+        this.userId = userId;
+        this.principalId = principalId;
+        validate();
     }
 
     /** Payload for the POST request. */
@@ -111,59 +117,6 @@ public class RefreshAccessTokenRequest {
             throw new IllegalArgumentException(
                     "exactly one of shopId/merchantId/supplierId/userId/principalId "
                             + "must be set, got " + scopeCount);
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private String refreshToken;
-        private Long partnerId;
-        private Long shopId;
-        private Long merchantId;
-        private Long supplierId;
-        private Long userId;
-        private Long principalId;
-
-        public Builder refreshToken(String refreshToken) {
-            this.refreshToken = refreshToken;
-            return this;
-        }
-
-        public Builder partnerId(Long partnerId) {
-            this.partnerId = partnerId;
-            return this;
-        }
-
-        public Builder shopId(Long shopId) {
-            this.shopId = shopId;
-            return this;
-        }
-
-        public Builder merchantId(Long merchantId) {
-            this.merchantId = merchantId;
-            return this;
-        }
-
-        public Builder supplierId(Long supplierId) {
-            this.supplierId = supplierId;
-            return this;
-        }
-
-        public Builder userId(Long userId) {
-            this.userId = userId;
-            return this;
-        }
-
-        public Builder principalId(Long principalId) {
-            this.principalId = principalId;
-            return this;
-        }
-
-        public RefreshAccessTokenRequest build() {
-            RefreshAccessTokenRequest request = new RefreshAccessTokenRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

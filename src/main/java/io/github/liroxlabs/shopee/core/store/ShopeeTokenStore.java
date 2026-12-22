@@ -16,24 +16,24 @@ package io.github.liroxlabs.shopee.core.store;
  *       store (failure is logged and never breaks the API call)</li>
  * </ol>
  *
- * <p>Built-in implementations: {@link DatabaseTokenStore} (JDBC, any
- * {@code java.sql.DataSource}) and {@link RedisTokenStore} (Lettuce). When
+ * <p>Built-in implementations: {@link ShopeeDatabaseTokenStore} (JDBC, any
+ * {@code java.sql.DataSource}) and {@link ShopeeRedisTokenStore} (Lettuce). When
  * no store is configured, tokens come from the application's configuration
  * only (refreshed tokens then live in memory until the next restart).
  * Custom stores are accepted via
- * {@link io.github.liroxlabs.shopee.core.ShopeeClientBuilder#tokenStore(TokenStore)}.
+ * {@link io.github.liroxlabs.shopee.core.ShopeeClientBuilder#tokenStore(ShopeeTokenStore)}.
  *
  * <p>Implementations may throw (runtime) exceptions; the SDK catches and
  * logs them. {@code load} is called once per shop at startup, {@code save}
  * on every token refresh.
  */
-public interface TokenStore {
+public interface ShopeeTokenStore {
 
     /**
      * @param shopId the shop (or merchant) scope id
      * @return the stored token pair, or null when nothing is stored yet
      */
-    TokenPair load(long shopId);
+    ShopeeTokenPair load(long shopId);
 
     /**
      * Persists a freshly refreshed token pair.
@@ -47,8 +47,8 @@ public interface TokenStore {
     /**
      * Same as {@link #save(long, String, String)} but with the absolute
      * expiry of the new access token, so stores that persist an expiry
-     * (e.g. a {@link RedisTokenStore} with a custom
-     * {@link RedisTokenCodec}) can store it.
+     * (e.g. a {@link ShopeeRedisTokenStore} with a custom
+     * {@link ShopeeRedisTokenCodec}) can store it.
      *
      * <p>Default implementation delegates to the 3-arg overload, so existing
      * implementations are unaffected.

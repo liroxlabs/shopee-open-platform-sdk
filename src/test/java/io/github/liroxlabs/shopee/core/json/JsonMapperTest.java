@@ -1,13 +1,12 @@
 package io.github.liroxlabs.shopee.core.json;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import io.github.liroxlabs.shopee.api.order.model.response.GetOrderListResult;
+import io.github.liroxlabs.shopee.core.auth.model.ShopeeTokenResult;
+import org.junit.jupiter.api.Test;
 
 import java.util.Collections;
 
-import org.junit.jupiter.api.Test;
-
-import io.github.liroxlabs.shopee.api.order.model.response.GetOrderListResult;
-import io.github.liroxlabs.shopee.core.auth.model.TokenResult;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class JsonMapperTest {
 
@@ -17,7 +16,7 @@ class JsonMapperTest {
     void snakeCaseDeserialization() {
         String jsonText = "{\"access_token\":\"abc\",\"refresh_token\":\"def\","
                 + "\"expire_in\":14400,\"request_id\":\"r1\"}";
-        TokenResult r = json.readValue(jsonText, TokenResult.class);
+        ShopeeTokenResult r = json.readValue(jsonText, ShopeeTokenResult.class);
         assertEquals("abc", r.getAccessToken());
         assertEquals("def", r.getRefreshToken());
         assertEquals(Long.valueOf(14400L), r.getExpireIn());
@@ -42,7 +41,7 @@ class JsonMapperTest {
 
     @Test
     void snakeCaseSerialization() {
-        TokenResult r = new TokenResult();
+        ShopeeTokenResult r = new ShopeeTokenResult();
         r.setAccessToken("abc");
         r.setShopId(42L);
         String s = json.writeValueAsString(r);

@@ -1,16 +1,18 @@
 package io.github.liroxlabs.shopee.api.livestream.model.response;
 
-import java.util.List;
-
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.List;
 
 /**
  * Response of {@code v2.livestream.get_item_list}: the items of the
  * shopping bag of a session (paged).
  */
+@NoArgsConstructor
 @Getter
 @Setter
 @ToString
@@ -25,9 +27,6 @@ public class GetItemListResult {
 
     /** The items of the current page. */
     private List<BagItemEntry> list;
-
-    public GetItemListResult() {
-    }
 
     /** An item of the shopping bag, including its position in the bag. */
     @Getter

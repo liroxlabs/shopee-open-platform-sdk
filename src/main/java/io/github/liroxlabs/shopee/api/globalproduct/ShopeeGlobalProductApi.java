@@ -1,69 +1,14 @@
 package io.github.liroxlabs.shopee.api.globalproduct;
 
-import io.github.liroxlabs.shopee.api.globalproduct.model.request.AddGlobalItemRequest;
-import io.github.liroxlabs.shopee.api.globalproduct.model.request.AddGlobalModelRequest;
-import io.github.liroxlabs.shopee.api.globalproduct.model.request.CategoryRecommendRequest;
-import io.github.liroxlabs.shopee.api.globalproduct.model.request.CreatePublishTaskRequest;
-import io.github.liroxlabs.shopee.api.globalproduct.model.request.DeleteGlobalItemRequest;
-import io.github.liroxlabs.shopee.api.globalproduct.model.request.DeleteGlobalModelRequest;
-import io.github.liroxlabs.shopee.api.globalproduct.model.request.GetAttributeTreeRequest;
-import io.github.liroxlabs.shopee.api.globalproduct.model.request.GetBrandListRequest;
-import io.github.liroxlabs.shopee.api.globalproduct.model.request.GetCategoryRequest;
-import io.github.liroxlabs.shopee.api.globalproduct.model.request.GetGlobalItemIdRequest;
-import io.github.liroxlabs.shopee.api.globalproduct.model.request.GetGlobalItemInfoRequest;
-import io.github.liroxlabs.shopee.api.globalproduct.model.request.GetGlobalItemLimitRequest;
-import io.github.liroxlabs.shopee.api.globalproduct.model.request.GetGlobalItemListRequest;
-import io.github.liroxlabs.shopee.api.globalproduct.model.request.GetGlobalModelListRequest;
-import io.github.liroxlabs.shopee.api.globalproduct.model.request.GetLocalAdjustmentRateRequest;
-import io.github.liroxlabs.shopee.api.globalproduct.model.request.GetPublishableShopRequest;
-import io.github.liroxlabs.shopee.api.globalproduct.model.request.GetPublishTaskResultRequest;
-import io.github.liroxlabs.shopee.api.globalproduct.model.request.GetPublishedListRequest;
-import io.github.liroxlabs.shopee.api.globalproduct.model.request.GetRecommendAttributeRequest;
-import io.github.liroxlabs.shopee.api.globalproduct.model.request.GetShopPublishableStatusRequest;
-import io.github.liroxlabs.shopee.api.globalproduct.model.request.GetSizeChartDetailRequest;
-import io.github.liroxlabs.shopee.api.globalproduct.model.request.GetSizeChartListRequest;
-import io.github.liroxlabs.shopee.api.globalproduct.model.request.GetVariationsRequest;
-import io.github.liroxlabs.shopee.api.globalproduct.model.request.InitTierVariationRequest;
-import io.github.liroxlabs.shopee.api.globalproduct.model.request.SearchGlobalAttributeValueListRequest;
-import io.github.liroxlabs.shopee.api.globalproduct.model.request.SetSyncFieldRequest;
-import io.github.liroxlabs.shopee.api.globalproduct.model.request.SupportSizeChartRequest;
-import io.github.liroxlabs.shopee.api.globalproduct.model.request.UpdateGlobalItemRequest;
-import io.github.liroxlabs.shopee.api.globalproduct.model.request.UpdateGlobalModelRequest;
-import io.github.liroxlabs.shopee.api.globalproduct.model.request.UpdatePriceRequest;
-import io.github.liroxlabs.shopee.api.globalproduct.model.request.UpdateSizeChartRequest;
-import io.github.liroxlabs.shopee.api.globalproduct.model.request.UpdateStockRequest;
-import io.github.liroxlabs.shopee.api.globalproduct.model.request.UpdateTierVariationRequest;
-import io.github.liroxlabs.shopee.api.globalproduct.model.response.AddGlobalItemResult;
-import io.github.liroxlabs.shopee.api.globalproduct.model.response.CategoryRecommendResult;
-import io.github.liroxlabs.shopee.api.globalproduct.model.response.CreatePublishTaskResult;
-import io.github.liroxlabs.shopee.api.globalproduct.model.response.DeleteGlobalItemResult;
-import io.github.liroxlabs.shopee.api.globalproduct.model.response.DeleteGlobalModelResult;
-import io.github.liroxlabs.shopee.api.globalproduct.model.response.GetAttributeTreeResult;
-import io.github.liroxlabs.shopee.api.globalproduct.model.response.GetBrandListResult;
-import io.github.liroxlabs.shopee.api.globalproduct.model.response.GetCategoryResult;
-import io.github.liroxlabs.shopee.api.globalproduct.model.response.GetGlobalItemIdResult;
-import io.github.liroxlabs.shopee.api.globalproduct.model.response.GetGlobalItemInfoResult;
-import io.github.liroxlabs.shopee.api.globalproduct.model.response.GetGlobalItemLimitResult;
-import io.github.liroxlabs.shopee.api.globalproduct.model.response.GetGlobalItemListResult;
-import io.github.liroxlabs.shopee.api.globalproduct.model.response.GetGlobalModelListResult;
-import io.github.liroxlabs.shopee.api.globalproduct.model.response.GetLocalAdjustmentRateResult;
-import io.github.liroxlabs.shopee.api.globalproduct.model.response.GetPublishableShopResult;
-import io.github.liroxlabs.shopee.api.globalproduct.model.response.GetPublishTaskResultResult;
-import io.github.liroxlabs.shopee.api.globalproduct.model.response.GetPublishedListResult;
-import io.github.liroxlabs.shopee.api.globalproduct.model.response.GetRecommendAttributeResult;
-import io.github.liroxlabs.shopee.api.globalproduct.model.response.GetShopPublishableStatusResult;
-import io.github.liroxlabs.shopee.api.globalproduct.model.response.GetSizeChartDetailResult;
-import io.github.liroxlabs.shopee.api.globalproduct.model.response.GetSizeChartListResult;
-import io.github.liroxlabs.shopee.api.globalproduct.model.response.GetVariationsResult;
-import io.github.liroxlabs.shopee.api.globalproduct.model.response.SearchGlobalAttributeValueListResult;
-import io.github.liroxlabs.shopee.api.globalproduct.model.response.SupportSizeChartResult;
-import io.github.liroxlabs.shopee.api.globalproduct.model.response.UpdateGlobalItemResult;
-import io.github.liroxlabs.shopee.core.ShopeeClient;
+import io.github.liroxlabs.shopee.api.globalproduct.model.request.*;
+import io.github.liroxlabs.shopee.api.globalproduct.model.response.*;
 import io.github.liroxlabs.shopee.core.ShopTarget;
+import io.github.liroxlabs.shopee.core.ShopeeClient;
 import io.github.liroxlabs.shopee.core.request.ApiType;
 import io.github.liroxlabs.shopee.core.request.HttpMethod;
 import io.github.liroxlabs.shopee.core.request.ShopeeApiRequest;
 import io.github.liroxlabs.shopee.core.response.ShopeeApiResponse;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Facade for the {@code v2.global_product.*} (MTSKU / global product)
@@ -121,6 +66,7 @@ import io.github.liroxlabs.shopee.core.response.ShopeeApiResponse;
  *   <li>{@code v2.global_product.get_shop_publishable_status}</li>
  * </ul>
  */
+@RequiredArgsConstructor
 public class ShopeeGlobalProductApi {
 
     private static final String PATH_ADD_GLOBAL_ITEM =
@@ -191,10 +137,6 @@ public class ShopeeGlobalProductApi {
             "/api/v2/global_product/get_shop_publishable_status";
 
     private final ShopeeClient client;
-
-    public ShopeeGlobalProductApi(ShopeeClient client) {
-        this.client = client;
-    }
 
     // ------------------------------------------------------------------
     // v2.global_product.add_global_item

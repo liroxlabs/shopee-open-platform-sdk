@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.shop.model.request;
 
-import java.util.LinkedHashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.LinkedHashMap;
+import java.util.Map;
+
 /**
  * Request of {@code v2.shop.get_warehouse_detail}
  * ({@code GET /api/v2/shop/get_warehouse_detail}).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -22,14 +24,12 @@ public class GetWarehouseDetailRequest {
      * Type of warehouse: 1 = Pickup Warehouse (default), 2 = Return
      * Warehouse.
      */
+    @Builder.Default
     private Integer warehouseType = 1;
 
-    private GetWarehouseDetailRequest(Builder b) {
-        this.warehouseType = b.warehouseType;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetWarehouseDetailRequest(Integer warehouseType) {
+        this.warehouseType = warehouseType;
+        validate();
     }
 
     /** Query parameters (null values omitted). */
@@ -50,24 +50,6 @@ public class GetWarehouseDetailRequest {
         if (warehouseType != null && warehouseType != 1 && warehouseType != 2) {
             throw new IllegalArgumentException(
                     "warehouseType must be 1 (pickup) or 2 (return), was: " + warehouseType);
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Integer warehouseType = 1;
-
-        /** Optional: 1 = pickup (default), 2 = return. */
-        public Builder warehouseType(Integer warehouseType) {
-            this.warehouseType = warehouseType;
-            return this;
-        }
-
-        public GetWarehouseDetailRequest build() {
-            GetWarehouseDetailRequest request = new GetWarehouseDetailRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.globalproduct.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Request of {@code v2.global_product.get_variations}: get the
  * standardise variations of a leaf category.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -21,12 +23,9 @@ public class GetVariationsRequest {
     /** Leaf category id (required). */
     private Long categoryId;
 
-    private GetVariationsRequest(Builder b) {
-        this.categoryId = b.categoryId;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetVariationsRequest(Long categoryId) {
+        this.categoryId = categoryId;
+        validate();
     }
 
     /** Query parameters of the GET request. */
@@ -40,23 +39,6 @@ public class GetVariationsRequest {
     public void validate() {
         if (categoryId == null) {
             throw new IllegalArgumentException("categoryId is required");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Long categoryId;
-
-        public Builder categoryId(Long categoryId) {
-            this.categoryId = categoryId;
-            return this;
-        }
-
-        public GetVariationsRequest build() {
-            GetVariationsRequest request = new GetVariationsRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

@@ -1,13 +1,14 @@
 package io.github.liroxlabs.shopee.api.brandportal.model.request;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 /**
  * Request of {@code v2.principal.get_clip_video_performance}:
@@ -18,6 +19,7 @@ import lombok.ToString;
  * {@code principal_id} and the request is signed with the principal's
  * access token.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -54,18 +56,22 @@ public class GetClipVideoPerformanceRequest {
      */
     private Long cursor;
 
-    private GetClipVideoPerformanceRequest(Builder b) {
-        this.startDate = b.startDate;
-        this.endDate = b.endDate;
-        this.timezone = b.timezone;
-        this.granularity = b.granularity;
-        this.videoList = b.videoList;
-        this.pageSize = b.pageSize;
-        this.cursor = b.cursor;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetClipVideoPerformanceRequest(
+            String startDate,
+            String endDate,
+            String timezone,
+            String granularity,
+            List<VideoEntry> videoList,
+            Long pageSize,
+            Long cursor) {
+        this.startDate = startDate;
+        this.endDate = endDate;
+        this.timezone = timezone;
+        this.granularity = granularity;
+        this.videoList = videoList;
+        this.pageSize = pageSize;
+        this.cursor = cursor;
+        validate();
     }
 
     /** Payload for the POST request. */
@@ -95,59 +101,5 @@ public class GetClipVideoPerformanceRequest {
         }
         BrandPortalValidate.positive("pageSize", pageSize);
         BrandPortalValidate.nonNegative("cursor", cursor);
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private String startDate;
-        private String endDate;
-        private String timezone;
-        private String granularity;
-        private List<VideoEntry> videoList;
-        private Long pageSize;
-        private Long cursor;
-
-        public Builder startDate(String startDate) {
-            this.startDate = startDate;
-            return this;
-        }
-
-        public Builder endDate(String endDate) {
-            this.endDate = endDate;
-            return this;
-        }
-
-        public Builder timezone(String timezone) {
-            this.timezone = timezone;
-            return this;
-        }
-
-        public Builder granularity(String granularity) {
-            this.granularity = granularity;
-            return this;
-        }
-
-        public Builder videoList(List<VideoEntry> videoList) {
-            this.videoList = videoList;
-            return this;
-        }
-
-        public Builder pageSize(Long pageSize) {
-            this.pageSize = pageSize;
-            return this;
-        }
-
-        public Builder cursor(Long cursor) {
-            this.cursor = cursor;
-            return this;
-        }
-
-        public GetClipVideoPerformanceRequest build() {
-            GetClipVideoPerformanceRequest request =
-                    new GetClipVideoPerformanceRequest(this);
-            request.validate();
-            return request;
-        }
     }
 }

@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.brandportal.model.request;
 
-import java.util.List;
-
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.List;
 
 /**
  * One entry of the {@code video_list} request parameter of
  * {@code v2.principal.get_clip_video_performance}: a shop and the video
  * clip ids to query under it.
  */
+@NoArgsConstructor
 @Getter
 @Setter
 @ToString
@@ -29,9 +31,6 @@ public class VideoEntry {
      * when omitted.
      */
     private String currency;
-
-    public VideoEntry() {
-    }
 
     public VideoEntry(Long shopId, List<Long> videoIds, String currency) {
         this.shopId = shopId;

@@ -1,12 +1,13 @@
 package io.github.liroxlabs.shopee.api.sbs.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * Request of {@code v2.sbs.get_current_inventory}: queries the current
@@ -15,6 +16,7 @@ import lombok.ToString;
  * <p>Only {@code whsRegion} is required - "block by gateway due to invalid
  * cid" is returned otherwise.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -64,22 +66,30 @@ public class GetCurrentInventoryRequest {
      */
     private String stockLevels;
 
-    private GetCurrentInventoryRequest(Builder b) {
-        this.whsRegion = b.whsRegion;
-        this.pageNo = b.pageNo;
-        this.pageSize = b.pageSize;
-        this.searchType = b.searchType;
-        this.keyword = b.keyword;
-        this.whsIds = b.whsIds;
-        this.notMovingTag = b.notMovingTag;
-        this.inboundPendingApproval = b.inboundPendingApproval;
-        this.productsWithInventory = b.productsWithInventory;
-        this.categoryId = b.categoryId;
-        this.stockLevels = b.stockLevels;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetCurrentInventoryRequest(
+            String whsRegion,
+            Integer pageNo,
+            Integer pageSize,
+            Integer searchType,
+            String keyword,
+            String whsIds,
+            Integer notMovingTag,
+            Long inboundPendingApproval,
+            Integer productsWithInventory,
+            Long categoryId,
+            String stockLevels) {
+        this.whsRegion = whsRegion;
+        this.pageNo = pageNo;
+        this.pageSize = pageSize;
+        this.searchType = searchType;
+        this.keyword = keyword;
+        this.whsIds = whsIds;
+        this.notMovingTag = notMovingTag;
+        this.inboundPendingApproval = inboundPendingApproval;
+        this.productsWithInventory = productsWithInventory;
+        this.categoryId = categoryId;
+        this.stockLevels = stockLevels;
+        validate();
     }
 
     /** Query parameters for the GET request. */
@@ -142,82 +152,5 @@ public class GetCurrentInventoryRequest {
             }
         }
         return false;
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private String whsRegion;
-        private Integer pageNo;
-        private Integer pageSize;
-        private Integer searchType;
-        private String keyword;
-        private String whsIds;
-        private Integer notMovingTag;
-        private Long inboundPendingApproval;
-        private Integer productsWithInventory;
-        private Long categoryId;
-        private String stockLevels;
-
-        public Builder whsRegion(String whsRegion) {
-            this.whsRegion = whsRegion;
-            return this;
-        }
-
-        public Builder pageNo(Integer pageNo) {
-            this.pageNo = pageNo;
-            return this;
-        }
-
-        public Builder pageSize(Integer pageSize) {
-            this.pageSize = pageSize;
-            return this;
-        }
-
-        public Builder searchType(Integer searchType) {
-            this.searchType = searchType;
-            return this;
-        }
-
-        public Builder keyword(String keyword) {
-            this.keyword = keyword;
-            return this;
-        }
-
-        public Builder whsIds(String whsIds) {
-            this.whsIds = whsIds;
-            return this;
-        }
-
-        public Builder notMovingTag(Integer notMovingTag) {
-            this.notMovingTag = notMovingTag;
-            return this;
-        }
-
-        public Builder inboundPendingApproval(Long inboundPendingApproval) {
-            this.inboundPendingApproval = inboundPendingApproval;
-            return this;
-        }
-
-        public Builder productsWithInventory(Integer productsWithInventory) {
-            this.productsWithInventory = productsWithInventory;
-            return this;
-        }
-
-        public Builder categoryId(Long categoryId) {
-            this.categoryId = categoryId;
-            return this;
-        }
-
-        public Builder stockLevels(String stockLevels) {
-            this.stockLevels = stockLevels;
-            return this;
-        }
-
-        public GetCurrentInventoryRequest build() {
-            GetCurrentInventoryRequest request = new GetCurrentInventoryRequest(this);
-            request.validate();
-            return request;
-        }
     }
 }

@@ -1,11 +1,12 @@
 package io.github.liroxlabs.shopee.api.globalproduct.model.request;
 
-import java.util.List;
-
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.List;
 
 /**
  * One standardise tier variation
@@ -13,6 +14,7 @@ import lombok.ToString;
  * {@code init_tier_variation}, {@code update_tier_variation} and
  * {@code create_publish_task}.
  */
+@NoArgsConstructor
 @Getter
 @Setter
 @ToString
@@ -30,9 +32,6 @@ public class StandardiseTierVariationEntry {
 
     /** Standardise tier variation option list. */
     private List<StandardiseOptionEntry> variationOptionList;
-
-    public StandardiseTierVariationEntry() {
-    }
 
     /** One variation option. */
     @Getter

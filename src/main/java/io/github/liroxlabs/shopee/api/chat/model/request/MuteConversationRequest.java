@@ -1,5 +1,6 @@
 package io.github.liroxlabs.shopee.api.chat.model.request;
 
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
@@ -9,6 +10,7 @@ import lombok.ToString;
  * Request of {@code v2.sellerchat.mute_conversation}
  * ({@code POST /api/v2/sellerchat/mute_conversation}).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -18,12 +20,9 @@ public class MuteConversationRequest {
     /** The conversation to mute. */
     private Long conversationId;
 
-    private MuteConversationRequest(Builder b) {
-        this.conversationId = b.conversationId;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private MuteConversationRequest(Long conversationId) {
+        this.conversationId = conversationId;
+        validate();
     }
 
     /** JSON payload of the request. */
@@ -37,23 +36,6 @@ public class MuteConversationRequest {
     public void validate() {
         if (conversationId == null) {
             throw new IllegalArgumentException("conversationId is required");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Long conversationId;
-
-        public Builder conversationId(Long conversationId) {
-            this.conversationId = conversationId;
-            return this;
-        }
-
-        public MuteConversationRequest build() {
-            MuteConversationRequest request = new MuteConversationRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

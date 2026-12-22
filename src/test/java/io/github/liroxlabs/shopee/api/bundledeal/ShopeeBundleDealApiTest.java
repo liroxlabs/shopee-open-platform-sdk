@@ -1,48 +1,25 @@
 package io.github.liroxlabs.shopee.api.bundledeal;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import com.sun.net.httpserver.HttpExchange;
+import com.sun.net.httpserver.HttpServer;
+import io.github.liroxlabs.shopee.api.bundledeal.model.common.ItemEntry;
+import io.github.liroxlabs.shopee.api.bundledeal.model.request.*;
+import io.github.liroxlabs.shopee.api.bundledeal.model.response.*;
+import io.github.liroxlabs.shopee.core.ShopeeClient;
+import io.github.liroxlabs.shopee.core.ShopeeClientBuilder;
+import io.github.liroxlabs.shopee.core.response.ShopeeApiResponse;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
-import io.github.liroxlabs.shopee.api.bundledeal.model.request.AddBundleDealItemRequest;
-import io.github.liroxlabs.shopee.api.bundledeal.model.request.AddBundleDealRequest;
-import io.github.liroxlabs.shopee.api.bundledeal.model.request.BundleDealIdRequest;
-import io.github.liroxlabs.shopee.api.bundledeal.model.request.DeleteBundleDealItemRequest;
-import io.github.liroxlabs.shopee.api.bundledeal.model.request.GetBundleDealIdRequest;
-import io.github.liroxlabs.shopee.api.bundledeal.model.request.GetBundleDealListRequest;
-import io.github.liroxlabs.shopee.api.bundledeal.model.request.UpdateBundleDealItemRequest;
-import io.github.liroxlabs.shopee.api.bundledeal.model.request.UpdateBundleDealRequest;
-import io.github.liroxlabs.shopee.api.bundledeal.model.response.BundleDealIdResult;
-import io.github.liroxlabs.shopee.api.bundledeal.model.response.BundleDealInfoResult;
-import io.github.liroxlabs.shopee.api.bundledeal.model.response.BundleDealItemResult;
-import io.github.liroxlabs.shopee.api.bundledeal.model.response.BundleDealRuleResult;
-import io.github.liroxlabs.shopee.api.bundledeal.model.response.GetBundleDealItemResult;
-import io.github.liroxlabs.shopee.api.bundledeal.model.response.GetBundleDealListResult;
-import io.github.liroxlabs.shopee.core.ShopeeClient;
-import io.github.liroxlabs.shopee.core.ShopeeClientBuilder;
-import io.github.liroxlabs.shopee.core.response.ShopeeApiResponse;
-import com.sun.net.httpserver.HttpExchange;
-import com.sun.net.httpserver.HttpServer;
-
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-import io.github.liroxlabs.shopee.api.bundledeal.model.common.ItemEntry;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * End-to-end tests of the bundle deal module against a local

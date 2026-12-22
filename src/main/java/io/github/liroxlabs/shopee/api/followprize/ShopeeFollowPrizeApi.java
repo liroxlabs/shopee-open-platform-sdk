@@ -1,22 +1,13 @@
 package io.github.liroxlabs.shopee.api.followprize;
 
-import io.github.liroxlabs.shopee.api.followprize.model.request.AddFollowPrizeRequest;
-import io.github.liroxlabs.shopee.api.followprize.model.request.DeleteFollowPrizeRequest;
-import io.github.liroxlabs.shopee.api.followprize.model.request.EndFollowPrizeRequest;
-import io.github.liroxlabs.shopee.api.followprize.model.request.GetFollowPrizeDetailRequest;
-import io.github.liroxlabs.shopee.api.followprize.model.request.GetFollowPrizeListRequest;
-import io.github.liroxlabs.shopee.api.followprize.model.request.UpdateFollowPrizeRequest;
-import io.github.liroxlabs.shopee.api.followprize.model.response.AddFollowPrizeResult;
-import io.github.liroxlabs.shopee.api.followprize.model.response.DeleteFollowPrizeResult;
-import io.github.liroxlabs.shopee.api.followprize.model.response.EndFollowPrizeResult;
-import io.github.liroxlabs.shopee.api.followprize.model.response.GetFollowPrizeDetailResult;
-import io.github.liroxlabs.shopee.api.followprize.model.response.GetFollowPrizeListResult;
-import io.github.liroxlabs.shopee.api.followprize.model.response.UpdateFollowPrizeResult;
-import io.github.liroxlabs.shopee.core.ShopeeClient;
+import io.github.liroxlabs.shopee.api.followprize.model.request.*;
+import io.github.liroxlabs.shopee.api.followprize.model.response.*;
 import io.github.liroxlabs.shopee.core.ShopTarget;
+import io.github.liroxlabs.shopee.core.ShopeeClient;
 import io.github.liroxlabs.shopee.core.request.ApiType;
 import io.github.liroxlabs.shopee.core.request.ShopeeApiRequest;
 import io.github.liroxlabs.shopee.core.response.ShopeeApiResponse;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Facade for the {@code v2.follow_prize.*} (Follow Prize) endpoints of the
@@ -42,6 +33,7 @@ import io.github.liroxlabs.shopee.core.response.ShopeeApiResponse;
  *   <li>{@code v2.follow_prize.get_follow_prize_list}</li>
  * </ul>
  */
+@RequiredArgsConstructor
 public class ShopeeFollowPrizeApi {
 
     private static final String PATH_ADD = "/api/v2/follow_prize/add_follow_prize";
@@ -53,10 +45,6 @@ public class ShopeeFollowPrizeApi {
     private static final String PATH_UPDATE = "/api/v2/follow_prize/update_follow_prize";
 
     private final ShopeeClient client;
-
-    public ShopeeFollowPrizeApi(ShopeeClient client) {
-        this.client = client;
-    }
 
     // ------------------------------------------------------------------
     // v2.follow_prize.add_follow_prize

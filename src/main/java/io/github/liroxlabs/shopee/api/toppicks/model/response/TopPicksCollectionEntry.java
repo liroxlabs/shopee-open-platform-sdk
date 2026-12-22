@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.toppicks.model.response;
 
-import java.util.List;
-
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.List;
 
 /**
  * One top picks collection. Shared by the responses of
  * {@code v2.top_picks.add_top_picks}, {@code get_top_picks_list} and
  * {@code update_top_picks}.
  */
+@NoArgsConstructor
 @Getter
 @Setter
 @ToString
@@ -29,9 +31,6 @@ public class TopPicksCollectionEntry {
 
     /** The title of the collection. */
     private String name;
-
-    public TopPicksCollectionEntry() {
-    }
 
     /** One item of a top picks collection. */
     @Getter

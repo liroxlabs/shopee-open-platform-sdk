@@ -1,20 +1,16 @@
 package io.github.liroxlabs.shopee.api.product.model.request;
 
+import lombok.*;
+
 import java.util.ArrayList;
 import java.util.List;
-
-import lombok.AllArgsConstructor;
 import lombok.Builder;
-import lombok.EqualsAndHashCode;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
-import lombok.ToString;
 
 /**
  * Request of {@code v2.product.batch_update_outlet_price}
  * ({@code POST /api/v2/product/batch_update_outlet_price}).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -24,13 +20,10 @@ public class BatchUpdateOutletPriceRequest {
     /** Items to update; size between 1 and 100. */
     private List<BatchUpdateOutletPriceItemEntry> itemList;
 
-    private BatchUpdateOutletPriceRequest(Builder b) {
-        this.itemList = b.itemList == null
-                ? null : new ArrayList<BatchUpdateOutletPriceItemEntry>(b.itemList);
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private BatchUpdateOutletPriceRequest(List<BatchUpdateOutletPriceItemEntry> itemList) {
+        this.itemList = itemList == null
+                ? null : new ArrayList<BatchUpdateOutletPriceItemEntry>(itemList);
+        validate();
     }
 
     /** JSON payload of the request. */
@@ -109,23 +102,6 @@ public class BatchUpdateOutletPriceRequest {
             if (originalPrice == null || originalPrice <= 0) {
                 throw new IllegalArgumentException("originalPrice must be greater than 0");
             }
-        }
-    }
-
-    public static final class Builder {
-
-        private List<BatchUpdateOutletPriceItemEntry> itemList;
-
-        /** Required: items to update, at most 100. */
-        public Builder itemList(List<BatchUpdateOutletPriceItemEntry> itemList) {
-            this.itemList = itemList;
-            return this;
-        }
-
-        public BatchUpdateOutletPriceRequest build() {
-            BatchUpdateOutletPriceRequest request = new BatchUpdateOutletPriceRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

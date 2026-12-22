@@ -2,6 +2,7 @@ package io.github.liroxlabs.shopee.api.push.inbound.payload;
 
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 
@@ -14,14 +15,12 @@ import java.util.List;
  * <p>Documented at <a href="https://open.shopee.com/push-mechanism/3">push-mechanism/3</a>.
  * Carries platform announcements as a list of actions.
  */
+@NoArgsConstructor
 @Getter
 @Setter
 @ToString
 @EqualsAndHashCode
 public class ShopeeUpdatesPushData {
-
-    public ShopeeUpdatesPushData() {
-    }
 
     /** Announcement actions. */
     private List<Action> actions;

@@ -1,11 +1,11 @@
 package io.github.liroxlabs.shopee.api.shopflashsale.model.response;
 
-import java.util.List;
-
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.List;
 
 /**
  * Result shared by {@code v2.shop_flash_sale.add_shop_flash_sale_items},

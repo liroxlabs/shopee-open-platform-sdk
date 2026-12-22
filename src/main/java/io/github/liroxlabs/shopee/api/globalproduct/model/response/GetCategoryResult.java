@@ -1,11 +1,11 @@
 package io.github.liroxlabs.shopee.api.globalproduct.model.response;
 
-import java.util.List;
-
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.List;
 
 /**
  * Result of {@code v2.global_product.get_category}: the category tree

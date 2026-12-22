@@ -1,5 +1,6 @@
 package io.github.liroxlabs.shopee.api.product.model.request;
 
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.ToString;
@@ -8,6 +9,7 @@ import lombok.ToString;
  * Request of {@code v2.product.delete_model}
  * ({@code POST /api/v2/product/delete_model}).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @ToString
 @EqualsAndHashCode
@@ -16,13 +18,10 @@ public final class DeleteModelRequest {
     private final long itemId;
     private final long modelId;
 
-    private DeleteModelRequest(Builder b) {
-        this.itemId = b.itemId;
-        this.modelId = b.modelId;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private DeleteModelRequest(final long itemId, final long modelId) {
+        this.itemId = itemId;
+        this.modelId = modelId;
+        validate();
     }
 
     /** The request as its JSON payload (null fields are omitted by the mapper). */
@@ -36,30 +35,6 @@ public final class DeleteModelRequest {
         }
         if (modelId <= 0) {
             throw new IllegalArgumentException("modelId is required");
-        }
-    }
-
-    public static final class Builder {
-
-        private long itemId;
-        private long modelId;
-
-        /** Required: id of the item. */
-        public Builder itemId(long itemId) {
-            this.itemId = itemId;
-            return this;
-        }
-
-        /** Required: id of the model. */
-        public Builder modelId(long modelId) {
-            this.modelId = modelId;
-            return this;
-        }
-
-        public DeleteModelRequest build() {
-            DeleteModelRequest request = new DeleteModelRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

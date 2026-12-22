@@ -1,18 +1,20 @@
 package io.github.liroxlabs.shopee.api.shopflashsale.model.request;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
 /**
  * Request of {@code v2.shop_flash_sale.update_shop_flash_sale_items}
  * ({@code POST /api/v2/shop_flash_sale/update_shop_flash_sale_items}).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -22,13 +24,10 @@ public class UpdateShopFlashSaleItemsRequest {
     private Long flashSaleId;
     private List<ItemsEntry> items;
 
-    private UpdateShopFlashSaleItemsRequest(Builder b) {
-        this.flashSaleId = b.flashSaleId;
-        this.items = b.items;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private UpdateShopFlashSaleItemsRequest(Long flashSaleId, List<ItemsEntry> items) {
+        this.flashSaleId = flashSaleId;
+        this.items = items;
+        validate();
     }
 
     /** JSON payload for the POST request. */
@@ -135,28 +134,5 @@ public class UpdateShopFlashSaleItemsRequest {
 
         /** Campaign stock (min 1). */
         private Integer stock;
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Long flashSaleId;
-        private List<ItemsEntry> items;
-
-        public Builder flashSaleId(Long flashSaleId) {
-            this.flashSaleId = flashSaleId;
-            return this;
-        }
-
-        public Builder items(List<ItemsEntry> items) {
-            this.items = items;
-            return this;
-        }
-
-        public UpdateShopFlashSaleItemsRequest build() {
-            UpdateShopFlashSaleItemsRequest request = new UpdateShopFlashSaleItemsRequest(this);
-            request.validate();
-            return request;
-        }
     }
 }

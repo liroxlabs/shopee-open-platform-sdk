@@ -6,11 +6,12 @@ import io.github.liroxlabs.shopee.api.fbs.model.response.QueryBrShopBlockStatusR
 import io.github.liroxlabs.shopee.api.fbs.model.response.QueryBrShopEnrollmentStatusResult;
 import io.github.liroxlabs.shopee.api.fbs.model.response.QueryBrShopInvoiceErrorResult;
 import io.github.liroxlabs.shopee.api.fbs.model.response.QueryBrSkuBlockStatusResult;
-import io.github.liroxlabs.shopee.core.ShopeeClient;
 import io.github.liroxlabs.shopee.core.ShopTarget;
+import io.github.liroxlabs.shopee.core.ShopeeClient;
 import io.github.liroxlabs.shopee.core.request.ApiType;
 import io.github.liroxlabs.shopee.core.request.ShopeeApiRequest;
 import io.github.liroxlabs.shopee.core.response.ShopeeApiResponse;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Facade for the {@code v2.fbs.*} (Fulfillment by Shopee) query endpoints
@@ -34,6 +35,7 @@ import io.github.liroxlabs.shopee.core.response.ShopeeApiResponse;
  *   <li>{@code v2.fbs.query_br_sku_block_status}</li>
  * </ul>
  */
+@RequiredArgsConstructor
 public class ShopeeFbsApi {
 
     private static final String PATH_ENROLLMENT_STATUS =
@@ -46,10 +48,6 @@ public class ShopeeFbsApi {
             "/api/v2/fbs/query_br_sku_block_status";
 
     private final ShopeeClient client;
-
-    public ShopeeFbsApi(ShopeeClient client) {
-        this.client = client;
-    }
 
     // ------------------------------------------------------------------
     // v2.fbs.query_br_shop_enrollment_status (no business parameters)

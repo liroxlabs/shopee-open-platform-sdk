@@ -1,8 +1,13 @@
 package io.github.liroxlabs.shopee.core;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import com.sun.net.httpserver.HttpServer;
+import io.github.liroxlabs.shopee.api.common.TimeRangeField;
+import io.github.liroxlabs.shopee.api.order.ShopeeOrderApi;
+import io.github.liroxlabs.shopee.api.order.model.request.GetOrderListRequest;
+import io.github.liroxlabs.shopee.api.order.model.response.GetOrderListResult;
+import io.github.liroxlabs.shopee.core.response.ShopeeApiResponse;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
 import java.io.OutputStream;
@@ -11,15 +16,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
-import io.github.liroxlabs.shopee.api.order.ShopeeOrderApi;
-import io.github.liroxlabs.shopee.api.order.model.request.GetOrderListRequest;
-import io.github.liroxlabs.shopee.api.order.model.response.GetOrderListResult;
-import io.github.liroxlabs.shopee.api.common.TimeRangeField;
-import io.github.liroxlabs.shopee.core.response.ShopeeApiResponse;
-import com.sun.net.httpserver.HttpServer;
-
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
 
 class YamlConfigTest {
 

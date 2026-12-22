@@ -1,18 +1,20 @@
 package io.github.liroxlabs.shopee.api.chat.model.request;
 
-import java.util.Arrays;
-import java.util.List;
-
+import io.github.liroxlabs.shopee.api.chat.model.common.SourceContentEntry;
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
-import io.github.liroxlabs.shopee.api.chat.model.common.SourceContentEntry;
+
+import java.util.Arrays;
+import java.util.List;
 
 /**
  * Request of {@code v2.sellerchat.send_message}
  * ({@code POST /api/v2/sellerchat/send_message}).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -37,6 +39,7 @@ public class SendMessageRequest {
     private Long conversationId;
 
     /** 0 = seller-buyer chat (default), 11 = seller-affiliate chat. */
+    @Builder.Default
     private Integer businessType = 0;
 
     /**
@@ -48,17 +51,20 @@ public class SendMessageRequest {
     private static final List<String> TYPES = Arrays.asList("text", "sticker", "image",
             "item", "order", "voucher", "video");
 
-    private SendMessageRequest(Builder b) {
-        this.toId = b.toId;
-        this.messageType = b.messageType;
-        this.content = b.content;
-        this.conversationId = b.conversationId;
-        this.businessType = b.businessType;
-        this.sourceContent = b.sourceContent;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private SendMessageRequest(
+            Long toId,
+            String messageType,
+            MessageContentRequest content,
+            Long conversationId,
+            Integer businessType,
+            SourceContentEntry sourceContent) {
+        this.toId = toId;
+        this.messageType = messageType;
+        this.content = content;
+        this.conversationId = conversationId;
+        this.businessType = businessType;
+        this.sourceContent = sourceContent;
+        validate();
     }
 
     /** JSON payload of the request (null fields omitted). */
@@ -172,51 +178,4 @@ public class SendMessageRequest {
     }
 
     /** Origin details for the first message of a conversation. */
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Long toId;
-        private String messageType;
-        private MessageContentRequest content;
-        private Long conversationId;
-        private Integer businessType = 0;
-        private SourceContentEntry sourceContent;
-
-        public Builder toId(Long toId) {
-            this.toId = toId;
-            return this;
-        }
-
-        public Builder messageType(String messageType) {
-            this.messageType = messageType;
-            return this;
-        }
-
-        public Builder content(MessageContentRequest content) {
-            this.content = content;
-            return this;
-        }
-
-        public Builder conversationId(Long conversationId) {
-            this.conversationId = conversationId;
-            return this;
-        }
-
-        public Builder businessType(Integer businessType) {
-            this.businessType = businessType;
-            return this;
-        }
-
-        public Builder sourceContent(SourceContentEntry sourceContent) {
-            this.sourceContent = sourceContent;
-            return this;
-        }
-
-        public SendMessageRequest build() {
-            SendMessageRequest request = new SendMessageRequest(this);
-            request.validate();
-            return request;
-        }
-    }
 }

@@ -1,19 +1,21 @@
 package io.github.liroxlabs.shopee.api.ams.model.request;
 
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
 /**
  * Request of {@code v2.ams.get_open_campaign_added_product}: list the
  * products of the shop that are already added to open campaigns.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -39,16 +41,18 @@ public class GetOpenCampaignAddedProductRequest {
     /** Search content matching {@code searchType}. */
     private String searchContent;
 
-    private GetOpenCampaignAddedProductRequest(Builder b) {
-        this.pageSize = b.pageSize;
-        this.cursor = b.cursor;
-        this.sortBy = b.sortBy;
-        this.searchType = b.searchType;
-        this.searchContent = b.searchContent;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetOpenCampaignAddedProductRequest(
+            Integer pageSize,
+            String cursor,
+            String sortBy,
+            String searchType,
+            String searchContent) {
+        this.pageSize = pageSize;
+        this.cursor = cursor;
+        this.sortBy = sortBy;
+        this.searchType = searchType;
+        this.searchContent = searchContent;
+        validate();
     }
 
     /** Query parameters for the GET request. */
@@ -78,48 +82,6 @@ public class GetOpenCampaignAddedProductRequest {
         if (searchType != null && !SEARCH_TYPES.contains(searchType)) {
             throw new IllegalArgumentException(
                     "searchType must be ITEM_NAME or ITEM_ID: " + searchType);
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Integer pageSize;
-        private String cursor;
-        private String sortBy;
-        private String searchType;
-        private String searchContent;
-
-        public Builder pageSize(Integer pageSize) {
-            this.pageSize = pageSize;
-            return this;
-        }
-
-        public Builder cursor(String cursor) {
-            this.cursor = cursor;
-            return this;
-        }
-
-        public Builder sortBy(String sortBy) {
-            this.sortBy = sortBy;
-            return this;
-        }
-
-        public Builder searchType(String searchType) {
-            this.searchType = searchType;
-            return this;
-        }
-
-        public Builder searchContent(String searchContent) {
-            this.searchContent = searchContent;
-            return this;
-        }
-
-        public GetOpenCampaignAddedProductRequest build() {
-            GetOpenCampaignAddedProductRequest request =
-                    new GetOpenCampaignAddedProductRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

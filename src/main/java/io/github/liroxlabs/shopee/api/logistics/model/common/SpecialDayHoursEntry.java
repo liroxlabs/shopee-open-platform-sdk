@@ -2,6 +2,7 @@ package io.github.liroxlabs.shopee.api.logistics.model.common;
 
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 
@@ -12,6 +13,7 @@ import lombok.ToString;
  * The original nested classes were removed so that request and response
  * models share this single type.
  */
+@NoArgsConstructor
 @Getter
 @Setter
 @ToString
@@ -29,9 +31,6 @@ public class SpecialDayHoursEntry {
 
     /** Whether the opening hours apply on this date. */
     private Boolean enable;
-
-    public SpecialDayHoursEntry() {
-    }
 
     public SpecialDayHoursEntry(String date, String startTime, String endTime, Boolean enable) {
         this.date = date;

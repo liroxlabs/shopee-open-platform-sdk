@@ -1,15 +1,14 @@
 package io.github.liroxlabs.shopee.api.logistics.model.request;
 
-import java.io.IOException;
-import java.io.InputStream;
-
 import io.github.liroxlabs.shopee.core.ShopeeApiException;
 import io.github.liroxlabs.shopee.core.request.MultipartForm;
-
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.io.IOException;
+import java.io.InputStream;
 
 /**
  * Request of {@code v2.logistics.upload_serviceable_polygon}

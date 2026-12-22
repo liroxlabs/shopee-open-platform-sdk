@@ -1,13 +1,14 @@
 package io.github.liroxlabs.shopee.api.push.model.request;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 /**
  * Request of {@code v2.push.set_app_push_config}
@@ -16,6 +17,7 @@ import lombok.ToString;
  * <p>All four fields are required by the API contract; empty lists are
  * accepted (they mean "nothing to turn on/off/blocked").
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -37,15 +39,16 @@ public class SetAppPushConfigRequest {
     /** Shops that must not receive any push message. */
     private List<Long> blockedShopIdList;
 
-    private SetAppPushConfigRequest(Builder b) {
-        this.callbackUrl = b.callbackUrl;
-        this.setPushConfigOn = b.setPushConfigOn;
-        this.setPushConfigOff = b.setPushConfigOff;
-        this.blockedShopIdList = b.blockedShopIdList;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private SetAppPushConfigRequest(
+            String callbackUrl,
+            List<Integer> setPushConfigOn,
+            List<Integer> setPushConfigOff,
+            List<Long> blockedShopIdList) {
+        this.callbackUrl = callbackUrl;
+        this.setPushConfigOn = setPushConfigOn;
+        this.setPushConfigOff = setPushConfigOff;
+        this.blockedShopIdList = blockedShopIdList;
+        validate();
     }
 
     /** JSON payload for the POST request. */
@@ -78,41 +81,6 @@ public class SetAppPushConfigRequest {
         if (blockedShopIdList.size() > MAX_BLOCKED_SHOP_COUNT) {
             throw new IllegalArgumentException(
                     "blockedShopIdList supports at most " + MAX_BLOCKED_SHOP_COUNT + " shops");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private String callbackUrl;
-        private List<Integer> setPushConfigOn;
-        private List<Integer> setPushConfigOff;
-        private List<Long> blockedShopIdList;
-
-        public Builder callbackUrl(String callbackUrl) {
-            this.callbackUrl = callbackUrl;
-            return this;
-        }
-
-        public Builder setPushConfigOn(List<Integer> setPushConfigOn) {
-            this.setPushConfigOn = setPushConfigOn;
-            return this;
-        }
-
-        public Builder setPushConfigOff(List<Integer> setPushConfigOff) {
-            this.setPushConfigOff = setPushConfigOff;
-            return this;
-        }
-
-        public Builder blockedShopIdList(List<Long> blockedShopIdList) {
-            this.blockedShopIdList = blockedShopIdList;
-            return this;
-        }
-
-        public SetAppPushConfigRequest build() {
-            SetAppPushConfigRequest request = new SetAppPushConfigRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

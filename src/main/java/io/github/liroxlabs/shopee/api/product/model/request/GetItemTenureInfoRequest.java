@@ -1,5 +1,6 @@
 package io.github.liroxlabs.shopee.api.product.model.request;
 
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
@@ -9,6 +10,7 @@ import lombok.ToString;
  * Request of {@code v2.product.get_item_tenure_info}
  * ({@code POST /api/v2/product/get_item_tenure_info}).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -20,12 +22,9 @@ public class GetItemTenureInfoRequest {
      */
     private Long itemId;
 
-    private GetItemTenureInfoRequest(Builder b) {
-        this.itemId = b.itemId == null ? 0L : b.itemId;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetItemTenureInfoRequest(Long itemId) {
+        this.itemId = itemId == null ? 0L : itemId;
+        validate();
     }
 
     /** JSON payload of the request. */
@@ -36,23 +35,6 @@ public class GetItemTenureInfoRequest {
     public void validate() {
         if (itemId < 0) {
             throw new IllegalArgumentException("itemId must not be negative");
-        }
-    }
-
-    public static final class Builder {
-
-        private Long itemId;
-
-        /** Optional: item id (0 = shop-level tenure info). */
-        public Builder itemId(long itemId) {
-            this.itemId = itemId;
-            return this;
-        }
-
-        public GetItemTenureInfoRequest build() {
-            GetItemTenureInfoRequest request = new GetItemTenureInfoRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

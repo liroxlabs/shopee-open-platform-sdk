@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.payment.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Request of {@code v2.payment.generate_income_report}
  * ({@code GET /api/v2/payment/generate_income_report}).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -24,13 +26,10 @@ public class GenerateIncomeReportRequest {
     /** End time in epoch. */
     private Long releaseTimeTo;
 
-    private GenerateIncomeReportRequest(Builder b) {
-        this.releaseTimeFrom = b.releaseTimeFrom;
-        this.releaseTimeTo = b.releaseTimeTo;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GenerateIncomeReportRequest(Long releaseTimeFrom, Long releaseTimeTo) {
+        this.releaseTimeFrom = releaseTimeFrom;
+        this.releaseTimeTo = releaseTimeTo;
+        validate();
     }
 
     /** Query parameters for the GET request. */
@@ -50,29 +49,6 @@ public class GenerateIncomeReportRequest {
         }
         if (releaseTimeTo == null) {
             throw new IllegalArgumentException("releaseTimeTo is required");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Long releaseTimeFrom;
-        private Long releaseTimeTo;
-
-        public Builder releaseTimeFrom(Long releaseTimeFrom) {
-            this.releaseTimeFrom = releaseTimeFrom;
-            return this;
-        }
-
-        public Builder releaseTimeTo(Long releaseTimeTo) {
-            this.releaseTimeTo = releaseTimeTo;
-            return this;
-        }
-
-        public GenerateIncomeReportRequest build() {
-            GenerateIncomeReportRequest request = new GenerateIncomeReportRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

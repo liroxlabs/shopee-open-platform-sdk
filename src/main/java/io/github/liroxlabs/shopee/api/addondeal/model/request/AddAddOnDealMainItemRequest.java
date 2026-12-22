@@ -1,19 +1,21 @@
 package io.github.liroxlabs.shopee.api.addondeal.model.request;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
+import io.github.liroxlabs.shopee.api.addondeal.model.common.MainItemEntry;
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
-import io.github.liroxlabs.shopee.api.addondeal.model.common.MainItemEntry;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 /**
  * Request of {@code v2.add_on_deal.add_add_on_deal_main_item}
  * ({@code POST /api/v2/add_on_deal/add_add_on_deal_main_item}).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -23,13 +25,10 @@ public class AddAddOnDealMainItemRequest {
     private Long addOnDealId;
     private List<MainItemEntry> mainItemList;
 
-    private AddAddOnDealMainItemRequest(Builder b) {
-        this.addOnDealId = b.addOnDealId;
-        this.mainItemList = b.mainItemList;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private AddAddOnDealMainItemRequest(Long addOnDealId, List<MainItemEntry> mainItemList) {
+        this.addOnDealId = addOnDealId;
+        this.mainItemList = mainItemList;
+        validate();
     }
 
     /** JSON payload for the POST request. */
@@ -61,27 +60,4 @@ public class AddAddOnDealMainItemRequest {
     }
 
     /** One main item of the add on deal. */
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Long addOnDealId;
-        private List<MainItemEntry> mainItemList;
-
-        public Builder addOnDealId(Long addOnDealId) {
-            this.addOnDealId = addOnDealId;
-            return this;
-        }
-
-        public Builder mainItemList(List<MainItemEntry> mainItemList) {
-            this.mainItemList = mainItemList;
-            return this;
-        }
-
-        public AddAddOnDealMainItemRequest build() {
-            AddAddOnDealMainItemRequest request = new AddAddOnDealMainItemRequest(this);
-            request.validate();
-            return request;
-        }
-    }
 }

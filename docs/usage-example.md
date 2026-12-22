@@ -2,7 +2,7 @@
 
 > 本文按"场景"组织，覆盖 SDK 的**全部配置与用法**：7 种客户端构建入口、全部配置键、
 > 5 个网关站点、OAuth 授权、三种调用风格、4 种 token 持久化（redis 的
-> key/value 格式可经 `RedisTokenCodec` 自定义）、多店铺/多站点、
+> key/value 格式可经 `ShopeeRedisTokenCodec` 自定义）、多店铺/多站点、
 > 推送接收（inbound）接线（第 14 章）、
 > Spring Boot 接入（4 种）、配置存储位置推荐（第 16 章）、扩展新接口、测试手段、常见问题、扩展口子一览。
 >
@@ -48,7 +48,7 @@ Shopee 开放平台 **v2** 接口的 Java 客户端 SDK：签名、HTTP、JSON�
 | 可选依赖          | `lettuce-core`（仅 `token-store.type=redis` 需要）；`snakeyaml`（仅 YAML 构建入口需要，Spring Boot 自带）                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 | 线程安全          | `ShopeeClient` 线程安全，应用内建**一个全局实例**即可                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | 已实现接口         | **31 个模块共 474 个接口**（全部经本地 mock 服务端到端测试）：Product 65（类目/品牌/商品详情/属性/上下架/改价改库存/批量任务/组合装/变体/SPU/SSP）、GlobalProduct 33（跨境商品发布）、ShopCategory 7、TopPicks 4、Order 22（`v2.order.*`，含 multipart 上传/二进制下载）、Returns 15（售后单查询/回复/协商/退货物流/证明图片）、FBS 4（BR：店铺报名/封禁状态/发票失败/SKU 封禁状态）、Voucher 6、Discount 12（商品折扣 + SIP 店铺折扣）、ShopFlashSale 11、Add-On Deal 14、Bundle Deal 10、Follow Prize 6、Logistics 50（渠道/仓库/运费模板/包裹/批量发货/取件/投递/发货单/自提柜/退货地址）、FirstMile 18（首公里取件）、SBS 6（BR 仓：绑定仓/实时库存/效期/库龄/库存流水/履约映射库存）、Shop 9（`v2.shop.*`）、Merchant 6（`merchant_id` 鉴权域）、AccountHealth 6、Installation 2（安装服务商接单/OTP 校验，partner 级签名）、Payment 18（账单/结算/佣金/预付账户/分期/收入文件下载）、AMS 36（商家账户）、Chat 18（`v2.sellerchat.*`，含图片/视频 multipart 上传）、Push 4（推送配置管理）、MediaSpace 6（视频分片上传 + 图片上传）、Media 6（图片上传 + 视频分片上传流程）、Video 15、Livestream 25（直播：场/流/商品/礼物等）、Ads 23（2 个接口官方文档已下线）、Public 6（OAuth token 获取/刷新、店铺/商家列表、IP 白名单）、BrandPortal 11（`principal_id` 鉴权域） |
-| 推送接收（inbound） | **35 个 topic / 8 大分类全量支持**（Shopee → 你的回调 URL）：`PushVerifier`（HMAC-SHA256 验签）+ `PushEvent` 信封 + `PushTopic` 35 机制枚举 + `PushReceiver`（验签 → 路由 → 解析）+ 35 个强类型 payload DTO；使用方式见第 14 章，各 topic payload 文档快照见 `docs/api-docs/push/`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| 推送接收（inbound） | **35 个 topic / 8 大分类全量支持**（Shopee → 你的回调 URL）：`ShopeePushVerifier`（HMAC-SHA256 验签）+ `ShopeePushEvent` 信封 + `ShopeePushTopic` 35 机制枚举 + `PushReceiver`（验签 → 路由 → 解析）+ 35 个强类型 payload DTO；使用方式见第 14 章，各 topic payload 文档快照见 `docs/api-docs/push/`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 | 未实现           | Buybox 5（BR）、BusinessInsights 1（BR）、Ads 2（官方文档 2026-11 已下线，无规格可依据）；全部官方接口目录与实现状态见 [api-list.md](api-list.md)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 
 一次调用的完整链路（全部自动）：
@@ -177,7 +177,7 @@ if(resp.isSuccess()){
 
 > 店铺**不继承**全局 `shopee.host`：店铺缺 `.site`（或 `.host`）时解析直接抛
 > `config_parse_error`。只有代码侧 `addShop(name, shopId, String siteOrHost, ...)`
-> 重载在传 null/空串时回退客户端默认 host（`SiteEnum` 重载与 `ShopConfig.of(...)` 无此回退）。
+> 重载在传 null/空串时回退客户端默认 host（`ShopeeSiteEnum` 重载与 `ShopeeShopConfig.of(...)` 无此回退）。
 
 ### 3.3 token 持久化（`shopee.token-store.*`，可选，见第 8 章）
 
@@ -336,9 +336,9 @@ ShopeeClient c = ShopeeClientBuilder.fromClasspathYaml("application.yml").build(
 | `autoRefreshTokens(boolean)`               | true          | `shopee.auto-refresh-tokens`    |
 | `addShop(...)` ×3 重载                       | -             | `shopee.shops[N].*`             |
 | `registry(ShopRegistry)`                   | -             | 预构建店铺注册表                        |
-| `tokenUpdateListener(TokenUpdateListener)` | 无             | 仅代码可设（token 刷新回调）               |
+| `shopeeTokenUpdateListener(TokenUpdateListener)` | 无             | 仅代码可设（token 刷新回调）               |
 | `dataSource(DataSource)`                   | 无             | `token-store.type=database` 时必传 |
-| `tokenStore(TokenStore)`                   | 无             | 自定义存储（优先于配置）                    |
+| `shopeeTokenStore(TokenStore)`                   | 无             | 自定义存储（优先于配置）                    |
 | `tokenStoreSpec(TokenStoreSpec)`           | 无             | `shopee.token-store.*` 的逐值等价    |
 | `clock(LongSupplier)`                      | 系统 unix 秒     | 仅代码可设（测试用）                      |
 
@@ -373,7 +373,7 @@ ShopeeClient client = new ShopeeClientBuilder()
         //   (name, shopId, "china" | "sandbox-china" | 完整URL, accessToken, refreshToken)
         //   (ShopConfig.of(name, site, shopId, at, rt))
         .dataSource(myDataSource)                   // token-store.type=database 时必传
-        .tokenUpdateListener((shopId, at, rt) -> {  
+        .shopeeTokenUpdateListener((shopId, at, rt) -> {  
             // 可选：token 刷新回调
         })
         .build();
@@ -391,9 +391,9 @@ spec.setRedisPassword("...");
 clientBuilder.tokenStoreSpec(spec);
 
 // 或直接给 store 实例（优先于配置）
-clientBuilder.tokenStore(new DatabaseTokenStore(ds, "shopee_shop_token"));
-clientBuilder.tokenStore(RedisTokenStore.create(spec));
-clientBuilder.tokenStore(myCustomTokenStore);   // 自实现 TokenStore
+clientBuilder.shopeeTokenStore(new DatabaseTokenStore(ds, "shopee_shop_token"));
+clientBuilder.shopeeTokenStore(RedisTokenStore.create(spec));
+clientBuilder.shopeeTokenStore(myCustomTokenStore);   // 自实现 TokenStore
 ```
 
 **形态 ③：预构建 ShopRegistry**（跨组件共享同一份店铺配置）：
@@ -414,7 +414,7 @@ ShopeeClient client = new ShopeeClientBuilder()
 // 显式设置的凭证必须与 registry 一致，否则 build 报错
 ```
 
-`ShopConfig.of(...)` 重载：`(name, hostString, scopeId, at[, rt])` 与
+`ShopeeShopConfig.of(...)` 重载：`(name, hostString, scopeId, at[, rt])` 与
 `(name, SiteEnum, scopeId, at[, rt])`。
 
 也可以从配置直接构建 registry（无需先建 client）：`ShopRegistry registry =
@@ -455,7 +455,7 @@ ShopeeProperties.parse(props).buildRegistry();`（partner 凭证或店铺列表�
 
 - 不配 `shopee.host` → 硬编码默认（INTERNATIONAL）；配了就用配置值
 - 个别店铺要单独走别的网关：在该店铺的 `.site` 上覆盖（每个店铺可挂不同站点）
-- `SiteEnum.resolveHost(...)` 接受站点名（大小写、`-`/`_` 不敏感，如 `Sandbox_China`）
+- `ShopeeSiteEnum.resolveHost(...)` 接受站点名（大小写、`-`/`_` 不敏感，如 `Sandbox_China`）
   或完整 `http(s)://...` 地址
 - 签名规则所有网关一致，token 跨网关有效
 - `ShopeeClientBuilder.host(...)` / `addShop(...)` 也可传任意自定义地址（如内网代理）
@@ -464,7 +464,7 @@ ShopeeProperties.parse(props).buildRegistry();`（partner 凭证或店铺列表�
 
 ## 6. OAuth 首次授权（每店一次）
 
-完整流程（对应 `AuthClient`，`client.auth()` 获取）：
+完整流程（对应 `ShopeeAuthClient`，`client.auth()` 获取）：
 
 ```java
 AuthClient auth = client.auth();
@@ -500,7 +500,7 @@ TokenResult t = auth.refreshMerchantToken(merchantId, refreshToken); // 主账�
 // 通用形式：auth.refreshAccessToken(ApiType.SHOP, scopeId, refreshToken, hostOrNull)
 ```
 
-`TokenResult` 字段：`accessToken` / `refreshToken` / `expireIn` / `requestId` /
+`ShopeeTokenResult` 字段：`accessToken` / `refreshToken` / `expireIn` / `requestId` /
 `shopId` / `merchantId` / `error` / `message`；`isSuccess()` / `requireSuccess()`
 （失败抛 `ShopeeApiException`）。
 
@@ -632,7 +632,7 @@ ShopeeApiResponse<Map> r2 = client.execute(client.registry().target("sg-main-sho
 ## 8. Token 生命周期与持久化
 
 背景：Shopee 的 **refresh_token 每次刷新都会轮换**，access_token 仅 ~4 小时有效，
-配置文件里的初始值只够撑到下次重启前。`TokenStore` 机制解决持久化。
+配置文件里的初始值只够撑到下次重启前。`ShopeeTokenStore` 机制解决持久化。
 
 ### 8.1 四种模式
 
@@ -641,7 +641,7 @@ ShopeeApiResponse<Map> r2 = client.execute(client.registry().target("sg-main-sho
 | 无 store（默认）    | 沙箱、单机、长期不重启          | 无（token 只从配置/显式传递读，刷新存内存，**重启丢失**）                                          |
 | `database` | 生产       | 建表（DDL 见下）+ `ShopeeClientBuilder.dataSource(你工程的 DataSource)`             |
 | `redis`    | 生产       | 工程加 optional 依赖 `io.lettuce:lettuce-core`，配 `token-store.redis.*`         |
-| 自定义        | 任意自研存储   | 实现 `TokenStore`（`load`/`save`）+ `ShopeeClientBuilder.tokenStore(myStore)` |
+| 自定义        | 任意自研存储   | 实现 `ShopeeTokenStore`（`load`/`save`）+ `ShopeeClientBuilder.shopeeTokenStore(myStore)` |
 
 ### 8.2 database 模式（任意 RDBMS，SDK 不捆绑驱动/连接池）
 
@@ -687,8 +687,8 @@ SDK 只跑 3 句标准 SQL（SELECT / UPDATE 未命中则 INSERT），表名正�
 | 情况 | 说明                                                               | 做法                                                                        |
 |----|------------------------------------------------------------------|---------------------------------------------------------------------------|
 | A  | 没有已有 token 缓存（全新部署），SDK 全自管                                      | 只配 `type=redis` + 连接参数（内置双 key 明文）                                        |
-| B  | 已有 token 缓存、结构不同（任意 key 命名 / 字段名 / 嵌套 / Redis Hash / 数组 / 其它序列化） | 实现 `RedisTokenCodec`（代码级，见下）+ `RedisTokenStore.of(connection, codec)`     |
-| C  | 复用已有 Lettuce 连接（如 Spring 管理的共享连接）                                | `RedisTokenStore.of(connection, ...)` + `tokenStore(...)`（配 A/B 任意 codec） |
+| B  | 已有 token 缓存、结构不同（任意 key 命名 / 字段名 / 嵌套 / Redis Hash / 数组 / 其它序列化） | 实现 `ShopeeRedisTokenCodec`（代码级，见下）+ `ShopeeRedisTokenStore.of(connection, codec)`     |
+| C  | 复用已有 Lettuce 连接（如 Spring 管理的共享连接）                                | `ShopeeRedisTokenStore.of(connection, ...)` + `shopeeTokenStore(...)`（配 A/B 任意 codec） |
 
 **情况 A：没有已有缓存（内置双 key 明文）** —— key 布局
 `<key-prefix><shopId>:access` / `<key-prefix><shopId>:refresh`（默认前缀
@@ -704,10 +704,10 @@ shopee.token-store.redis.password=${REDIS_PASSWORD}
 # shopee.token-store.redis.timeout-ms=2000
 ```
 
-**情况 B：复用已有 token 缓存（自定义 `RedisTokenCodec`）**
+**情况 B：复用已有 token 缓存（自定义 `ShopeeRedisTokenCodec`）**
 
 已有缓存不是上面的双 key 明文（key 命名 / value 结构任意：JSON、Hash、数组、
-其它序列化）时，实现 `RedisTokenCodec`（`core/store/`，`load` / `save` 两个方法）
+其它序列化）时，实现 `ShopeeRedisTokenCodec`（`core/store/`，`load` / `save` 两个方法）
 即可复用 SDK 的 redis 连接管理与异常语义。示例——已有缓存是 Hash
 `shopee:shop:token:{shopId}`，字段 `access` / `refresh` / `expires`：
 
@@ -739,29 +739,29 @@ public final class MyHashTokenCodec implements RedisTokenCodec {
 }
 
 ShopeeClient client = ShopeeClientBuilder.fromProperties(props)
-        .tokenStore(RedisTokenStore.of(existingConnection, new MyHashTokenCodec()))
+        .shopeeTokenStore(RedisTokenStore.of(existingConnection, new MyHashTokenCodec()))
         .build();
 ```
 
-契约与 `TokenStore` 一致：
+契约与 `ShopeeTokenStore` 一致：
 
 - `load` 返回 `null` = 没存过（首次，保留 properties 值）；抛异常 = 启动时按店记 WARN 并保留配置值
 - `save` 的 `accessToken` / `refreshToken` / `expireAtEpochSec` **都可能是 null**
   （分别表示保留旧 access / 保留旧 refresh / 过期时间未知），实现必须处理 null
 - 刷新后 save 失败只记 WARN，**不打断 API 调用**
 - 不想走 SDK 的 Lettuce 连接（如自己用 Jedis / Spring Data Redis）时，可以跳过
-  codec 直接实现 §8.4 的 `TokenStore` 接口
+  codec 直接实现 §8.4 的 `ShopeeTokenStore` 接口
 
 **案例 C：复用已有 Lettuce 连接（Spring 管理的共享连接等）**
 
-`RedisTokenStore.of(connection, keyPrefix)`（双 key 明文）或
-`of(connection, codec)`（任意 codec，含上面自定义的），再 `ShopeeClientBuilder.tokenStore(...)`。
+`ShopeeRedisTokenStore.of(connection, keyPrefix)`（双 key 明文）或
+`of(connection, codec)`（任意 codec，含上面自定义的），再 `ShopeeClientBuilder.shopeeTokenStore(...)`。
 `of()` 传入的连接由**调用方持有生命周期**，SDK 的 `close()` 不会关闭它：
 
 ```java
 // 工程里已有共享的 Lettuce 连接（自建或 Spring Bean）：
 ShopeeClient client = ShopeeClientBuilder.fromProperties(props)
-        .tokenStore(RedisTokenStore.of(redisConnection, "shopee:token:"))
+        .shopeeTokenStore(RedisTokenStore.of(redisConnection, "shopee:token:"))
         // 或换任意 codec：RedisTokenStore.of(redisConnection, new MyHashTokenCodec())
         .build();
 ```
@@ -792,7 +792,7 @@ public class MyTokenStore implements TokenStore {
 }
 
 ShopeeClient client = ShopeeClientBuilder.fromProperties(props)
-        .tokenStore(new MyTokenStore())     // 优先于 tokenStoreSpec / 配置
+        .shopeeTokenStore(new MyTokenStore())     // 优先于 tokenStoreSpec / 配置
         .build();
 ```
 
@@ -805,7 +805,7 @@ ShopeeClient client = ShopeeClientBuilder.fromProperties(props)
 
 配套钩子：
 
-- `.tokenUpdateListener((shopId, at, rt) -> ...)` —— 挂自己的回调（与 store 写回**同时触发**，可并存；
+- `.shopeeTokenUpdateListener((shopId, at, rt) -> ...)` —— 挂自己的回调（与 store 写回**同时触发**，可并存；
   监听器抛异常会被吞掉并记日志，不会打断调用）
 - `ShopeeClientBuilder.autoRefreshTokens(false)` 或 `shopee.auto-refresh-tokens=false` —— 关闭自动刷新。
   **只关「调 `/auth/access_token/get` 刷新并写回」这一项**；`common.error_auth` 时「从 store 重载
@@ -843,17 +843,17 @@ SDK 分三层处理（①③ 内置，② 可选的宿主侧快路径）：
   }, 5, 5, TimeUnit.SECONDS);
   ```
 
-- **Redis 版**：赢家刷新成功后 PUBLISH（在 `tokenUpdateListener` 里加一行），输家订阅后
+- **Redis 版**：赢家刷新成功后 PUBLISH（在 `shopeeTokenUpdateListener` 里加一行），输家订阅后
   执行同样的 `updateTokens`：
 
   ```java
-  builder.tokenUpdateListener((shopId, at, rt) ->
+  builder.shopeeTokenUpdateListener((shopId, at, rt) ->
           channel.publish("shopee:token:refresh", shopId + ":" + at + ":" + rt));
   // 订阅侧：长驻线程收到消息解析后 client.registry().updateTokens(shopId, at, rt)
   // （订阅回调在 Lettuce 回调线程上，勿在其中做阻塞操作）
   ```
 
-**③ 刷新锁（内置 SPI）** `TokenRefreshCoordinator` —— 抢到锁的实例才调刷新接口；
+**③ 刷新锁（内置 SPI）** `ShopeeTokenRefreshCoordinator` —— 抢到锁的实例才调刷新接口；
 抢锁失败的实例**等待 store 变化**（先查后睡：默认 500ms 间隔、最多 10s；若期间另一
 实例已写入新 token 对则立即采用并重试业务接口，**不再调刷新**），超时后二次抢锁
 （TTL 过期/持锁方崩溃），仍失败则降级为无锁刷新。锁在 `finally` 中释放（刷新失败
@@ -862,9 +862,9 @@ SDK 分三层处理（①③ 内置，② 可选的宿主侧快路径）：
 
 | 实现 | 说明 |
 |---|---|
-| `DatabaseTokenRefreshCoordinator` | 锁表（任意 RDBMS，可与 `token-store` 共用 DataSource）：先 `INSERT`，主键冲突则 `UPDATE` 接管**已过期**的锁（原子）；释放 = `DELETE ... AND holder=<本实例>` |
-| `RedisTokenRefreshCoordinator` | `SET <prefix><shopId> <holder> NX PX 10000` + Lua 比较删除（防止误删他人锁） |
-| 自定义 | 实现 `TokenRefreshCoordinator`（`tryBeginRefresh` / `endRefresh`）+ `.refreshCoordinator(c)` |
+| `DatabaseShopeeTokenRefreshCoordinator` | 锁表（任意 RDBMS，可与 `token-store` 共用 DataSource）：先 `INSERT`，主键冲突则 `UPDATE` 接管**已过期**的锁（原子）；释放 = `DELETE ... AND holder=<本实例>` |
+| `RedisShopeeTokenRefreshCoordinator` | `SET <prefix><shopId> <holder> NX PX 10000` + Lua 比较删除（防止误删他人锁） |
+| 自定义 | 实现 `ShopeeTokenRefreshCoordinator`（`tryBeginRefresh` / `endRefresh`）+ `.refreshCoordinator(c)` |
 
 ```java
 // DB 版：holderId = 实例唯一标识（主机名 / Pod 名 / UUID）
@@ -930,7 +930,7 @@ CREATE TABLE shopee_token_lock (
   （`sg` 店走 international、`cn` 店走 china 完全合法）
 - **寻址**：`orderApi.getOrderList(req, 1001094L)` 按 shopId，或
   `orderApi.getOrderList(req, "sg-main-shop")` 按别名
-- **运行时解析**：每次调用由 `ShopRegistry.target(scopeId|name)` 产出 `ShopTarget`
+- **运行时解析**：每次调用由 `ShopeeShopRegistry.target(scopeId|name)` 产出 `ShopTarget`
   （该店 host + 当前 token），token 刷新后**就地更新**（volatile），所有并发调用立即可见
 - **手工操作注册表**：
 
@@ -949,7 +949,7 @@ r.isAutoRefreshTokens();
 - **无 registry 模式**：完全不配店铺（properties 不写 `shops`、builder 不调 `addShop`/`registry`）
   得到纯凭证客户端，只能用 7.1 的"显式 token"风格调用；此时 `client.registry()` 抛
   `IllegalStateException`，`client.hasRegistry()` 为 false
-- **跨组件共享**：同一 `ShopRegistry` 实例传给多个 `ShopeeClientBuilder`，token 刷新全局一致
+- **跨组件共享**：同一 `ShopeeShopRegistry` 实例传给多个 `ShopeeClientBuilder`，token 刷新全局一致
 
 ---
 
@@ -1259,8 +1259,8 @@ public class ShopeeController {
 | `shopee.token-store.*` 配置 | builder 行为 |
 |---|---|
 | 不配置 | 无 store：token 只来自配置 + 内存，**重启即丢** |
-| `type=database` | `DatabaseTokenStore`；**必须同时调 `.dataSource(...)`**，否则 build 抛 `config_parse_error` |
-| `type=redis` | `RedisTokenStore.create(spec)`；classpath 需 `io.lettuce:lettuce-core`，否则 build 报错提示补依赖；**build 时即建连**，Redis 不可达则启动失败 |
+| `type=database` | `ShopeeDatabaseTokenStore`；**必须同时调 `.dataSource(...)`**，否则 build 抛 `config_parse_error` |
+| `type=redis` | `ShopeeRedisTokenStore.create(spec)`；classpath 需 `io.lettuce:lettuce-core`，否则 build 报错提示补依赖；**build 时即建连**，Redis 不可达则启动失败 |
 | 其它值 | `config_parse_error`（expected database / redis） |
 
 **① redis 模式（单实例、重启不丢）**
@@ -1301,15 +1301,15 @@ public ShopeeClient shopeeClient(ConfigurableEnvironment env) {
 }
 ```
 
-> 进阶：工程已有 Spring 管理的 Lettuce 连接、想复用时，可自建 store 走 `.tokenStore(...)`
-> 入口（显式 store 优先于配置驱动装配）：`.tokenStore(RedisTokenStore.of(connection, "shopee:token:"))`。
+> 进阶：工程已有 Spring 管理的 Lettuce 连接、想复用时，可自建 store 走 `.shopeeTokenStore(...)`
+> 入口（显式 store 优先于配置驱动装配）：`.shopeeTokenStore(RedisTokenStore.of(connection, "shopee:token:"))`。
 
 适用场景与风险（详见 §16.2/§16.4）：
 
 - **适用**：单实例部署、需要 token 重启不丢、手头没有 MySQL。
 - **风险**：Redis 重启 / key 被逐出 / 主从异步复制丢数据 = **全部店铺重新授权**。
   多实例场景不要把 Redis 当唯一权威存储；生产多实例用 database + 刷新锁（§10.1 ⑥），
-  Redis 也可只当刷新锁（`RedisTokenRefreshCoordinator`）。
+  Redis 也可只当刷新锁（`RedisShopeeTokenRefreshCoordinator`）。
 
 **② 内存模式（最简，仅本地调试）**
 
@@ -1324,7 +1324,7 @@ public ShopeeClient shopeeClient(ConfigurableEnvironment env) {
 
 **③ database + Redis 刷新锁（多实例生产形态）**
 
-见 §10.1 ⑥：`DatabaseTokenStore` 主存储 + `.refreshCoordinator(...)`（DB 锁表版或 Redis 版）。
+见 §10.1 ⑥：`ShopeeDatabaseTokenStore` 主存储 + `.refreshCoordinator(...)`（DB 锁表版或 Redis 版）。
 
 ---
 
@@ -1420,7 +1420,7 @@ public class ShopeeXxxApi {
 | **时钟注入**             | `ShopeeClientBuilder.clock(() -> fixedUnixSeconds)` —— 固定签名时间戳，测试可复现                                         |
 | **时间戳覆盖**            | `ShopeeApiRequest.withTimestamp(123L)` —— 单请求固定 timestamp                                                    |
 | **Mock HTTP server** | 本地起 `com.sun.net.httpserver.HttpServer`（SDK 自带测试就是这么做的），`host("http://127.0.0.1:port")` 指过去，可端到端验证签名/信封/自动刷新 |
-| **H2 内存库**           | `DatabaseTokenStore` 的 load/save 用 H2（`com.h2database:h2`, test scope）端到端测                                   |
+| **H2 内存库**           | `ShopeeDatabaseTokenStore` 的 load/save 用 H2（`com.h2database:h2`, test scope）端到端测                                   |
 | **沙箱环境**             | `host("sandbox")` / `sandbox-china` 用沙箱凭证联调                                                                  |
 | **签名黄金向量**           | 参照 `ShopeeSignerTest`：固定输入断言 HMAC-SHA256 输出，保证签名实现不漂移                                                        |
 
@@ -1485,7 +1485,7 @@ Shopee 金额是字符串（`"35.00"`），DTO 用 `String` 接收，展示层�
 **Q13：解析报 `config_parse_error: ...'partner-key' has been renamed...`？**
 旧配置键 `shopee.partner-key` 已改名 `shopee.api-partner-key`（2025-02 起 Open API
 与 Push Mechanism 密钥分离），把键名改掉即可；代码侧
-`ShopRegistry.Builder.partnerKey(...)` / `ShopRegistry.partnerKey()` 也已改名
+`ShopRegistry.Builder.partnerKey(...)` / `ShopeeShopRegistry.partnerKey()` 也已改名
 `apiPartnerKey(...)`。推送验签 key 是另一个新的可选键
 `shopee.push-partner-key`（接收推送才需要，§14）。
 
@@ -1546,11 +1546,11 @@ public void onPush(HttpServletRequest req) throws IOException {
 }
 ```
 
-验签公式（`PushVerifier`）：`Authorization` 头 =
+验签公式（`ShopeePushVerifier`）：`Authorization` 头 =
 `HMAC-SHA256(key = pushPartnerKey, data = callbackUrl + "|" + rawBody)` 的小写 hex；
 比较用 `MessageDigest.isEqual`（**常量时间**，防时序侧信道）。
 
-本地调试：`PushVerifier.sign(url, body, pushPartnerKey)` 自己算合法签名，
+本地调试：`ShopeePushVerifier.sign(url, body, pushPartnerKey)` 自己算合法签名，
 用 `curl -H "Authorization: <sign>" --data @body.json <url>` 打端点即可
 （`docs/api-docs/push/` 有各 topic 的 payload 样例可当 body）。
 
@@ -1581,16 +1581,16 @@ SDK 把信封映射为**两层**，`PushReceiver.handle()` 负责拆封：
 
 1. 验签通过 → 解析整个 body（非 JSON 对象 `malformed_json`；缺 `code` /
    `code` 非整数 `missing_code` / `invalid_code`）；
-2. 读 `code` → `PushTopic.fromCode(code)` 路由到 topic（10 → `WEBCHAT`；
+2. 读 `code` → `ShopeePushTopic.fromCode(code)` 路由到 topic（10 → `WEBCHAT`；
    未知 code → `unknown_topic_code=<code>`）；
 3. 取 `data` 节点 → `convertValue(dataNode, topic.getDataClass())` 转强类型
    DTO（结构不匹配 → `parse_error`）；
-4. 信封的 `shop_id` / `partner_id` / `timestamp` 填入 `PushEvent`，
-   包成 `PushResult.accepted` 返回。
+4. 信封的 `shop_id` / `partner_id` / `timestamp` 填入 `ShopeePushEvent`，
+   包成 `ShopeePushResult.accepted` 返回。
 
 为什么不让每个 DTO 重复 shop_id / code / timestamp：
 
-- 信封字段是 **35 个 topic 共用**的，集中在 `PushEvent` 一处；若每个 DTO
+- 信封字段是 **35 个 topic 共用**的，集中在 `ShopeePushEvent` 一处；若每个 DTO
   重复三个字段就是 35 份拷贝；
 - `code` 用于**路由**、`shop_id` 用于定位接收店铺，都是接收器职责，且已在
   接收端统一校验；业务 payload 无需关心；
@@ -1599,7 +1599,7 @@ SDK 把信封映射为**两层**，`PushReceiver.handle()` 负责拆封：
   发到哪个店），与信封 `shop_id`（这条推送投递给哪个店）不是一回事——合并
   进同一个类反而混淆。
 
-调用方两层都能拿到（`PushResult` 便捷访问器，rejected 时均为 null）：
+调用方两层都能拿到（`ShopeePushResult` 便捷访问器，rejected 时均为 null）：
 
 ```java
 PushResult<WebchatPushData> r = receiver.handle(url, body, auth);
@@ -1615,7 +1615,7 @@ Integer code         = r.getEvent().getCode();// 信封 code 原值
 
 **分发给业务**
 
-`PushEvent<T>` 字段：`topic`（`PushTopic` 枚举）/ `data`（强类型 payload，
+`PushEvent<T>` 字段：`topic`（`ShopeePushTopic` 枚举）/ `data`（强类型 payload，
 `api/push/inbound/payload/` 下 35 个 DTO）/ `code`（信封原值）/
 `shopId`（店铺授权类推送用 `partnerId`）/ `timestamp`（epoch 秒）/ `rawBody`。
 
@@ -1718,11 +1718,11 @@ SDK 共开放 21 个自定义口子。**完整清单（含源码位置）的唯�
 每个口子在本手册都有具体示例。
 
 **接口级（组件替换 / 回调挂点）**：
-- 自定义 token 存储（`tokenStore`，§8.4）
+- 自定义 token 存储（`shopeeTokenStore`，§8.4）
 - 任意 JDBC DataSource（`dataSource`，§8.2）
-- 复用已有 Lettuce 连接（`RedisTokenStore.of`，§8.3）
-- 自定义 Redis key/value 格式（`RedisTokenCodec`，§8.3）
-- token 刷新回调 （`tokenUpdateListener`，§8.5）
+- 复用已有 Lettuce 连接（`ShopeeRedisTokenStore.of`，§8.3）
+- 自定义 Redis key/value 格式（`ShopeeRedisTokenCodec`，§8.3）
+- token 刷新回调 （`shopeeTokenUpdateListener`，§8.5）
 - 预构建店铺集合（`registry`，§4.4 形态③）
 - 时钟注入（`clock`，§12）
 - 低层调任意 v2 端点（`ShopeeApiRequest` + `execute`/`executeRaw`，§7.4）
@@ -1737,7 +1737,7 @@ SDK 共开放 21 个自定义口子。**完整清单（含源码位置）的唯�
 - 代理 `proxy`（§4.4）
 - 跳过证书校验 `ignoreSslCheck`（§4.4）
 - 连接/读超时 （§4.4）
-- 代码指定店铺 `addShop`/`ShopConfig.of`（§4.4）
+- 代码指定店铺 `addShop`/`ShopeeShopConfig.of`（§4.4）
 - 代码指定 store `tokenStoreSpec`（§8）
 - 授权任意网关（`auth()` host 重载，§6） 
 - 门面方法 3 种调用风格（显式 token 无需 registry，§7.1）
@@ -1892,7 +1892,7 @@ CREATE TABLE shopee_api_partner_key (
 ### 16.6 两个补充
 
 - **店铺名单是状态**：新店铺经 `shop_authorization_push` 动态出现（§14），SDK 的
-  `ShopRegistry` 只是运行期内存视图（`updateTokens` 只更新 token）——动态接入场景
+  `ShopeeShopRegistry` 只是运行期内存视图（`updateTokens` 只更新 token）——动态接入场景
   「管哪些店」的名单放 **DB**，启动时加载进 registry（§4.4 形态③）。
 - **密钥不进 git**：partner key 与店铺 token 的权威来源用 Nacos 加密配置 /
   `${ENV}` 占位（§3.1）；填了真实值的 properties 不提交（安全建议见 README §四）。

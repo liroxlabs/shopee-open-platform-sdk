@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.chat.model.request;
 
-import java.util.LinkedHashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.LinkedHashMap;
+import java.util.Map;
+
 /**
  * Request of {@code v2.sellerchat.get_video_upload_result}
  * ({@code GET /api/v2/sellerchat/get_video_upload_result}).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -21,12 +23,9 @@ public class GetVideoUploadResultRequest {
     /** The vid returned by {@code v2.sellerchat.upload_video}. */
     private String vid;
 
-    private GetVideoUploadResultRequest(Builder b) {
-        this.vid = b.vid;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetVideoUploadResultRequest(String vid) {
+        this.vid = vid;
+        validate();
     }
 
     /** Query parameters. */
@@ -44,23 +43,6 @@ public class GetVideoUploadResultRequest {
     public void validate() {
         if (vid == null || vid.isEmpty()) {
             throw new IllegalArgumentException("vid is required");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private String vid;
-
-        public Builder vid(String vid) {
-            this.vid = vid;
-            return this;
-        }
-
-        public GetVideoUploadResultRequest build() {
-            GetVideoUploadResultRequest request = new GetVideoUploadResultRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

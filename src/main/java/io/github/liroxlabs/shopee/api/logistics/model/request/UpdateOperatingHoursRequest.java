@@ -1,15 +1,12 @@
 package io.github.liroxlabs.shopee.api.logistics.model.request;
 
-import java.util.List;
-
+import io.github.liroxlabs.shopee.api.logistics.model.common.SpecialOperatingHoursEntry;
+import io.github.liroxlabs.shopee.api.logistics.model.common.WeeklyOperatingHoursEntry;
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
-import io.github.liroxlabs.shopee.api.logistics.model.common.DayOperatingHoursEntry;
-import io.github.liroxlabs.shopee.api.logistics.model.common.SpecialDayHoursEntry;
-import io.github.liroxlabs.shopee.api.logistics.model.common.SpecialOperatingHoursEntry;
-import io.github.liroxlabs.shopee.api.logistics.model.common.WeeklyOperatingHoursEntry;
 
 /**
  * Request of {@code v2.logistics.update_operating_hours}
@@ -22,6 +19,7 @@ import io.github.liroxlabs.shopee.api.logistics.model.common.WeeklyOperatingHour
  * {@code instant_operating_hour} as {@code thrusday} (typo); this SDK
  * uses {@code thursday}, consistent with the response wire format.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -40,15 +38,15 @@ public class UpdateOperatingHoursRequest {
     /** Shop Collection Operating Hours. */
     private WeeklyOperatingHoursEntry shopCollectionOperatingHour;
 
-    private UpdateOperatingHoursRequest(Builder b) {
-        this.regularOperatingHour = b.regularOperatingHour;
-        this.specialOperatingHour = b.specialOperatingHour;
-        this.instantOperatingHour = b.instantOperatingHour;
-        this.shopCollectionOperatingHour = b.shopCollectionOperatingHour;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private UpdateOperatingHoursRequest(
+            WeeklyOperatingHoursEntry regularOperatingHour,
+            SpecialOperatingHoursEntry specialOperatingHour,
+            WeeklyOperatingHoursEntry instantOperatingHour,
+            WeeklyOperatingHoursEntry shopCollectionOperatingHour) {
+        this.regularOperatingHour = regularOperatingHour;
+        this.specialOperatingHour = specialOperatingHour;
+        this.instantOperatingHour = instantOperatingHour;
+        this.shopCollectionOperatingHour = shopCollectionOperatingHour;
     }
 
     /** JSON payload of the request. */
@@ -63,38 +61,4 @@ public class UpdateOperatingHoursRequest {
     /** The special operating hours to create/update. */
 
     /** The operating hours of one special date. */
-
-    /** Fluent builder. */
-    public static final class Builder {
-
-        private WeeklyOperatingHoursEntry regularOperatingHour;
-        private SpecialOperatingHoursEntry specialOperatingHour;
-        private WeeklyOperatingHoursEntry instantOperatingHour;
-        private WeeklyOperatingHoursEntry shopCollectionOperatingHour;
-
-        public Builder regularOperatingHour(WeeklyOperatingHoursEntry regularOperatingHour) {
-            this.regularOperatingHour = regularOperatingHour;
-            return this;
-        }
-
-        public Builder specialOperatingHour(SpecialOperatingHoursEntry specialOperatingHour) {
-            this.specialOperatingHour = specialOperatingHour;
-            return this;
-        }
-
-        public Builder instantOperatingHour(WeeklyOperatingHoursEntry instantOperatingHour) {
-            this.instantOperatingHour = instantOperatingHour;
-            return this;
-        }
-
-        public Builder shopCollectionOperatingHour(
-                WeeklyOperatingHoursEntry shopCollectionOperatingHour) {
-            this.shopCollectionOperatingHour = shopCollectionOperatingHour;
-            return this;
-        }
-
-        public UpdateOperatingHoursRequest build() {
-            return new UpdateOperatingHoursRequest(this);
-        }
-    }
 }

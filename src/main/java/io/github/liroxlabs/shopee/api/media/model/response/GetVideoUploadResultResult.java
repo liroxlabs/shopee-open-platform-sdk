@@ -2,6 +2,7 @@ package io.github.liroxlabs.shopee.api.media.model.response;
 
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 
@@ -9,6 +10,7 @@ import lombok.ToString;
  * Response of {@code v2.media.get_video_upload_result}: the current status
  * of a video upload task and, once succeeded, the transcoded video info.
  */
+@NoArgsConstructor
 @Getter
 @Setter
 @ToString
@@ -32,9 +34,6 @@ public class GetVideoUploadResultResult {
 
     /** The transcoded video info; only returned when the status is SUCCEEDED. */
     private VideoInfoEntry videoInfo;
-
-    public GetVideoUploadResultResult() {
-    }
 
     /** The transcoded video info. */
     @Getter

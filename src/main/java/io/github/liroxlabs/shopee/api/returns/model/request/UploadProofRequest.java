@@ -1,16 +1,18 @@
 package io.github.liroxlabs.shopee.api.returns.model.request;
 
-import java.util.List;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.List;
+
 /**
  * Request of {@code v2.returns.upload_proof}
  * ({@code POST /api/v2/returns/upload_proof}).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -26,14 +28,11 @@ public class UploadProofRequest {
     /** The text description of the dispute proof. */
     private String description;
 
-    private UploadProofRequest(Builder b) {
-        this.returnSn = b.returnSn;
-        this.photo = b.photo;
-        this.description = b.description;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private UploadProofRequest(String returnSn, List<PhotoEntry> photo, String description) {
+        this.returnSn = returnSn;
+        this.photo = photo;
+        this.description = description;
+        validate();
     }
 
     /** JSON payload of the request. */
@@ -53,35 +52,6 @@ public class UploadProofRequest {
         }
         if (description == null) {
             throw new IllegalArgumentException("description is required");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private String returnSn;
-        private List<PhotoEntry> photo;
-        private String description;
-
-        public Builder returnSn(String returnSn) {
-            this.returnSn = returnSn;
-            return this;
-        }
-
-        public Builder photo(List<PhotoEntry> photo) {
-            this.photo = photo;
-            return this;
-        }
-
-        public Builder description(String description) {
-            this.description = description;
-            return this;
-        }
-
-        public UploadProofRequest build() {
-            UploadProofRequest request = new UploadProofRequest(this);
-            request.validate();
-            return request;
         }
     }
 

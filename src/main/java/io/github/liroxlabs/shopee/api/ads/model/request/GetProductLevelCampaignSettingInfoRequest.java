@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.ads.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Request of {@code v2.ads.get_product_level_campaign_setting_info}: the
  * full settings of a set of product campaigns.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -31,13 +33,10 @@ public class GetProductLevelCampaignSettingInfoRequest {
     /** Campaign ids, comma separated (max 100). Required. */
     private String campaignIdList;
 
-    private GetProductLevelCampaignSettingInfoRequest(Builder b) {
-        this.infoTypeList = b.infoTypeList;
-        this.campaignIdList = b.campaignIdList;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetProductLevelCampaignSettingInfoRequest(String infoTypeList, String campaignIdList) {
+        this.infoTypeList = infoTypeList;
+        this.campaignIdList = campaignIdList;
+        validate();
     }
 
     /** Query parameters for the GET request. */
@@ -55,29 +54,5 @@ public class GetProductLevelCampaignSettingInfoRequest {
         }
         AdsIdListUtils.validate("campaignIdList", campaignIdList,
                 MAX_CAMPAIGN_IDS);
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private String infoTypeList;
-        private String campaignIdList;
-
-        public Builder infoTypeList(String infoTypeList) {
-            this.infoTypeList = infoTypeList;
-            return this;
-        }
-
-        public Builder campaignIdList(String campaignIdList) {
-            this.campaignIdList = campaignIdList;
-            return this;
-        }
-
-        public GetProductLevelCampaignSettingInfoRequest build() {
-            GetProductLevelCampaignSettingInfoRequest request =
-                    new GetProductLevelCampaignSettingInfoRequest(this);
-            request.validate();
-            return request;
-        }
     }
 }

@@ -2,6 +2,7 @@ package io.github.liroxlabs.shopee.api.livestream.model.response;
 
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 
@@ -9,6 +10,7 @@ import lombok.ToString;
  * Response of {@code v2.livestream.get_show_item}: the item currently
  * shown in a session.
  */
+@NoArgsConstructor
 @Getter
 @Setter
 @ToString
@@ -20,9 +22,6 @@ public class GetShowItemResult {
 
     /** The showing item (absent when {@link #hasShowItem} is false). */
     private ShowItemEntry item;
-
-    public GetShowItemResult() {
-    }
 
     /** The item currently shown (no affiliate info). */
     @Getter

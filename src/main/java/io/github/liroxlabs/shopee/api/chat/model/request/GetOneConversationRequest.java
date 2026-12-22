@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.chat.model.request;
 
-import java.util.LinkedHashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.LinkedHashMap;
+import java.util.Map;
+
 /**
  * Request of {@code v2.sellerchat.get_one_conversation}
  * ({@code GET /api/v2/sellerchat/get_one_conversation}).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -22,15 +24,13 @@ public class GetOneConversationRequest {
     private Long conversationId;
 
     /** 0 = seller-buyer chat (default), 11 = seller-affiliate chat. */
+    @Builder.Default
     private Integer businessType = 0;
 
-    private GetOneConversationRequest(Builder b) {
-        this.conversationId = b.conversationId;
-        this.businessType = b.businessType;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetOneConversationRequest(Long conversationId, Integer businessType) {
+        this.conversationId = conversationId;
+        this.businessType = businessType;
+        validate();
     }
 
     /** Query parameters (nulls omitted). */
@@ -51,29 +51,6 @@ public class GetOneConversationRequest {
     public void validate() {
         if (conversationId == null) {
             throw new IllegalArgumentException("conversationId is required");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Long conversationId;
-        private Integer businessType = 0;
-
-        public Builder conversationId(Long conversationId) {
-            this.conversationId = conversationId;
-            return this;
-        }
-
-        public Builder businessType(Integer businessType) {
-            this.businessType = businessType;
-            return this;
-        }
-
-        public GetOneConversationRequest build() {
-            GetOneConversationRequest request = new GetOneConversationRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

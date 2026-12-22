@@ -1,40 +1,6 @@
 package io.github.liroxlabs.shopee.api.push.inbound;
 
-import io.github.liroxlabs.shopee.api.push.inbound.payload.BrandRegisterResultPushData;
-import io.github.liroxlabs.shopee.api.push.inbound.payload.BookingShippingDocumentStatusPushData;
-import io.github.liroxlabs.shopee.api.push.inbound.payload.BookingStatusPushData;
-import io.github.liroxlabs.shopee.api.push.inbound.payload.BookingTrackingnoPushData;
-import io.github.liroxlabs.shopee.api.push.inbound.payload.CourierDeliveryBindingStatusPushData;
-import io.github.liroxlabs.shopee.api.push.inbound.payload.FbsBrBlockShopPushData;
-import io.github.liroxlabs.shopee.api.push.inbound.payload.FbsBrBlockSkuPushData;
-import io.github.liroxlabs.shopee.api.push.inbound.payload.FbsBrInvoiceErrorPushData;
-import io.github.liroxlabs.shopee.api.push.inbound.payload.FbsBrInvoiceIssuedPushData;
-import io.github.liroxlabs.shopee.api.push.inbound.payload.FbsSellableStockPushData;
-import io.github.liroxlabs.shopee.api.push.inbound.payload.InboundStatusPushData;
-import io.github.liroxlabs.shopee.api.push.inbound.payload.ItemPriceUpdatePushData;
-import io.github.liroxlabs.shopee.api.push.inbound.payload.ItemPromotionPushData;
-import io.github.liroxlabs.shopee.api.push.inbound.payload.ItemScheduledPublishFailedPushData;
-import io.github.liroxlabs.shopee.api.push.inbound.payload.OrderStatusPushData;
-import io.github.liroxlabs.shopee.api.push.inbound.payload.OrderTrackingnoPushData;
-import io.github.liroxlabs.shopee.api.push.inbound.payload.PackageFulfillmentStatusPushData;
-import io.github.liroxlabs.shopee.api.push.inbound.payload.PackageInfoPushData;
-import io.github.liroxlabs.shopee.api.push.inbound.payload.PromotionUpdatePushData;
-import io.github.liroxlabs.shopee.api.push.inbound.payload.PurchaseOrderPushData;
-import io.github.liroxlabs.shopee.api.push.inbound.payload.ReturnUpdatesPushData;
-import io.github.liroxlabs.shopee.api.push.inbound.payload.ReservedStockChangePushData;
-import io.github.liroxlabs.shopee.api.push.inbound.payload.ShopeeUpdatesPushData;
-import io.github.liroxlabs.shopee.api.push.inbound.payload.ShippingDocumentStatusPushData;
-import io.github.liroxlabs.shopee.api.push.inbound.payload.ShopAuthorizationCanceledPushData;
-import io.github.liroxlabs.shopee.api.push.inbound.payload.ShopAuthorizationPushData;
-import io.github.liroxlabs.shopee.api.push.inbound.payload.ShopPenaltyUpdatePushData;
-import io.github.liroxlabs.shopee.api.push.inbound.payload.SupplierCreateProductPushData;
-import io.github.liroxlabs.shopee.api.push.inbound.payload.SupplierProuductReviewResultPushData;
-import io.github.liroxlabs.shopee.api.push.inbound.payload.V2SspUpdatePushData;
-import io.github.liroxlabs.shopee.api.push.inbound.payload.VideoUploadPushData;
-import io.github.liroxlabs.shopee.api.push.inbound.payload.VideoUploadResultPushData;
-import io.github.liroxlabs.shopee.api.push.inbound.payload.ViolationItemPushData;
-import io.github.liroxlabs.shopee.api.push.inbound.payload.WebchatPushData;
-import io.github.liroxlabs.shopee.api.push.inbound.payload.OpenApiAuthorizationExpiryPushData;
+import io.github.liroxlabs.shopee.api.push.inbound.payload.*;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -61,7 +27,7 @@ import java.util.Map;
  * <p>Topic names, codes, categories and payload fields were captured from the
  * per-topic push-mechanism documentation (see {@code docs/api-docs/push/}).
  */
-public enum PushTopic {
+public enum ShopeePushTopic {
 
     // ---- Shopee Push (category_id 1003) ----
 
@@ -201,7 +167,7 @@ public enum PushTopic {
     private final String category;
     private final Class<?> dataClass;
 
-    PushTopic(String name, int code, String category, Class<?> dataClass) {
+    ShopeePushTopic(String name, int code, String category, Class<?> dataClass) {
         this.name = name;
         this.code = code;
         this.category = category;
@@ -228,10 +194,10 @@ public enum PushTopic {
         return dataClass;
     }
 
-    private static final Map<Integer, PushTopic> BY_CODE = new HashMap<Integer, PushTopic>();
+    private static final Map<Integer, ShopeePushTopic> BY_CODE = new HashMap<Integer, ShopeePushTopic>();
 
     static {
-        for (PushTopic topic : values()) {
+        for (ShopeePushTopic topic : values()) {
             BY_CODE.put(topic.code, topic);
         }
     }
@@ -242,7 +208,7 @@ public enum PushTopic {
      * @param code the envelope {@code code} field, may be null
      * @return the matching topic, or null when the code is not a known mechanism
      */
-    public static PushTopic fromCode(Integer code) {
+    public static ShopeePushTopic fromCode(Integer code) {
         return code == null ? null : BY_CODE.get(code);
     }
 }

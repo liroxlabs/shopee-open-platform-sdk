@@ -2,6 +2,7 @@ package io.github.liroxlabs.shopee.api.firstmile.model.response;
 
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 
@@ -10,6 +11,7 @@ import lombok.ToString;
  * ({@code v2.first_mile.get_detail} and
  * {@code v2.first_mile.get_courier_delivery_detail}).
  */
+@NoArgsConstructor
 @Getter
 @Setter
 @ToString
@@ -31,6 +33,4 @@ public class FirstMileDetailOrderEntry {
     /** Whether the order has arrived at the transit warehouse. */
     private Boolean arrivedTransitWarehouse;
 
-    public FirstMileDetailOrderEntry() {
-    }
 }

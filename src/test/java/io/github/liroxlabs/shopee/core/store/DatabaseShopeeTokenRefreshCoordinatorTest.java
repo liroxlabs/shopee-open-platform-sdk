@@ -1,9 +1,8 @@
 package io.github.liroxlabs.shopee.core.store;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import org.h2.jdbcx.JdbcDataSource;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import java.sql.Connection;
 import java.sql.ResultSet;
@@ -12,14 +11,12 @@ import java.time.Clock;
 import java.time.Instant;
 import java.time.ZoneId;
 
-import org.h2.jdbcx.JdbcDataSource;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * Lock-table based refresh mutual exclusion (any RDBMS; H2 here).
  */
-class DatabaseTokenRefreshCoordinatorTest {
+class DatabaseShopeeTokenRefreshCoordinatorTest {
 
     private static final long SHOP_ID = 42L;
 
@@ -69,8 +66,8 @@ class DatabaseTokenRefreshCoordinatorTest {
         clock = new ManualClock(1_000_000L);
     }
 
-    private DatabaseTokenRefreshCoordinator coord(String holder) {
-        return new DatabaseTokenRefreshCoordinator(ds, "shopee_token_lock", holder, clock, 100L);
+    private DatabaseShopeeTokenRefreshCoordinator coord(String holder) {
+        return new DatabaseShopeeTokenRefreshCoordinator(ds, "shopee_token_lock", holder, clock, 100L);
     }
 
     private String currentHolder() throws Exception {
@@ -96,7 +93,7 @@ class DatabaseTokenRefreshCoordinatorTest {
 
     @Test
     void releaseAllowsOtherInstance() throws Exception {
-        DatabaseTokenRefreshCoordinator a = coord("a");
+        DatabaseShopeeTokenRefreshCoordinator a = coord("a");
         assertTrue(a.tryBeginRefresh(SHOP_ID));
         a.endRefresh(SHOP_ID);
         assertTrue(coord("b").tryBeginRefresh(SHOP_ID));
@@ -116,8 +113,8 @@ class DatabaseTokenRefreshCoordinatorTest {
 
     @Test
     void releaseByWrongHolderIsNoop() throws Exception {
-        DatabaseTokenRefreshCoordinator a = coord("a");
-        DatabaseTokenRefreshCoordinator b = coord("b");
+        DatabaseShopeeTokenRefreshCoordinator a = coord("a");
+        DatabaseShopeeTokenRefreshCoordinator b = coord("b");
         assertTrue(a.tryBeginRefresh(SHOP_ID));
 
         b.endRefresh(SHOP_ID); // b does not hold the lock: must not delete it
@@ -129,7 +126,7 @@ class DatabaseTokenRefreshCoordinatorTest {
 
     @Test
     void endRefreshIsIdempotent() {
-        DatabaseTokenRefreshCoordinator a = coord("a");
+        DatabaseShopeeTokenRefreshCoordinator a = coord("a");
         a.tryBeginRefresh(SHOP_ID);
         a.endRefresh(SHOP_ID);
         a.endRefresh(SHOP_ID); // no exception, no row
@@ -138,8 +135,8 @@ class DatabaseTokenRefreshCoordinatorTest {
     @Test
     void invalidLockTableRejected() {
         assertThrows(IllegalArgumentException.class,
-                () -> new DatabaseTokenRefreshCoordinator(ds, "bad;table", "a"));
+                () -> new DatabaseShopeeTokenRefreshCoordinator(ds, "bad;table", "a"));
         assertThrows(IllegalArgumentException.class,
-                () -> new DatabaseTokenRefreshCoordinator(ds, "shopee_token_lock", " "));
+                () -> new DatabaseShopeeTokenRefreshCoordinator(ds, "shopee_token_lock", " "));
     }
 }

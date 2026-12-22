@@ -1,7 +1,7 @@
 package io.github.liroxlabs.shopee.api.product.model.request;
 
 import io.github.liroxlabs.shopee.api.product.model.request.BatchPublishItemToOutletShopRequest.OutletPublishItemEntry;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
@@ -15,6 +15,7 @@ import lombok.ToString;
  * (doc fetch returns error_not_exists); it is modelled on the batch
  * variant {@code batch_publish_item_to_outlet_shop} with a single item.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -27,14 +28,14 @@ public class PublishItemToOutletShopRequest {
 
     private OutletPublishItemEntry publishItem;
 
-    private PublishItemToOutletShopRequest(Builder b) {
-        this.martItemId = b.martItemId;
-        this.outletShopId = b.outletShopId;
-        this.publishItem = b.publishItem;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private PublishItemToOutletShopRequest(
+            Long martItemId,
+            Long outletShopId,
+            OutletPublishItemEntry publishItem) {
+        this.martItemId = martItemId;
+        this.outletShopId = outletShopId;
+        this.publishItem = publishItem;
+        validate();
     }
 
     /** JSON payload of the request. */
@@ -53,36 +54,5 @@ public class PublishItemToOutletShopRequest {
             throw new IllegalArgumentException("publishItem is required");
         }
         publishItem.validate();
-    }
-
-    public static final class Builder {
-
-        private Long martItemId;
-        private Long outletShopId;
-        private OutletPublishItemEntry publishItem;
-
-        /** Required: item ID in the Mart shop. */
-        public Builder martItemId(long martItemId) {
-            this.martItemId = martItemId;
-            return this;
-        }
-
-        /** Required: shop ID of the Outlet shop. */
-        public Builder outletShopId(long outletShopId) {
-            this.outletShopId = outletShopId;
-            return this;
-        }
-
-        /** Required: the outlet item data to publish. */
-        public Builder publishItem(OutletPublishItemEntry publishItem) {
-            this.publishItem = publishItem;
-            return this;
-        }
-
-        public PublishItemToOutletShopRequest build() {
-            PublishItemToOutletShopRequest request = new PublishItemToOutletShopRequest(this);
-            request.validate();
-            return request;
-        }
     }
 }

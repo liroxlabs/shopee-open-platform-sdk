@@ -1,46 +1,24 @@
 package io.github.liroxlabs.shopee.api.shopcategory;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import com.sun.net.httpserver.HttpExchange;
+import com.sun.net.httpserver.HttpServer;
+import io.github.liroxlabs.shopee.api.shopcategory.model.request.*;
+import io.github.liroxlabs.shopee.api.shopcategory.model.response.*;
+import io.github.liroxlabs.shopee.core.ShopeeClient;
+import io.github.liroxlabs.shopee.core.ShopeeClientBuilder;
+import io.github.liroxlabs.shopee.core.response.ShopeeApiResponse;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
-import io.github.liroxlabs.shopee.api.shopcategory.model.request.AddItemListRequest;
-import io.github.liroxlabs.shopee.api.shopcategory.model.request.AddShopCategoryRequest;
-import io.github.liroxlabs.shopee.api.shopcategory.model.request.DeleteItemListRequest;
-import io.github.liroxlabs.shopee.api.shopcategory.model.request.DeleteShopCategoryRequest;
-import io.github.liroxlabs.shopee.api.shopcategory.model.request.GetItemListRequest;
-import io.github.liroxlabs.shopee.api.shopcategory.model.request.GetShopCategoryListRequest;
-import io.github.liroxlabs.shopee.api.shopcategory.model.request.UpdateShopCategoryRequest;
-import io.github.liroxlabs.shopee.api.shopcategory.model.response.AddShopCategoryResult;
-import io.github.liroxlabs.shopee.api.shopcategory.model.response.DeleteShopCategoryResult;
-import io.github.liroxlabs.shopee.api.shopcategory.model.response.GetItemListResult;
-import io.github.liroxlabs.shopee.api.shopcategory.model.response.GetShopCategoryListResult;
-import io.github.liroxlabs.shopee.api.shopcategory.model.response.ShopCategoryItemListResult;
-import io.github.liroxlabs.shopee.api.shopcategory.model.response.UpdateShopCategoryResult;
-import io.github.liroxlabs.shopee.core.ShopeeClient;
-import io.github.liroxlabs.shopee.core.ShopeeClientBuilder;
-import io.github.liroxlabs.shopee.core.response.ShopeeApiResponse;
-import com.sun.net.httpserver.HttpExchange;
-import com.sun.net.httpserver.HttpServer;
-
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * End-to-end tests of the shop category module against a local

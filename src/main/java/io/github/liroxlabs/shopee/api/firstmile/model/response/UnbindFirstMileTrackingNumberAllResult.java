@@ -1,16 +1,18 @@
 package io.github.liroxlabs.shopee.api.firstmile.model.response;
 
-import java.util.List;
-
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.List;
 
 /**
  * Response of {@code v2.first_mile.unbind_first_mile_tracking_number_all}:
  * the success / fail order lists.
  */
+@NoArgsConstructor
 @Getter
 @Setter
 @ToString
@@ -22,9 +24,6 @@ public class UnbindFirstMileTrackingNumberAllResult {
 
     /** The orders that failed to unbind, with the error details. */
     private List<FirstMileOrderFailEntry> failList;
-
-    public UnbindFirstMileTrackingNumberAllResult() {
-    }
 
     /** One unbound order with the binding it was unbound from. */
     @Getter

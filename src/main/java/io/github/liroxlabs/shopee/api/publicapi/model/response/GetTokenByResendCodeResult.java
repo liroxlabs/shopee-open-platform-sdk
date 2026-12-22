@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.publicapi.model.response;
 
-import java.util.List;
-
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.List;
 
 /**
  * Response of {@code v2.public.get_token_by_resend_code}: the token pair
  * for the scope the resend code belonged to. Returned at the top level of
  * the envelope (no {@code response} wrapper).
  */
+@NoArgsConstructor
 @Getter
 @Setter
 @ToString
@@ -33,6 +35,4 @@ public class GetTokenByResendCodeResult {
     /** The access token expiration time, in seconds. */
     private Long expireIn;
 
-    public GetTokenByResendCodeResult() {
-    }
 }

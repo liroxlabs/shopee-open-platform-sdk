@@ -1,16 +1,18 @@
 package io.github.liroxlabs.shopee.api.firstmile.model.response;
 
-import java.util.List;
-
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.List;
 
 /**
  * Response of {@code v2.first_mile.get_courier_delivery_channel_list}: the
  * courier delivery logistics products and their available couriers.
  */
+@NoArgsConstructor
 @Getter
 @Setter
 @ToString
@@ -19,9 +21,6 @@ public class GetCourierDeliveryChannelListResult {
 
     /** The logistics products with their couriers. */
     private List<ChannelEntry> logisticsChannelList;
-
-    public GetCourierDeliveryChannelListResult() {
-    }
 
     /** One logistics product (1010003 = kuaidi100 to C, 1010004 = kuaidi100 prepaid MP). */
     @Getter

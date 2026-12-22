@@ -7,11 +7,12 @@ import io.github.liroxlabs.shopee.api.toppicks.model.response.AddTopPicksResult;
 import io.github.liroxlabs.shopee.api.toppicks.model.response.DeleteTopPicksResult;
 import io.github.liroxlabs.shopee.api.toppicks.model.response.GetTopPicksListResult;
 import io.github.liroxlabs.shopee.api.toppicks.model.response.UpdateTopPicksResult;
-import io.github.liroxlabs.shopee.core.ShopeeClient;
 import io.github.liroxlabs.shopee.core.ShopTarget;
+import io.github.liroxlabs.shopee.core.ShopeeClient;
 import io.github.liroxlabs.shopee.core.request.ApiType;
 import io.github.liroxlabs.shopee.core.request.ShopeeApiRequest;
 import io.github.liroxlabs.shopee.core.response.ShopeeApiResponse;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Facade for the {@code v2.top_picks.*} (Top Picks) endpoints of the
@@ -35,6 +36,7 @@ import io.github.liroxlabs.shopee.core.response.ShopeeApiResponse;
  *   <li>{@code v2.top_picks.get_top_picks_list}</li>
  * </ul>
  */
+@RequiredArgsConstructor
 public class ShopeeTopPicksApi {
 
     private static final String PATH_ADD = "/api/v2/top_picks/add_top_picks";
@@ -43,10 +45,6 @@ public class ShopeeTopPicksApi {
     private static final String PATH_UPDATE = "/api/v2/top_picks/update_top_picks";
 
     private final ShopeeClient client;
-
-    public ShopeeTopPicksApi(ShopeeClient client) {
-        this.client = client;
-    }
 
     // ------------------------------------------------------------------
     // v2.top_picks.add_top_picks

@@ -1,18 +1,20 @@
 package io.github.liroxlabs.shopee.api.globalproduct.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * Request of
  * {@code v2.global_product.search_global_attribute_value_list}: search
  * attribute values by name (limit 1..100).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -34,15 +36,16 @@ public class SearchGlobalAttributeValueListRequest {
     /** Page size (required, 1..100). */
     private Long limit;
 
-    private SearchGlobalAttributeValueListRequest(Builder b) {
-        this.attributeId = b.attributeId;
-        this.valueName = b.valueName;
-        this.cursor = b.cursor;
-        this.limit = b.limit;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private SearchGlobalAttributeValueListRequest(
+            Integer attributeId,
+            String valueName,
+            Long cursor,
+            Long limit) {
+        this.attributeId = attributeId;
+        this.valueName = valueName;
+        this.cursor = cursor;
+        this.limit = limit;
+        validate();
     }
 
     /** JSON payload of the POST request. */
@@ -70,42 +73,6 @@ public class SearchGlobalAttributeValueListRequest {
         if (limit > MAX_LIMIT) {
             throw new IllegalArgumentException(
                     "limit must be at most " + MAX_LIMIT);
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Integer attributeId;
-        private String valueName;
-        private Long cursor;
-        private Long limit;
-
-        public Builder attributeId(Integer attributeId) {
-            this.attributeId = attributeId;
-            return this;
-        }
-
-        public Builder valueName(String valueName) {
-            this.valueName = valueName;
-            return this;
-        }
-
-        public Builder cursor(Long cursor) {
-            this.cursor = cursor;
-            return this;
-        }
-
-        public Builder limit(Long limit) {
-            this.limit = limit;
-            return this;
-        }
-
-        public SearchGlobalAttributeValueListRequest build() {
-            SearchGlobalAttributeValueListRequest request =
-                    new SearchGlobalAttributeValueListRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

@@ -2,6 +2,7 @@ package io.github.liroxlabs.shopee.api.video.model.response;
 
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 
@@ -9,6 +10,7 @@ import lombok.ToString;
  * A shared entry of the Shopee Video responses: the scheduled posting
  * info.
  */
+@NoArgsConstructor
 @Getter
 @Setter
 @ToString
@@ -20,9 +22,6 @@ public class VideoScheduledInfoEntry {
 
     /** The scheduled post time (millisecond timestamp). */
     private Long scheduledPostTime;
-
-    public VideoScheduledInfoEntry() {
-    }
 
     public VideoScheduledInfoEntry(Boolean scheduledPost, Long scheduledPostTime) {
         this.scheduledPost = scheduledPost;

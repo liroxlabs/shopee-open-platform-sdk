@@ -1,10 +1,8 @@
 package io.github.liroxlabs.shopee.api.product.model.request;
 
-import static org.junit.jupiter.api.Assertions.assertThrows;
-
-import java.util.Collections;
-
 import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class UpdateItemRequestTest {
 

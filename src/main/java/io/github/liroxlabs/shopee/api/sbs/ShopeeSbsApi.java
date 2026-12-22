@@ -1,21 +1,13 @@
 package io.github.liroxlabs.shopee.api.sbs;
 
-import io.github.liroxlabs.shopee.api.sbs.model.request.GetCurrentInventoryRequest;
-import io.github.liroxlabs.shopee.api.sbs.model.request.GetExpiryReportRequest;
-import io.github.liroxlabs.shopee.api.sbs.model.request.GetFulfillmentMappingInventoryListRequest;
-import io.github.liroxlabs.shopee.api.sbs.model.request.GetStockAgingRequest;
-import io.github.liroxlabs.shopee.api.sbs.model.request.GetStockMovementRequest;
-import io.github.liroxlabs.shopee.api.sbs.model.response.GetBoundWhsInfoResult;
-import io.github.liroxlabs.shopee.api.sbs.model.response.GetCurrentInventoryResult;
-import io.github.liroxlabs.shopee.api.sbs.model.response.GetExpiryReportResult;
-import io.github.liroxlabs.shopee.api.sbs.model.response.GetFulfillmentMappingInventoryListResult;
-import io.github.liroxlabs.shopee.api.sbs.model.response.GetStockAgingResult;
-import io.github.liroxlabs.shopee.api.sbs.model.response.GetStockMovementResult;
-import io.github.liroxlabs.shopee.core.ShopeeClient;
+import io.github.liroxlabs.shopee.api.sbs.model.request.*;
+import io.github.liroxlabs.shopee.api.sbs.model.response.*;
 import io.github.liroxlabs.shopee.core.ShopTarget;
+import io.github.liroxlabs.shopee.core.ShopeeClient;
 import io.github.liroxlabs.shopee.core.request.ApiType;
 import io.github.liroxlabs.shopee.core.request.ShopeeApiRequest;
 import io.github.liroxlabs.shopee.core.response.ShopeeApiResponse;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Facade for the {@code v2.sbs.*} (Shopee Bound Store / warehouse)
@@ -42,6 +34,7 @@ import io.github.liroxlabs.shopee.core.response.ShopeeApiResponse;
  *   <li>{@code v2.sbs.get_stock_movement}</li>
  * </ul>
  */
+@RequiredArgsConstructor
 public class ShopeeSbsApi {
 
     private static final String PATH_BOUND_WHS_INFO = "/api/v2/sbs/get_bound_whs_info";
@@ -53,10 +46,6 @@ public class ShopeeSbsApi {
     private static final String PATH_STOCK_MOVEMENT = "/api/v2/sbs/get_stock_movement";
 
     private final ShopeeClient client;
-
-    public ShopeeSbsApi(ShopeeClient client) {
-        this.client = client;
-    }
 
     // ------------------------------------------------------------------
     // v2.sbs.get_bound_whs_info (no business parameters)

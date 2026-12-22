@@ -1,11 +1,11 @@
 package io.github.liroxlabs.shopee.api.ads.model.response;
 
-import java.util.List;
-
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.List;
 
 /**
  * Response of {@code v2.ads.list_gms_user_deleted_item}: the item ids the

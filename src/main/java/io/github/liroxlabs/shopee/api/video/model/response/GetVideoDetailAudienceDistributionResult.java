@@ -1,11 +1,12 @@
 package io.github.liroxlabs.shopee.api.video.model.response;
 
-import java.util.Map;
-
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.Map;
 
 /**
  * Response of {@code v2.video.get_video_detail_audience_distribution}: the
@@ -15,6 +16,7 @@ import lombok.ToString;
  * bucket, gender, location, follow identity, hour of day, content type or
  * shopping category) and the value is the number of viewers.
  */
+@NoArgsConstructor
 @Getter
 @Setter
 @ToString
@@ -45,6 +47,4 @@ public class GetVideoDetailAudienceDistributionResult {
     /** The product types the viewers are most interested in. */
     private Map<String, Long> shopping;
 
-    public GetVideoDetailAudienceDistributionResult() {
-    }
 }

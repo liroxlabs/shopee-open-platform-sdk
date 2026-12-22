@@ -1,18 +1,20 @@
 package io.github.liroxlabs.shopee.api.ams.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * Request of
  * {@code v2.ams.get_targeted_campaign_performance}: the targeted campaign
  * performance of one campaign over a date range.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -37,17 +39,20 @@ public class GetTargetedCampaignPerformanceRequest {
     /** The campaign id to query. */
     private Long campaignId;
 
-    private GetTargetedCampaignPerformanceRequest(Builder b) {
-        this.periodType = b.periodType;
-        this.startDate = b.startDate;
-        this.endDate = b.endDate;
-        this.pageNo = b.pageNo;
-        this.pageSize = b.pageSize;
-        this.campaignId = b.campaignId;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetTargetedCampaignPerformanceRequest(
+            String periodType,
+            String startDate,
+            String endDate,
+            Integer pageNo,
+            Integer pageSize,
+            Long campaignId) {
+        this.periodType = periodType;
+        this.startDate = startDate;
+        this.endDate = endDate;
+        this.pageNo = pageNo;
+        this.pageSize = pageSize;
+        this.campaignId = campaignId;
+        validate();
     }
 
     /** Query parameters for the GET request. */
@@ -79,54 +84,6 @@ public class GetTargetedCampaignPerformanceRequest {
         }
         if (campaignId == null) {
             throw new IllegalArgumentException("campaignId is required");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private String periodType;
-        private String startDate;
-        private String endDate;
-        private Integer pageNo;
-        private Integer pageSize;
-        private Long campaignId;
-
-        public Builder periodType(String periodType) {
-            this.periodType = periodType;
-            return this;
-        }
-
-        public Builder startDate(String startDate) {
-            this.startDate = startDate;
-            return this;
-        }
-
-        public Builder endDate(String endDate) {
-            this.endDate = endDate;
-            return this;
-        }
-
-        public Builder pageNo(Integer pageNo) {
-            this.pageNo = pageNo;
-            return this;
-        }
-
-        public Builder pageSize(Integer pageSize) {
-            this.pageSize = pageSize;
-            return this;
-        }
-
-        public Builder campaignId(Long campaignId) {
-            this.campaignId = campaignId;
-            return this;
-        }
-
-        public GetTargetedCampaignPerformanceRequest build() {
-            GetTargetedCampaignPerformanceRequest request =
-                    new GetTargetedCampaignPerformanceRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

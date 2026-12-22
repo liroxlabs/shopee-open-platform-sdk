@@ -1,12 +1,6 @@
 package io.github.liroxlabs.shopee.api.product.model.request;
 
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.EqualsAndHashCode;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
-import lombok.ToString;
+import lombok.*;
 
 /**
  * One entry of the {@code price_list} of {@code v2.product.update_price}.

@@ -1,16 +1,16 @@
 package io.github.liroxlabs.shopee.api.livestream.model.request;
 
-import java.nio.file.Files;
-import java.nio.file.Paths;
-import java.util.Locale;
-
 import io.github.liroxlabs.shopee.core.ShopeeApiException;
 import io.github.liroxlabs.shopee.core.request.MultipartForm;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.util.Locale;
 
 /**
  * Request of {@code v2.livestream.upload_image}
@@ -18,6 +18,7 @@ import lombok.ToString;
  * uploads an image (e.g. a session cover) and returns its Shopee-hosted
  * URL.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString(exclude = "fileBytes")
@@ -39,15 +40,13 @@ public class UploadImageRequest {
     /** MIME type of the image (defaults by file extension). */
     private String fileContentType;
 
-    private UploadImageRequest(Builder b) {
-        this.fileName = b.fileName;
-        this.filePath = b.filePath;
-        this.fileBytes = b.fileBytes;
-        this.fileContentType = b.fileContentType;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private UploadImageRequest(String fileName, String filePath, byte[] fileBytes, String fileContentType) {
+        this.fileName = fileName;
+        this.filePath = filePath;
+        this.fileBytes = fileBytes;
+        this.fileContentType = fileContentType;
+        validate();
+        loadFile();
     }
 
     /**
@@ -104,42 +103,6 @@ public class UploadImageRequest {
     public void validate() {
         if (fileBytes == null && (filePath == null || filePath.isEmpty())) {
             throw new IllegalArgumentException("filePath or fileBytes is required");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()} and reads the file. */
-    public static final class Builder {
-
-        private String fileName;
-        private String filePath;
-        private byte[] fileBytes;
-        private String fileContentType;
-
-        public Builder fileName(String fileName) {
-            this.fileName = fileName;
-            return this;
-        }
-
-        public Builder filePath(String filePath) {
-            this.filePath = filePath;
-            return this;
-        }
-
-        public Builder fileBytes(byte[] fileBytes) {
-            this.fileBytes = fileBytes;
-            return this;
-        }
-
-        public Builder fileContentType(String fileContentType) {
-            this.fileContentType = fileContentType;
-            return this;
-        }
-
-        public UploadImageRequest build() {
-            UploadImageRequest request = new UploadImageRequest(this);
-            request.validate();
-            request.loadFile();
-            return request;
         }
     }
 }

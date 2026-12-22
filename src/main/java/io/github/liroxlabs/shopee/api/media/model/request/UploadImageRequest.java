@@ -1,16 +1,16 @@
 package io.github.liroxlabs.shopee.api.media.model.request;
 
-import java.nio.file.Files;
-import java.nio.file.Paths;
-import java.util.Locale;
-
 import io.github.liroxlabs.shopee.core.ShopeeApiException;
 import io.github.liroxlabs.shopee.core.request.MultipartForm;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.util.Locale;
 
 /**
  * Request of {@code v2.media.upload_image}
@@ -23,6 +23,7 @@ import lombok.ToString;
  * <p>One image per call; to upload several images (the API allows up to
  * 3 per business/scene combination), call the endpoint once per image.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString(exclude = "fileBytes")
@@ -54,17 +55,21 @@ public class UploadImageRequest {
     /** MIME type of the image (defaults by file extension). */
     private String fileContentType;
 
-    private UploadImageRequest(Builder b) {
-        this.business = b.business;
-        this.scene = b.scene;
-        this.fileName = b.fileName;
-        this.filePath = b.filePath;
-        this.fileBytes = b.fileBytes;
-        this.fileContentType = b.fileContentType;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private UploadImageRequest(
+            Integer business,
+            Integer scene,
+            String fileName,
+            String filePath,
+            byte[] fileBytes,
+            String fileContentType) {
+        this.business = business;
+        this.scene = scene;
+        this.fileName = fileName;
+        this.filePath = filePath;
+        this.fileBytes = fileBytes;
+        this.fileContentType = fileContentType;
+        validate();
+        loadFile();
     }
 
     /**
@@ -133,54 +138,6 @@ public class UploadImageRequest {
         }
         if (fileBytes == null && (filePath == null || filePath.isEmpty())) {
             throw new IllegalArgumentException("filePath or fileBytes is required");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()} and reads the file. */
-    public static final class Builder {
-
-        private Integer business;
-        private Integer scene;
-        private String fileName;
-        private String filePath;
-        private byte[] fileBytes;
-        private String fileContentType;
-
-        public Builder business(Integer business) {
-            this.business = business;
-            return this;
-        }
-
-        public Builder scene(Integer scene) {
-            this.scene = scene;
-            return this;
-        }
-
-        public Builder fileName(String fileName) {
-            this.fileName = fileName;
-            return this;
-        }
-
-        public Builder filePath(String filePath) {
-            this.filePath = filePath;
-            return this;
-        }
-
-        public Builder fileBytes(byte[] fileBytes) {
-            this.fileBytes = fileBytes;
-            return this;
-        }
-
-        public Builder fileContentType(String fileContentType) {
-            this.fileContentType = fileContentType;
-            return this;
-        }
-
-        public UploadImageRequest build() {
-            UploadImageRequest request = new UploadImageRequest(this);
-            request.validate();
-            request.loadFile();
-            return request;
         }
     }
 }

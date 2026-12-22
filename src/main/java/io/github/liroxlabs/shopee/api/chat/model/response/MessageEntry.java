@@ -1,10 +1,10 @@
 package io.github.liroxlabs.shopee.api.chat.model.response;
 
+import io.github.liroxlabs.shopee.api.chat.model.common.SourceContentEntry;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
-import io.github.liroxlabs.shopee.api.chat.model.common.SourceContentEntry;
 
 /**
  * One message of {@code v2.sellerchat.get_message}.

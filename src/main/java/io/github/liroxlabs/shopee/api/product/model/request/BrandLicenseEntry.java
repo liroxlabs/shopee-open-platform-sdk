@@ -1,14 +1,6 @@
 package io.github.liroxlabs.shopee.api.product.model.request;
 
-import java.util.List;
-
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.EqualsAndHashCode;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
-import lombok.ToString;
+import lombok.*;
 
 /**
  * One entry of the {@code licenses} list of {@code v2.product.register_brand}

@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.ams.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Request of {@code v2.ams.batch_get_products_suggested_rate}: fetch the
  * suggested commission rate range of a batch of products.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -26,12 +28,9 @@ public class BatchGetProductsSuggestedRateRequest {
      */
     private String itemIdList;
 
-    private BatchGetProductsSuggestedRateRequest(Builder b) {
-        this.itemIdList = b.itemIdList;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private BatchGetProductsSuggestedRateRequest(String itemIdList) {
+        this.itemIdList = itemIdList;
+        validate();
     }
 
     /** Query parameters for the GET request. */
@@ -58,24 +57,6 @@ public class BatchGetProductsSuggestedRateRequest {
         if (count > MAX_ITEM_IDS) {
             throw new IllegalArgumentException(
                     "itemIdList must contain at most " + MAX_ITEM_IDS + " ids");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private String itemIdList;
-
-        public Builder itemIdList(String itemIdList) {
-            this.itemIdList = itemIdList;
-            return this;
-        }
-
-        public BatchGetProductsSuggestedRateRequest build() {
-            BatchGetProductsSuggestedRateRequest request =
-                    new BatchGetProductsSuggestedRateRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

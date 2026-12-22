@@ -2,6 +2,7 @@ package io.github.liroxlabs.shopee.api.push.inbound.payload;
 
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 
@@ -13,14 +14,12 @@ import lombok.ToString;
  * Reports penalty point and tier changes; exactly one of the three
  * {@code *_data} objects is populated per event, selected by {@link #actionType}.
  */
+@NoArgsConstructor
 @Getter
 @Setter
 @ToString
 @EqualsAndHashCode
 public class ShopPenaltyUpdatePushData {
-
-    public ShopPenaltyUpdatePushData() {
-    }
 
     /** Change action type selecting which detail object is populated. */
     private Integer actionType;

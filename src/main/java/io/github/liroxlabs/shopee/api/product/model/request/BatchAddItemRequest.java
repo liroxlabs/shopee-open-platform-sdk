@@ -1,18 +1,12 @@
 package io.github.liroxlabs.shopee.api.product.model.request;
 
+import io.github.liroxlabs.shopee.api.product.model.common.VehicleInfoEntry;
+import io.github.liroxlabs.shopee.api.product.model.response.GetItemBaseInfoResult;
+import lombok.*;
+
 import java.util.ArrayList;
 import java.util.List;
-
-import io.github.liroxlabs.shopee.api.product.model.response.GetItemBaseInfoResult;
-
-import lombok.AllArgsConstructor;
 import lombok.Builder;
-import lombok.EqualsAndHashCode;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
-import lombok.ToString;
-import io.github.liroxlabs.shopee.api.product.model.common.VehicleInfoEntry;
 
 /**
  * Request of {@code v2.product.batch_add_item}
@@ -24,6 +18,7 @@ import io.github.liroxlabs.shopee.api.product.model.common.VehicleInfoEntry;
  * categories"). The core fields are validated, the region specific ones
  * are left to the server.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -33,13 +28,10 @@ public class BatchAddItemRequest {
     /** Items to add; size between 1 and 100. */
     private List<BatchAddItemEntry> itemList;
 
-    private BatchAddItemRequest(Builder b) {
-        this.itemList = b.itemList == null
-                ? null : new ArrayList<BatchAddItemEntry>(b.itemList);
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private BatchAddItemRequest(List<BatchAddItemEntry> itemList) {
+        this.itemList = itemList == null
+                ? null : new ArrayList<BatchAddItemEntry>(itemList);
+        validate();
     }
 
     /** JSON payload of the request (null fields omitted). */
@@ -735,22 +727,4 @@ public class BatchAddItemRequest {
             maxPurchaseLimit.validate();
         }
     }
-
-    public static final class Builder {
-
-        private List<BatchAddItemEntry> itemList;
-
-        /** Required: items to add, at most 100. */
-        public Builder itemList(List<BatchAddItemEntry> itemList) {
-            this.itemList = itemList;
-            return this;
-        }
-
-        public BatchAddItemRequest build() {
-            BatchAddItemRequest request = new BatchAddItemRequest(this);
-            request.validate();
-            return request;
-        }
-    }
 }
-

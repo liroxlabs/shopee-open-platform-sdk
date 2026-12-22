@@ -1,7 +1,7 @@
 package io.github.liroxlabs.shopee.api.order.model.request;
 
 import io.github.liroxlabs.shopee.core.request.MultipartForm;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.ToString;
@@ -19,6 +19,7 @@ import lombok.ToString;
  *   <li>file present, at most 1 MB</li>
  * </ul>
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @ToString(exclude = "fileBytes")
 @EqualsAndHashCode(exclude = "fileBytes")
@@ -32,15 +33,16 @@ public final class UploadInvoiceDocRequest {
     private final String fileName;
     private final byte[] fileBytes;
 
-    private UploadInvoiceDocRequest(Builder b) {
-        this.orderSn = b.orderSn;
-        this.fileType = b.fileType;
-        this.fileName = b.fileName;
-        this.fileBytes = b.fileBytes;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private UploadInvoiceDocRequest(
+            final String orderSn,
+            final int fileType,
+            final String fileName,
+            final byte[] fileBytes) {
+        this.orderSn = orderSn;
+        this.fileType = fileType;
+        this.fileName = fileName;
+        this.fileBytes = fileBytes;
+        validate();
     }
 
     /**
@@ -81,44 +83,6 @@ public final class UploadInvoiceDocRequest {
         }
         if (fileBytes.length > MAX_FILE_BYTES) {
             throw new IllegalArgumentException("the file must not exceed 1 MB (Shopee limitation)");
-        }
-    }
-
-    public static final class Builder {
-
-        private String orderSn;
-        private int fileType;
-        private String fileName;
-        private byte[] fileBytes;
-
-        /** Required: Shopee's unique identifier for an order. */
-        public Builder orderSn(String orderSn) {
-            this.orderSn = orderSn;
-            return this;
-        }
-
-        /** Required: 1 (pdf), 2 (jpeg), 3 (png) or 4 (xml). */
-        public Builder fileType(int fileType) {
-            this.fileType = fileType;
-            return this;
-        }
-
-        /** Required: the file name to send with the binary part. */
-        public Builder fileName(String fileName) {
-            this.fileName = fileName;
-            return this;
-        }
-
-        /** Required: the invoice file content (max 1 MB). */
-        public Builder fileBytes(byte[] fileBytes) {
-            this.fileBytes = fileBytes;
-            return this;
-        }
-
-        public UploadInvoiceDocRequest build() {
-            UploadInvoiceDocRequest request = new UploadInvoiceDocRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

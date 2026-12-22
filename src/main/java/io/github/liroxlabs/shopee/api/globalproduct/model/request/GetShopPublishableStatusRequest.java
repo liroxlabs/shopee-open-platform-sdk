@@ -1,18 +1,20 @@
 package io.github.liroxlabs.shopee.api.globalproduct.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * Request of {@code v2.global_product.get_shop_publishable_status}: page
  * through the shops and their publishable status for a global item
  * (page size max 100).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -31,14 +33,11 @@ public class GetShopPublishableStatusRequest {
     /** Page size (max 100). */
     private Integer pageSize;
 
-    private GetShopPublishableStatusRequest(Builder b) {
-        this.globalItemId = b.globalItemId;
-        this.offset = b.offset;
-        this.pageSize = b.pageSize;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetShopPublishableStatusRequest(Long globalItemId, Integer offset, Integer pageSize) {
+        this.globalItemId = globalItemId;
+        this.offset = offset;
+        this.pageSize = pageSize;
+        validate();
     }
 
     /** Query parameters of the GET request. */
@@ -65,36 +64,6 @@ public class GetShopPublishableStatusRequest {
         if (pageSize != null && pageSize > MAX_PAGE_SIZE) {
             throw new IllegalArgumentException(
                     "pageSize must be at most " + MAX_PAGE_SIZE);
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Long globalItemId;
-        private Integer offset;
-        private Integer pageSize;
-
-        public Builder globalItemId(Long globalItemId) {
-            this.globalItemId = globalItemId;
-            return this;
-        }
-
-        public Builder offset(Integer offset) {
-            this.offset = offset;
-            return this;
-        }
-
-        public Builder pageSize(Integer pageSize) {
-            this.pageSize = pageSize;
-            return this;
-        }
-
-        public GetShopPublishableStatusRequest build() {
-            GetShopPublishableStatusRequest request =
-                    new GetShopPublishableStatusRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

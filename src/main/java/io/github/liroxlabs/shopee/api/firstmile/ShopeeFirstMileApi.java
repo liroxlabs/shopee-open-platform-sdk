@@ -1,47 +1,15 @@
 package io.github.liroxlabs.shopee.api.firstmile;
 
-import io.github.liroxlabs.shopee.api.firstmile.model.request.BindCourierDeliveryFirstMileTrackingNumberRequest;
-import io.github.liroxlabs.shopee.api.firstmile.model.request.BindFirstMileTrackingNumberRequest;
-import io.github.liroxlabs.shopee.api.firstmile.model.request.CancelCourierDeliveryFirstMileTrackingNumberRequest;
-import io.github.liroxlabs.shopee.api.firstmile.model.request.GenerateAndBindFirstMileTrackingNumberRequest;
-import io.github.liroxlabs.shopee.api.firstmile.model.request.GenerateFirstMileTrackingNumberRequest;
-import io.github.liroxlabs.shopee.api.firstmile.model.request.GetChannelListRequest;
-import io.github.liroxlabs.shopee.api.firstmile.model.request.GetCourierDeliveryChannelListRequest;
-import io.github.liroxlabs.shopee.api.firstmile.model.request.GetCourierDeliveryDetailRequest;
-import io.github.liroxlabs.shopee.api.firstmile.model.request.GetCourierDeliveryTrackingNumberListRequest;
-import io.github.liroxlabs.shopee.api.firstmile.model.request.GetCourierDeliveryWaybillRequest;
-import io.github.liroxlabs.shopee.api.firstmile.model.request.GetDetailRequest;
-import io.github.liroxlabs.shopee.api.firstmile.model.request.GetTrackingNumberListRequest;
-import io.github.liroxlabs.shopee.api.firstmile.model.request.GetTransitWarehouseListRequest;
-import io.github.liroxlabs.shopee.api.firstmile.model.request.GetUnbindOrderListRequest;
-import io.github.liroxlabs.shopee.api.firstmile.model.request.GetWaybillFilelinkRequest;
-import io.github.liroxlabs.shopee.api.firstmile.model.request.GetWaybillRequest;
-import io.github.liroxlabs.shopee.api.firstmile.model.request.UnbindFirstMileTrackingNumberAllRequest;
-import io.github.liroxlabs.shopee.api.firstmile.model.request.UnbindFirstMileTrackingNumberRequest;
-import io.github.liroxlabs.shopee.api.firstmile.model.response.BindCourierDeliveryFirstMileTrackingNumberResult;
-import io.github.liroxlabs.shopee.api.firstmile.model.response.BindFirstMileTrackingNumberResult;
-import io.github.liroxlabs.shopee.api.firstmile.model.response.CancelCourierDeliveryFirstMileTrackingNumberResult;
-import io.github.liroxlabs.shopee.api.firstmile.model.response.GenerateAndBindFirstMileTrackingNumberResult;
-import io.github.liroxlabs.shopee.api.firstmile.model.response.GenerateFirstMileTrackingNumberResult;
-import io.github.liroxlabs.shopee.api.firstmile.model.response.GetChannelListResult;
-import io.github.liroxlabs.shopee.api.firstmile.model.response.GetCourierDeliveryChannelListResult;
-import io.github.liroxlabs.shopee.api.firstmile.model.response.GetCourierDeliveryDetailResult;
-import io.github.liroxlabs.shopee.api.firstmile.model.response.GetCourierDeliveryTrackingNumberListResult;
-import io.github.liroxlabs.shopee.api.firstmile.model.response.GetCourierDeliveryWaybillResult;
-import io.github.liroxlabs.shopee.api.firstmile.model.response.GetDetailResult;
-import io.github.liroxlabs.shopee.api.firstmile.model.response.GetTrackingNumberListResult;
-import io.github.liroxlabs.shopee.api.firstmile.model.response.GetTransitWarehouseListResult;
-import io.github.liroxlabs.shopee.api.firstmile.model.response.GetUnbindOrderListResult;
-import io.github.liroxlabs.shopee.api.firstmile.model.response.GetWaybillFilelinkResult;
-import io.github.liroxlabs.shopee.api.firstmile.model.response.UnbindFirstMileTrackingNumberAllResult;
-import io.github.liroxlabs.shopee.api.firstmile.model.response.UnbindFirstMileTrackingNumberResult;
-import io.github.liroxlabs.shopee.core.ShopeeClient;
+import io.github.liroxlabs.shopee.api.firstmile.model.request.*;
+import io.github.liroxlabs.shopee.api.firstmile.model.response.*;
 import io.github.liroxlabs.shopee.core.ShopTarget;
+import io.github.liroxlabs.shopee.core.ShopeeClient;
 import io.github.liroxlabs.shopee.core.http.BinaryHttpResponse;
 import io.github.liroxlabs.shopee.core.request.ApiType;
 import io.github.liroxlabs.shopee.core.request.HttpMethod;
 import io.github.liroxlabs.shopee.core.request.ShopeeApiRequest;
 import io.github.liroxlabs.shopee.core.response.ShopeeApiResponse;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Facade for the {@code v2.first_mile.*} (FirstMile) endpoints of the
@@ -84,6 +52,7 @@ import io.github.liroxlabs.shopee.core.response.ShopeeApiResponse;
  *   <li>{@code v2.first_mile.get_waybill_filelink}</li>
  * </ul>
  */
+@RequiredArgsConstructor
 public class ShopeeFirstMileApi {
 
     private static final String PATH_BIND_COURIER_DELIVERY =
@@ -122,10 +91,6 @@ public class ShopeeFirstMileApi {
             "/api/v2/first_mile/unbind_first_mile_tracking_number_all";
 
     private final ShopeeClient client;
-
-    public ShopeeFirstMileApi(ShopeeClient client) {
-        this.client = client;
-    }
 
     // ------------------------------------------------------------------
     // v2.first_mile.get_unbind_order_list

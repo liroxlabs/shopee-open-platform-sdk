@@ -3,36 +3,36 @@ package io.github.liroxlabs.shopee.core.store;
 import io.lettuce.core.api.sync.RedisCommands;
 
 /**
- * Controls how a {@link RedisTokenStore} maps a shop's token pair to and from
+ * Controls how a {@link ShopeeRedisTokenStore} maps a shop's token pair to and from
  * Redis keys and values.
  *
- * <p>Built-in codec: {@link DefaultRedisTokenCodec} - two plain-value keys
+ * <p>Built-in codec: {@link ShopeeDefaultRedisTokenCodec} - two plain-value keys
  * {@code <prefix><shopId>:access} and {@code <prefix><shopId>:refresh}.
  *
  * <p>Implement this interface (public no-arg constructor not required -
  * instances are passed directly) to read from / write to an existing token
  * cache in any other key layout or value format. The implementation only
  * needs the Lettuce types this interface references, which are already
- * required by {@link RedisTokenStore} itself.
+ * required by {@link ShopeeRedisTokenStore} itself.
  *
  * <p>Implementations may throw (runtime) exceptions: {@code load} failures at
  * startup are logged per shop (the configured tokens are kept), {@code save}
  * failures after a refresh are logged and never break the API call - the same
- * contract as {@link TokenStore} itself.
+ * contract as {@link ShopeeTokenStore} itself.
  *
  * <p>Pass a custom instance via
- * {@link RedisTokenStore#of(io.lettuce.core.api.StatefulRedisConnection, RedisTokenCodec)}
+ * {@link ShopeeRedisTokenStore#of(io.lettuce.core.api.StatefulRedisConnection, ShopeeRedisTokenCodec)}
  * and wire it with {@code ShopeeClientBuilder.tokenStore(...)}; a
  * config-driven store always uses the built-in codec.
  */
-public interface RedisTokenCodec {
+public interface ShopeeRedisTokenCodec {
 
     /**
      * Reads the stored token pair for one shop.
      *
      * @return the stored pair, or null when nothing is stored yet (first run)
      */
-    TokenPair load(RedisCommands<String, String> commands, long shopId);
+    ShopeeTokenPair load(RedisCommands<String, String> commands, long shopId);
 
     /**
      * Persists a freshly refreshed token pair.

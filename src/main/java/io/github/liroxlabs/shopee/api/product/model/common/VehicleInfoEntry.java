@@ -1,10 +1,7 @@
 package io.github.liroxlabs.shopee.api.product.model.common;
 
-import lombok.Builder;
-import lombok.EqualsAndHashCode;
-import lombok.Getter;
-import lombok.Setter;
-import lombok.ToString;
+import lombok.*;
+import lombok.NoArgsConstructor;
 
 /*
  * Shared entity of the product module.
@@ -13,6 +10,7 @@ import lombok.ToString;
  * The original nested classes were removed so that request and response
  * models share this single type.
  */
+@NoArgsConstructor
 @Getter
 @Setter
 @ToString
@@ -31,9 +29,6 @@ public class VehicleInfoEntry {
 
     /** Version ID for vehicle fitment. */
     private Long versionId;
-
-    public VehicleInfoEntry() {
-    }
 
     public VehicleInfoEntry(Long brandId, Long modelId, Long yearId, Long versionId) {
         this.brandId = brandId;

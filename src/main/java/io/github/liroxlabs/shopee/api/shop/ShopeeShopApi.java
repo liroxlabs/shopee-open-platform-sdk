@@ -1,28 +1,16 @@
 package io.github.liroxlabs.shopee.api.shop;
 
-import java.util.List;
-
 import com.fasterxml.jackson.core.type.TypeReference;
-import io.github.liroxlabs.shopee.api.shop.model.request.GetAuthorisedResellerBrandRequest;
-import io.github.liroxlabs.shopee.api.shop.model.request.GetShopNotificationRequest;
-import io.github.liroxlabs.shopee.api.shop.model.request.GetWarehouseDetailRequest;
-import io.github.liroxlabs.shopee.api.shop.model.request.SetShopHolidayModeRequest;
-import io.github.liroxlabs.shopee.api.shop.model.request.UpdateProfileRequest;
-import io.github.liroxlabs.shopee.api.shop.model.response.GetAuthorisedResellerBrandResult;
-import io.github.liroxlabs.shopee.api.shop.model.response.GetBrShopOnboardingInfoResult;
-import io.github.liroxlabs.shopee.api.shop.model.response.GetProfileResult;
-import io.github.liroxlabs.shopee.api.shop.model.response.GetShopHolidayModeResult;
-import io.github.liroxlabs.shopee.api.shop.model.response.GetShopNotificationResult;
-import io.github.liroxlabs.shopee.api.shop.model.response.SetShopHolidayModeResult;
-import io.github.liroxlabs.shopee.api.shop.model.response.ShopInfoResult;
-import io.github.liroxlabs.shopee.api.shop.model.response.UpdateProfileResult;
-import io.github.liroxlabs.shopee.api.shop.model.response.WarehouseDetailEntry;
-import io.github.liroxlabs.shopee.core.ShopeeClient;
+import io.github.liroxlabs.shopee.api.shop.model.request.*;
+import io.github.liroxlabs.shopee.api.shop.model.response.*;
 import io.github.liroxlabs.shopee.core.ShopTarget;
+import io.github.liroxlabs.shopee.core.ShopeeClient;
 import io.github.liroxlabs.shopee.core.request.ApiType;
 import io.github.liroxlabs.shopee.core.request.HttpMethod;
 import io.github.liroxlabs.shopee.core.request.ShopeeApiRequest;
 import io.github.liroxlabs.shopee.core.response.ShopeeApiResponse;
+
+import java.util.List;
 
 /**
  * Facade for the {@code v2.shop.*} endpoints of the Shopee Open Platform.

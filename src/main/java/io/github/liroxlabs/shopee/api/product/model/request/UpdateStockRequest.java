@@ -1,10 +1,11 @@
 package io.github.liroxlabs.shopee.api.product.model.request;
 
-import java.util.List;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.ToString;
+
+import java.util.List;
 
 /**
  * Request of {@code v2.product.update_stock}
@@ -13,6 +14,7 @@ import lombok.ToString;
  * <p>Shopee limits enforced by {@link #validate()}: {@code stock_list}
  * length 1-50.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @ToString
 @EqualsAndHashCode
@@ -21,13 +23,10 @@ public final class UpdateStockRequest {
     private final long itemId;
     private final List<StockUpdateEntry> stockList;
 
-    private UpdateStockRequest(Builder b) {
-        this.itemId = b.itemId;
-        this.stockList = b.stockList;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private UpdateStockRequest(final long itemId, final List<StockUpdateEntry> stockList) {
+        this.itemId = itemId;
+        this.stockList = stockList;
+        validate();
     }
 
     /** The request as its JSON payload (null fields are omitted by the mapper). */
@@ -47,30 +46,6 @@ public final class UpdateStockRequest {
                 throw new IllegalArgumentException("stockList must not contain null entries");
             }
             entry.validate();
-        }
-    }
-
-    public static final class Builder {
-
-        private long itemId;
-        private List<StockUpdateEntry> stockList;
-
-        /** Required: id of the item. */
-        public Builder itemId(long itemId) {
-            this.itemId = itemId;
-            return this;
-        }
-
-        /** Required: 1-50 models with their new stock. */
-        public Builder stockList(List<StockUpdateEntry> stockList) {
-            this.stockList = stockList;
-            return this;
-        }
-
-        public UpdateStockRequest build() {
-            UpdateStockRequest request = new UpdateStockRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

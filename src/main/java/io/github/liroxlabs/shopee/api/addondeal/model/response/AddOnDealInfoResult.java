@@ -1,11 +1,11 @@
 package io.github.liroxlabs.shopee.api.addondeal.model.response;
 
-import java.util.List;
-
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.List;
 
 /**
  * Result shared by {@code v2.add_on_deal.get_add_on_deal} and

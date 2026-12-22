@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.publicapi.model.response;
 
-import java.util.List;
-
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.List;
 
 /**
  * Response of {@code v2.public.get_access_token}: the token pair and the
  * ids authorized this time. Returned at the top level of the envelope
  * (no {@code response} wrapper).
  */
+@NoArgsConstructor
 @Getter
 @Setter
 @ToString
@@ -42,6 +44,4 @@ public class GetAccessTokenResult {
     /** The validity period of the access token, in seconds. */
     private Long expireIn;
 
-    public GetAccessTokenResult() {
-    }
 }

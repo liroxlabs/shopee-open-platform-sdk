@@ -1,10 +1,10 @@
 package io.github.liroxlabs.shopee.api.order.model.response;
 
+import io.github.liroxlabs.shopee.api.order.enums.OrderStatus;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
-import io.github.liroxlabs.shopee.api.order.enums.OrderStatus;
 
 /**
  * One order entry returned by {@code v2.order.get_order_list}.

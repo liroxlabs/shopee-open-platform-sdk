@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.globalproduct.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Request of {@code v2.global_product.get_global_item_limit}: get the
  * publish limits of a category.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -21,12 +23,9 @@ public class GetGlobalItemLimitRequest {
     /** Category id. */
     private Long categoryId;
 
-    private GetGlobalItemLimitRequest(Builder b) {
-        this.categoryId = b.categoryId;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetGlobalItemLimitRequest(Long categoryId) {
+        this.categoryId = categoryId;
+        validate();
     }
 
     /** Query parameters of the GET request. */
@@ -40,23 +39,5 @@ public class GetGlobalItemLimitRequest {
 
     /** @throws IllegalArgumentException when required fields are missing */
     public void validate() {
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Long categoryId;
-
-        public Builder categoryId(Long categoryId) {
-            this.categoryId = categoryId;
-            return this;
-        }
-
-        public GetGlobalItemLimitRequest build() {
-            GetGlobalItemLimitRequest request =
-                    new GetGlobalItemLimitRequest(this);
-            request.validate();
-            return request;
-        }
     }
 }

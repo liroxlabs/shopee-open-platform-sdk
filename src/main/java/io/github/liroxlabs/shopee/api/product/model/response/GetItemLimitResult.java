@@ -1,11 +1,11 @@
 package io.github.liroxlabs.shopee.api.product.model.response;
 
+import io.github.liroxlabs.shopee.api.product.model.common.DimensionLimit;
+import io.github.liroxlabs.shopee.api.product.model.common.WeightLimit;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
-import io.github.liroxlabs.shopee.api.product.model.common.DimensionLimit;
-import io.github.liroxlabs.shopee.api.product.model.common.WeightLimit;
 
 /**
  * Payload of {@code v2.product.get_item_limit}: all publish/update limits of

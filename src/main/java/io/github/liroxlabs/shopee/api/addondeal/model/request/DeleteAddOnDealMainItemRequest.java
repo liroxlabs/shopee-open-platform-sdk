@@ -1,13 +1,14 @@
 package io.github.liroxlabs.shopee.api.addondeal.model.request;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 /**
  * Request of {@code v2.add_on_deal.delete_add_on_deal_main_item}
@@ -15,6 +16,7 @@ import lombok.ToString;
  *
  * <p>The request {@code main_item_list} is a plain list of item ids.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -26,13 +28,10 @@ public class DeleteAddOnDealMainItemRequest {
     /** The item ids of the main items to delete. */
     private List<Long> mainItemList;
 
-    private DeleteAddOnDealMainItemRequest(Builder b) {
-        this.addOnDealId = b.addOnDealId;
-        this.mainItemList = b.mainItemList;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private DeleteAddOnDealMainItemRequest(Long addOnDealId, List<Long> mainItemList) {
+        this.addOnDealId = addOnDealId;
+        this.mainItemList = mainItemList;
+        validate();
     }
 
     /** JSON payload for the POST request. */
@@ -55,29 +54,6 @@ public class DeleteAddOnDealMainItemRequest {
             if (itemId == null || itemId <= 0L) {
                 throw new IllegalArgumentException("mainItemList entries must be item ids > 0");
             }
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Long addOnDealId;
-        private List<Long> mainItemList;
-
-        public Builder addOnDealId(Long addOnDealId) {
-            this.addOnDealId = addOnDealId;
-            return this;
-        }
-
-        public Builder mainItemList(List<Long> mainItemList) {
-            this.mainItemList = mainItemList;
-            return this;
-        }
-
-        public DeleteAddOnDealMainItemRequest build() {
-            DeleteAddOnDealMainItemRequest request = new DeleteAddOnDealMainItemRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

@@ -1,23 +1,13 @@
 package io.github.liroxlabs.shopee.api.bundledeal;
 
-import io.github.liroxlabs.shopee.api.bundledeal.model.request.AddBundleDealItemRequest;
-import io.github.liroxlabs.shopee.api.bundledeal.model.request.AddBundleDealRequest;
-import io.github.liroxlabs.shopee.api.bundledeal.model.request.BundleDealIdRequest;
-import io.github.liroxlabs.shopee.api.bundledeal.model.request.DeleteBundleDealItemRequest;
-import io.github.liroxlabs.shopee.api.bundledeal.model.request.GetBundleDealIdRequest;
-import io.github.liroxlabs.shopee.api.bundledeal.model.request.GetBundleDealListRequest;
-import io.github.liroxlabs.shopee.api.bundledeal.model.request.UpdateBundleDealItemRequest;
-import io.github.liroxlabs.shopee.api.bundledeal.model.request.UpdateBundleDealRequest;
-import io.github.liroxlabs.shopee.api.bundledeal.model.response.BundleDealIdResult;
-import io.github.liroxlabs.shopee.api.bundledeal.model.response.BundleDealInfoResult;
-import io.github.liroxlabs.shopee.api.bundledeal.model.response.BundleDealItemResult;
-import io.github.liroxlabs.shopee.api.bundledeal.model.response.GetBundleDealItemResult;
-import io.github.liroxlabs.shopee.api.bundledeal.model.response.GetBundleDealListResult;
-import io.github.liroxlabs.shopee.core.ShopeeClient;
+import io.github.liroxlabs.shopee.api.bundledeal.model.request.*;
+import io.github.liroxlabs.shopee.api.bundledeal.model.response.*;
 import io.github.liroxlabs.shopee.core.ShopTarget;
+import io.github.liroxlabs.shopee.core.ShopeeClient;
 import io.github.liroxlabs.shopee.core.request.ApiType;
 import io.github.liroxlabs.shopee.core.request.ShopeeApiRequest;
 import io.github.liroxlabs.shopee.core.response.ShopeeApiResponse;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Facade for the {@code v2.bundle_deal.*} (Bundle Deal) endpoints of the
@@ -46,6 +36,7 @@ import io.github.liroxlabs.shopee.core.response.ShopeeApiResponse;
  *   <li>{@code v2.bundle_deal.delete_bundle_deal_item}</li>
  * </ul>
  */
+@RequiredArgsConstructor
 public class ShopeeBundleDealApi {
 
     private static final String PATH_ADD_BUNDLE_DEAL =
@@ -70,10 +61,6 @@ public class ShopeeBundleDealApi {
             "/api/v2/bundle_deal/delete_bundle_deal_item";
 
     private final ShopeeClient client;
-
-    public ShopeeBundleDealApi(ShopeeClient client) {
-        this.client = client;
-    }
 
     // ------------------------------------------------------------------
     // v2.bundle_deal.add_bundle_deal

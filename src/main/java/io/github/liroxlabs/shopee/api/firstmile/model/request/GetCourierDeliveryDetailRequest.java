@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.firstmile.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Request of {@code v2.first_mile.get_courier_delivery_detail}: the detail
  * of one courier delivery binding id (orders paged by cursor).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -27,14 +29,11 @@ public class GetCourierDeliveryDetailRequest {
     /** Maximum number of entries per page. */
     private Long pageSize;
 
-    private GetCourierDeliveryDetailRequest(Builder b) {
-        this.bindingId = b.bindingId;
-        this.cursor = b.cursor;
-        this.pageSize = b.pageSize;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetCourierDeliveryDetailRequest(String bindingId, String cursor, Long pageSize) {
+        this.bindingId = bindingId;
+        this.cursor = cursor;
+        this.pageSize = pageSize;
+        validate();
     }
 
     /** Query parameters for the GET request. */
@@ -57,36 +56,6 @@ public class GetCourierDeliveryDetailRequest {
         }
         if (pageSize != null && (pageSize < 1 || pageSize > 100)) {
             throw new IllegalArgumentException("pageSize must be 1-100: " + pageSize);
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private String bindingId;
-        private String cursor;
-        private Long pageSize;
-
-        public Builder bindingId(String bindingId) {
-            this.bindingId = bindingId;
-            return this;
-        }
-
-        public Builder cursor(String cursor) {
-            this.cursor = cursor;
-            return this;
-        }
-
-        public Builder pageSize(Long pageSize) {
-            this.pageSize = pageSize;
-            return this;
-        }
-
-        public GetCourierDeliveryDetailRequest build() {
-            GetCourierDeliveryDetailRequest request =
-                    new GetCourierDeliveryDetailRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

@@ -17,27 +17,27 @@ import lombok.ToString;
  *   "timestamp": 1660123127
  * }
  * }</pre>
- * The {@code code} identifies the mechanism (see {@link PushTopic}); the
+ * The {@code code} identifies the mechanism (see {@link ShopeePushTopic}); the
  * topic specific fields live under {@code data}. Shop authorisation pushes
  * carry {@code partner_id} instead of {@code shop_id}; a few topics carry a
  * couple of extra envelope fields (e.g. {@code update_time},
  * {@code supplier_id}) which are deliberately ignored.
  *
- * @param <T> the strongly typed payload class of {@link PushTopic#getDataClass()}
+ * @param <T> the strongly typed payload class of {@link ShopeePushTopic#getDataClass()}
  */
 @Getter
 @Setter
 @ToString
 @EqualsAndHashCode
-public class PushEvent<T> {
+public class ShopeePushEvent<T> {
 
     /** The topic this envelope was routed to. */
-    private PushTopic topic;
+    private ShopeePushTopic topic;
 
     /** The strongly typed topic payload (the {@code data} node). */
     private T data;
 
-    /** Mechanism code echoed from the envelope (equals {@link PushTopic#getCode()}). */
+    /** Mechanism code echoed from the envelope (equals {@link ShopeePushTopic#getCode()}). */
     private Integer code;
 
     /** {@code shop_id} when present; shop authorisation pushes use {@link #partnerId} instead. */

@@ -1,16 +1,18 @@
 package io.github.liroxlabs.shopee.api.sbs.model.response;
 
-import java.util.List;
-
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.List;
 
 /**
  * Response of {@code v2.sbs.get_fulfillment_mapping_inventory_list}: the
  * fulfillment mapping inventory of the shop.
  */
+@NoArgsConstructor
 @Getter
 @Setter
 @ToString
@@ -25,9 +27,6 @@ public class GetFulfillmentMappingInventoryListResult {
 
     /** Non-empty when more data is available (use as next_cursor). */
     private String nextCursor;
-
-    public GetFulfillmentMappingInventoryListResult() {
-    }
 
     /** One fulfillment mapping entry. */
     @Getter

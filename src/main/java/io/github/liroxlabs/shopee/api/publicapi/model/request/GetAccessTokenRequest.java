@@ -1,12 +1,13 @@
 package io.github.liroxlabs.shopee.api.publicapi.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * Request of {@code v2.public.get_access_token}
@@ -16,6 +17,7 @@ import lombok.ToString;
  * <p>This is a public (unscoped) endpoint: the signature only covers
  * partner_id + path + timestamp, and no access token is required.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -37,15 +39,12 @@ public class GetAccessTokenRequest {
     /** The main account id of the seller that authorized the app (optional). */
     private Long mainAccountId;
 
-    private GetAccessTokenRequest(Builder b) {
-        this.code = b.code;
-        this.partnerId = b.partnerId;
-        this.shopId = b.shopId;
-        this.mainAccountId = b.mainAccountId;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetAccessTokenRequest(String code, Long partnerId, Long shopId, Long mainAccountId) {
+        this.code = code;
+        this.partnerId = partnerId;
+        this.shopId = shopId;
+        this.mainAccountId = mainAccountId;
+        validate();
     }
 
     /** Payload for the POST request. */
@@ -69,41 +68,6 @@ public class GetAccessTokenRequest {
         }
         if (partnerId == null) {
             throw new IllegalArgumentException("partnerId is required");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private String code;
-        private Long partnerId;
-        private Long shopId;
-        private Long mainAccountId;
-
-        public Builder code(String code) {
-            this.code = code;
-            return this;
-        }
-
-        public Builder partnerId(Long partnerId) {
-            this.partnerId = partnerId;
-            return this;
-        }
-
-        public Builder shopId(Long shopId) {
-            this.shopId = shopId;
-            return this;
-        }
-
-        public Builder mainAccountId(Long mainAccountId) {
-            this.mainAccountId = mainAccountId;
-            return this;
-        }
-
-        public GetAccessTokenRequest build() {
-            GetAccessTokenRequest request = new GetAccessTokenRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

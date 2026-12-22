@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.shop.model.request;
 
-import java.util.LinkedHashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.LinkedHashMap;
+import java.util.Map;
+
 /**
  * Request of {@code v2.shop.get_authorised_reseller_brand}
  * ({@code GET /api/v2/shop/get_authorised_reseller_brand}).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -19,18 +21,17 @@ import lombok.ToString;
 public class GetAuthorisedResellerBrandRequest {
 
     /** Page number, starting from 1 (default 1). */
+    @Builder.Default
     private Integer pageNo = 1;
 
     /** Maximum entries per page (default 10, maximum 100). */
+    @Builder.Default
     private Integer pageSize = 10;
 
-    private GetAuthorisedResellerBrandRequest(Builder b) {
-        this.pageNo = b.pageNo;
-        this.pageSize = b.pageSize;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetAuthorisedResellerBrandRequest(Integer pageNo, Integer pageSize) {
+        this.pageNo = pageNo;
+        this.pageSize = pageSize;
+        validate();
     }
 
     /** Query parameters (null values omitted). */
@@ -56,29 +57,6 @@ public class GetAuthorisedResellerBrandRequest {
         }
         if (pageSize != null && (pageSize < 1 || pageSize > 100)) {
             throw new IllegalArgumentException("pageSize must be between 1 and 100");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Integer pageNo = 1;
-        private Integer pageSize = 10;
-
-        public Builder pageNo(Integer pageNo) {
-            this.pageNo = pageNo;
-            return this;
-        }
-
-        public Builder pageSize(Integer pageSize) {
-            this.pageSize = pageSize;
-            return this;
-        }
-
-        public GetAuthorisedResellerBrandRequest build() {
-            GetAuthorisedResellerBrandRequest request = new GetAuthorisedResellerBrandRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

@@ -1,16 +1,16 @@
 package io.github.liroxlabs.shopee.api.mediaspace.model.request;
 
-import java.nio.file.Files;
-import java.nio.file.Paths;
-import java.util.Locale;
-
 import io.github.liroxlabs.shopee.core.ShopeeApiException;
 import io.github.liroxlabs.shopee.core.request.MultipartForm;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.util.Locale;
 
 /**
  * Request of {@code v2.media_space.upload_image}
@@ -20,6 +20,7 @@ import lombok.ToString;
  * platform accepts up to 8 images per call; this SDK uploads one image per
  * request.)
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString(exclude = "fileBytes")
@@ -47,17 +48,21 @@ public class UploadImageRequest {
     /** 1:1 or 3:4 (whitelisted sellers only, 1:1 by default). */
     private String ratio;
 
-    private UploadImageRequest(Builder b) {
-        this.fileName = b.fileName;
-        this.filePath = b.filePath;
-        this.fileBytes = b.fileBytes;
-        this.fileContentType = b.fileContentType;
-        this.scene = b.scene;
-        this.ratio = b.ratio;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private UploadImageRequest(
+            String fileName,
+            String filePath,
+            byte[] fileBytes,
+            String fileContentType,
+            String scene,
+            String ratio) {
+        this.fileName = fileName;
+        this.filePath = filePath;
+        this.fileBytes = fileBytes;
+        this.fileContentType = fileContentType;
+        this.scene = scene;
+        this.ratio = ratio;
+        validate();
+        loadFile();
     }
 
     /**
@@ -123,54 +128,6 @@ public class UploadImageRequest {
         }
         if (ratio == null || !ratio.matches("1:1|3:4")) {
             throw new IllegalArgumentException("ratio is required (1:1/3:4)");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()} and reads the file. */
-    public static final class Builder {
-
-        private String fileName;
-        private String filePath;
-        private byte[] fileBytes;
-        private String fileContentType;
-        private String scene;
-        private String ratio;
-
-        public Builder fileName(String fileName) {
-            this.fileName = fileName;
-            return this;
-        }
-
-        public Builder filePath(String filePath) {
-            this.filePath = filePath;
-            return this;
-        }
-
-        public Builder fileBytes(byte[] fileBytes) {
-            this.fileBytes = fileBytes;
-            return this;
-        }
-
-        public Builder fileContentType(String fileContentType) {
-            this.fileContentType = fileContentType;
-            return this;
-        }
-
-        public Builder scene(String scene) {
-            this.scene = scene;
-            return this;
-        }
-
-        public Builder ratio(String ratio) {
-            this.ratio = ratio;
-            return this;
-        }
-
-        public UploadImageRequest build() {
-            UploadImageRequest request = new UploadImageRequest(this);
-            request.validate();
-            request.loadFile();
-            return request;
         }
     }
 }

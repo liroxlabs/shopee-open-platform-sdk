@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.discount.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Request of {@code v2.discount.set_sip_discount}
  * ({@code POST /api/v2/discount/set_sip_discount}).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -24,13 +26,10 @@ public class SetSipDiscountRequest {
     /** The overall market discount rate (in percent) for the region. */
     private Integer sipDiscountRate;
 
-    private SetSipDiscountRequest(Builder b) {
-        this.region = b.region;
-        this.sipDiscountRate = b.sipDiscountRate;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private SetSipDiscountRequest(String region, Integer sipDiscountRate) {
+        this.region = region;
+        this.sipDiscountRate = sipDiscountRate;
+        validate();
     }
 
     /** JSON payload for the POST request. */
@@ -49,29 +48,6 @@ public class SetSipDiscountRequest {
         if (sipDiscountRate == null || sipDiscountRate < 1 || sipDiscountRate > 100) {
             throw new IllegalArgumentException(
                     "sipDiscountRate is required (1..100)");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private String region;
-        private Integer sipDiscountRate;
-
-        public Builder region(String region) {
-            this.region = region;
-            return this;
-        }
-
-        public Builder sipDiscountRate(Integer sipDiscountRate) {
-            this.sipDiscountRate = sipDiscountRate;
-            return this;
-        }
-
-        public SetSipDiscountRequest build() {
-            SetSipDiscountRequest request = new SetSipDiscountRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

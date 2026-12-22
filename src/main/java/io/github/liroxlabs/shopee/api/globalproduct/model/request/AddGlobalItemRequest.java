@@ -1,15 +1,16 @@
 package io.github.liroxlabs.shopee.api.globalproduct.model.request;
 
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
+import io.github.liroxlabs.shopee.api.globalproduct.model.common.PreOrderEntry;
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
-import io.github.liroxlabs.shopee.api.globalproduct.model.common.PreOrderEntry;
+
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 /**
  * Request of {@code v2.global_product.add_global_item}: add a global
@@ -18,6 +19,7 @@ import io.github.liroxlabs.shopee.api.globalproduct.model.common.PreOrderEntry;
  * {@code original_price}, {@code weight}, {@code pre_order} and
  * {@code condition}; everything else is optional.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -87,30 +89,46 @@ public class AddGlobalItemRequest {
     /** Size chart information. */
     private SizeChartInfoEntry sizeChartInfo;
 
-    private AddGlobalItemRequest(Builder b) {
-        this.categoryId = b.categoryId;
-        this.globalItemName = b.globalItemName;
-        this.description = b.description;
-        this.globalItemSku = b.globalItemSku;
-        this.image = b.image;
-        this.originalPrice = b.originalPrice;
-        this.normalStock = b.normalStock;
-        this.weight = b.weight;
-        this.dimension = b.dimension;
-        this.preOrder = b.preOrder;
-        this.condition = b.condition;
-        this.videoUploadId = b.videoUploadId;
-        this.brand = b.brand;
-        this.attributeList = b.attributeList;
-        this.descriptionInfo = b.descriptionInfo;
-        this.descriptionType = b.descriptionType;
-        this.sellerStock = b.sellerStock;
-        this.dsCatRcmdId = b.dsCatRcmdId;
-        this.sizeChartInfo = b.sizeChartInfo;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private AddGlobalItemRequest(
+            Long categoryId,
+            String globalItemName,
+            String description,
+            String globalItemSku,
+            ImageInfoEntry image,
+            Float originalPrice,
+            Long normalStock,
+            Float weight,
+            DimensionEntry dimension,
+            PreOrderEntry preOrder,
+            String condition,
+            List<String> videoUploadId,
+            BrandEntry brand,
+            List<AttributeEntry> attributeList,
+            DescriptionInfoEntry descriptionInfo,
+            String descriptionType,
+            List<SellerStockEntry> sellerStock,
+            String dsCatRcmdId,
+            SizeChartInfoEntry sizeChartInfo) {
+        this.categoryId = categoryId;
+        this.globalItemName = globalItemName;
+        this.description = description;
+        this.globalItemSku = globalItemSku;
+        this.image = image;
+        this.originalPrice = originalPrice;
+        this.normalStock = normalStock;
+        this.weight = weight;
+        this.dimension = dimension;
+        this.preOrder = preOrder;
+        this.condition = condition;
+        this.videoUploadId = videoUploadId;
+        this.brand = brand;
+        this.attributeList = attributeList;
+        this.descriptionInfo = descriptionInfo;
+        this.descriptionType = descriptionType;
+        this.sellerStock = sellerStock;
+        this.dsCatRcmdId = dsCatRcmdId;
+        this.sizeChartInfo = sizeChartInfo;
+        validate();
     }
 
     /** JSON payload of the POST request. */
@@ -194,131 +212,6 @@ public class AddGlobalItemRequest {
                 && !DESCRIPTION_TYPES.contains(descriptionType)) {
             throw new IllegalArgumentException(
                     "descriptionType must be one of " + DESCRIPTION_TYPES);
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Long categoryId;
-        private String globalItemName;
-        private String description;
-        private String globalItemSku;
-        private ImageInfoEntry image;
-        private Float originalPrice;
-        private Long normalStock;
-        private Float weight;
-        private DimensionEntry dimension;
-        private PreOrderEntry preOrder;
-        private String condition;
-        private List<String> videoUploadId;
-        private BrandEntry brand;
-        private List<AttributeEntry> attributeList;
-        private DescriptionInfoEntry descriptionInfo;
-        private String descriptionType;
-        private List<SellerStockEntry> sellerStock;
-        private String dsCatRcmdId;
-        private SizeChartInfoEntry sizeChartInfo;
-
-        public Builder categoryId(Long categoryId) {
-            this.categoryId = categoryId;
-            return this;
-        }
-
-        public Builder globalItemName(String globalItemName) {
-            this.globalItemName = globalItemName;
-            return this;
-        }
-
-        public Builder description(String description) {
-            this.description = description;
-            return this;
-        }
-
-        public Builder globalItemSku(String globalItemSku) {
-            this.globalItemSku = globalItemSku;
-            return this;
-        }
-
-        public Builder image(ImageInfoEntry image) {
-            this.image = image;
-            return this;
-        }
-
-        public Builder originalPrice(Float originalPrice) {
-            this.originalPrice = originalPrice;
-            return this;
-        }
-
-        public Builder normalStock(Long normalStock) {
-            this.normalStock = normalStock;
-            return this;
-        }
-
-        public Builder weight(Float weight) {
-            this.weight = weight;
-            return this;
-        }
-
-        public Builder dimension(DimensionEntry dimension) {
-            this.dimension = dimension;
-            return this;
-        }
-
-        public Builder preOrder(PreOrderEntry preOrder) {
-            this.preOrder = preOrder;
-            return this;
-        }
-
-        public Builder condition(String condition) {
-            this.condition = condition;
-            return this;
-        }
-
-        public Builder videoUploadId(List<String> videoUploadId) {
-            this.videoUploadId = videoUploadId;
-            return this;
-        }
-
-        public Builder brand(BrandEntry brand) {
-            this.brand = brand;
-            return this;
-        }
-
-        public Builder attributeList(List<AttributeEntry> attributeList) {
-            this.attributeList = attributeList;
-            return this;
-        }
-
-        public Builder descriptionInfo(DescriptionInfoEntry descriptionInfo) {
-            this.descriptionInfo = descriptionInfo;
-            return this;
-        }
-
-        public Builder descriptionType(String descriptionType) {
-            this.descriptionType = descriptionType;
-            return this;
-        }
-
-        public Builder sellerStock(List<SellerStockEntry> sellerStock) {
-            this.sellerStock = sellerStock;
-            return this;
-        }
-
-        public Builder dsCatRcmdId(String dsCatRcmdId) {
-            this.dsCatRcmdId = dsCatRcmdId;
-            return this;
-        }
-
-        public Builder sizeChartInfo(SizeChartInfoEntry sizeChartInfo) {
-            this.sizeChartInfo = sizeChartInfo;
-            return this;
-        }
-
-        public AddGlobalItemRequest build() {
-            AddGlobalItemRequest request = new AddGlobalItemRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

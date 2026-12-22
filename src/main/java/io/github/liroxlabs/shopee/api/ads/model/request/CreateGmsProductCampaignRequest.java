@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.ads.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Request of {@code v2.ads.create_gms_product_campaign}: creates a GMV Max
  * (GMS) product campaign for the shop.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -36,16 +38,18 @@ public class CreateGmsProductCampaignRequest {
      */
     private Double roasTarget;
 
-    private CreateGmsProductCampaignRequest(Builder b) {
-        this.startDate = b.startDate;
-        this.endDate = b.endDate;
-        this.dailyBudget = b.dailyBudget;
-        this.referenceId = b.referenceId;
-        this.roasTarget = b.roasTarget;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private CreateGmsProductCampaignRequest(
+            String startDate,
+            String endDate,
+            Double dailyBudget,
+            String referenceId,
+            Double roasTarget) {
+        this.startDate = startDate;
+        this.endDate = endDate;
+        this.dailyBudget = dailyBudget;
+        this.referenceId = referenceId;
+        this.roasTarget = roasTarget;
+        validate();
     }
 
     /** Payload for the POST request. */
@@ -78,48 +82,6 @@ public class CreateGmsProductCampaignRequest {
         if (roasTarget != null && roasTarget < 0) {
             throw new IllegalArgumentException(
                     "roasTarget must be >= 0: " + roasTarget);
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private String startDate;
-        private String endDate;
-        private Double dailyBudget;
-        private String referenceId;
-        private Double roasTarget;
-
-        public Builder startDate(String startDate) {
-            this.startDate = startDate;
-            return this;
-        }
-
-        public Builder endDate(String endDate) {
-            this.endDate = endDate;
-            return this;
-        }
-
-        public Builder dailyBudget(Double dailyBudget) {
-            this.dailyBudget = dailyBudget;
-            return this;
-        }
-
-        public Builder referenceId(String referenceId) {
-            this.referenceId = referenceId;
-            return this;
-        }
-
-        public Builder roasTarget(Double roasTarget) {
-            this.roasTarget = roasTarget;
-            return this;
-        }
-
-        public CreateGmsProductCampaignRequest build() {
-            CreateGmsProductCampaignRequest request =
-                    new CreateGmsProductCampaignRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

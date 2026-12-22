@@ -1,18 +1,20 @@
 package io.github.liroxlabs.shopee.api.video.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * Request of {@code v2.video.get_video_detail_product_performance}: the
  * performance of the products linked to one posted video, filterable by
  * item id / name (paged).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -34,16 +36,18 @@ public class GetVideoDetailProductPerformanceRequest {
     /** The item name filter. Required. */
     private String itemName;
 
-    private GetVideoDetailProductPerformanceRequest(Builder b) {
-        this.pageNo = b.pageNo;
-        this.pageSize = b.pageSize;
-        this.postId = b.postId;
-        this.itemId = b.itemId;
-        this.itemName = b.itemName;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetVideoDetailProductPerformanceRequest(
+            Long pageNo,
+            Long pageSize,
+            String postId,
+            Long itemId,
+            String itemName) {
+        this.pageNo = pageNo;
+        this.pageSize = pageSize;
+        this.postId = postId;
+        this.itemId = itemId;
+        this.itemName = itemName;
+        validate();
     }
 
     /** Query parameters for the GET request. */
@@ -77,48 +81,6 @@ public class GetVideoDetailProductPerformanceRequest {
         }
         if (itemName == null || itemName.isEmpty()) {
             throw new IllegalArgumentException("itemName is required");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Long pageNo;
-        private Long pageSize;
-        private String postId;
-        private Long itemId;
-        private String itemName;
-
-        public Builder pageNo(Long pageNo) {
-            this.pageNo = pageNo;
-            return this;
-        }
-
-        public Builder pageSize(Long pageSize) {
-            this.pageSize = pageSize;
-            return this;
-        }
-
-        public Builder postId(String postId) {
-            this.postId = postId;
-            return this;
-        }
-
-        public Builder itemId(Long itemId) {
-            this.itemId = itemId;
-            return this;
-        }
-
-        public Builder itemName(String itemName) {
-            this.itemName = itemName;
-            return this;
-        }
-
-        public GetVideoDetailProductPerformanceRequest build() {
-            GetVideoDetailProductPerformanceRequest request =
-                    new GetVideoDetailProductPerformanceRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

@@ -1,18 +1,20 @@
 package io.github.liroxlabs.shopee.api.shopcategory.model.request;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
 /**
  * Request of {@code v2.shop_category.add_item_list}
  * ({@code POST /api/v2/shop_category/add_item_list}).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -27,13 +29,10 @@ public class AddItemListRequest {
     /** Shopee's unique identifiers of the items to add. */
     private List<Long> itemList;
 
-    private AddItemListRequest(Builder b) {
-        this.shopCategoryId = b.shopCategoryId;
-        this.itemList = b.itemList;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private AddItemListRequest(Long shopCategoryId, List<Long> itemList) {
+        this.shopCategoryId = shopCategoryId;
+        this.itemList = itemList;
+        validate();
     }
 
     /** JSON payload for the POST request. */
@@ -60,29 +59,6 @@ public class AddItemListRequest {
             if (itemId == null || itemId <= 0L) {
                 throw new IllegalArgumentException("itemList entries must be item ids > 0");
             }
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Long shopCategoryId;
-        private List<Long> itemList;
-
-        public Builder shopCategoryId(Long shopCategoryId) {
-            this.shopCategoryId = shopCategoryId;
-            return this;
-        }
-
-        public Builder itemList(List<Long> itemList) {
-            this.itemList = itemList;
-            return this;
-        }
-
-        public AddItemListRequest build() {
-            AddItemListRequest request = new AddItemListRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

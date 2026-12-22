@@ -1,11 +1,10 @@
 package io.github.liroxlabs.shopee.api.push.inbound;
 
+import javax.crypto.Mac;
+import javax.crypto.spec.SecretKeySpec;
 import java.nio.charset.StandardCharsets;
 import java.security.GeneralSecurityException;
 import java.security.MessageDigest;
-
-import javax.crypto.Mac;
-import javax.crypto.spec.SecretKeySpec;
 
 /**
  * Signature verification for inbound push requests, per the push mechanism
@@ -26,11 +25,11 @@ import javax.crypto.spec.SecretKeySpec;
  * <p>The companion demo code in the docs confirms this:
  * {@code hmac_sha256_hex(partner_key, url + "|" + raw_body)}.
  */
-public final class PushVerifier {
+public final class ShopeePushVerifier {
 
     private static final char[] HEX = "0123456789abcdef".toCharArray();
 
-    private PushVerifier() {
+    private ShopeePushVerifier() {
     }
 
     /**

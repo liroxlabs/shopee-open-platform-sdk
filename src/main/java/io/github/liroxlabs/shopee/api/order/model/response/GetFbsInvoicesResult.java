@@ -1,9 +1,9 @@
 package io.github.liroxlabs.shopee.api.order.model.response;
 
-import java.util.ArrayList;
-
 import lombok.EqualsAndHashCode;
 import lombok.ToString;
+
+import java.util.ArrayList;
 
 /**
  * Payload of {@code v2.order.get_fbs_invoices_result}.

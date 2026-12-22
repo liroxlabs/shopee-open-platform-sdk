@@ -1,12 +1,13 @@
 package io.github.liroxlabs.shopee.api.logistics.model.request;
 
-import java.util.ArrayList;
-import java.util.List;
-
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * One package of the {@code package_list} parameter shared by
@@ -14,6 +15,7 @@ import lombok.ToString;
  * {@code v2.logistics.mass_ship_order} and
  * {@code v2.logistics.get_mass_tracking_number}.
  */
+@NoArgsConstructor
 @Getter
 @Setter
 @ToString
@@ -25,9 +27,6 @@ public class PackageNumberEntry {
      * fill an empty string when there is no package number.
      */
     private String packageNumber;
-
-    public PackageNumberEntry() {
-    }
 
     public PackageNumberEntry(String packageNumber) {
         this.packageNumber = packageNumber;

@@ -1,14 +1,8 @@
 package io.github.liroxlabs.shopee.api.product.model.request;
 
-import java.util.List;
+import lombok.*;
 
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.EqualsAndHashCode;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
-import lombok.ToString;
+import java.util.List;
 
 /**
  * One entry of the {@code stock_list} of {@code v2.product.update_stock}.

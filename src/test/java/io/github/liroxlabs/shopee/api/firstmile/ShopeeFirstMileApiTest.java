@@ -1,12 +1,18 @@
 package io.github.liroxlabs.shopee.api.firstmile;
 
-import static org.junit.jupiter.api.Assertions.assertArrayEquals;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import com.sun.net.httpserver.HttpExchange;
+import com.sun.net.httpserver.HttpServer;
+import io.github.liroxlabs.shopee.api.firstmile.model.request.*;
+import io.github.liroxlabs.shopee.api.firstmile.model.response.*;
+import io.github.liroxlabs.shopee.core.ShopeeClient;
+import io.github.liroxlabs.shopee.core.ShopeeClientBuilder;
+import io.github.liroxlabs.shopee.core.http.BinaryHttpResponse;
+import io.github.liroxlabs.shopee.core.response.ShopeeApiResponse;
+import io.github.liroxlabs.shopee.core.shop.ShopeeShopConfig;
+import io.github.liroxlabs.shopee.core.shop.ShopeeShopRegistry;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -14,63 +20,9 @@ import java.io.OutputStream;
 import java.net.InetSocketAddress;
 import java.net.URLDecoder;
 import java.nio.charset.Charset;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
-import io.github.liroxlabs.shopee.api.firstmile.model.request.BindCourierDeliveryFirstMileTrackingNumberRequest;
-import io.github.liroxlabs.shopee.api.firstmile.model.request.BindFirstMileTrackingNumberRequest;
-import io.github.liroxlabs.shopee.api.firstmile.model.request.CancelCourierDeliveryFirstMileTrackingNumberRequest;
-import io.github.liroxlabs.shopee.api.firstmile.model.request.FirstMileOrderEntry;
-import io.github.liroxlabs.shopee.api.firstmile.model.request.GenerateAndBindFirstMileTrackingNumberRequest;
-import io.github.liroxlabs.shopee.api.firstmile.model.request.GenerateFirstMileTrackingNumberRequest;
-import io.github.liroxlabs.shopee.api.firstmile.model.request.GetChannelListRequest;
-import io.github.liroxlabs.shopee.api.firstmile.model.request.GetCourierDeliveryChannelListRequest;
-import io.github.liroxlabs.shopee.api.firstmile.model.request.GetCourierDeliveryDetailRequest;
-import io.github.liroxlabs.shopee.api.firstmile.model.request.GetCourierDeliveryTrackingNumberListRequest;
-import io.github.liroxlabs.shopee.api.firstmile.model.request.GetCourierDeliveryWaybillRequest;
-import io.github.liroxlabs.shopee.api.firstmile.model.request.GetDetailRequest;
-import io.github.liroxlabs.shopee.api.firstmile.model.request.GetTrackingNumberListRequest;
-import io.github.liroxlabs.shopee.api.firstmile.model.request.GetTransitWarehouseListRequest;
-import io.github.liroxlabs.shopee.api.firstmile.model.request.GetUnbindOrderListRequest;
-import io.github.liroxlabs.shopee.api.firstmile.model.request.GetWaybillFilelinkRequest;
-import io.github.liroxlabs.shopee.api.firstmile.model.request.GetWaybillRequest;
-import io.github.liroxlabs.shopee.api.firstmile.model.request.UnbindFirstMileTrackingNumberAllRequest;
-import io.github.liroxlabs.shopee.api.firstmile.model.request.UnbindFirstMileTrackingNumberRequest;
-import io.github.liroxlabs.shopee.api.firstmile.model.response.BindCourierDeliveryFirstMileTrackingNumberResult;
-import io.github.liroxlabs.shopee.api.firstmile.model.response.BindFirstMileTrackingNumberResult;
-import io.github.liroxlabs.shopee.api.firstmile.model.response.CancelCourierDeliveryFirstMileTrackingNumberResult;
-import io.github.liroxlabs.shopee.api.firstmile.model.response.GenerateAndBindFirstMileTrackingNumberResult;
-import io.github.liroxlabs.shopee.api.firstmile.model.response.GenerateFirstMileTrackingNumberResult;
-import io.github.liroxlabs.shopee.api.firstmile.model.response.GetChannelListResult;
-import io.github.liroxlabs.shopee.api.firstmile.model.response.GetCourierDeliveryChannelListResult;
-import io.github.liroxlabs.shopee.api.firstmile.model.response.GetCourierDeliveryDetailResult;
-import io.github.liroxlabs.shopee.api.firstmile.model.response.GetCourierDeliveryTrackingNumberListResult;
-import io.github.liroxlabs.shopee.api.firstmile.model.response.GetCourierDeliveryWaybillResult;
-import io.github.liroxlabs.shopee.api.firstmile.model.response.FirstMileDetailOrderEntry;
-import io.github.liroxlabs.shopee.api.firstmile.model.response.GetDetailResult;
-import io.github.liroxlabs.shopee.api.firstmile.model.response.GetTrackingNumberListResult;
-import io.github.liroxlabs.shopee.api.firstmile.model.response.GetTransitWarehouseListResult;
-import io.github.liroxlabs.shopee.api.firstmile.model.response.GetUnbindOrderListResult;
-import io.github.liroxlabs.shopee.api.firstmile.model.response.GetWaybillFilelinkResult;
-import io.github.liroxlabs.shopee.api.firstmile.model.response.UnbindFirstMileTrackingNumberAllResult;
-import io.github.liroxlabs.shopee.api.firstmile.model.response.UnbindFirstMileTrackingNumberResult;
-import io.github.liroxlabs.shopee.core.ShopeeClient;
-import io.github.liroxlabs.shopee.core.ShopeeClientBuilder;
-import io.github.liroxlabs.shopee.core.http.BinaryHttpResponse;
-import io.github.liroxlabs.shopee.core.response.ShopeeApiResponse;
-import io.github.liroxlabs.shopee.core.shop.ShopConfig;
-import io.github.liroxlabs.shopee.core.shop.ShopRegistry;
-import com.sun.net.httpserver.HttpExchange;
-import com.sun.net.httpserver.HttpServer;
-
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * End-to-end tests of the FirstMile (v2.first_mile.*) module against a
@@ -214,10 +166,10 @@ class ShopeeFirstMileApiTest {
     }
 
     private ShopeeFirstMileApi registryApi() {
-        ShopRegistry registry = ShopRegistry.builder()
+        ShopeeShopRegistry registry = ShopeeShopRegistry.builder()
                 .partnerId(PARTNER_ID)
                 .apiPartnerKey(PARTNER_KEY)
-                .shop(ShopConfig.of("main", host, SHOP_ID, SHOP_TOKEN))
+                .shop(ShopeeShopConfig.of("main", host, SHOP_ID, SHOP_TOKEN))
                 .build();
         ShopeeClient client = new ShopeeClientBuilder()
                 .partnerId(PARTNER_ID)

@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.payment.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Request of {@code v2.payment.get_wallet_transaction_list}
  * ({@code GET /api/v2/payment/get_wallet_transaction_list}).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -49,19 +51,24 @@ public class GetWalletTransactionListRequest {
      */
     private String transactionTabType;
 
-    private GetWalletTransactionListRequest(Builder b) {
-        this.pageNo = b.pageNo;
-        this.pageSize = b.pageSize;
-        this.createTimeFrom = b.createTimeFrom;
-        this.createTimeTo = b.createTimeTo;
-        this.walletType = b.walletType;
-        this.transactionType = b.transactionType;
-        this.moneyFlow = b.moneyFlow;
-        this.transactionTabType = b.transactionTabType;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetWalletTransactionListRequest(
+            Long pageNo,
+            Long pageSize,
+            Long createTimeFrom,
+            Long createTimeTo,
+            String walletType,
+            String transactionType,
+            String moneyFlow,
+            String transactionTabType) {
+        this.pageNo = pageNo;
+        this.pageSize = pageSize;
+        this.createTimeFrom = createTimeFrom;
+        this.createTimeTo = createTimeTo;
+        this.walletType = walletType;
+        this.transactionType = transactionType;
+        this.moneyFlow = moneyFlow;
+        this.transactionTabType = transactionTabType;
+        validate();
     }
 
     /** Query parameters for the GET request. */
@@ -106,66 +113,6 @@ public class GetWalletTransactionListRequest {
         if (transactionTabType == null) {
             throw new IllegalArgumentException(
                     "transactionTabType is required (use \"\" for all)");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Long pageNo;
-        private Long pageSize;
-        private Long createTimeFrom;
-        private Long createTimeTo;
-        private String walletType;
-        private String transactionType;
-        private String moneyFlow;
-        private String transactionTabType;
-
-        public Builder pageNo(Long pageNo) {
-            this.pageNo = pageNo;
-            return this;
-        }
-
-        public Builder pageSize(Long pageSize) {
-            this.pageSize = pageSize;
-            return this;
-        }
-
-        public Builder createTimeFrom(Long createTimeFrom) {
-            this.createTimeFrom = createTimeFrom;
-            return this;
-        }
-
-        public Builder createTimeTo(Long createTimeTo) {
-            this.createTimeTo = createTimeTo;
-            return this;
-        }
-
-        public Builder walletType(String walletType) {
-            this.walletType = walletType;
-            return this;
-        }
-
-        public Builder transactionType(String transactionType) {
-            this.transactionType = transactionType;
-            return this;
-        }
-
-        public Builder moneyFlow(String moneyFlow) {
-            this.moneyFlow = moneyFlow;
-            return this;
-        }
-
-        public Builder transactionTabType(String transactionTabType) {
-            this.transactionTabType = transactionTabType;
-            return this;
-        }
-
-        public GetWalletTransactionListRequest build() {
-            GetWalletTransactionListRequest request =
-                    new GetWalletTransactionListRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

@@ -1,13 +1,9 @@
 package io.github.liroxlabs.shopee.core.sign;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-
+import io.github.liroxlabs.shopee.core.request.ApiType;
 import org.junit.jupiter.api.Test;
 
-import io.github.liroxlabs.shopee.core.request.ApiType;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * Golden vectors computed independently with .NET

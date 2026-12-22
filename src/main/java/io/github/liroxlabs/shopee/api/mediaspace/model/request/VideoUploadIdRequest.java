@@ -1,18 +1,20 @@
 package io.github.liroxlabs.shopee.api.mediaspace.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * Request of {@code v2.media_space.get_video_upload_result} and
  * {@code v2.media_space.cancel_video_upload} (both need only the upload
  * session id).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -22,12 +24,9 @@ public class VideoUploadIdRequest {
     /** The upload session id from {@code init_video_upload}. */
     private String videoUploadId;
 
-    private VideoUploadIdRequest(Builder b) {
-        this.videoUploadId = b.videoUploadId;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private VideoUploadIdRequest(String videoUploadId) {
+        this.videoUploadId = videoUploadId;
+        validate();
     }
 
     /** Query parameters for the GET request. */
@@ -48,23 +47,6 @@ public class VideoUploadIdRequest {
     public void validate() {
         if (videoUploadId == null || videoUploadId.trim().isEmpty()) {
             throw new IllegalArgumentException("videoUploadId is required");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private String videoUploadId;
-
-        public Builder videoUploadId(String videoUploadId) {
-            this.videoUploadId = videoUploadId;
-            return this;
-        }
-
-        public VideoUploadIdRequest build() {
-            VideoUploadIdRequest request = new VideoUploadIdRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

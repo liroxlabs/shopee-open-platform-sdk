@@ -1,10 +1,18 @@
 package io.github.liroxlabs.shopee.core;
 
+import io.github.liroxlabs.shopee.core.constants.HostConstants;
+import io.github.liroxlabs.shopee.core.http.HttpExecutor;
+import io.github.liroxlabs.shopee.core.json.JsonMapper;
+import io.github.liroxlabs.shopee.core.shop.*;
+import io.github.liroxlabs.shopee.core.sign.ShopeeSigner;
+import io.github.liroxlabs.shopee.core.store.*;
+import lombok.extern.slf4j.Slf4j;
+
+import javax.sql.DataSource;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.net.Proxy;
-import javax.sql.DataSource;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Paths;
@@ -12,26 +20,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Properties;
 import java.util.function.LongSupplier;
-
-import io.github.liroxlabs.shopee.core.constants.HostConstants;
-import io.github.liroxlabs.shopee.core.http.HttpExecutor;
-import io.github.liroxlabs.shopee.core.json.JsonMapper;
-import io.github.liroxlabs.shopee.core.shop.ShopeeProperties;
-import io.github.liroxlabs.shopee.core.shop.ShopConfig;
-import io.github.liroxlabs.shopee.core.shop.ShopRegistry;
-import io.github.liroxlabs.shopee.core.shop.SiteEnum;
-import io.github.liroxlabs.shopee.core.shop.TokenUpdateListener;
-import io.github.liroxlabs.shopee.core.sign.ShopeeSigner;
-import io.github.liroxlabs.shopee.core.store.DatabaseTokenStore;
-import io.github.liroxlabs.shopee.core.store.RedisTokenStore;
-import io.github.liroxlabs.shopee.core.store.TokenPair;
-import io.github.liroxlabs.shopee.core.store.TokenRefreshCoordinator;
-import io.github.liroxlabs.shopee.core.store.TokenSaveRetry;
-import io.github.liroxlabs.shopee.core.store.TokenStore;
-import io.github.liroxlabs.shopee.core.store.TokenStoreSpec;
-
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 /**
  * Fluent builder for {@link ShopeeClient}.
@@ -56,14 +44,13 @@ import org.slf4j.LoggerFactory;
  *       ({@code setXxx}, e.g. {@code setPartnerId}) so the builder can be
  *       bound directly by DI containers such as Spring's
  *       {@code @ConfigurationProperties}</li>
- *   <li>multi-shop via a prebuilt registry: set {@link #registry(ShopRegistry)}
+ *   <li>multi-shop via a prebuilt registry: set {@link #registry(ShopeeShopRegistry)}
  *       - partner credentials are taken from the registry (any explicitly set
  *       credentials must match)</li>
  * </ul>
  */
+@Slf4j
 public final class ShopeeClientBuilder {
-
-    private static final Logger log = LoggerFactory.getLogger(ShopeeClientBuilder.class);
 
     private long partnerId;
     private String apiPartnerKey;
@@ -74,13 +61,13 @@ public final class ShopeeClientBuilder {
     private Proxy proxy;
     private boolean ignoreSslCheck = false;
     private boolean autoRefreshTokens = true;
-    private ShopRegistry registry;
-    private final List<ShopConfig> shops = new ArrayList<ShopConfig>();
-    private TokenUpdateListener tokenUpdateListener;
+    private ShopeeShopRegistry registry;
+    private final List<ShopeeShopConfig> shops = new ArrayList<ShopeeShopConfig>();
+    private ShopeeTokenUpdateListener shopeeTokenUpdateListener;
     private DataSource dataSource;
-    private TokenStore tokenStore;
-    private TokenStoreSpec tokenStoreSpec;
-    private TokenRefreshCoordinator refreshCoordinator;
+    private ShopeeTokenStore shopeeTokenStore;
+    private ShopeeTokenStoreSpec tokenStoreSpec;
+    private ShopeeTokenRefreshCoordinator refreshCoordinator;
     private LongSupplier clock = new LongSupplier() {
         @Override
         public long getAsLong() {
@@ -95,7 +82,7 @@ public final class ShopeeClientBuilder {
     /**
      * Configures this builder from the consuming application's properties
      * using the default prefix {@code shopee}. With shop entries a
-     * {@link ShopRegistry} is attached; without them a credential-only
+     * {@link ShopeeShopRegistry} is attached; without them a credential-only
      * client is produced (pass the access token per call).
      */
     public static ShopeeClientBuilder fromProperties(Properties props) {
@@ -357,7 +344,7 @@ public final class ShopeeClientBuilder {
     /**
      * Enables transparent access-token refresh on {@code common.error_auth}:
      * the client calls {@code /auth/access_token/get} and writes the new pair
-     * back to the {@link TokenStore}. Does NOT gate the store-reload self-heal:
+     * back to the {@link ShopeeTokenStore}. Does NOT gate the store-reload self-heal:
      * on auth errors the client still re-loads a newer pair from the store and
      * retries once, even when auto-refresh is disabled.
      */
@@ -372,13 +359,13 @@ public final class ShopeeClientBuilder {
     }
 
     /** Multi-shop configuration; partner credentials come from the registry. */
-    public ShopeeClientBuilder registry(ShopRegistry registry) {
+    public ShopeeClientBuilder registry(ShopeeShopRegistry registry) {
         this.registry = registry;
         return this;
     }
 
-    /** JavaBean-style alias of {@link #registry(ShopRegistry)}. */
-    public ShopeeClientBuilder setRegistry(ShopRegistry registry) {
+    /** JavaBean-style alias of {@link #registry(ShopeeShopRegistry)}. */
+    public ShopeeClientBuilder setRegistry(ShopeeShopRegistry registry) {
         return registry(registry);
     }
 
@@ -390,9 +377,9 @@ public final class ShopeeClientBuilder {
      * Adds one manually configured shop (equivalent of a
      * {@code shopee.shops[N].*} block). Use together with
      * {@link #partnerId} / {@link #apiPartnerKey} / {@link #host}; do not mix
-     * with {@link #registry(ShopRegistry)}.
+     * with {@link #registry(ShopeeShopRegistry)}.
      */
-    public ShopeeClientBuilder addShop(ShopConfig shop) {
+    public ShopeeClientBuilder addShop(ShopeeShopConfig shop) {
         if (shop == null) {
             throw new IllegalArgumentException("shop is required");
         }
@@ -409,12 +396,12 @@ public final class ShopeeClientBuilder {
      * @param accessToken  initial access token, or null for the first run
      * @param refreshToken initial refresh token, or null
      */
-    public ShopeeClientBuilder addShop(String name, long shopId, SiteEnum site,
+    public ShopeeClientBuilder addShop(String name, long shopId, ShopeeSiteEnum site,
                                        String accessToken, String refreshToken) {
         if (site == null) {
             throw new IllegalArgumentException("site is required");
         }
-        return addShop(ShopConfig.of(name, site, shopId, accessToken, refreshToken));
+        return addShop(ShopeeShopConfig.of(name, site, shopId, accessToken, refreshToken));
     }
 
     /**
@@ -426,26 +413,26 @@ public final class ShopeeClientBuilder {
      */
     public ShopeeClientBuilder addShop(String name, long shopId, String siteOrHost,
                                        String accessToken, String refreshToken) {
-        String host = SiteEnum.resolveHost(siteOrHost);
+        String host = ShopeeSiteEnum.resolveHost(siteOrHost);
         if (host == null) {
             host = this.host;
         }
-        return addShop(ShopConfig.of(name, host, shopId, accessToken, refreshToken));
+        return addShop(ShopeeShopConfig.of(name, host, shopId, accessToken, refreshToken));
     }
 
     /**
      * Callback fired whenever a shop's tokens are updated in the registry
      * (e.g. after an automatic refresh) - use it to persist the fresh tokens
-     * into your own store. Requires {@link #registry(ShopRegistry)}.
+     * into your own store. Requires {@link #registry(ShopeeShopRegistry)}.
      */
-    public ShopeeClientBuilder tokenUpdateListener(TokenUpdateListener tokenUpdateListener) {
-        this.tokenUpdateListener = tokenUpdateListener;
+    public ShopeeClientBuilder tokenUpdateListener(ShopeeTokenUpdateListener shopeeTokenUpdateListener) {
+        this.shopeeTokenUpdateListener = shopeeTokenUpdateListener;
         return this;
     }
 
-    /** JavaBean-style alias of {@link #tokenUpdateListener(TokenUpdateListener)}. */
-    public ShopeeClientBuilder setTokenUpdateListener(TokenUpdateListener tokenUpdateListener) {
-        return tokenUpdateListener(tokenUpdateListener);
+    /** JavaBean-style alias of {@link #tokenUpdateListener(ShopeeTokenUpdateListener)}. */
+    public ShopeeClientBuilder setTokenUpdateListener(ShopeeTokenUpdateListener shopeeTokenUpdateListener) {
+        return tokenUpdateListener(shopeeTokenUpdateListener);
     }
 
     /**
@@ -464,48 +451,48 @@ public final class ShopeeClientBuilder {
     }
 
     /**
-     * Explicit custom {@link TokenStore} - wins over the
+     * Explicit custom {@link ShopeeTokenStore} - wins over the
      * {@code shopee.token-store.type} configuration. Use it for stores the
      * SDK does not ship (e.g. your own cache, Nacos, ...).
      */
-    public ShopeeClientBuilder tokenStore(TokenStore tokenStore) {
-        this.tokenStore = tokenStore;
+    public ShopeeClientBuilder tokenStore(ShopeeTokenStore shopeeTokenStore) {
+        this.shopeeTokenStore = shopeeTokenStore;
         return this;
     }
 
-    /** JavaBean-style alias of {@link #tokenStore(TokenStore)}. */
-    public ShopeeClientBuilder setTokenStore(TokenStore tokenStore) {
-        return tokenStore(tokenStore);
+    /** JavaBean-style alias of {@link #tokenStore(ShopeeTokenStore)}. */
+    public ShopeeClientBuilder setTokenStore(ShopeeTokenStore shopeeTokenStore) {
+        return tokenStore(shopeeTokenStore);
     }
 
     /**
      * Parsed {@code shopee.token-store.*} configuration. Normally set by
      * {@link #fromProperties}; only needed when reusing a builder manually.
      */
-    public ShopeeClientBuilder tokenStoreSpec(TokenStoreSpec tokenStoreSpec) {
+    public ShopeeClientBuilder tokenStoreSpec(ShopeeTokenStoreSpec tokenStoreSpec) {
         this.tokenStoreSpec = tokenStoreSpec;
         return this;
     }
 
-    /** JavaBean-style alias of {@link #tokenStoreSpec(TokenStoreSpec)}. */
-    public ShopeeClientBuilder setTokenStoreSpec(TokenStoreSpec tokenStoreSpec) {
+    /** JavaBean-style alias of {@link #tokenStoreSpec(ShopeeTokenStoreSpec)}. */
+    public ShopeeClientBuilder setTokenStoreSpec(ShopeeTokenStoreSpec tokenStoreSpec) {
         return tokenStoreSpec(tokenStoreSpec);
     }
 
     /**
      * Optional multi-instance refresh lock (see
-     * {@link TokenRefreshCoordinator}). When several instances share one
+     * {@link ShopeeTokenRefreshCoordinator}). When several instances share one
      * token store, this makes sure at most one of them calls the refresh
      * endpoint per refresh episode; the others wait for the store to
      * change. Leave unset for single-instance deployments (no-op).
      */
-    public ShopeeClientBuilder refreshCoordinator(TokenRefreshCoordinator refreshCoordinator) {
+    public ShopeeClientBuilder refreshCoordinator(ShopeeTokenRefreshCoordinator refreshCoordinator) {
         this.refreshCoordinator = refreshCoordinator;
         return this;
     }
 
-    /** JavaBean-style alias of {@link #refreshCoordinator(TokenRefreshCoordinator)}. */
-    public ShopeeClientBuilder setRefreshCoordinator(TokenRefreshCoordinator refreshCoordinator) {
+    /** JavaBean-style alias of {@link #refreshCoordinator(ShopeeTokenRefreshCoordinator)}. */
+    public ShopeeClientBuilder setRefreshCoordinator(ShopeeTokenRefreshCoordinator refreshCoordinator) {
         return refreshCoordinator(refreshCoordinator);
     }
 
@@ -532,11 +519,11 @@ public final class ShopeeClientBuilder {
             if (apiPartnerKey == null || apiPartnerKey.isEmpty()) {
                 throw new IllegalArgumentException("apiPartnerKey is required when using addShop(...)");
             }
-            ShopRegistry.Builder rb = ShopRegistry.builder()
+            ShopeeShopRegistry.Builder rb = ShopeeShopRegistry.builder()
                     .partnerId(partnerId)
                     .apiPartnerKey(apiPartnerKey)
                     .autoRefreshTokens(autoRefreshTokens);
-            for (ShopConfig c : shops) {
+            for (ShopeeShopConfig c : shops) {
                 rb.shop(c);
             }
             registry = rb.build();
@@ -551,7 +538,7 @@ public final class ShopeeClientBuilder {
                         "Builder credentials do not match the ShopRegistry credentials");
             }
         }
-        TokenStore store = tokenStore;
+        ShopeeTokenStore store = shopeeTokenStore;
         if (store == null && tokenStoreSpec != null) {
             store = createStoreFromSpec(tokenStoreSpec);
         }
@@ -562,9 +549,9 @@ public final class ShopeeClientBuilder {
         }
         if (store != null) {
             loadTokensIntoRegistry(store, registry);
-            final TokenStore persistStore = store;
-            final TokenUpdateListener userListener = tokenUpdateListener;
-            registry.setTokenUpdateListener(new TokenUpdateListener() {
+            final ShopeeTokenStore persistStore = store;
+            final ShopeeTokenUpdateListener userListener = shopeeTokenUpdateListener;
+            registry.setTokenUpdateListener(new ShopeeTokenUpdateListener() {
                 @Override
                 public void onTokensUpdated(long shopId, String accessToken, String refreshToken) {
                     onTokensUpdated(shopId, accessToken, refreshToken, null);
@@ -586,8 +573,8 @@ public final class ShopeeClientBuilder {
                     }
                 }
             });
-        } else if (tokenUpdateListener != null) {
-            registry.setTokenUpdateListener(tokenUpdateListener);
+        } else if (shopeeTokenUpdateListener != null) {
+            registry.setTokenUpdateListener(shopeeTokenUpdateListener);
         }
         if (partnerId <= 0) {
             throw new IllegalArgumentException("partnerId is required (or provide a ShopRegistry)");
@@ -622,33 +609,33 @@ public final class ShopeeClientBuilder {
                 apiPartnerKeyProvider);
     }
 
-    private TokenStore createStoreFromSpec(TokenStoreSpec spec) {
+    private ShopeeTokenStore createStoreFromSpec(ShopeeTokenStoreSpec spec) {
         String type = spec.getType() == null ? "" : spec.getType().trim();
         if (type.isEmpty()) {
             // no store configured: tokens come from the configuration only and
             // refreshed tokens live in memory until the next restart
             return null;
         }
-        if (TokenStoreSpec.TYPE_DATABASE.equalsIgnoreCase(type)) {
+        if (ShopeeTokenStoreSpec.TYPE_DATABASE.equalsIgnoreCase(type)) {
             if (dataSource == null) {
                 throw new ShopeeApiException("config_parse_error",
                         "shopee.token-store.type=database requires a DataSource: call "
                                 + "ShopeeClientBuilder.dataSource(...) with your application's DataSource");
             }
-            return new DatabaseTokenStore(dataSource, spec.getDbTable());
+            return new ShopeeDatabaseTokenStore(dataSource, spec.getDbTable());
         }
-        if (TokenStoreSpec.TYPE_REDIS.equalsIgnoreCase(type)) {
-            return RedisTokenStore.create(spec);
+        if (ShopeeTokenStoreSpec.TYPE_REDIS.equalsIgnoreCase(type)) {
+            return ShopeeRedisTokenStore.create(spec);
         }
         throw new ShopeeApiException("config_parse_error",
                 "Unknown shopee.token-store.type '" + spec.getType() + "' "
                         + "(expected database / redis; omit the key to use no store)");
     }
 
-    private static void loadTokensIntoRegistry(TokenStore store, ShopRegistry registry) {
-        for (ShopConfig c : registry.allShops()) {
+    private static void loadTokensIntoRegistry(ShopeeTokenStore store, ShopeeShopRegistry registry) {
+        for (ShopeeShopConfig c : registry.allShops()) {
             try {
-                TokenPair p = store.load(c.getScopeId());
+                ShopeeTokenPair p = store.load(c.getScopeId());
                 if (p != null) {
                     c.setTokens(p.getAccessToken(), p.getRefreshToken());
                     log.info("Loaded tokens for shopId={} from TokenStore", c.getScopeId());

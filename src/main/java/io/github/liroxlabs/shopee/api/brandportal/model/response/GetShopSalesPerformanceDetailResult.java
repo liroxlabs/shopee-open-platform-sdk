@@ -1,16 +1,18 @@
 package io.github.liroxlabs.shopee.api.brandportal.model.response;
 
-import java.util.List;
-
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.List;
 
 /**
  * Response of {@code v2.principal.get_shop_sales_performance_detail}:
  * the summary and per-shop sales performance of a principal's shops.
  */
+@NoArgsConstructor
 @Getter
 @Setter
 @ToString
@@ -22,9 +24,6 @@ public class GetShopSalesPerformanceDetailResult {
 
     /** The per-shop detail records. */
     private List<ShopDetailEntry> details;
-
-    public GetShopSalesPerformanceDetailResult() {
-    }
 
     /** Aggregated summary metrics. */
     @Getter

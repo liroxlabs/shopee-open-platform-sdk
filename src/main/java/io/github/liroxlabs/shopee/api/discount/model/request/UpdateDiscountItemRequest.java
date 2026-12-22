@@ -1,13 +1,14 @@
 package io.github.liroxlabs.shopee.api.discount.model.request;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 /**
  * Request of {@code v2.discount.update_discount_item}
@@ -15,6 +16,7 @@ import lombok.ToString;
  *
  * <p>At most 50 items can be updated per call.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -27,13 +29,10 @@ public class UpdateDiscountItemRequest {
     private Long discountId;
     private List<ItemEntry> itemList;
 
-    private UpdateDiscountItemRequest(Builder b) {
-        this.discountId = b.discountId;
-        this.itemList = b.itemList;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private UpdateDiscountItemRequest(Long discountId, List<ItemEntry> itemList) {
+        this.discountId = discountId;
+        this.itemList = itemList;
+        validate();
     }
 
     /** JSON payload for the POST request. */
@@ -110,28 +109,5 @@ public class UpdateDiscountItemRequest {
         private Long modelId;
 
         private Double modelPromotionPrice;
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Long discountId;
-        private List<ItemEntry> itemList;
-
-        public Builder discountId(Long discountId) {
-            this.discountId = discountId;
-            return this;
-        }
-
-        public Builder itemList(List<ItemEntry> itemList) {
-            this.itemList = itemList;
-            return this;
-        }
-
-        public UpdateDiscountItemRequest build() {
-            UpdateDiscountItemRequest request = new UpdateDiscountItemRequest(this);
-            request.validate();
-            return request;
-        }
     }
 }

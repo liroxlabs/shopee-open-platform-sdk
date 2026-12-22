@@ -1,19 +1,21 @@
 package io.github.liroxlabs.shopee.api.ads.model.request;
 
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
 /**
  * Request of {@code v2.ads.create_manual_product_ads}: creates a product
  * ad for a single product, in auto or manual bidding mode.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -72,22 +74,30 @@ public class CreateManualProductAdsRequest {
      */
     private String smartCreativeSetting;
 
-    private CreateManualProductAdsRequest(Builder b) {
-        this.referenceId = b.referenceId;
-        this.budget = b.budget;
-        this.startDate = b.startDate;
-        this.endDate = b.endDate;
-        this.biddingMethod = b.biddingMethod;
-        this.itemId = b.itemId;
-        this.roasTarget = b.roasTarget;
-        this.selectedKeywords = b.selectedKeywords;
-        this.discoveryAdsLocations = b.discoveryAdsLocations;
-        this.enhancedCpc = b.enhancedCpc;
-        this.smartCreativeSetting = b.smartCreativeSetting;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private CreateManualProductAdsRequest(
+            String referenceId,
+            Double budget,
+            String startDate,
+            String endDate,
+            String biddingMethod,
+            Long itemId,
+            Double roasTarget,
+            List<KeywordEntry> selectedKeywords,
+            List<DiscoveryLocationEntry> discoveryAdsLocations,
+            Boolean enhancedCpc,
+            String smartCreativeSetting) {
+        this.referenceId = referenceId;
+        this.budget = budget;
+        this.startDate = startDate;
+        this.endDate = endDate;
+        this.biddingMethod = biddingMethod;
+        this.itemId = itemId;
+        this.roasTarget = roasTarget;
+        this.selectedKeywords = selectedKeywords;
+        this.discoveryAdsLocations = discoveryAdsLocations;
+        this.enhancedCpc = enhancedCpc;
+        this.smartCreativeSetting = smartCreativeSetting;
+        validate();
     }
 
     /** Payload for the POST request. */
@@ -199,85 +209,6 @@ public class CreateManualProductAdsRequest {
                     "discoveryAdsLocations[].bidPrice is required: "
                             + (location == null ? null
                                     : location.getBidPrice()));
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private String referenceId;
-        private Double budget;
-        private String startDate;
-        private String endDate;
-        private String biddingMethod;
-        private Long itemId;
-        private Double roasTarget;
-        private List<KeywordEntry> selectedKeywords;
-        private List<DiscoveryLocationEntry> discoveryAdsLocations;
-        private Boolean enhancedCpc;
-        private String smartCreativeSetting;
-
-        public Builder referenceId(String referenceId) {
-            this.referenceId = referenceId;
-            return this;
-        }
-
-        public Builder budget(Double budget) {
-            this.budget = budget;
-            return this;
-        }
-
-        public Builder startDate(String startDate) {
-            this.startDate = startDate;
-            return this;
-        }
-
-        public Builder endDate(String endDate) {
-            this.endDate = endDate;
-            return this;
-        }
-
-        public Builder biddingMethod(String biddingMethod) {
-            this.biddingMethod = biddingMethod;
-            return this;
-        }
-
-        public Builder itemId(Long itemId) {
-            this.itemId = itemId;
-            return this;
-        }
-
-        public Builder roasTarget(Double roasTarget) {
-            this.roasTarget = roasTarget;
-            return this;
-        }
-
-        public Builder selectedKeywords(List<KeywordEntry> selectedKeywords) {
-            this.selectedKeywords = selectedKeywords;
-            return this;
-        }
-
-        public Builder discoveryAdsLocations(
-                List<DiscoveryLocationEntry> discoveryAdsLocations) {
-            this.discoveryAdsLocations = discoveryAdsLocations;
-            return this;
-        }
-
-        public Builder enhancedCpc(Boolean enhancedCpc) {
-            this.enhancedCpc = enhancedCpc;
-            return this;
-        }
-
-        public Builder smartCreativeSetting(String smartCreativeSetting) {
-            this.smartCreativeSetting = smartCreativeSetting;
-            return this;
-        }
-
-        public CreateManualProductAdsRequest build() {
-            CreateManualProductAdsRequest request =
-                    new CreateManualProductAdsRequest(this);
-            request.validate();
-            return request;
         }
     }
 

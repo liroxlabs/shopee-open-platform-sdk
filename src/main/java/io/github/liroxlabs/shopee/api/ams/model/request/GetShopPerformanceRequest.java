@@ -1,19 +1,21 @@
 package io.github.liroxlabs.shopee.api.ams.model.request;
 
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
 /**
  * Request of {@code v2.ams.get_shop_performance}: the shop-level AMS
  * performance summary of a date range.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -51,16 +53,18 @@ public class GetShopPerformanceRequest {
     /** Channel: AllChannel, SocialMedia, ShopeeVideo or LiveStreaming. */
     private String channel;
 
-    private GetShopPerformanceRequest(Builder b) {
-        this.periodType = b.periodType;
-        this.startDate = b.startDate;
-        this.endDate = b.endDate;
-        this.orderType = b.orderType;
-        this.channel = b.channel;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetShopPerformanceRequest(
+            String periodType,
+            String startDate,
+            String endDate,
+            String orderType,
+            String channel) {
+        this.periodType = periodType;
+        this.startDate = startDate;
+        this.endDate = endDate;
+        this.orderType = orderType;
+        this.channel = channel;
+        validate();
     }
 
     /** Query parameters for the GET request. */
@@ -98,47 +102,6 @@ public class GetShopPerformanceRequest {
         if (value == null || !value.matches("\\d{8}")) {
             throw new IllegalArgumentException(
                     name + " is required (format YYYYMMDD): " + value);
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private String periodType;
-        private String startDate;
-        private String endDate;
-        private String orderType;
-        private String channel;
-
-        public Builder periodType(String periodType) {
-            this.periodType = periodType;
-            return this;
-        }
-
-        public Builder startDate(String startDate) {
-            this.startDate = startDate;
-            return this;
-        }
-
-        public Builder endDate(String endDate) {
-            this.endDate = endDate;
-            return this;
-        }
-
-        public Builder orderType(String orderType) {
-            this.orderType = orderType;
-            return this;
-        }
-
-        public Builder channel(String channel) {
-            this.channel = channel;
-            return this;
-        }
-
-        public GetShopPerformanceRequest build() {
-            GetShopPerformanceRequest request = new GetShopPerformanceRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

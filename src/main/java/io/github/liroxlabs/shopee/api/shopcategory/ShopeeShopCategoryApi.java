@@ -1,23 +1,13 @@
 package io.github.liroxlabs.shopee.api.shopcategory;
 
-import io.github.liroxlabs.shopee.api.shopcategory.model.request.AddItemListRequest;
-import io.github.liroxlabs.shopee.api.shopcategory.model.request.AddShopCategoryRequest;
-import io.github.liroxlabs.shopee.api.shopcategory.model.request.DeleteItemListRequest;
-import io.github.liroxlabs.shopee.api.shopcategory.model.request.DeleteShopCategoryRequest;
-import io.github.liroxlabs.shopee.api.shopcategory.model.request.GetItemListRequest;
-import io.github.liroxlabs.shopee.api.shopcategory.model.request.GetShopCategoryListRequest;
-import io.github.liroxlabs.shopee.api.shopcategory.model.request.UpdateShopCategoryRequest;
-import io.github.liroxlabs.shopee.api.shopcategory.model.response.AddShopCategoryResult;
-import io.github.liroxlabs.shopee.api.shopcategory.model.response.DeleteShopCategoryResult;
-import io.github.liroxlabs.shopee.api.shopcategory.model.response.GetItemListResult;
-import io.github.liroxlabs.shopee.api.shopcategory.model.response.GetShopCategoryListResult;
-import io.github.liroxlabs.shopee.api.shopcategory.model.response.ShopCategoryItemListResult;
-import io.github.liroxlabs.shopee.api.shopcategory.model.response.UpdateShopCategoryResult;
-import io.github.liroxlabs.shopee.core.ShopeeClient;
+import io.github.liroxlabs.shopee.api.shopcategory.model.request.*;
+import io.github.liroxlabs.shopee.api.shopcategory.model.response.*;
 import io.github.liroxlabs.shopee.core.ShopTarget;
+import io.github.liroxlabs.shopee.core.ShopeeClient;
 import io.github.liroxlabs.shopee.core.request.ApiType;
 import io.github.liroxlabs.shopee.core.request.ShopeeApiRequest;
 import io.github.liroxlabs.shopee.core.response.ShopeeApiResponse;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Facade for the {@code v2.shop_category.*} (ShopCategory) endpoints of
@@ -43,6 +33,7 @@ import io.github.liroxlabs.shopee.core.response.ShopeeApiResponse;
  *   <li>{@code v2.shop_category.delete_item_list}</li>
  * </ul>
  */
+@RequiredArgsConstructor
 public class ShopeeShopCategoryApi {
 
     private static final String PATH_ADD_SHOP_CATEGORY =
@@ -61,10 +52,6 @@ public class ShopeeShopCategoryApi {
             "/api/v2/shop_category/delete_item_list";
 
     private final ShopeeClient client;
-
-    public ShopeeShopCategoryApi(ShopeeClient client) {
-        this.client = client;
-    }
 
     // ------------------------------------------------------------------
     // v2.shop_category.add_shop_category

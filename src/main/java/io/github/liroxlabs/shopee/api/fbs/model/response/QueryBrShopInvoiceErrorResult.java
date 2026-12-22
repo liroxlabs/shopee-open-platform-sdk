@@ -1,16 +1,18 @@
 package io.github.liroxlabs.shopee.api.fbs.model.response;
 
-import java.util.List;
-
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.List;
 
 /**
  * Response of {@code v2.fbs.query_br_shop_invoice_error}: the failed FBS
  * invoice requests of the shop (BR).
  */
+@NoArgsConstructor
 @Getter
 @Setter
 @ToString
@@ -22,9 +24,6 @@ public class QueryBrShopInvoiceErrorResult {
 
     /** The failed invoice requests. */
     private List<InvoiceErrorEntry> list;
-
-    public QueryBrShopInvoiceErrorResult() {
-    }
 
     /** One failed invoice request. */
     @Getter

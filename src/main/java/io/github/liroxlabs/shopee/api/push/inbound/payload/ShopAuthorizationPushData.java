@@ -2,6 +2,7 @@ package io.github.liroxlabs.shopee.api.push.inbound.payload;
 
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 
@@ -14,14 +15,12 @@ import java.util.List;
  * <p>Documented at <a href="https://open.shopee.com/push-mechanism/15">push-mechanism/15</a>.
  * The envelope of these pushes carries {@code partner_id} instead of {@code shop_id}.
  */
+@NoArgsConstructor
 @Getter
 @Setter
 @ToString
 @EqualsAndHashCode
 public class ShopAuthorizationPushData {
-
-    public ShopAuthorizationPushData() {
-    }
 
     /** Authorised shop id. */
     private Long shopId;

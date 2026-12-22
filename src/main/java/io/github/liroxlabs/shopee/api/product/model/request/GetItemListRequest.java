@@ -1,15 +1,14 @@
 package io.github.liroxlabs.shopee.api.product.model.request;
 
+import io.github.liroxlabs.shopee.api.product.enums.ItemStatus;
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
+import lombok.ToString;
+
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-
-import io.github.liroxlabs.shopee.api.product.enums.ItemStatus;
-
-import lombok.EqualsAndHashCode;
-import lombok.Getter;
-import lombok.ToString;
 
 /**
  * Request of {@code v2.product.get_item_list}

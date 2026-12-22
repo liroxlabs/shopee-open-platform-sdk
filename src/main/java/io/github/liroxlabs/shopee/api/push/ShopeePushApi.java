@@ -5,12 +5,13 @@ import io.github.liroxlabs.shopee.api.push.model.request.SetAppPushConfigRequest
 import io.github.liroxlabs.shopee.api.push.model.response.GetAppPushConfigResult;
 import io.github.liroxlabs.shopee.api.push.model.response.GetLostPushMessageResult;
 import io.github.liroxlabs.shopee.api.push.model.response.SetAppPushConfigResult;
-import io.github.liroxlabs.shopee.core.ShopeeClient;
 import io.github.liroxlabs.shopee.core.ShopTarget;
+import io.github.liroxlabs.shopee.core.ShopeeClient;
 import io.github.liroxlabs.shopee.core.request.ApiType;
 import io.github.liroxlabs.shopee.core.request.HttpMethod;
 import io.github.liroxlabs.shopee.core.request.ShopeeApiRequest;
 import io.github.liroxlabs.shopee.core.response.ShopeeApiResponse;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Facade for the {@code v2.push.*} (Push) endpoints of the Shopee
@@ -33,6 +34,7 @@ import io.github.liroxlabs.shopee.core.response.ShopeeApiResponse;
  *   <li>{@code v2.push.confirm_consumed_lost_push_message}</li>
  * </ul>
  */
+@RequiredArgsConstructor
 public class ShopeePushApi {
 
     private static final String PATH_SET_APP_PUSH_CONFIG =
@@ -45,10 +47,6 @@ public class ShopeePushApi {
             "/api/v2/push/confirm_consumed_lost_push_message";
 
     private final ShopeeClient client;
-
-    public ShopeePushApi(ShopeeClient client) {
-        this.client = client;
-    }
 
     // ------------------------------------------------------------------
     // v2.push.set_app_push_config

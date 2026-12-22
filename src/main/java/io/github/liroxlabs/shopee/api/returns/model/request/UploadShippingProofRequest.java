@@ -1,16 +1,18 @@
 package io.github.liroxlabs.shopee.api.returns.model.request;
 
-import java.util.List;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.List;
+
 /**
  * Request of {@code v2.returns.upload_shipping_proof}
  * ({@code POST /api/v2/returns/upload_shipping_proof}).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -41,17 +43,20 @@ public class UploadShippingProofRequest {
     /** Optional remarks. */
     private String remarks;
 
-    private UploadShippingProofRequest(Builder b) {
-        this.returnSn = b.returnSn;
-        this.reverseLogisticsCarrierId = b.reverseLogisticsCarrierId;
-        this.reverseLogisticsCarrierName = b.reverseLogisticsCarrierName;
-        this.trackingNumber = b.trackingNumber;
-        this.imageIdList = b.imageIdList;
-        this.remarks = b.remarks;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private UploadShippingProofRequest(
+            String returnSn,
+            Long reverseLogisticsCarrierId,
+            String reverseLogisticsCarrierName,
+            String trackingNumber,
+            List<ImageIdEntry> imageIdList,
+            String remarks) {
+        this.returnSn = returnSn;
+        this.reverseLogisticsCarrierId = reverseLogisticsCarrierId;
+        this.reverseLogisticsCarrierName = reverseLogisticsCarrierName;
+        this.trackingNumber = trackingNumber;
+        this.imageIdList = imageIdList;
+        this.remarks = remarks;
+        validate();
     }
 
     /** JSON payload of the request. */
@@ -83,53 +88,6 @@ public class UploadShippingProofRequest {
         }
         if (remarks == null) {
             throw new IllegalArgumentException("remarks is required");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private String returnSn;
-        private Long reverseLogisticsCarrierId;
-        private String reverseLogisticsCarrierName;
-        private String trackingNumber;
-        private List<ImageIdEntry> imageIdList;
-        private String remarks;
-
-        public Builder returnSn(String returnSn) {
-            this.returnSn = returnSn;
-            return this;
-        }
-
-        public Builder reverseLogisticsCarrierId(Long reverseLogisticsCarrierId) {
-            this.reverseLogisticsCarrierId = reverseLogisticsCarrierId;
-            return this;
-        }
-
-        public Builder reverseLogisticsCarrierName(String reverseLogisticsCarrierName) {
-            this.reverseLogisticsCarrierName = reverseLogisticsCarrierName;
-            return this;
-        }
-
-        public Builder trackingNumber(String trackingNumber) {
-            this.trackingNumber = trackingNumber;
-            return this;
-        }
-
-        public Builder imageIdList(List<ImageIdEntry> imageIdList) {
-            this.imageIdList = imageIdList;
-            return this;
-        }
-
-        public Builder remarks(String remarks) {
-            this.remarks = remarks;
-            return this;
-        }
-
-        public UploadShippingProofRequest build() {
-            UploadShippingProofRequest request = new UploadShippingProofRequest(this);
-            request.validate();
-            return request;
         }
     }
 

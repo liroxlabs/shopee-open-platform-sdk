@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.payment.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Request of {@code v2.payment.get_escrow_list}
  * ({@code GET /api/v2/payment/get_escrow_list}).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -33,15 +35,12 @@ public class GetEscrowListRequest {
     /** The page number (min 1, default 1). */
     private Long pageNo;
 
-    private GetEscrowListRequest(Builder b) {
-        this.releaseTimeFrom = b.releaseTimeFrom;
-        this.releaseTimeTo = b.releaseTimeTo;
-        this.pageSize = b.pageSize;
-        this.pageNo = b.pageNo;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetEscrowListRequest(Long releaseTimeFrom, Long releaseTimeTo, Long pageSize, Long pageNo) {
+        this.releaseTimeFrom = releaseTimeFrom;
+        this.releaseTimeTo = releaseTimeTo;
+        this.pageSize = pageSize;
+        this.pageNo = pageNo;
+        validate();
     }
 
     /** Query parameters for the GET request. */
@@ -70,41 +69,6 @@ public class GetEscrowListRequest {
         }
         if (pageNo == null || pageNo < 1) {
             throw new IllegalArgumentException("pageNo must be >= 1");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Long releaseTimeFrom;
-        private Long releaseTimeTo;
-        private Long pageSize;
-        private Long pageNo;
-
-        public Builder releaseTimeFrom(Long releaseTimeFrom) {
-            this.releaseTimeFrom = releaseTimeFrom;
-            return this;
-        }
-
-        public Builder releaseTimeTo(Long releaseTimeTo) {
-            this.releaseTimeTo = releaseTimeTo;
-            return this;
-        }
-
-        public Builder pageSize(Long pageSize) {
-            this.pageSize = pageSize;
-            return this;
-        }
-
-        public Builder pageNo(Long pageNo) {
-            this.pageNo = pageNo;
-            return this;
-        }
-
-        public GetEscrowListRequest build() {
-            GetEscrowListRequest request = new GetEscrowListRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

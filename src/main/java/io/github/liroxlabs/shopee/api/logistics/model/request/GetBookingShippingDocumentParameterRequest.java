@@ -1,16 +1,18 @@
 package io.github.liroxlabs.shopee.api.logistics.model.request;
 
-import java.util.List;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.List;
+
 /**
  * Request of {@code v2.logistics.get_booking_shipping_document_parameter}
  * ({@code POST /api/v2/logistics/get_booking_shipping_document_parameter}).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -22,12 +24,9 @@ public class GetBookingShippingDocumentParameterRequest {
     /** The bookings to query (1-50). */
     private List<BookingEntry> bookingList;
 
-    private GetBookingShippingDocumentParameterRequest(Builder b) {
-        this.bookingList = b.bookingList;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetBookingShippingDocumentParameterRequest(List<BookingEntry> bookingList) {
+        this.bookingList = bookingList;
+        validate();
     }
 
     /** JSON payload of the request. */
@@ -47,24 +46,6 @@ public class GetBookingShippingDocumentParameterRequest {
             if (e == null || e.getBookingSn() == null || e.getBookingSn().isEmpty()) {
                 throw new IllegalArgumentException("bookingList[].bookingSn is required");
             }
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private List<BookingEntry> bookingList;
-
-        public Builder bookingList(List<BookingEntry> bookingList) {
-            this.bookingList = bookingList;
-            return this;
-        }
-
-        public GetBookingShippingDocumentParameterRequest build() {
-            GetBookingShippingDocumentParameterRequest request =
-                    new GetBookingShippingDocumentParameterRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

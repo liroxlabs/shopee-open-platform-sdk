@@ -1,12 +1,12 @@
 package io.github.liroxlabs.shopee.api.merchant.model;
 
-import java.util.HashMap;
-import java.util.Map;
-
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * Double-sided cursor used by the merchant warehouse endpoints.

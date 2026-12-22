@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.livestream.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Request of {@code v2.livestream.get_item_set_list}: the item sets of a
  * user (paged, optionally filtered by name keyword).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -27,14 +29,11 @@ public class GetItemSetListRequest {
     /** Search item sets by their name. */
     private String keyword;
 
-    private GetItemSetListRequest(Builder b) {
-        this.offset = b.offset;
-        this.pageSize = b.pageSize;
-        this.keyword = b.keyword;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetItemSetListRequest(Integer offset, Integer pageSize, String keyword) {
+        this.offset = offset;
+        this.pageSize = pageSize;
+        this.keyword = keyword;
+        validate();
     }
 
     /** Query parameters for the GET request. */
@@ -52,34 +51,5 @@ public class GetItemSetListRequest {
     public void validate() {
         LivestreamValidate.offset("offset", offset);
         LivestreamValidate.pageSize("pageSize", pageSize);
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Integer offset;
-        private Integer pageSize;
-        private String keyword;
-
-        public Builder offset(Integer offset) {
-            this.offset = offset;
-            return this;
-        }
-
-        public Builder pageSize(Integer pageSize) {
-            this.pageSize = pageSize;
-            return this;
-        }
-
-        public Builder keyword(String keyword) {
-            this.keyword = keyword;
-            return this;
-        }
-
-        public GetItemSetListRequest build() {
-            GetItemSetListRequest request = new GetItemSetListRequest(this);
-            request.validate();
-            return request;
-        }
     }
 }

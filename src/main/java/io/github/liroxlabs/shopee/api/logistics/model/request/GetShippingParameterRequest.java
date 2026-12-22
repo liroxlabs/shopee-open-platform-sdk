@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.logistics.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Request of {@code v2.logistics.get_shipping_parameter}
  * ({@code GET /api/v2/logistics/get_shipping_parameter}).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -27,13 +29,10 @@ public class GetShippingParameterRequest {
      */
     private String packageNumber;
 
-    private GetShippingParameterRequest(Builder b) {
-        this.orderSn = b.orderSn;
-        this.packageNumber = b.packageNumber;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetShippingParameterRequest(String orderSn, String packageNumber) {
+        this.orderSn = orderSn;
+        this.packageNumber = packageNumber;
+        validate();
     }
 
     /** Query parameters for the GET request. */
@@ -57,29 +56,6 @@ public class GetShippingParameterRequest {
         }
         if (packageNumber == null) {
             throw new IllegalArgumentException("packageNumber is required");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private String orderSn;
-        private String packageNumber;
-
-        public Builder orderSn(String orderSn) {
-            this.orderSn = orderSn;
-            return this;
-        }
-
-        public Builder packageNumber(String packageNumber) {
-            this.packageNumber = packageNumber;
-            return this;
-        }
-
-        public GetShippingParameterRequest build() {
-            GetShippingParameterRequest request = new GetShippingParameterRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

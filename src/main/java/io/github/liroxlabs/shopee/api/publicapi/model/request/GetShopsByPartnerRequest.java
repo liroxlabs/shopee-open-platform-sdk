@@ -1,12 +1,13 @@
 package io.github.liroxlabs.shopee.api.publicapi.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * Request of {@code v2.public.get_shops_by_partner}: lists the shops
@@ -14,6 +15,7 @@ import lombok.ToString;
  *
  * <p>This is a public (unscoped) endpoint.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -26,13 +28,10 @@ public class GetShopsByPartnerRequest {
     /** The maximum entries per page (1..100). Required. */
     private Integer pageSize;
 
-    private GetShopsByPartnerRequest(Builder b) {
-        this.pageNo = b.pageNo;
-        this.pageSize = b.pageSize;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetShopsByPartnerRequest(Integer pageNo, Integer pageSize) {
+        this.pageNo = pageNo;
+        this.pageSize = pageSize;
+        validate();
     }
 
     /** Query parameters for the GET request. */
@@ -50,29 +49,6 @@ public class GetShopsByPartnerRequest {
         }
         if (pageSize == null || pageSize < 1 || pageSize > 100) {
             throw new IllegalArgumentException("pageSize must be between 1 and 100: " + pageSize);
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Integer pageNo;
-        private Integer pageSize;
-
-        public Builder pageNo(Integer pageNo) {
-            this.pageNo = pageNo;
-            return this;
-        }
-
-        public Builder pageSize(Integer pageSize) {
-            this.pageSize = pageSize;
-            return this;
-        }
-
-        public GetShopsByPartnerRequest build() {
-            GetShopsByPartnerRequest request = new GetShopsByPartnerRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

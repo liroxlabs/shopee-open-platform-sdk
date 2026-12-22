@@ -1,12 +1,11 @@
 package io.github.liroxlabs.shopee.api.order.model.request;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-
+import io.github.liroxlabs.shopee.api.order.enums.CancellationOperation;
+import io.github.liroxlabs.shopee.core.json.JsonMapper;
 import org.junit.jupiter.api.Test;
 
-import io.github.liroxlabs.shopee.core.json.JsonMapper;
-import io.github.liroxlabs.shopee.api.order.enums.CancellationOperation;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class HandleBuyerCancellationRequestTest {
 

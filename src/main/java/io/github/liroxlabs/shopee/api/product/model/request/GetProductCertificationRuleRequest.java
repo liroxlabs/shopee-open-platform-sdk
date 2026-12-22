@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.product.model.request;
 
-import java.util.ArrayList;
-import java.util.List;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  * Request of {@code v2.product.get_product_certification_rule}
  * ({@code POST /api/v2/product/get_product_certification_rule}).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -22,14 +24,13 @@ public class GetProductCertificationRuleRequest {
 
     private List<CertificationAttributeEntry> attributeList;
 
-    private GetProductCertificationRuleRequest(Builder b) {
-        this.categoryId = b.categoryId;
-        this.attributeList = b.attributeList == null
-                ? null : new ArrayList<CertificationAttributeEntry>(b.attributeList);
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetProductCertificationRuleRequest(
+            Long categoryId,
+            List<CertificationAttributeEntry> attributeList) {
+        this.categoryId = categoryId;
+        this.attributeList = attributeList == null
+                ? null : new ArrayList<CertificationAttributeEntry>(attributeList);
+        validate();
     }
 
     /** JSON payload of the request. */
@@ -50,30 +51,6 @@ public class GetProductCertificationRuleRequest {
                         "attributeList must not contain null entries");
             }
             attribute.validate();
-        }
-    }
-
-    public static final class Builder {
-
-        private Long categoryId;
-        private List<CertificationAttributeEntry> attributeList;
-
-        /** Required: id of the category. */
-        public Builder categoryId(long categoryId) {
-            this.categoryId = categoryId;
-            return this;
-        }
-
-        /** Required: item attributes. */
-        public Builder attributeList(List<CertificationAttributeEntry> attributeList) {
-            this.attributeList = attributeList;
-            return this;
-        }
-
-        public GetProductCertificationRuleRequest build() {
-            GetProductCertificationRuleRequest request = new GetProductCertificationRuleRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

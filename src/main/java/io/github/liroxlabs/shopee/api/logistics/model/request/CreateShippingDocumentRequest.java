@@ -1,16 +1,18 @@
 package io.github.liroxlabs.shopee.api.logistics.model.request;
 
-import java.util.List;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.List;
+
 /**
  * Request of {@code v2.logistics.create_shipping_document}
  * ({@code POST /api/v2/logistics/create_shipping_document}).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -26,12 +28,9 @@ public class CreateShippingDocumentRequest {
      */
     private List<ShippingDocumentOrderEntry> orderList;
 
-    private CreateShippingDocumentRequest(Builder b) {
-        this.orderList = b.orderList;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private CreateShippingDocumentRequest(List<ShippingDocumentOrderEntry> orderList) {
+        this.orderList = orderList;
+        validate();
     }
 
     /** JSON payload of the request. */
@@ -53,23 +52,6 @@ public class CreateShippingDocumentRequest {
                 throw new IllegalArgumentException(
                         "orderList[].orderSn/packageNumber/shippingDocumentType are required");
             }
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private List<ShippingDocumentOrderEntry> orderList;
-
-        public Builder orderList(List<ShippingDocumentOrderEntry> orderList) {
-            this.orderList = orderList;
-            return this;
-        }
-
-        public CreateShippingDocumentRequest build() {
-            CreateShippingDocumentRequest request = new CreateShippingDocumentRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

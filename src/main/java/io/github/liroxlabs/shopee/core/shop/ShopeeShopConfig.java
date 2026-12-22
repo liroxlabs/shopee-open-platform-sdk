@@ -7,7 +7,7 @@ import lombok.ToString;
 /**
  * Configuration of one shop (or merchant account) managed by this partner.
  *
- * <p>Instances are shared with {@link ShopRegistry}; after a token refresh
+ * <p>Instances are shared with {@link ShopeeShopRegistry}; after a token refresh
  * the access/refresh tokens are updated in place (volatile), so all
  * concurrent callers of the SDK immediately see the new token.
  *
@@ -18,7 +18,7 @@ import lombok.ToString;
 @Getter
 @ToString(exclude = {"accessToken", "refreshToken"})
 @EqualsAndHashCode(of = {"name", "host", "scopeId"})
-public final class ShopConfig {
+public final class ShopeeShopConfig {
 
     /** Alias used in configuration files and lookups, e.g. "sg-main-shop". */
     private final String name;
@@ -30,8 +30,8 @@ public final class ShopConfig {
     private volatile String accessToken;
     private volatile String refreshToken;
 
-    private ShopConfig(String name, String host, long scopeId,
-                       String accessToken, String refreshToken) {
+    private ShopeeShopConfig(String name, String host, long scopeId,
+                             String accessToken, String refreshToken) {
         this.name = name;
         this.host = host;
         this.scopeId = scopeId;
@@ -39,22 +39,22 @@ public final class ShopConfig {
         this.refreshToken = refreshToken;
     }
 
-    public static ShopConfig of(String name, String host, long scopeId, String accessToken) {
-        return new ShopConfig(name, host, scopeId, accessToken, null);
+    public static ShopeeShopConfig of(String name, String host, long scopeId, String accessToken) {
+        return new ShopeeShopConfig(name, host, scopeId, accessToken, null);
     }
 
-    public static ShopConfig of(String name, String host, long scopeId,
-                                String accessToken, String refreshToken) {
-        return new ShopConfig(name, host, scopeId, accessToken, refreshToken);
+    public static ShopeeShopConfig of(String name, String host, long scopeId,
+                                      String accessToken, String refreshToken) {
+        return new ShopeeShopConfig(name, host, scopeId, accessToken, refreshToken);
     }
 
-    public static ShopConfig of(String name, SiteEnum site, long scopeId, String accessToken) {
-        return new ShopConfig(name, site.host(), scopeId, accessToken, null);
+    public static ShopeeShopConfig of(String name, ShopeeSiteEnum site, long scopeId, String accessToken) {
+        return new ShopeeShopConfig(name, site.host(), scopeId, accessToken, null);
     }
 
-    public static ShopConfig of(String name, SiteEnum site, long scopeId,
-                                String accessToken, String refreshToken) {
-        return new ShopConfig(name, site.host(), scopeId, accessToken, refreshToken);
+    public static ShopeeShopConfig of(String name, ShopeeSiteEnum site, long scopeId,
+                                      String accessToken, String refreshToken) {
+        return new ShopeeShopConfig(name, site.host(), scopeId, accessToken, refreshToken);
     }
 
     /** In-place token update after a refresh. Nulls keep the previous values. */

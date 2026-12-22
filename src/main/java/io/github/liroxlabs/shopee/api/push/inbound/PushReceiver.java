@@ -1,13 +1,11 @@
 package io.github.liroxlabs.shopee.api.push.inbound;
 
-import java.time.Duration;
-import java.util.function.LongSupplier;
-
 import com.fasterxml.jackson.databind.JsonNode;
 import io.github.liroxlabs.shopee.core.json.JsonMapper;
+import lombok.extern.slf4j.Slf4j;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import java.time.Duration;
+import java.util.function.LongSupplier;
 
 /**
  * Inbound push receiver: verifies the {@code Authorization} signature, parses
@@ -69,7 +67,7 @@ import org.slf4j.LoggerFactory;
  * <h3>Platform semantics (per push mechanism documentation)</h3>
  * <ul>
  *   <li>the callback URL must accept POST and read the {@code Authorization} header
- *       (see {@link PushVerifier});</li>
+ *       (see {@link ShopeePushVerifier});</li>
  *   <li>Shopee expects a response within 3 seconds and retries up to 3 times
  *       (at 300s / 1800s / 10800s) — always return fast, do the heavy work
  *       asynchronously;</li>
@@ -79,6 +77,7 @@ import org.slf4j.LoggerFactory;
  *       through the corresponding query API.</li>
  * </ul>
  */
+@Slf4j
 public class PushReceiver {
 
     /** Grace window kept for the previous key after
@@ -86,8 +85,6 @@ public class PushReceiver {
      *  dual-key acceptance for at least one day after a push key reset, so
      *  the default is 24 hours. */
     public static final Duration DEFAULT_GRACE_PERIOD = Duration.ofHours(24);
-
-    private static final Logger log = LoggerFactory.getLogger(PushReceiver.class);
 
     /** Current push key; volatile so a rotation is visible to in-flight
      *  verifications. */
@@ -153,7 +150,7 @@ public class PushReceiver {
      * @return the processing outcome, never null
      */
     @SuppressWarnings("unchecked")
-    public <T> PushResult<T> handle(String callbackUrl, String rawBody, String authorization) {
+    public <T> ShopeePushResult<T> handle(String callbackUrl, String rawBody, String authorization) {
         String body = rawBody == null ? "" : rawBody;
 
         if (!verifySignature(callbackUrl, body, authorization)) {
@@ -162,28 +159,28 @@ public class PushReceiver {
             // pull the configured key once and re-verify
             if (keyProvider == null || !reloadPushPartnerKey()
                     || !verifySignature(callbackUrl, body, authorization)) {
-                return PushResult.rejected("invalid_signature", body);
+                return ShopeePushResult.rejected("invalid_signature", body);
             }
             log.info("Push signature verified after push partner key self-heal reload");
         }
 
         JsonNode root = jsonMapper.readTree(body);
         if (root == null || !root.isObject()) {
-            return PushResult.rejected("malformed_json", body);
+            return ShopeePushResult.rejected("malformed_json", body);
         }
 
         JsonNode codeNode = root.get("code");
         if (codeNode == null || codeNode.isNull()) {
-            return PushResult.rejected("missing_code", body);
+            return ShopeePushResult.rejected("missing_code", body);
         }
         if (!codeNode.canConvertToInt()) {
-            return PushResult.rejected("invalid_code", body);
+            return ShopeePushResult.rejected("invalid_code", body);
         }
 
         int code = codeNode.asInt();
-        PushTopic topic = PushTopic.fromCode(code);
+        ShopeePushTopic topic = ShopeePushTopic.fromCode(code);
         if (topic == null) {
-            return PushResult.rejected("unknown_topic_code=" + code, body);
+            return ShopeePushResult.rejected("unknown_topic_code=" + code, body);
         }
 
         JsonNode dataNode = root.get("data");
@@ -193,10 +190,10 @@ public class PushReceiver {
                     ? null
                     : jsonMapper.convertValue(dataNode, topic.getDataClass());
         } catch (RuntimeException e) {
-            return PushResult.rejected("parse_error: " + e.getMessage(), body);
+            return ShopeePushResult.rejected("parse_error: " + e.getMessage(), body);
         }
 
-        PushEvent<T> event = new PushEvent<T>();
+        ShopeePushEvent<T> event = new ShopeePushEvent<T>();
         event.setTopic(topic);
         event.setData((T) data);
         event.setCode(code);
@@ -204,7 +201,7 @@ public class PushReceiver {
         event.setPartnerId(longOrNull(root.get("partner_id")));
         event.setTimestamp(longOrNull(root.get("timestamp")));
         event.setRawBody(body);
-        return PushResult.accepted(event, body);
+        return ShopeePushResult.accepted(event, body);
     }
 
     /** Expose the current push key (identify the key; never display it). */
@@ -317,14 +314,14 @@ public class PushReceiver {
     /** Current key, then the unexpired grace key; false when neither matches. */
     private boolean verifySignature(String callbackUrl, String body, String authorization) {
         String current = this.pushPartnerKey;
-        if (PushVerifier.verify(callbackUrl, body, current, authorization)) {
+        if (ShopeePushVerifier.verify(callbackUrl, body, current, authorization)) {
             return true;
         }
         String grace = this.gracePushPartnerKey;
         long expires = this.graceExpiresAtSec;
         return grace != null
                 && expires > nowSeconds.getAsLong()
-                && PushVerifier.verify(callbackUrl, body, grace, authorization);
+                && ShopeePushVerifier.verify(callbackUrl, body, grace, authorization);
     }
 
     private static Long longOrNull(JsonNode node) {

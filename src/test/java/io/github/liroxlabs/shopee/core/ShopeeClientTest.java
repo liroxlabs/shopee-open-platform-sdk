@@ -1,12 +1,27 @@
 package io.github.liroxlabs.shopee.core;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import com.sun.net.httpserver.HttpExchange;
+import com.sun.net.httpserver.HttpHandler;
+import com.sun.net.httpserver.HttpServer;
+import io.github.liroxlabs.shopee.api.common.ResponseOptionalFields;
+import io.github.liroxlabs.shopee.api.common.TimeRangeField;
+import io.github.liroxlabs.shopee.api.order.ShopeeOrderApi;
+import io.github.liroxlabs.shopee.api.order.model.request.GetOrderListRequest;
+import io.github.liroxlabs.shopee.api.order.model.response.GetOrderListResult;
+import io.github.liroxlabs.shopee.core.constants.HostConstants;
+import io.github.liroxlabs.shopee.core.request.ApiType;
+import io.github.liroxlabs.shopee.core.request.ShopeeApiRequest;
+import io.github.liroxlabs.shopee.core.response.ShopeeApiResponse;
+import io.github.liroxlabs.shopee.core.shop.ShopeeShopConfig;
+import io.github.liroxlabs.shopee.core.shop.ShopeeShopRegistry;
+import io.github.liroxlabs.shopee.core.sign.ShopeeSigner;
+import io.github.liroxlabs.shopee.core.store.ShopeeTokenRefreshCoordinator;
+import org.h2.jdbcx.JdbcDataSource;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
+import javax.sql.DataSource;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
@@ -16,39 +31,11 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.Statement;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Properties;
+import java.util.*;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
 
-import javax.sql.DataSource;
-
-import org.h2.jdbcx.JdbcDataSource;
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-
-import io.github.liroxlabs.shopee.api.order.ShopeeOrderApi;
-import io.github.liroxlabs.shopee.api.order.model.request.GetOrderListRequest;
-import io.github.liroxlabs.shopee.api.order.model.response.GetOrderListResult;
-import io.github.liroxlabs.shopee.api.common.ResponseOptionalFields;
-import io.github.liroxlabs.shopee.api.common.TimeRangeField;
-import io.github.liroxlabs.shopee.core.constants.HostConstants;
-import io.github.liroxlabs.shopee.core.request.ApiType;
-import io.github.liroxlabs.shopee.core.request.ShopeeApiRequest;
-import io.github.liroxlabs.shopee.core.response.ShopeeApiResponse;
-import io.github.liroxlabs.shopee.core.shop.ShopConfig;
-import io.github.liroxlabs.shopee.core.shop.ShopRegistry;
-import io.github.liroxlabs.shopee.core.store.TokenRefreshCoordinator;
-import io.github.liroxlabs.shopee.core.sign.ShopeeSigner;
-import com.sun.net.httpserver.HttpExchange;
-import com.sun.net.httpserver.HttpHandler;
-import com.sun.net.httpserver.HttpServer;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * End-to-end tests against a local {@link HttpServer}: verifies the exact
@@ -625,10 +612,10 @@ class ShopeeClientTest {
         server.start();
         host = "http://127.0.0.1:" + server.getAddress().getPort();
 
-        ShopRegistry registry = ShopRegistry.builder()
+        ShopeeShopRegistry registry = ShopeeShopRegistry.builder()
                 .partnerId(PARTNER_ID)
                 .apiPartnerKey(PARTNER_KEY)
-                .shop(ShopConfig.of("sg", host, SHOP_ID, "stale-token", "old-refresh"))
+                .shop(ShopeeShopConfig.of("sg", host, SHOP_ID, "stale-token", "old-refresh"))
                 .build();
         final long[] seenScope = {0L};
         final String[] seenAt = {null};
@@ -792,7 +779,7 @@ class ShopeeClientTest {
 
         final boolean[] endCalled = {false};
         ShopeeClient client = storeBuilder(ds)
-                .refreshCoordinator(new TokenRefreshCoordinator() {
+                .refreshCoordinator(new ShopeeTokenRefreshCoordinator() {
                     @Override
                     public boolean tryBeginRefresh(long shopId) {
                         return false; // another instance holds the lock
@@ -826,15 +813,15 @@ class ShopeeClientTest {
         // to the plain (unlocked) refresh flow instead of failing
         restartServer(this::handleAuthFlow);
 
-        ShopRegistry registry = ShopRegistry.builder()
+        ShopeeShopRegistry registry = ShopeeShopRegistry.builder()
                 .partnerId(PARTNER_ID)
                 .apiPartnerKey(PARTNER_KEY)
-                .shop(ShopConfig.of("sg", host, SHOP_ID, "stale-token", "old-refresh"))
+                .shop(ShopeeShopConfig.of("sg", host, SHOP_ID, "stale-token", "old-refresh"))
                 .build();
         ShopeeClient client = new ShopeeClientBuilder()
                 .registry(registry)
                 .host(host)
-                .refreshCoordinator(new TokenRefreshCoordinator() {
+                .refreshCoordinator(new ShopeeTokenRefreshCoordinator() {
                     @Override
                     public boolean tryBeginRefresh(long shopId) {
                         throw new IllegalStateException("coordinator down");

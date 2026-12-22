@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.returns.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Request of {@code v2.returns.get_return_list}
  * ({@code GET /api/v2/returns/get_return_list}).
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -53,21 +55,28 @@ public class GetReturnListRequest {
      */
     private String sellerCompensationStatus;
 
-    private GetReturnListRequest(Builder b) {
-        this.pageNo = b.pageNo;
-        this.pageSize = b.pageSize;
-        this.createTimeFrom = b.createTimeFrom;
-        this.createTimeTo = b.createTimeTo;
-        this.updateTimeFrom = b.updateTimeFrom;
-        this.updateTimeTo = b.updateTimeTo;
-        this.status = b.status;
-        this.negotiationStatus = b.negotiationStatus;
-        this.sellerProofStatus = b.sellerProofStatus;
-        this.sellerCompensationStatus = b.sellerCompensationStatus;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetReturnListRequest(
+            Long pageNo,
+            Long pageSize,
+            Long createTimeFrom,
+            Long createTimeTo,
+            Long updateTimeFrom,
+            Long updateTimeTo,
+            String status,
+            String negotiationStatus,
+            String sellerProofStatus,
+            String sellerCompensationStatus) {
+        this.pageNo = pageNo;
+        this.pageSize = pageSize;
+        this.createTimeFrom = createTimeFrom;
+        this.createTimeTo = createTimeTo;
+        this.updateTimeFrom = updateTimeFrom;
+        this.updateTimeTo = updateTimeTo;
+        this.status = status;
+        this.negotiationStatus = negotiationStatus;
+        this.sellerProofStatus = sellerProofStatus;
+        this.sellerCompensationStatus = sellerCompensationStatus;
+        validate();
     }
 
     /** Query parameters for the GET request. */
@@ -139,77 +148,6 @@ public class GetReturnListRequest {
         }
         if (sellerCompensationStatus == null || sellerCompensationStatus.isEmpty()) {
             throw new IllegalArgumentException("sellerCompensationStatus is required");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Long pageNo;
-        private Long pageSize;
-        private Long createTimeFrom;
-        private Long createTimeTo;
-        private Long updateTimeFrom;
-        private Long updateTimeTo;
-        private String status;
-        private String negotiationStatus;
-        private String sellerProofStatus;
-        private String sellerCompensationStatus;
-
-        public Builder pageNo(Long pageNo) {
-            this.pageNo = pageNo;
-            return this;
-        }
-
-        public Builder pageSize(Long pageSize) {
-            this.pageSize = pageSize;
-            return this;
-        }
-
-        public Builder createTimeFrom(Long createTimeFrom) {
-            this.createTimeFrom = createTimeFrom;
-            return this;
-        }
-
-        public Builder createTimeTo(Long createTimeTo) {
-            this.createTimeTo = createTimeTo;
-            return this;
-        }
-
-        public Builder updateTimeFrom(Long updateTimeFrom) {
-            this.updateTimeFrom = updateTimeFrom;
-            return this;
-        }
-
-        public Builder updateTimeTo(Long updateTimeTo) {
-            this.updateTimeTo = updateTimeTo;
-            return this;
-        }
-
-        public Builder status(String status) {
-            this.status = status;
-            return this;
-        }
-
-        public Builder negotiationStatus(String negotiationStatus) {
-            this.negotiationStatus = negotiationStatus;
-            return this;
-        }
-
-        public Builder sellerProofStatus(String sellerProofStatus) {
-            this.sellerProofStatus = sellerProofStatus;
-            return this;
-        }
-
-        public Builder sellerCompensationStatus(String sellerCompensationStatus) {
-            this.sellerCompensationStatus = sellerCompensationStatus;
-            return this;
-        }
-
-        public GetReturnListRequest build() {
-            GetReturnListRequest request = new GetReturnListRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

@@ -1,16 +1,18 @@
 package io.github.liroxlabs.shopee.api.video.model.response;
 
-import java.util.List;
-
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.List;
 
 /**
  * Response of {@code v2.video.get_video_performance_list}: the performance
  * list of the posted videos of a period (paged).
  */
+@NoArgsConstructor
 @Getter
 @Setter
 @ToString
@@ -25,9 +27,6 @@ public class GetVideoPerformanceListResult {
 
     /** The videos of the current page. */
     private List<VideoEntry> list;
-
-    public GetVideoPerformanceListResult() {
-    }
 
     /** The performance of one posted video. */
     @Getter

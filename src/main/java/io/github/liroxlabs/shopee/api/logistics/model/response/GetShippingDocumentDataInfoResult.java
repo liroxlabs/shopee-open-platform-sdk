@@ -1,12 +1,12 @@
 package io.github.liroxlabs.shopee.api.logistics.model.response;
 
+import io.github.liroxlabs.shopee.api.logistics.model.common.RecipientAddressInfoResult;
+import io.github.liroxlabs.shopee.api.logistics.model.common.ReturnSortCodeEntry;
+import io.github.liroxlabs.shopee.api.logistics.model.common.SpxReceiveStationEntry;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
-import io.github.liroxlabs.shopee.api.logistics.model.common.RecipientAddressInfoResult;
-import io.github.liroxlabs.shopee.api.logistics.model.common.ReturnSortCodeEntry;
-import io.github.liroxlabs.shopee.api.logistics.model.common.SpxReceiveStationEntry;
 
 /**
  * Result of {@code v2.logistics.get_shipping_document_data_info}

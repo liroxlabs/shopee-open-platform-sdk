@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.followprize.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Request of {@code v2.follow_prize.get_follow_prize_list}: lists the
  * follow prize campaigns of a shop, filtered by status.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -36,14 +38,11 @@ public class GetFollowPrizeListRequest {
     /** The status filter (upcoming / ongoing / expired / all). Required. */
     private String status;
 
-    private GetFollowPrizeListRequest(Builder b) {
-        this.pageNo = b.pageNo;
-        this.pageSize = b.pageSize;
-        this.status = b.status;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetFollowPrizeListRequest(Integer pageNo, Integer pageSize, String status) {
+        this.pageNo = pageNo;
+        this.pageSize = pageSize;
+        this.status = status;
+        validate();
     }
 
     /** Query parameters for the GET request. */
@@ -67,35 +66,6 @@ public class GetFollowPrizeListRequest {
                 && !STATUS_EXPIRED.equals(status) && !STATUS_ALL.equals(status)) {
             throw new IllegalArgumentException(
                     "status must be upcoming, ongoing, expired or all: " + status);
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Integer pageNo;
-        private Integer pageSize;
-        private String status;
-
-        public Builder pageNo(Integer pageNo) {
-            this.pageNo = pageNo;
-            return this;
-        }
-
-        public Builder pageSize(Integer pageSize) {
-            this.pageSize = pageSize;
-            return this;
-        }
-
-        public Builder status(String status) {
-            this.status = status;
-            return this;
-        }
-
-        public GetFollowPrizeListRequest build() {
-            GetFollowPrizeListRequest request = new GetFollowPrizeListRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

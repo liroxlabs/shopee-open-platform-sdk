@@ -1,17 +1,19 @@
 package io.github.liroxlabs.shopee.api.livestream.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Request of {@code v2.livestream.update_session}: updates the settings
  * of a livestream session.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -39,16 +41,18 @@ public class UpdateSessionRequest {
     /** Whether the session is a test session. Required. */
     private Boolean isTest;
 
-    private UpdateSessionRequest(Builder b) {
-        this.sessionId = b.sessionId;
-        this.title = b.title;
-        this.description = b.description;
-        this.coverImageUrl = b.coverImageUrl;
-        this.isTest = b.isTest;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private UpdateSessionRequest(
+            Long sessionId,
+            String title,
+            String description,
+            String coverImageUrl,
+            Boolean isTest) {
+        this.sessionId = sessionId;
+        this.title = title;
+        this.description = description;
+        this.coverImageUrl = coverImageUrl;
+        this.isTest = isTest;
+        validate();
     }
 
     /** Payload for the POST request. */
@@ -84,47 +88,6 @@ public class UpdateSessionRequest {
         }
         if (isTest == null) {
             throw new IllegalArgumentException("isTest is required");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private Long sessionId;
-        private String title;
-        private String description;
-        private String coverImageUrl;
-        private Boolean isTest;
-
-        public Builder sessionId(Long sessionId) {
-            this.sessionId = sessionId;
-            return this;
-        }
-
-        public Builder title(String title) {
-            this.title = title;
-            return this;
-        }
-
-        public Builder description(String description) {
-            this.description = description;
-            return this;
-        }
-
-        public Builder coverImageUrl(String coverImageUrl) {
-            this.coverImageUrl = coverImageUrl;
-            return this;
-        }
-
-        public Builder isTest(Boolean isTest) {
-            this.isTest = isTest;
-            return this;
-        }
-
-        public UpdateSessionRequest build() {
-            UpdateSessionRequest request = new UpdateSessionRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

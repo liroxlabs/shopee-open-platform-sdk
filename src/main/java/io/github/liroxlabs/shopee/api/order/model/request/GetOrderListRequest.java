@@ -1,15 +1,15 @@
 package io.github.liroxlabs.shopee.api.order.model.request;
 
-import java.util.LinkedHashMap;
-import java.util.Map;
-
-import lombok.EqualsAndHashCode;
-import lombok.Getter;
-import lombok.ToString;
 import io.github.liroxlabs.shopee.api.common.ResponseOptionalFields;
 import io.github.liroxlabs.shopee.api.common.TimeRangeField;
 import io.github.liroxlabs.shopee.api.order.enums.OrderStatus;
+import lombok.Builder;
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
+import lombok.ToString;
 
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 /**
  * Request of {@code v2.order.get_order_list}
@@ -26,6 +26,7 @@ import io.github.liroxlabs.shopee.api.order.enums.OrderStatus;
  * <p>Optional fields stay null and are simply not sent.
  * @author lizhibao
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @ToString
 @EqualsAndHashCode
@@ -43,20 +44,26 @@ public final class GetOrderListRequest {
     private final Boolean requestOrderStatusPending;
     private final Integer logisticsChannelId;
 
-    private GetOrderListRequest(Builder b) {
-        this.timeRangeField = b.timeRangeField;
-        this.timeFrom = b.timeFrom;
-        this.timeTo = b.timeTo;
-        this.pageSize = b.pageSize;
-        this.cursor = b.cursor;
-        this.orderStatus = b.orderStatus;
-        this.responseOptionalFields = b.responseOptionalFields;
-        this.requestOrderStatusPending = b.requestOrderStatusPending;
-        this.logisticsChannelId = b.logisticsChannelId;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetOrderListRequest(
+            final TimeRangeField timeRangeField,
+            final long timeFrom,
+            final long timeTo,
+            final int pageSize,
+            final String cursor,
+            final OrderStatus orderStatus,
+            final ResponseOptionalFields responseOptionalFields,
+            final Boolean requestOrderStatusPending,
+            final Integer logisticsChannelId) {
+        this.timeRangeField = timeRangeField;
+        this.timeFrom = timeFrom;
+        this.timeTo = timeTo;
+        this.pageSize = pageSize;
+        this.cursor = cursor;
+        this.orderStatus = orderStatus;
+        this.responseOptionalFields = responseOptionalFields;
+        this.requestOrderStatusPending = requestOrderStatusPending;
+        this.logisticsChannelId = logisticsChannelId;
+        validate();
     }
 
     /** Serializes non-null fields to snake_case query parameters. */
@@ -104,79 +111,6 @@ public final class GetOrderListRequest {
         }
         if (pageSize < 1 || pageSize > 100) {
             throw new IllegalArgumentException("pageSize must be between 1 and 100");
-        }
-    }
-
-    public static final class Builder {
-
-        private TimeRangeField timeRangeField;
-        private long timeFrom;
-        private long timeTo;
-        private int pageSize;
-        private String cursor;
-        private OrderStatus orderStatus;
-        private ResponseOptionalFields responseOptionalFields;
-        private Boolean requestOrderStatusPending;
-        private Integer logisticsChannelId;
-
-        /** Required: which timestamp field the range filters on. */
-        public Builder timeRangeField(TimeRangeField timeRangeField) {
-            this.timeRangeField = timeRangeField;
-            return this;
-        }
-
-        /** Required: range start, unix seconds. */
-        public Builder timeFrom(long timeFrom) {
-            this.timeFrom = timeFrom;
-            return this;
-        }
-
-        /** Required: range end, unix seconds (max 15 days after timeFrom). */
-        public Builder timeTo(long timeTo) {
-            this.timeTo = timeTo;
-            return this;
-        }
-
-        /** Required: entries per page, 1-100. */
-        public Builder pageSize(int pageSize) {
-            this.pageSize = pageSize;
-            return this;
-        }
-
-        /** Cursor of the next page (from {@code GetOrderListResult.getNextCursor()}). */
-        public Builder cursor(String cursor) {
-            this.cursor = cursor;
-            return this;
-        }
-
-        /** Optional: one order status filter per call. */
-        public Builder orderStatus(OrderStatus orderStatus) {
-            this.orderStatus = orderStatus;
-            return this;
-        }
-
-        /** Optional: ask for the order_status field in the response. */
-        public Builder responseOptionalFields(ResponseOptionalFields responseOptionalFields) {
-            this.responseOptionalFields = responseOptionalFields;
-            return this;
-        }
-
-        /** Optional (migration compatibility): include PENDING status orders. */
-        public Builder requestOrderStatusPending(Boolean requestOrderStatusPending) {
-            this.requestOrderStatusPending = requestOrderStatusPending;
-            return this;
-        }
-
-        /** Optional: logistic channel id, only valid for BR. */
-        public Builder logisticsChannelId(Integer logisticsChannelId) {
-            this.logisticsChannelId = logisticsChannelId;
-            return this;
-        }
-
-        public GetOrderListRequest build() {
-            GetOrderListRequest request = new GetOrderListRequest(this);
-            request.validate();
-            return request;
         }
     }
 }

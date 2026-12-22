@@ -1,12 +1,13 @@
 package io.github.liroxlabs.shopee.api.publicapi.model.request;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * Request of {@code v2.public.get_token_by_resend_code}: exchanges the
@@ -15,6 +16,7 @@ import lombok.ToString;
  *
  * <p>This is a public (unscoped) endpoint.
  */
+@Builder(builderClassName = "Builder")
 @Getter
 @Setter
 @ToString
@@ -28,12 +30,9 @@ public class GetTokenByResendCodeRequest {
      */
     private String resendCode;
 
-    private GetTokenByResendCodeRequest(Builder b) {
-        this.resendCode = b.resendCode;
-    }
-
-    public static Builder builder() {
-        return new Builder();
+    private GetTokenByResendCodeRequest(String resendCode) {
+        this.resendCode = resendCode;
+        validate();
     }
 
     /** Payload for the POST request. */
@@ -47,23 +46,6 @@ public class GetTokenByResendCodeRequest {
     public void validate() {
         if (resendCode == null || resendCode.isEmpty()) {
             throw new IllegalArgumentException("resendCode is required");
-        }
-    }
-
-    /** Fluent builder; {@link #build()} runs {@link #validate()}. */
-    public static final class Builder {
-
-        private String resendCode;
-
-        public Builder resendCode(String resendCode) {
-            this.resendCode = resendCode;
-            return this;
-        }
-
-        public GetTokenByResendCodeRequest build() {
-            GetTokenByResendCodeRequest request = new GetTokenByResendCodeRequest(this);
-            request.validate();
-            return request;
         }
     }
 }
